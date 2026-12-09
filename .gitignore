@@ -1,0 +1,33 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Originály ilustrací (PNG v plném rozlišení) zůstávají na disku vedle WebP,
+# ale na web nejdou – stránky používají jen WebP. Zálohy z úprav taky ne.
+obsah/img/**/*.png
+docs/zalohy-*/
+obsah/img/kapitola-7-2.zamek
+
+# Zálohy z úprav (soubor.bak-YYYYMMDD…, složka backups/) na web nepatří – úklid 22. 10. 2026
+*.bak
+*.bak-*
+backups/
+obsah/img/ikony/archy/*.log
+
+# Vývojové podklady zůstávají jen na disku – na GitHub jde jen to, co web
+# potřebuje (9. 12. 2026, přesun na účet MetodusOnline). Stránky z nich nic nenačítají.
+/docs/
+/tests/
+/tools/
+/README.md
+/AUDIT_VYUKY_*.md
+/ETAPY_VYLEPSENI.md
+/PODKLAD_STRANEK.md
+/REVIZE_*.md
+/todo.txt
+/Logo/*.py
+/Logo/*.sh
+obsah/textures/*.py
+obsah/Prirodopis/ekologie-kontrola.mjs
+obsah/img/kapitola-7-*.md
+obsah/mapovy_pruvodce.md
