@@ -4,8 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nastavení | Metodus</title>
+  <meta name="description" data-kat content="Nastavení Metodusu: barvy předmětů, barevný motiv a data uložená v prohlížeči.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Nastavení | Metodus">
+  <meta property="og:description" content="Nastavení Metodusu: barvy předmětů, barevný motiv a data uložená v prohlížeči.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <script src="../theme.js"></script>
+  <script src="../ik.js"></script>
   <script src="../barvy-predmetu.js"></script>
   <script src="../ikony.js"></script>
   <script src="../podpis.js" defer></script>
@@ -122,7 +129,7 @@
 <body>
 <div class="stranka">
   <header class="uvod">
-    <h1>⚙️ Nastavení</h1>
+    <h1>Nastavení</h1>
     <p>Všechno se ukládá jen v tomto prohlížeči na tomto zařízení. Do žádného účtu ani na server se nic neposílá.</p>
   </header>
 
@@ -285,11 +292,11 @@
     metodus_skupina: ['nastaveni', 'Zvolený předmět v menu'],
     metodus_rocnik: ['nastaveni', 'Zvolený ročník'],
     metodus_zobraz_plan: ['nastaveni', 'Zobrazovat připravované stránky'],
-    metodus_migrace_nazvu: ['nastaveni', 'Značka převodu starých dat (Nodus → Metodus)'],
     metodus_oblibene: ['historie', 'Oblíbené stránky (★)'],
     metodus_nedavne: ['historie', 'Naposledy otevřené stránky'],
     metodus_current_page: ['historie', 'Naposledy otevřená stránka'],
-    metodus_overeni: ['postup', 'Výsledky „Ověř se“ ze všech lekcí'],
+    metodus_overeni: ['postup', 'Výsledky „Ověř se“ a zadaných prací ze všech lekcí'],
+    metodus_vyklad_videno: ['postup', 'Lekce, u kterých už byl výklad zobrazen'],
     metodus_badani: ['postup', 'Bádání – rozpracované úkoly'],
     metodus_prubeh_v2: ['postup', 'Průběh učení (statistika procvičování)'],
     metodus_aktivita: ['postup', 'Denní aktivita a odznaky'],
@@ -320,7 +327,7 @@
   }
   function popisKlice(k) {
     if (ZNAME[k]) return ZNAME[k];
-    const m = k.match(/^(?:metodus|nodus)_(.+)$/);
+    const m = k.match(/^metodus_(.+)$/);
     if (m) {
       const zaklad = m[1].replace(/_(skore|rekord|stav|nastaveni|postup|data|serie|v\d+)$/, '');
       for (const kandidat of [m[1], zaklad]) {

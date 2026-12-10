@@ -17,8 +17,11 @@
        </div>
      </details>
 
-   Výklad i ukázka jsou ve výchozím stavu sbalené, aby procvičování zůstalo nahoře.
-   Otevřou se kliknutím na nadpis nebo volbou fáze v kostře (událost metodus:faze).
+   Při první návštěvě lekce je výklad otevřený – lekce začíná vysvětlením, ne cvičením
+   (9. 12. 2026). Jakmile žák lekci jednou viděl, je výklad příště sbalený a procvičování
+   zůstane nahoře; seznam navštívených lekcí je v localStorage['metodus_vyklad_videno'].
+   Ukázka je sbalená vždy. Obojí se otevře kliknutím na nadpis nebo volbou fáze v kostře
+   (událost metodus:faze). Zadaná práce (?zadani=…) výklad neotvírá.
    Ukázka odkrývá kroky tlačítkem „Další krok →“ (nebo „Ukázat celé řešení“).
    ============================================================ */
 (function () {
@@ -33,9 +36,9 @@
     const dalsi = document.createElement('button');
     dalsi.type = 'button'; dalsi.className = 'hlavni'; dalsi.textContent = 'Další krok →';
     const vse = document.createElement('button');
-    vse.type = 'button'; vse.textContent = '👁️ Ukázat celé řešení';
+    vse.type = 'button'; vse.textContent = 'Ukázat celé řešení';
     const znovu = document.createElement('button');
-    znovu.type = 'button'; znovu.textContent = '↺ Od začátku';
+    znovu.type = 'button'; znovu.textContent = 'Od začátku';
     const stav = document.createElement('span');
     stav.className = 'stav'; stav.setAttribute('aria-live', 'polite');
     ovl.append(dalsi, vse, znovu, stav);
@@ -57,7 +60,20 @@
     vykresli(-1);
   }
 
+  const KLIC = 'metodus_vyklad_videno';
+  function otevriPoprve() {
+    const vyklad = document.querySelector('details.vyklad');
+    if (!vyklad || /[?&]zadani=/.test(location.search)) return;
+    const stranka = location.pathname.split('/').pop();
+    let videne = [];
+    try { videne = JSON.parse(localStorage.getItem(KLIC)) || []; } catch { videne = []; }
+    if (videne.includes(stranka)) return;
+    vyklad.open = true;
+    try { localStorage.setItem(KLIC, JSON.stringify([...videne, stranka].slice(-400))); } catch { /* bez úložiště se otevře pokaždé */ }
+  }
+
   function start() {
+    otevriPoprve();
     document.querySelectorAll('.ukazka-kroky').forEach(pripravUkazku);
     // volba fáze v kostře otevře odpovídající blok
     document.addEventListener('metodus:faze', e => {

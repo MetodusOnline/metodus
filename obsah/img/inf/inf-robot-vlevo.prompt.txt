@@ -1,3 +1,1 @@
-IMG-inf-01 · inf-robot-vlevo
-OpenAI image_gen · 2026-10-12
-Úplné zadání: inf-robot.prompt.txt, položka inf-robot-vlevo.
+Otočená kopie inf-robot-nahoru (90°), aby byl robot ve všech čtyřech směrech tentýž. 2026-12-10

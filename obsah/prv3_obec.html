@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Naše obec a kraj</title>
+  <meta name="description" data-kat content="Naše obec a kraj: Orientace podle světových stran, plán obce, úřady a kraje ČR. Interaktivní lekce – Prvouka a vlastivěda, 3.–4. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Naše obec a kraj – Metodus">
+  <meta property="og:description" content="Naše obec a kraj: Orientace podle světových stran, plán obce, úřady a kraje ČR. Interaktivní lekce – Prvouka a vlastivěda, 3.–4. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -34,12 +40,13 @@
   </style>
 </head>
 <body>
-  <h1>🏘️ Naše obec a kraj</h1>
-  <p class="podtitul">Pro 3.–4. ročník: orientace podle světových stran, plán obce, úřady a kraje ČR.</p>
+  <h1>Naše obec a kraj</h1>
+  <p class="podtitul">Orientace podle světových stran, plán obce, úřady a kraje ČR.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Jak se vyznám v obci</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Jak se vyznám v obci</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/prv/prv3-obec-plan.webp" alt="Pohled shora na obec s veřejnými budovami, nádražím, parkem, rybníkem a kostelem." width="1152" height="768" loading="lazy" decoding="async"><figcaption>V každé obci jsou místa, která slouží všem: úřad, škola, pošta, zastávka.</figcaption></figure>
       <p>Abychom si rozuměli, kde co je, používáme <b>světové strany</b>. Na plánu a na mapě je <b>sever nahoře</b>.
         Dole je jih, vpravo východ a vlevo západ.</p>
       <div class="vyklad-karty">
@@ -55,7 +62,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: Kam ukazuje šipka?</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: Kam ukazuje šipka?</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Šipka v růžici ukazuje <b>doprava dolů</b>, přesně mezi východ a jih. Jaká je to světová strana?</p>
       <ol class="kroky">
@@ -68,10 +75,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="strany" class="active">🧭 Světové strany</button>
-    <button data-rezim="plan">🗺️ Plán obce</button>
-    <button data-rezim="kamZajdes">🏢 Kam zajdeš?</button>
-    <button data-rezim="kraje">🇨🇿 Kraje a města</button>
+    <button data-rezim="strany" class="active">Světové strany</button>
+    <button data-rezim="plan">Plán obce</button>
+    <button data-rezim="kamZajdes">Kam zajdeš?</button>
+    <button data-rezim="kraje">Kraje a města</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

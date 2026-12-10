@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kruh a kružnice</title>
+  <meta name="description" data-kat content="Kruh a kružnice: Obvod a obsah kruhu, části kruhu a poloha přímky ke kružnici. Interaktivní lekce – Matematika, 8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Kruh a kružnice – Metodus">
+  <meta property="og:description" content="Kruh a kružnice: Obvod a obsah kruhu, části kruhu a poloha přímky ke kružnici. Interaktivní lekce – Matematika, 8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -26,14 +32,22 @@
   </style>
 </head>
 <body>
-  <h1>⭕ Kruh a kružnice</h1>
-  <p class="podtitul">Pro 8. ročník: obvod a obsah kruhu, části kruhu a poloha přímky ke kružnici.</p>
+  <h1>Kruh a kružnice</h1>
+  <p class="podtitul">Obvod a obsah kruhu, části kruhu a poloha přímky ke kružnici.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Kružnice, kruh a číslo π</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Kružnice, kruh a číslo π</summary>
     <div class="obsah">
-      <p><b>Kružnice</b> je čára – všechny body, které mají od středu S stejnou vzdálenost r (poloměr).
+      <div class="vyklad-dvoj">
+        <div>
+          <p><b>Kružnice</b> je čára – všechny body, které mají od středu S stejnou vzdálenost r (poloměr).
         <b>Kruh</b> je celá plocha ohraničená kružnicí. Proto má kružnice jen délku (obvod), kdežto kruh má obsah.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Kruh se středem S, poloměrem r, průměrem d a tětivou."><circle class="a" cx="130" cy="110" r="80"/><path class="lb" d="M73.4 166.6L186.6 53.4"/><path class="la" d="M130 110H210"/><path class="c" d="M116.1 31.2L51.2 96.1"/><circle class="p" cx="130" cy="110" r="4"/><text x="141" y="129">S</text><text class="ta" x="184" y="102">r</text><text class="tb" x="170" y="58">d</text><text class="tm" x="38" y="40">tětiva</text><text class="l" x="232" y="76">kružnice = čára</text><text class="l" x="232" y="100">kruh = plocha</text><text class="l tb" x="232" y="134">d = 2 · r</text><text class="l tm" x="232" y="158">průměr je nejdelší</text><text class="l tm" x="232" y="174">tětiva</text></svg>
+          <figcaption>Kružnice je jen obvodová čára, kruh je celá plocha uvnitř.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Poloměr a průměr</h3><p>Průměr je tětiva procházející středem:
           <b>d = 2r</b>, tedy r = d : 2. Tětiva spojuje dva body kružnice, oblouk je část kružnice mezi nimi.</p></article>
@@ -51,7 +65,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: obsah kruhu ze zadaného průměru</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: obsah kruhu ze zadaného průměru</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Kruh má průměr d = 10 cm. Jaký má obsah? (π = 3,14)</p>
       <ol class="kroky">
@@ -65,10 +79,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="vypocet" class="active">🧮 Obvod a obsah</button>
-    <button data-rezim="casti">🧩 Části kruhu</button>
-    <button data-rezim="poloha">📏 Přímka a kružnice</button>
-    <button data-rezim="vztahy">🔁 Poloměr a průměr</button>
+    <button data-rezim="vypocet" class="active">Obvod a obsah</button>
+    <button data-rezim="casti">Části kruhu</button>
+    <button data-rezim="poloha">Přímka a kružnice</button>
+    <button data-rezim="vztahy">Poloměr a průměr</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

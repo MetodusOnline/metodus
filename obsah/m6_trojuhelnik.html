@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trojúhelník – druhy a konstrukce</title>
+  <meta name="description" data-kat content="Trojúhelník – druhy a konstrukce: Dělení podle stran i úhlů, trojúhelníková nerovnost a věty o konstrukci. Interaktivní lekce – Matematika, 6. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Trojúhelník – druhy a konstrukce – Metodus">
+  <meta property="og:description" content="Trojúhelník – druhy a konstrukce: Dělení podle stran i úhlů, trojúhelníková nerovnost a věty o konstrukci. Interaktivní lekce – Matematika, 6. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -22,15 +28,23 @@
   </style>
 </head>
 <body>
-  <h1>🔺 Trojúhelník – druhy a konstrukce</h1>
-  <p class="podtitul">Pro 6. ročník: dělení podle stran i úhlů, trojúhelníková nerovnost a věty o konstrukci.</p>
+  <h1>Trojúhelník – druhy a konstrukce</h1>
+  <p class="podtitul">Dělení podle stran i úhlů, trojúhelníková nerovnost a věty o konstrukci.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Druhy trojúhelníků a kdy trojúhelník existuje</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Druhy trojúhelníků a kdy trojúhelník existuje</summary>
     <div class="obsah">
-      <p>Trojúhelník má tři vrcholy A, B, C, tři strany a, b, c a tři vnitřní úhly α, β, γ se součtem 180°.
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Trojúhelník má tři vrcholy A, B, C, tři strany a, b, c a tři vnitřní úhly α, β, γ se součtem 180°.
         Třídíme ho dvěma nezávislými způsoby – podle stran a podle úhlů. Jeden trojúhelník proto může být
         třeba <b>rovnoramenný a zároveň pravoúhlý</b>.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Trojúhelník různostranný, rovnoramenný a rovnostranný; stejné strany jsou označené čárkou."><path class="a" d="M15 150H105L80 70Z"/><path class="a" d="M135 150H225L180 50Z"/><path class="a" d="M250 150H340L295 72Z"/><path class="lb" d="M152 97.5L163 102.5M208 97.5L197 102.5M295 144V156M267.3 108L277.7 114M322.7 108L312.3 114"/><text x="60" y="176">různostranný</text><text class="tm" x="60" y="194">tři různé strany</text><text x="180" y="176">rovnoramenný</text><text class="tm" x="180" y="194">dvě stejné strany</text><text x="295" y="176">rovnostranný</text><text class="tm" x="295" y="194">tři stejné strany</text></svg>
+          <figcaption>Dělení podle stran. Čárky označují strany stejné délky.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Podle stran</h3><p><b>Různostranný</b> – všechny strany různé,
           <b>rovnoramenný</b> – dvě strany stejné (ramena), <b>rovnostranný</b> – všechny tři stejné.</p></article>
@@ -51,7 +65,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: dá se trojúhelník sestrojit?</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: dá se trojúhelník sestrojit?</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Dá se sestrojit trojúhelník se stranami a = 8 cm, b = 3 cm, c = 4 cm?</p>
       <ol class="kroky">
@@ -65,10 +79,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="podleStran" class="active">📏 Podle stran</button>
-    <button data-rezim="podleUhlu">📐 Podle úhlů</button>
-    <button data-rezim="nerovnost">⚖️ Dá se sestrojit?</button>
-    <button data-rezim="veta">🧭 Podle které věty</button>
+    <button data-rezim="podleStran" class="active">Podle stran</button>
+    <button data-rezim="podleUhlu">Podle úhlů</button>
+    <button data-rezim="nerovnost">Dá se sestrojit?</button>
+    <button data-rezim="veta">Podle které věty</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

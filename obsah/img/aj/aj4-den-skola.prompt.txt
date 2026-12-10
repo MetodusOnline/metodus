@@ -1,9 +1,5 @@
-Use case: illustration-story
-Asset type: square daily-routine vocabulary card for a Czech primary-school English lesson
-Recurring character: the same 10-year-old boy in every card, light olive skin, short wavy dark-brown hair, round blue glasses; school outfit is teal sweatshirt, dark jeans and white trainers; home sleepwear is blue pajamas with tiny white stars.
-Style/medium: warm hand-painted watercolor and colored-pencil children's textbook illustration, natural proportions, consistent character design and home/school environment.
-Composition/framing: one clear action, full or three-quarter body, centered, readable at thumbnail size, square card.
-Lighting/mood: natural light appropriate to time of day, friendly everyday atmosphere.
-Constraints: no visible words, letters, numbers, clocks with readable numerals, logos, watermark, speech bubbles or duplicated limbs; only the recurring boy is the main subject.
-Scene: morning street. The boy walks toward a school building carrying a yellow backpack, purposeful walking pose; no readable school sign.
+Daily-routine vocabulary cards for an English lesson. Recurring character in all four pictures: the same 10-year-old boy with short wavy dark-brown hair and round blue glasses; school outfit is a teal sweatshirt, dark jeans and white trainers; sleepwear is blue pyjamas with tiny white stars. Only the boy is the main subject. Morning street: the boy walks toward a school building carrying a yellow backpack; no sign on the school.
 
+Painting style (must match the reference image(s) in this folder exactly): natural-history watercolor and gouache with fine dark ink outlines, warm ivory paper, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from the upper left, contemporary Czech educational picture book. Central European setting. No text, no letters, no numerals, no labels, no arrows, no speech bubbles, no frame, no watermark, no logos. People are ordinary anonymous children and adults in plain everyday clothes, natural proportions, correct hands.
+
+Generator: Codex CLI (vestavěný ImageGen), 2026-12-10

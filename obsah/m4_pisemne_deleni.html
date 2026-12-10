@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Písemné dělení</title>
+  <meta name="description" data-kat content="Písemné dělení: Dělení jednociferným i dvojciferným dělitelem, se zbytkem i bez. Interaktivní lekce – Matematika, 4.–5. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Písemné dělení – Metodus">
+  <meta property="og:description" content="Písemné dělení: Dělení jednociferným i dvojciferným dělitelem, se zbytkem i bez. Interaktivní lekce – Matematika, 4.–5. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -25,15 +31,23 @@
   </style>
 </head>
 <body>
-  <h1>➗ Písemné dělení</h1>
-  <p class="podtitul">Pro 4.–5. ročník: dělení jednociferným i dvojciferným dělitelem, se zbytkem i bez.</p>
+  <h1>Písemné dělení</h1>
+  <p class="podtitul">Dělení jednociferným i dvojciferným dělitelem, se zbytkem i bez.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Jak se dělí písemně</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Jak se dělí písemně</summary>
     <div class="obsah">
-      <p>Písemné dělení rozloží velký příklad na řadu malých dělení, která zvládneš z násobilky.
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Písemné dělení rozloží velký příklad na řadu malých dělení, která zvládneš z násobilky.
         Na rozdíl od sčítání a násobení se tu postupuje <b>zleva</b> – od nejvyššího řádu.
         Každé kolo má stejné čtyři kroky.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Písemné dělení 96 : 4 = 24 po krocích: 9 děleno 4 jsou 2, zbytek 1; sneseme 6; 16 děleno 4 jsou 4."><text class="tv" x="48" y="66">9</text><text class="tv" x="72" y="66">6</text><text class="tv" x="100" y="66">:</text><text class="tv" x="126" y="66">4</text><text class="tv" x="156" y="66">=</text><text class="tv ta" x="188" y="66">2</text><text class="tv ta" x="212" y="66">4</text><text class="tv" x="48" y="112">1</text><text class="tv" x="72" y="112">6</text><text class="tv" x="72" y="158">0</text><path class="c ten d" d="M72 74V84"/><text class="l tm" x="244" y="50">9 : 4 = 2, zbyde 1</text><text class="l tm" x="244" y="98">sneseš 6, máš 16</text><text class="l tm" x="244" y="114">16 : 4 = 4</text><text class="l tm" x="244" y="154">zbytek 0</text><text class="tb" x="180" y="200">zkouška: 24 · 4 = 96</text></svg>
+          <figcaption>Dělí se zleva, od nejvyššího řádu. Zbytek se spojí s další číslicí.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>1. Dělím</h3><p>Vezmu zleva tolik číslic dělence, aby se do nich dělitel vešel aspoň jednou.
           Zjistím, kolikrát se tam vejde – to je další číslice podílu.</p></article>
@@ -52,7 +66,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: 857 : 4</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: 857 : 4</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Vyděl písemně 857 : 4.</p>
       <ol class="kroky">
@@ -67,10 +81,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="jednociferne" class="active">1️⃣ Dělitel do 9</button>
-    <button data-rezim="dvojciferne">2️⃣ Dvojciferný dělitel</button>
-    <button data-rezim="prvniCislice">🔎 První číslice podílu</button>
-    <button data-rezim="zkouska">✔️ Zkouška</button>
+    <button data-rezim="jednociferne" class="active">Dělitel do 9</button>
+    <button data-rezim="dvojciferne">Dvojciferný dělitel</button>
+    <button data-rezim="prvniCislice">První číslice podílu</button>
+    <button data-rezim="zkouska">Zkouška</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

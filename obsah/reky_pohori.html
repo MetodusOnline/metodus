@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🏔️ Řeky a pohoří ČR</title>
+<title>Řeky a pohoří ČR</title>
+<meta name="description" data-kat content="Řeky a pohoří ČR: Série dvanácti otázek: poznej řeku nebo pohoří podle popisu a zjisti, kam která řeka odvádí vodu. Po chybě máš druhý pokus, na konci přehled chyb. Interaktivní lekce – Zeměpis, 8. ročník.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Metodus">
+<meta property="og:title" content="Řeky a pohoří ČR – Metodus">
+<meta property="og:description" content="Řeky a pohoří ČR: Série dvanácti otázek: poznej řeku nebo pohoří podle popisu a zjisti, kam která řeka odvádí vodu. Po chybě máš druhý pokus, na konci přehled chyb. Interaktivní lekce – Zeměpis, 8. ročník.">
+<meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
 <link rel="stylesheet" href="../common.css">
 <link rel="stylesheet" href="../vyuka.css">
 <link rel="stylesheet" href="../vyklad.css">
@@ -21,12 +27,13 @@
 </style>
 </head>
 <body>
-  <h1>🏔️ Řeky a pohoří ČR</h1>
+  <h1>Řeky a pohoří ČR</h1>
   <p class="podtitul">Série dvanácti otázek: poznej řeku nebo pohoří podle popisu a zjisti, kam která řeka odvádí vodu. Po chybě máš druhý pokus, na konci přehled chyb.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Řeky jako strom, hory kolem hranic</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Řeky jako strom, hory kolem hranic</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/z/reky-pohori-vyklad.webp" alt="Řeka teče z hor údolím kolem města do nížiny." width="571" height="571" loading="lazy" decoding="async"><figcaption>Řeky pramení v pohořích a stékají do nížin. Hřebeny hor proto tvoří rozvodí.</figcaption></figure>
       <p>Řeky si nepamatuj jednotlivě, ale jako <b>strom</b>: malé potoky se vlévají do řek, ty do větších řek a největší
         do moře. Každá řeka se vlévá vždy do <b>nejbližšího většího toku</b>, ne rovnou do moře.</p>
       <div class="vyklad-karty">
@@ -49,7 +56,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: kam se vlévá Jihlava</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: kam se vlévá Jihlava</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Kam se vlévá řeka Jihlava? Možnosti: Morava, Svratka, Dunaj, Vltava.</p>
       <ol class="kroky">
@@ -63,10 +70,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="reky" class="active">🌊 Řeky</button>
-    <button data-rezim="pohori">⛰️ Pohoří</button>
-    <button data-rezim="vlevani">🧭 Kam se vlévá?</button>
-    <button data-rezim="mix">🔀 Mix</button>
+    <button data-rezim="reky" class="active">Řeky</button>
+    <button data-rezim="pohori">Pohoří</button>
+    <button data-rezim="vlevani">Kam se vlévá?</button>
+    <button data-rezim="mix">Mix</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

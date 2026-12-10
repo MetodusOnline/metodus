@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Obvod a obsah čtverce a obdélníku</title>
+  <meta name="description" data-kat content="Obvod a obsah čtverce a obdélníku: Počítání ve čtvercové síti i podle vzorců. Interaktivní lekce – Matematika, 4.–5. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Obvod a obsah čtverce a obdélníku – Metodus">
+  <meta property="og:description" content="Obvod a obsah čtverce a obdélníku: Počítání ve čtvercové síti i podle vzorců. Interaktivní lekce – Matematika, 4.–5. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -27,14 +33,22 @@
   </style>
 </head>
 <body>
-  <h1>🟦 Obvod a obsah čtverce a obdélníku</h1>
-  <p class="podtitul">Pro 4.–5. ročník: počítání ve čtvercové síti i podle vzorců.</p>
+  <h1>Obvod a obsah čtverce a obdélníku</h1>
+  <p class="podtitul">Počítání ve čtvercové síti i podle vzorců.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Obvod a obsah</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Obvod a obsah</summary>
     <div class="obsah">
-      <p><b>Obvod</b> a <b>obsah</b> se často pletou, ale měří úplně jiné věci. Představ si zahradu: obvod je délka
+      <div class="vyklad-dvoj">
+        <div>
+          <p><b>Obvod</b> a <b>obsah</b> se často pletou, ale měří úplně jiné věci. Představ si zahradu: obvod je délka
         plotu kolem ní, obsah je velikost trávníku uvnitř.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Obdélník 5 × 3 ve čtvercové síti: obvod je čára kolem, obsah počet čtverečků uvnitř."><rect class="a" x="60" y="20" width="180" height="108" stroke="none"/><path class="c ten" d="M60 20V128M96 20V128M132 20V128M168 20V128M204 20V128M240 20V128M60 20H240M60 56H240M60 92H240M60 128H240"/><rect class="lb" x="60" y="20" width="180" height="108"/><text x="150" y="147">a = 5 cm</text><text class="l" x="250" y="79">b = 3 cm</text><text class="tb" x="180" y="180">obvod o = 2 × (5 + 3) = 16 cm</text><text class="ta" x="180" y="204">obsah S = 5 × 3 = 15 cm²</text></svg>
+          <figcaption>Obvod je délka čáry kolem dokola, obsah počet čtverečků uvnitř.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Obvod o</h3><p>Sečteš délky všech stran. Obdélník má dvě strany a a dvě
           strany b, proto <b>o = 2 × (a + b)</b>. Čtverec má čtyři stejné strany: <b>o = 4 × a</b>. Jednotka je
@@ -51,7 +65,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: obvod a obsah obdélníku</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: obvod a obsah obdélníku</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Obdélník má strany a = 7 cm a b = 4 cm. Vypočítej jeho obvod a obsah.</p>
       <ol class="kroky">
@@ -65,10 +79,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="obsahSit" class="active">▦ Obsah ve čtvercové síti</button>
-    <button data-rezim="obvodVypocet">📏 Vypočítej obvod</button>
-    <button data-rezim="obsahVypocet">🟩 Vypočítej obsah</button>
-    <button data-rezim="narysuj">✏️ Narýsuj obdélník</button>
+    <button data-rezim="obsahSit" class="active">Obsah ve čtvercové síti</button>
+    <button data-rezim="obvodVypocet">Vypočítej obvod</button>
+    <button data-rezim="obsahVypocet">Vypočítej obsah</button>
+    <button data-rezim="narysuj">Narýsuj obdélník</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

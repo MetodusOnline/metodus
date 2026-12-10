@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Práce, výkon a energie</title>
+  <meta name="description" data-kat content="Práce, výkon a energie: Mechanická práce, výkon a přeměny energie. Interaktivní lekce – Fyzika, 8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Práce, výkon a energie – Metodus">
+  <meta property="og:description" content="Práce, výkon a energie: Mechanická práce, výkon a přeměny energie. Interaktivní lekce – Fyzika, 8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -25,15 +31,23 @@
   </style>
 </head>
 <body>
-  <h1>🔧 Práce, výkon a energie</h1>
-  <p class="podtitul">Pro 8. ročník: mechanická práce, výkon a přeměny energie.</p>
+  <h1>Práce, výkon a energie</h1>
+  <p class="podtitul">Mechanická práce, výkon a přeměny energie.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Práce, výkon a energie</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Práce, výkon a energie</summary>
     <div class="obsah">
-      <p>Ve fyzice <b>práci</b> konáš jen tehdy, když působíš silou a těleso se přitom <b>posune ve směru
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Ve fyzice <b>práci</b> konáš jen tehdy, když působíš silou a těleso se přitom <b>posune ve směru
         síly</b>. Kdo táhne bednu po podlaze, koná práci; kdo jen drží těžkou tašku na místě, se sice
         unaví, ale mechanickou práci nekoná – dráha je nulová.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Bedna tažená silou F po dráze s."><path class="c" d="M24 150H336"/><rect class="bez" x="60" y="98" width="58" height="52"/><rect class="c d ten" x="240" y="98" width="58" height="52"/><path class="lb" d="M118 124H178M169 117l9 7l-9 7"/><text class="tb" x="150" y="112">síla F</text><path class="c" d="M89 164V172H269V164"/><text class="ta" x="180" y="192">dráha s</text><text class="tv" x="180" y="56" style="font-size:26px">W = F · s</text></svg>
+          <figcaption>Práce se koná jen tehdy, když síla těleso posune. Bez dráhy není práce.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Práce</h3><p><b>W = F · s</b>, jednotka <b>joule (J)</b>.
           1 J vykoná síla 1 N po dráze 1 m.</p></article>
@@ -56,7 +70,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: pohybová energie míče</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: pohybová energie míče</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Těleso o hmotnosti 4 kg se pohybuje rychlostí 6 m/s. Jakou má pohybovou energii?</p>
       <ol class="kroky">
@@ -70,10 +84,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="prace" class="active">💪 Práce</button>
-    <button data-rezim="vykon">⚡ Výkon</button>
-    <button data-rezim="energie">🎢 Polohová a pohybová energie</button>
-    <button data-rezim="premeny">🔄 Přeměny energie</button>
+    <button data-rezim="prace" class="active">Práce</button>
+    <button data-rezim="vykon">Výkon</button>
+    <button data-rezim="energie">Polohová a pohybová energie</button>
+    <button data-rezim="premeny">Přeměny energie</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

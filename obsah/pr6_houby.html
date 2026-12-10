@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Houby a lišejníky</title>
+  <meta name="description" data-kat content="Houby a lišejníky: Stavba houby, jedlé a jedovaté druhy, lišejníky a symbióza. Interaktivní lekce – Přírodopis, 6. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Houby a lišejníky – Metodus">
+  <meta property="og:description" content="Houby a lišejníky: Stavba houby, jedlé a jedovaté druhy, lišejníky a symbióza. Interaktivní lekce – Přírodopis, 6. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -61,16 +67,17 @@
   </style>
 </head>
 <body>
-  <h1>🍄 Houby a lišejníky</h1>
-  <p class="podtitul">Pro 6. ročník: stavba houby, jedlé a jedovaté druhy, lišejníky a symbióza.</p>
+  <h1>Houby a lišejníky</h1>
+  <p class="podtitul">Stavba houby, jedlé a jedovaté druhy, lišejníky a symbióza.</p>
 
   <p class="varovani-sber" role="note"><b>⚠️ Poznávačka není návod ke sběru.</b> Houby se učíme poznávat podle více znaků najednou
     (klobouk, spodní strana, třeň, prsten, pochva, místo růstu). Houbu, kterou bezpečně neznáš, nesbírej, neochutnávej
     a ukaž ji dospělému nebo v houbařské poradně. Nejjedovatější muchomůrka zelená může vypadat nenápadně.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Jak je houba postavená a proč nejde o rostlinu</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Jak je houba postavená a proč nejde o rostlinu</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/pr/pr6-houby-hrib-smrkovy-celek.webp" alt="Dva hřiby smrkové v lesním porostu." width="768" height="512" loading="lazy" decoding="async"><figcaption><span class="vyklad-stitek">Fotografie</span> To, co sbíráme, je jen plodnice. Tělo houby tvoří podhoubí v půdě.</figcaption></figure>
       <p>Houby tvoří samostatnou říši. Na rozdíl od rostlin <b>nemají chlorofyl</b>, a proto si nedokážou vyrobit živiny
         fotosyntézou. Živiny <b>vstřebávají z okolí</b> – z půdy, dřeva nebo odumřelých těl.</p>
       <div class="vyklad-karty">
@@ -94,7 +101,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: poznej houbu podle znaků</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: poznej houbu podle znaků</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Houba má zelenavý až olivový klobouk, bílé lupeny, bílý prsten na třeni a u báze blanitou
         vakovitou pochvu. O kterou houbu jde a co z toho plyne?</p>
@@ -111,11 +118,11 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="jedla" class="active">☠️ Jedlá, či jedovatá</button>
-    <button data-rezim="fotoHouba">📷 Poznej podle fotky</button>
-    <button data-rezim="poznejHoubu">🔍 Poznej houbu</button>
-    <button data-rezim="stavba">🧩 Stavba a rozmnožování</button>
-    <button data-rezim="lisejniky">🌿 Lišejníky</button>
+    <button data-rezim="jedla" class="active">Jedlá, či jedovatá</button>
+    <button data-rezim="fotoHouba">Poznej podle fotky</button>
+    <button data-rezim="poznejHoubu">Poznej houbu</button>
+    <button data-rezim="stavba">Stavba a rozmnožování</button>
+    <button data-rezim="lisejniky">Lišejníky</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

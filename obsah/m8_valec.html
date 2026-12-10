@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Válec</title>
+  <meta name="description" data-kat content="Válec: Síť válce, obsah pláště, povrch a objem. Interaktivní lekce – Matematika, 8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Válec – Metodus">
+  <meta property="og:description" content="Válec: Síť válce, obsah pláště, povrch a objem. Interaktivní lekce – Matematika, 8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -25,15 +31,23 @@
   </style>
 </head>
 <body>
-  <h1>🥫 Válec</h1>
-  <p class="podtitul">Pro 8. ročník: síť válce, obsah pláště, povrch a objem.</p>
+  <h1>Válec</h1>
+  <p class="podtitul">Síť válce, obsah pláště, povrch a objem.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Síť, povrch a objem válce</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Síť, povrch a objem válce</summary>
     <div class="obsah">
-      <p>Válec má dvě shodné kruhové <b>podstavy</b> o poloměru r a mezi nimi zakřivený <b>plášť</b>.
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Válec má dvě shodné kruhové <b>podstavy</b> o poloměru r a mezi nimi zakřivený <b>plášť</b>.
         Když z plechovky sloupneš etiketu a rozvineš ji, dostaneš <b>obdélník</b>. Jedna jeho strana je
         výška válce <b>v</b>, druhá je dlouhá jako obvod podstavy <b>2πr</b> – etiketa totiž přesně obepnula kruh.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Síť válce: obdélník pláště o stranách 2πr a v a dva kruhy podstav."><circle class="a" cx="180" cy="38" r="26"/><rect class="b" x="98" y="64" width="164" height="84"/><circle class="a" cx="180" cy="174" r="26"/><path class="la" d="M180 38H206"/><text class="ta" x="194" y="32">r</text><text x="180" y="100">plášť</text><text class="tb" x="180" y="122">délka = 2πr</text><path class="c" d="M274 64V148M268 64H280M268 148H280"/><text class="l" x="286" y="110">výška v</text><text class="l tm" x="20" y="42">podstava</text><text class="l tm" x="20" y="178">podstava</text></svg>
+          <figcaption>Plášť rozvinutý do roviny je obdélník: jedna strana je výška válce, druhá obvod podstavy.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Síť válce</h3><p>Dva shodné kruhy + obdélník o stranách 2πr a v.
           Která strana obdélníku je delší, záleží na rozměrech válce.</p></article>
@@ -52,7 +66,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: plechovka</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: plechovka</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Plechovka má poloměr dna r = 4 cm a výšku v = 10 cm. Kolik mililitrů se do ní vejde
         a kolik cm² plechu je potřeba na celou plechovku? (π = 3,14)</p>
@@ -68,10 +82,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="sit" class="active">📄 Síť válce</button>
-    <button data-rezim="objem">🧊 Objem</button>
-    <button data-rezim="povrch">🎁 Povrch</button>
-    <button data-rezim="slovni">🥤 Slovní úlohy</button>
+    <button data-rezim="sit" class="active">Síť válce</button>
+    <button data-rezim="objem">Objem</button>
+    <button data-rezim="povrch">Povrch</button>
+    <button data-rezim="slovni">Slovní úlohy</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

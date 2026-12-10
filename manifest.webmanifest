@@ -1,7 +1,7 @@
 {
   "name": "Metodus – interaktivní učení",
   "short_name": "Metodus",
-  "description": "Interaktivní procvičování a simulace pro základní i střední školu: čeština, matematika, přírodní vědy, zeměpis, dějepis a cizí jazyky. Offline, bez registrace.",
+  "description": "Interaktivní lekce, modely a nástroje pro 1.–9. ročník základní školy. Bez registrace a bez reklam; otevřené lekce fungují i bez internetu.",
   "lang": "cs",
   "start_url": "./index.html",
   "scope": "./",

@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pythagorova věta</title>
+  <meta name="description" data-kat content="Pythagorova věta: Vztah mezi stranami pravoúhlého trojúhelníku a jeho užití. Interaktivní lekce – Matematika, 8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Pythagorova věta – Metodus">
+  <meta property="og:description" content="Pythagorova věta: Vztah mezi stranami pravoúhlého trojúhelníku a jeho užití. Interaktivní lekce – Matematika, 8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -29,14 +35,22 @@
   </style>
 </head>
 <body>
-  <h1>📐 Pythagorova věta</h1>
-  <p class="podtitul">Pro 8. ročník: vztah mezi stranami pravoúhlého trojúhelníku a jeho užití.</p>
+  <h1>Pythagorova věta</h1>
+  <p class="podtitul">Vztah mezi stranami pravoúhlého trojúhelníku a jeho užití.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Pythagorova věta</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Pythagorova věta</summary>
     <div class="obsah">
-      <p>Věta platí jen v <b>pravoúhlém trojúhelníku</b>. Strana naproti pravému úhlu je <b>přepona c</b> – vždy
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Věta platí jen v <b>pravoúhlém trojúhelníku</b>. Strana naproti pravému úhlu je <b>přepona c</b> – vždy
         nejdelší. Dvě strany, které svírají pravý úhel, jsou <b>odvěsny a, b</b>.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Pravoúhlý trojúhelník se stranami 3, 4 a 5 a čtverce nad jeho stranami s obsahy 9, 16 a 25."><rect class="a" x="106" y="86" width="54" height="54"/><rect class="a" x="160" y="140" width="72" height="72"/><path class="b" d="M160 86L232 140L286 68L214 14Z"/><path class="bez" d="M160 140V86L232 140Z"/><path class="c" d="M160 130h10v10"/><text x="133" y="110">a² = 9</text><text class="tm" x="133" y="126">a = 3</text><text x="196" y="174">b² = 16</text><text class="tm" x="196" y="190">b = 4</text><text class="tb" x="223" y="76">c² = 25</text><text class="tm" x="223" y="92">c = 5</text></svg>
+          <figcaption>9 + 16 = 25. Čtverce nad odvěsnami mají dohromady stejný obsah jako čtverec nad přeponou.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Znění věty</h3><p><b>c² = a² + b²</b>. Obsah čtverce nad přeponou je roven
           součtu obsahů čtverců nad oběma odvěsnami. Pro odvěsny 3 a 4: 9 + 16 = 25 = 5².</p></article>
@@ -56,7 +70,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: výpočet odvěsny</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: výpočet odvěsny</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Pravoúhlý trojúhelník má přeponu c = 13 cm a odvěsnu b = 5 cm. Jak dlouhá je odvěsna a?</p>
       <ol class="kroky">
@@ -71,10 +85,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="dukaz" class="active">🧠 Jak věta funguje</button>
-    <button data-rezim="prepona">📏 Výpočet přepony</button>
-    <button data-rezim="odvesna">📐 Výpočet odvěsny</button>
-    <button data-rezim="slovni">🪜 Slovní úlohy</button>
+    <button data-rezim="dukaz" class="active">Jak věta funguje</button>
+    <button data-rezim="prepona">Výpočet přepony</button>
+    <button data-rezim="odvesna">Výpočet odvěsny</button>
+    <button data-rezim="slovni">Slovní úlohy</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

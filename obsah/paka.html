@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>⚖️ Páka a jednoduché stroje</title>
+<title>Páka a jednoduché stroje</title>
+<meta name="description" data-kat content="Páka a jednoduché stroje: Najdu rovnováhu na páce, zvážím těleso na miskových vahách a vysvětlím, co ušetří kladka a ozubený převod. Interaktivní lekce – Fyzika, 7.–8. ročník.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Metodus">
+<meta property="og:title" content="Páka a jednoduché stroje – Metodus">
+<meta property="og:description" content="Páka a jednoduché stroje: Najdu rovnováhu na páce, zvážím těleso na miskových vahách a vysvětlím, co ušetří kladka a ozubený převod. Interaktivní lekce – Fyzika, 7.–8. ročník.">
+<meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
 <link rel="stylesheet" href="../common.css">
 <script src="../theme.js"></script>
 <script src="../podpis.js" defer></script>
@@ -74,7 +80,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 </head>
 <body>
 <div class="horni">
-  <h1>⚖️ Páka a jednoduché stroje</h1>
+  <h1>Páka a jednoduché stroje</h1>
   <div class="zalozky">
     <button id="tabPaka" class="zap">⚖️ Páka</button>
     <button id="tabKladka">🏗️ Kladky</button>
@@ -148,7 +154,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <label data-rezim="dvojice soukoli">💪 Moment <input type="range" id="mom" min="1" max="30" step="1" value="10"><span class="hodnota" id="momV">10 N·m</span></label>
   <label data-rezim="dvojice"><input type="checkbox" id="mezikolo"> ➕ Mezikolo</label>
   <label data-rezim="hodiny">⏩ Rychlost času <input type="range" id="hodRychlost" min="1" max="600" step="1" value="60"><span class="hodnota" id="hodRychlostV">60×</span></label>
-  <button data-rezim="hodiny" id="btnHodReset">⏱️ Nastavit na 10:08</button>
+  <button data-rezim="hodiny" id="btnHodReset">Nastavit na 10:08</button>
   <label data-rezim="prevodovka">🎚️ <select id="stupen" class="jakoTlacitka">
       <option value="0" data-krat="N">Neutrál</option>
       <option value="1" selected data-krat="1">1. stupeň</option>
@@ -161,7 +167,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <label data-rezim="prevodovka">🏎️ Otáčky motoru <input type="range" id="otackyMotor" min="800" max="6000" step="100" value="2500"><span class="hodnota" id="otackyMotorV">2500/min</span></label>
   <label data-rezim="diferencial">🛞 Otáčky kardanu <input type="range" id="otackyKardan" min="0" max="400" step="10" value="200"><span class="hodnota" id="otackyKardanV">200/min</span></label>
   <label data-rezim="diferencial">↩️ Zatáčka <input type="range" id="zatacka" min="-100" max="100" step="5" value="0"><span class="hodnota" id="zatackaV">rovně</span></label>
-  <button data-rezim="diferencial" id="btnLed">🧊 Kolo na ledu</button>
+  <button data-rezim="diferencial" id="btnLed">Kolo na ledu</button>
 </div>
 
 <div class="plocha">

@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Osová souměrnost</title>
+  <meta name="description" data-kat content="Osová souměrnost: Osa souměrnosti, počet os a dokreslování podle osy. Interaktivní lekce – Matematika, 4.–5. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Osová souměrnost – Metodus">
+  <meta property="og:description" content="Osová souměrnost: Osa souměrnosti, počet os a dokreslování podle osy. Interaktivní lekce – Matematika, 4.–5. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -41,15 +47,23 @@
   </style>
 </head>
 <body>
-  <h1>🪞 Osová souměrnost</h1>
-  <p class="podtitul">Pro 4.–5. ročník: osa souměrnosti, počet os a dokreslování podle osy.</p>
+  <h1>Osová souměrnost</h1>
+  <p class="podtitul">Osa souměrnosti, počet os a dokreslování podle osy.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Co je osová souměrnost</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Co je osová souměrnost</summary>
     <div class="obsah">
-      <p>Přelož papír s obrázkem napůl. Když se obě poloviny <b>přesně překryjí</b>, je obrázek <b>osově souměrný</b>
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Přelož papír s obrázkem napůl. Když se obě poloviny <b>přesně překryjí</b>, je obrázek <b>osově souměrný</b>
         a čára přehybu je jeho <b>osa souměrnosti</b>. Každý bod na jedné straně má „dvojče“ na druhé straně:
         stejně daleko od osy, jen na opačné straně.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Rovnoramenný trojúhelník s osou souměrnosti; body A a A′ leží stejně daleko od osy."><path class="a" d="M180 28L96 176H264Z"/><path class="lb d" d="M180 10V204"/><path class="c d ten" d="M138 102H222"/><circle class="p" cx="138" cy="102" r="5"/><circle class="p" cx="222" cy="102" r="5"/><path class="c" d="M159 96V108M201 96V108"/><text x="124" y="98">A</text><text x="238" y="98">A′</text><text class="tb l" x="190" y="200">osa souměrnosti</text><text class="tm" x="64" y="40">stejně daleko</text><text class="tm" x="64" y="56">od osy</text></svg>
+          <figcaption>Každý bod má na druhé straně osy dvojče ve stejné vzdálenosti.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Jak to poznám</h3><p>Zkus útvar v duchu přeložit svisle, vodorovně
           i šikmo. Každý přehyb, při kterém se obě části kryjí, je jedna osa.</p></article>
@@ -65,7 +79,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: kolik os má obdélník</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: kolik os má obdélník</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Kolik os souměrnosti má obdélník, který není čtverec?</p>
       <ol class="kroky">
@@ -79,10 +93,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="maOsu" class="active">🔍 Je souměrný?</button>
-    <button data-rezim="pocetOs">🔢 Kolik má os?</button>
-    <button data-rezim="dokresli">🖍️ Dokresli podle osy</button>
-    <button data-rezim="vePrirode">📷 Souměrnost kolem nás</button>
+    <button data-rezim="maOsu" class="active">Je souměrný?</button>
+    <button data-rezim="pocetOs">Kolik má os?</button>
+    <button data-rezim="dokresli">Dokresli podle osy</button>
+    <button data-rezim="vePrirode">Souměrnost kolem nás</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

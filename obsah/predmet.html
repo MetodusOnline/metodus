@@ -4,71 +4,122 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Předmět | Metodus</title>
+  <meta name="description" data-kat content="Okruhy, lekce a doporučené pořadí učiva jednoho předmětu na webu Metodus.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Předmět | Metodus">
+  <meta property="og:description" content="Okruhy, lekce a doporučené pořadí učiva jednoho předmětu na webu Metodus.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <script src="../theme.js"></script>
+  <script src="../ik.js"></script>
   <script src="../barvy-predmetu.js"></script>
   <script src="../ikony.js"></script>
   <script src="../podpis.js" defer></script>
   <style>
-    /* Stránka předmětu: skládá se celá z katalogu (apps.js) – okruhy, lekce, cíle, učební cesty.
-       Adresa: predmet.html?p=<id skupiny>[&r=<ročník>]  (22. 10. 2026) */
-    body { background-color: var(--bg-deep); padding: 26px clamp(14px, 3vw, 40px); min-height: 100vh; }
-    header.uvod { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; max-width: 900px; }
-    header.uvod .predmet-ilustrace { width: 84px; height: 84px; border-radius: 14px; flex-shrink: 0; }
-    header.uvod h1 { font-size: 1.55rem; font-weight: 650; margin-bottom: 4px; }
-    header.uvod p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
-    header.uvod.podbarva { padding: 12px 14px; border-radius: var(--radius); }
-    .rocniky { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
-    .rocniky button {
-      border: 1px solid var(--border); background: var(--bg-panel); color: var(--text);
-      border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 0.85rem; cursor: pointer;
+    /* Stránka předmětu: skládá se celá z katalogu (apps.js) – učební cesty, okruhy, lekce, cíle.
+       Adresa: predmet.html?p=<id skupiny>[&r=<ročník>]  (22. 10. 2026; vzhled 9. 12. 2026) */
+    body { background-color: var(--bg-deep); padding: var(--m5) clamp(16px, 4vw, 40px) 72px; min-height: 100vh; font-size: var(--pismo-m); line-height: 1.5; }
+    .p-obal { max-width: var(--sirka-obsahu); margin: 0 auto; }
+    header.uvod {
+      position: relative; overflow: hidden; display: flex; gap: 18px; align-items: center; margin-bottom: var(--m4);
+      padding: 22px 24px; background-color: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: var(--radius-karta); box-shadow: var(--stin);
     }
+    header.uvod::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--podbarva, var(--accent)); }
+    /* panorama předmětu vpravo v hlavičce (img/00/predmet-<skupina>.webp); doleva se ztrácí do barvy pruhu */
+    header.uvod .p-pruh {
+      position: absolute; inset: 0 0 0 auto; width: min(60%, 660px); height: 100%; object-fit: cover; object-position: 85% 66%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 55%); mask-image: linear-gradient(90deg, transparent 0, #000 55%);
+      pointer-events: none;
+    }
+    header.uvod > :not(.p-pruh) { position: relative; z-index: 1; }
+    header.uvod:has(.p-pruh) { min-height: 172px; }
+    header.uvod .predmet-ilustrace { width: 84px; height: 84px; border-radius: var(--radius-karta); flex-shrink: 0; background: var(--papir); }
+    header.uvod h1 { font-size: var(--pismo-h1); font-weight: 700; line-height: 1.15; letter-spacing: -.012em; margin-bottom: 4px; }
+    header.uvod p { color: var(--text-muted); }
+    .rocniky { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--m5); }
+    .rocniky button {
+      min-height: 40px; border: 1px solid var(--border); background: var(--bg-panel); color: var(--text);
+      border-radius: 999px; padding: 8px 16px; font: inherit; font-size: var(--pismo-s); font-weight: 600; cursor: pointer;
+    }
+    .rocniky button:hover { border-color: var(--accent); }
     .rocniky button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--na-akcentu, #fff); }
-    .rocniky button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .rocniky button .pocet { color: inherit; opacity: .7; font-size: .75rem; margin-left: 4px; }
-    h2.oddil { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin: 6px 0 10px; font-weight: 700; }
-    .okruhy { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-bottom: 28px; }
-    .okruh { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
-    .okruh h3 { font-size: 1rem; margin-bottom: 8px; display: flex; gap: 8px; align-items: baseline; }
-    .okruh h3 .pocet { margin-left: auto; font-size: .75rem; color: var(--text-faint); font-weight: 600; }
+    .rocniky button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .rocniky button .pocet { color: inherit; opacity: .7; font-size: var(--pismo-xs); font-weight: 500; margin-left: 5px; }
+    h2.oddil { font-size: var(--pismo-xl); font-weight: 700; letter-spacing: -.01em; margin: var(--m6) 0 4px; }
+    p.oddil-popis { color: var(--text-muted); margin-bottom: var(--m3); max-width: 72ch; }
+    .okruhy { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: var(--m3); align-items: start; margin-top: var(--m3); }
+    .okruh { background-color: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-karta); box-shadow: var(--stin); padding: 14px 16px 16px; }
+    .okruh h3 { font-size: var(--pismo-l); margin-bottom: 10px; display: flex; gap: 8px; align-items: baseline; }
+    .okruh h3 .pocet { margin-left: auto; font-size: var(--pismo-xs); color: var(--text-muted); font-weight: 600; }
     .okruh ul { list-style: none; display: grid; gap: 6px; }
     .okruh li a {
-      display: block; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px;
-      padding: 8px 10px; color: var(--text); text-decoration: none; font-size: .88rem; line-height: 1.35;
+      display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: center;
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 8px 10px; color: var(--text); text-decoration: none; line-height: 1.35;
     }
     .okruh li a:hover, .okruh li a:focus-visible { border-color: var(--accent); background: var(--bg-hover); }
-    .okruh li a .cil { display: block; color: var(--text-muted); font-size: .8rem; margin-top: 3px; }
-    .okruh li a .roc { float: right; color: var(--text-faint); font-size: .72rem; margin-left: 8px; white-space: nowrap; }
+    .okruh li a:focus-visible, .cesta summary:focus-visible, .cesta a:focus-visible, .predmety-jinde a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .okruh .l-ikona { grid-row: span 2; width: 40px; height: 40px; border-radius: 9px; background: var(--papir); display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(0,0,0,.07); }
+    .okruh .l-ikona img { width: 32px; height: 32px; }
+    .okruh .l-nazev { font-weight: 600; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+    .okruh .l-nazev small { font-weight: 500; font-size: var(--pismo-xs); color: var(--text-muted); white-space: nowrap; }
+    .okruh .l-cil { grid-column: 2; color: var(--text-muted); font-size: var(--pismo-xs); line-height: 1.4; }
+    .okruh .l-stav { display: inline-flex; align-items: center; gap: 4px; font-size: var(--pismo-xs); font-weight: 600; color: var(--ok-text, var(--ok)); white-space: nowrap; }
+    .okruh .l-stav.otevreno { color: var(--text-muted); font-weight: 500; }
+    .okruh .l-stav .ik { width: 1.1em; height: 1.1em; }
     .okruh li a.hlavni { border-left: 4px solid var(--accent); }
-    .cesty { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-bottom: 26px; }
-    .cesta { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; font-size: .86rem; }
-    .cesta h3 { font-size: .95rem; margin-bottom: 3px; }
-    .cesta p { color: var(--text-muted); font-size: .8rem; margin-bottom: 6px; }
+    /* učební cesty: sbalené karty, po rozkliknutí kroky v doporučeném pořadí */
+    .cesty { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: var(--m2); align-items: start; }
+    .cesta { background-color: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); }
+    .cesta summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; cursor: pointer; font-weight: 600; list-style: none; }
+    .cesta summary::-webkit-details-marker { display: none; }
+    .cesta summary .ik { color: var(--accent); }
+    .cesta summary small { margin-left: auto; font-weight: 500; font-size: var(--pismo-xs); color: var(--text-muted); white-space: nowrap; }
+    .cesta summary::after { content: '▾'; color: var(--text-faint); transition: transform .2s ease; }
+    .cesta:not([open]) summary::after { transform: rotate(-90deg); }
+    .cesta .c-obsah { padding: 0 14px 12px; font-size: var(--pismo-s); }
+    .cesta p { color: var(--text-muted); font-size: var(--pismo-xs); margin-bottom: 6px; }
     .cesta ol { margin: 0 0 0 1.3em; }
-    .cesta li { margin: 2px 0; }
+    .cesta li { margin: 3px 0; }
+    .cesta li small { color: var(--text-muted); font-size: var(--pismo-xs); }
     .cesta a { color: var(--accent-hover); text-decoration: none; }
-    .cesta a:hover, .cesta a:focus-visible { text-decoration: underline; }
-    .prazdne { color: var(--text-faint); font-size: .9rem; margin-bottom: 20px; }
-    .predmety-jinde { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 20px; }
+    .cesta a:hover { text-decoration: underline; }
+    .prazdne { color: var(--text-muted); margin-bottom: 20px; }
+    .predmety-jinde { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--m3) 0 var(--m5); }
     .predmety-jinde a {
-      border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; font-size: .82rem;
-      color: var(--text); text-decoration: none; background: var(--bg-panel);
+      display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
+      border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: var(--pismo-s); font-weight: 600;
+      color: var(--text); text-decoration: none; background-color: var(--bg-panel);
     }
-    .predmety-jinde a:hover, .predmety-jinde a:focus-visible { border-color: var(--accent); }
-    footer.pata { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 8px; color: var(--text-faint); font-size: .8rem; }
-    @media (max-width: 520px) { header.uvod .predmet-ilustrace { width: 60px; height: 60px; } header.uvod h1 { font-size: 1.3rem; } }
+    .predmety-jinde a:hover { border-color: var(--accent); }
+    footer.pata { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 8px; color: var(--text-muted); font-size: var(--pismo-s); }
+    @media (max-width: 620px) {
+      body { padding: var(--m3) 12px 64px; }
+      header.uvod { padding: 18px 14px; gap: 12px; }
+      header.uvod .predmet-ilustrace { width: 60px; height: 60px; border-radius: 12px; }
+      header.uvod .p-pruh { width: 70%; opacity: .6; -webkit-mask-image: linear-gradient(90deg, transparent 12%, #000 100%); mask-image: linear-gradient(90deg, transparent 12%, #000 100%); }
+      header.uvod:has(.p-pruh) { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cesta summary::after { transition: none; } }
   </style>
 </head>
 <body>
+<div class="p-obal">
   <header class="uvod" id="hlavicka"><div><h1 id="nadpis">Předmět</h1><p id="popis"></p></div></header>
   <div class="rocniky" id="rocniky" role="group" aria-label="Ročník"></div>
+  <div id="cestyOddil">
+    <h2 class="oddil" id="cestyNadpis">Učební cesty</h2>
+    <p class="oddil-popis">Lekce seřazené tak, jak na sebe navazují. Rozklikni cestu a jdi krok za krokem.</p>
+    <div class="cesty" id="cesty"></div>
+  </div>
   <h2 class="oddil" id="okruhyNadpis">Okruhy a lekce</h2>
   <div class="okruhy" id="okruhy"></div>
-  <h2 class="oddil" id="cestyNadpis">Učební cesty</h2>
-  <div class="cesty" id="cesty"></div>
   <h2 class="oddil">Další předměty</h2>
   <nav class="predmety-jinde" id="jinde" aria-label="Další předměty"></nav>
   <footer class="pata">Lekce a okruhy se skládají z katalogu Metodusu. Zvýrazněná lekce je hlavní lekcí svého tématu.</footer>
+</div>
 
   <script src="../apps.js"></script>
   <link rel="stylesheet" href="predmety-obrazky.css">
@@ -93,6 +144,20 @@
       : r.every((x, i) => !i || x === r[i - 1] + 1) ? `${r[0]}.–${r[r.length - 1]}. ročník` : r.join(', ') + '. ročník';
     const tvar = (n, a, b, c) => `${n} ${n === 1 ? a : n >= 2 && n <= 4 ? b : c}`;
 
+    const bezIkony = n => n.replace(/^[^\p{L}\p{N}]+/u, '').trim();
+    // co už žák v tomto prohlížeči udělal: výsledek ověření, nebo aspoň otevření lekce
+    const nacti = (klic, vychozi) => { try { return JSON.parse(localStorage.getItem(klic)) || vychozi; } catch { return vychozi; } };
+    const overeni = nacti('metodus_overeni', {}), nedavne = new Set(nacti('metodus_nedavne', []));
+    function stavLekce(soubor) {
+      const v = overeni[soubor.replace(/^obsah\//, '')];
+      const posl = Array.isArray(v) && v[v.length - 1];
+      if (!posl && !nedavne.has(soubor)) return null;
+      const e = document.createElement('span');
+      e.className = 'l-stav' + (posl ? '' : ' otevreno');
+      if (posl && window.MetodusIk) e.append(MetodusIk.prvek('overse'));
+      e.append(posl ? `ověřeno ${posl.spravne}/${posl.celkem}` : 'otevřeno');
+      return e;
+    }
     function otevri(soubor) {
       if (vRozcestniku) window.parent.postMessage({ otevri: soubor }, '*');
       else location.href = '../index.html#' + soubor;
@@ -110,10 +175,15 @@
     if (B) B.oznac($('hlavicka'), skupina.id);
     const { emoji, text } = rozdel(skupina.label);
     document.title = text + ' | Metodus';
-    $('nadpis').textContent = `${emoji} ${text}`;
+    $('nadpis').textContent = text;
     $('popis').textContent = `${tvar(polozky.length, 'lekce', 'lekce', 'lekcí')} v ${tvar(sekce.length, 'okruhu', 'okruzích', 'okruzích')} · ${rozsah(rocnikyPredmetu)}`;
     const ilustrace = typeof PredmetyObrazky !== 'undefined' ? PredmetyObrazky.skupina(skupina.id) : null;
     if (ilustrace) $('hlavicka').prepend(ilustrace.firstElementChild || ilustrace);
+    const pruh = new Image();
+    pruh.className = 'p-pruh'; pruh.alt = ''; pruh.decoding = 'async';
+    pruh.onerror = () => pruh.remove();          // skupina bez panoramatu zůstane jen s barvou
+    pruh.src = 'img/00/predmet-' + skupina.id + '.webp';
+    $('hlavicka').append(pruh);
 
     function vykresli() {
       // přepínač ročníků
@@ -150,17 +220,23 @@
         if (B) B.oznac(karta, skupina.id, { pruh: true });
         const h = document.createElement('h3');
         h.innerHTML = `<span></span><span class="pocet">${lekce.length}</span>`;
-        h.firstChild.textContent = s.nazev;
+        h.firstChild.textContent = bezIkony(s.nazev);
         const ul = document.createElement('ul');
         lekce.forEach(p => {
           const li = document.createElement('li');
           const a = odkaz('../index.html#' + p.soubor, '', p.soubor);
           if (hlavni.has(p.soubor)) { a.classList.add('hlavni'); a.title = 'Hlavní lekce tématu'; }
-          const roc = document.createElement('span'); roc.className = 'roc'; roc.textContent = rozsah(p.rocniky);
-          const nazev = document.createElement('span');
-          if (window.MetodusIkony) MetodusIkony.nazev(nazev, p, p.nazev, { velikost: 22 }); else nazev.textContent = p.nazev;
-          a.append(roc, nazev);
-          if (cile[p.soubor]) { const c = document.createElement('span'); c.className = 'cil'; c.textContent = '🎯 ' + cile[p.soubor]; a.append(c); }
+          const ik = document.createElement('span'); ik.className = 'l-ikona';
+          const img = window.MetodusIkony && MetodusIkony.img(p, { velikost: 32 });
+          if (img) ik.append(img);
+          const nazev = document.createElement('span'); nazev.className = 'l-nazev';
+          nazev.textContent = bezIkony(p.nazev);
+          const roc = document.createElement('small'); roc.textContent = rozsah(p.rocniky).replace(' ročník', ' roč.');
+          nazev.append(roc);
+          const stav = stavLekce(p.soubor);
+          if (stav) nazev.append(stav);
+          a.append(ik, nazev);
+          if (cile[p.soubor]) { const c = document.createElement('span'); c.className = 'l-cil'; c.textContent = cile[p.soubor]; a.append(c); }
           li.append(a); ul.append(li);
         });
         karta.append(h, ul);
@@ -179,31 +255,34 @@
         .filter(r => soubory.has(r.hlavni))
         .filter(r => !rocnik || r.cesta.some(f => vRocniku(podle.get(f) || {})));
       $('cesty').replaceChildren();
-      $('cestyNadpis').hidden = !rodiny.length;
+      $('cestyOddil').hidden = !rodiny.length;
       rodiny.forEach(r => {
-        const d = document.createElement('div'); d.className = 'cesta';
-        if (B) B.oznac(d, skupina.id);
-        const h = document.createElement('h3'); h.textContent = r.nazev;
-        const p = document.createElement('p'); p.textContent = r.popis || '';
+        const d = document.createElement('details'); d.className = 'cesta';
+        const sum = document.createElement('summary');
+        if (window.MetodusIk) sum.append(MetodusIk.prvek('tema'));
+        sum.append(document.createTextNode(r.nazev));
+        const pocet = document.createElement('small'); pocet.textContent = tvar(r.cesta.length, 'krok', 'kroky', 'kroků');
+        sum.append(pocet);
+        const obsah = document.createElement('div'); obsah.className = 'c-obsah';
+        if (r.popis) { const p = document.createElement('p'); p.textContent = r.popis; obsah.append(p); }
         const ol = document.createElement('ol');
         r.cesta.forEach(f => {
           const pol = podle.get(f); if (!pol) return;
           const li = document.createElement('li');
-          li.append(odkaz('../index.html#' + f, pol.nazev, f));
+          li.append(odkaz('../index.html#' + f, bezIkony(pol.nazev), f));
           const sm = document.createElement('small'); sm.textContent = ' · ' + rozsah(pol.rocniky);
-          sm.style.color = 'var(--text-faint)';
           li.append(sm); ol.append(li);
         });
-        d.append(h, p, ol); $('cesty').append(d);
+        obsah.append(ol); d.append(sum, obsah); $('cesty').append(d);
       });
     }
 
     // ostatní předměty
     KATALOG_SKUPINY.filter(g => g.id !== skupina.id && KATALOG_SEKCE.some(s => s.skupina === g.id)).forEach(g => {
-      const a = odkaz(`predmet.html?p=${g.id}${rocnik ? '&r=' + rocnik : ''}`, g.label);
+      const a = odkaz(`predmet.html?p=${g.id}${rocnik ? '&r=' + rocnik : ''}`, bezIkony(g.label));
       a.target = '_self';
       if (B) B.oznac(a, g.id);
-      if (window.MetodusIkony && B) MetodusIkony.nazev(a, 'predmet-' + B.predmet(g.id), g.label, { velikost: 20 });
+      if (window.MetodusIkony && B) { const i = MetodusIkony.img('predmet-' + B.predmet(g.id), { velikost: 22 }); if (i) a.prepend(i); }
       if (vRozcestniku) a.addEventListener('click', ev => { ev.preventDefault(); window.parent.postMessage({ otevri: `obsah/predmet.html?p=${g.id}${rocnik ? '&r=' + rocnik : ''}`, skupina: g.id }, '*'); });
       $('jinde').append(a);
     });

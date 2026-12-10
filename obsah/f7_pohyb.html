@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pohyb tělesa – dráha a rychlost</title>
+  <meta name="description" data-kat content="Pohyb tělesa – dráha a rychlost: S = v · t, převody jednotek rychlosti a graf dráhy. Interaktivní lekce – Fyzika, 7. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Pohyb tělesa – dráha a rychlost – Metodus">
+  <meta property="og:description" content="Pohyb tělesa – dráha a rychlost: S = v · t, převody jednotek rychlosti a graf dráhy. Interaktivní lekce – Fyzika, 7. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -25,15 +31,23 @@
   </style>
 </head>
 <body>
-  <h1>🏃 Pohyb tělesa – dráha a rychlost</h1>
-  <p class="podtitul">Pro 7. ročník: s = v · t, převody jednotek rychlosti a graf dráhy.</p>
+  <h1>Pohyb tělesa – dráha a rychlost</h1>
+  <p class="podtitul">S = v · t, převody jednotek rychlosti a graf dráhy.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Dráha, rychlost a čas</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Dráha, rychlost a čas</summary>
     <div class="obsah">
-      <p>Těleso se pohybuje, když mění svou polohu vůči jinému tělesu. Délku čáry, po které se přitom
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Těleso se pohybuje, když mění svou polohu vůči jinému tělesu. Délku čáry, po které se přitom
         posune, nazýváme <b>dráha s</b>. <b>Rychlost v</b> říká, jakou dráhu těleso urazí za jednotku času:
         rychlost 18 km/h znamená, že za každou hodinu ujede 18 km.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Graf závislosti dráhy na čase pro dvě tělesa: strmější přímka patří rychlejšímu tělesu."><path class="c" d="M50 30V180H336M44 40l6-10 6 10M326 174l10 6-10 6"/><path class="c ten" d="M50 130H330M50 80H330M120 180V34M190 180V34M260 180V34"/><path class="lb" d="M50 180L200 40"/><path class="la" d="M50 180L320 105"/><text class="tb l" x="208" y="46">rychlejší</text><text class="ta l" x="262" y="100">pomalejší</text><text class="tm" x="320" y="200">čas t</text><text class="tm l" x="58" y="28">dráha s</text></svg>
+          <figcaption>Rovnoměrný pohyb: graf dráhy je přímka. Čím strmější, tím větší rychlost.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Tři tvary jednoho vztahu</h3><p><b>v = s : t</b> (rychlost),
           <b>s = v · t</b> (dráha), <b>t = s : v</b> (čas). Stačí si pamatovat první, další z něj odvodíš.</p></article>
@@ -54,7 +68,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: jak dlouho pojede cyklista</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: jak dlouho pojede cyklista</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Cyklista musí urazit 54 km rychlostí 18 km/h. Jak dlouho pojede?</p>
       <ol class="kroky">
@@ -69,10 +83,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="vypocet" class="active">🧮 Dráha, rychlost, čas</button>
-    <button data-rezim="jednotky">🔁 m/s ↔ km/h</button>
-    <button data-rezim="graf">📈 Čtení grafu</button>
-    <button data-rezim="druh">🚦 Rovnoměrný, či ne</button>
+    <button data-rezim="vypocet" class="active">Dráha, rychlost, čas</button>
+    <button data-rezim="jednotky">m/s ↔ km/h</button>
+    <button data-rezim="graf">Čtení grafu</button>
+    <button data-rezim="druh">Rovnoměrný, či ne</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

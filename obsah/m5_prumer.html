@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aritmetický průměr</title>
+  <meta name="description" data-kat content="Aritmetický průměr: Výpočet průměru, doplnění chybějící hodnoty a porovnání. Interaktivní lekce – Matematika, 5.–6. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Aritmetický průměr – Metodus">
+  <meta property="og:description" content="Aritmetický průměr: Výpočet průměru, doplnění chybějící hodnoty a porovnání. Interaktivní lekce – Matematika, 5.–6. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -60,15 +66,23 @@
   </style>
 </head>
 <body>
-  <h1>📈 Aritmetický průměr</h1>
-  <p class="podtitul">Pro 5.–6. ročník: výpočet průměru, doplnění chybějící hodnoty a porovnání.</p>
+  <h1>Aritmetický průměr</h1>
+  <p class="podtitul">Výpočet průměru, doplnění chybějící hodnoty a porovnání.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Co je aritmetický průměr</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Co je aritmetický průměr</summary>
     <div class="obsah">
-      <p>Tři kamarádi nasbírali 2, 5 a 8 kaštanů. Kdyby se rozdělili <b>spravedlivě nastejno</b>, kolik by měl každý?
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Tři kamarádi nasbírali 2, 5 a 8 kaštanů. Kdyby se rozdělili <b>spravedlivě nastejno</b>, kolik by měl každý?
         Dohromady mají 2 + 5 + 8 = 15 kaštanů. Rozdělí je mezi 3, tedy 15 : 3 = 5. Každý by měl 5 kaštanů.
         Číslo 5 je <b>aritmetický průměr</b>.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Tři sloupce o výškách 2, 5 a 8 a čára průměru ve výšce 5."><rect class="a" x="60" y="148" width="54" height="32"/><rect class="a" x="150" y="100" width="54" height="80"/><rect class="a" x="240" y="100" width="54" height="80"/><rect class="b" x="240" y="52" width="54" height="48"/><rect class="b d" x="60" y="100" width="54" height="48" fill-opacity=".4"/><path class="c" d="M40 180H320"/><path class="lb d" d="M40 100H320"/><path class="c" d="M236 72C190 40 130 60 96 108M96 108l2-12M96 108l11-5"/><text x="87" y="198">2</text><text x="177" y="198">5</text><text x="267" y="198">8</text><text class="tb l" x="300" y="120">průměr 5</text><text class="tm" x="160" y="36">co přečnívá, zaplní díru</text></svg>
+          <figcaption>Průměr je výška, na kterou se sloupce srovnají: (2 + 5 + 8) : 3 = 5.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Výpočet</h3><p>Sečti všechny hodnoty. Součet vyděl tím, <b>kolik hodnot</b> je.
           průměr = součet : počet.</p></article>
@@ -86,7 +100,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: doplň chybějící body</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: doplň chybějící body</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Ze čtyř testů má Eva body 10, 15, ? a 9. Její průměr je 12 bodů. Kolik bodů měla ve třetím testu?</p>
       <ol class="kroky">
@@ -100,10 +114,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="srovnej" class="active">⚖️ Srovnej sloupečky</button>
-    <button data-rezim="spocitej">🧮 Spočítej průměr</button>
-    <button data-rezim="chybejici">❓ Doplň chybějící číslo</button>
-    <button data-rezim="porovnej">⚖️ Kdo má lepší průměr</button>
+    <button data-rezim="srovnej" class="active">Srovnej sloupečky</button>
+    <button data-rezim="spocitej">Spočítej průměr</button>
+    <button data-rezim="chybejici">Doplň chybějící číslo</button>
+    <button data-rezim="porovnej">Kdo má lepší průměr</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

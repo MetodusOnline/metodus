@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Licence a zdroje – Metodus</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Licence a zdroje – Metodus">
+  <meta property="og:description" content="Původ ilustrací, fotografií, písma a knihoven použitých na webu Metodus.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <meta name="description" content="Původ ilustrací, fotografií, písma a knihoven použitých na webu Metodus.">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="info.css">
+  <script src="../theme.js"></script>
+  <script src="../ik.js"></script>
+  <script src="../podpis.js" defer></script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main class="i-obal">
+  <nav class="i-nav"></nav>
+  <h1>Licence a zdroje</h1>
+  <p class="i-perex">Odkud jsou obrázky, písmo a knihovny a za jakých podmínek lze web používat.</p>
+
+  <h2>Používání webu</h2>
+  <p>Metodus je zdarma pro žáky, učitele i rodiče. Stránky lze promítat ve třídě, odkazovat na ně a tisknout
+    z nich pracovní listy a taháky pro vlastní výuku.</p>
+  <p>Texty, úlohy a programy jsou dílem Metodusu (© Metodus). Chcete-li je převzít na jiný web nebo do
+    vlastních materiálů k dalšímu šíření, napište na <a href="mailto:Metodus@email.cz">Metodus@email.cz</a>.</p>
+
+  <h2>Obrázky</h2>
+  <h3>Ilustrace</h3>
+  <p>Akvarelové ilustrace a ikony vznikly pro Metodus pomocí generativní umělé inteligence podle vlastních
+    zadání. V dějepise jsou takové obrazy označené slovem <b>rekonstrukce</b>, protože nejsou dobovým dokladem.</p>
+  <h3>Fotografie a reprodukce</h3>
+  <p>Skutečné fotografie, portréty, dobové mapy a dokumenty pocházejí z Wikimedia Commons a mají licenci
+    volné dílo, CC0, CC BY nebo CC BY-SA. Kde jde o poznávání podle skutečných znaků (houby, minerály),
+    používáme skutečné fotografie, ne kresby. Autor a licence jsou uvedeny pod každou stránkou, která je používá, a souhrnně tady:</p>
+  <details id="zdrojeBox">
+    <summary>Všechny převzaté fotografie a reprodukce (<span id="zdrojePocet">…</span>)</summary>
+    <ol class="i-zdroje" id="zdroje"></ol>
+  </details>
+  <h3>Vlajky a textury</h3>
+  <p>Vlajky států: flag-icons (Panayiotis Lipiridis, licence MIT). Textury planet: Solar System Scope
+    (CC BY 4.0) a snímky NASA.</p>
+
+  <h2>Písmo</h2>
+  <p>Školní psací písmo <b>Playwrite CZ</b> (TypeTogether – Veronika Burian a José Scaglione) je pod licencí
+    SIL Open Font License 1.1.</p>
+
+  <h2>Knihovny</h2>
+  <table class="i-tab">
+    <tr><th>three.js</th><td>3D grafika (glóbus, sluneční soustava)</td><td>MIT</td></tr>
+    <tr><th>globe.gl</th><td>glóbus planet a ISS</td><td>MIT</td></tr>
+    <tr><th>SheetJS</th><td>čtení a zápis tabulek v kurzu Excelu</td><td>Apache 2.0</td></tr>
+    <tr><th>qrcodejs</th><td>QR kódy</td><td>MIT</td></tr>
+    <tr><th>SunCalc</th><td>poloha Slunce a Měsíce</td><td>BSD 2-Clause</td></tr>
+    <tr><th>solar-calculator</th><td>poloha Slunce pro hranici dne a noci (Mike Bostock)</td><td>ISC</td></tr>
+  </table>
+  <p>Knihovny jsou součástí webu, nenačítají se z cizích serverů.</p>
+
+  <h2>Živá data</h2>
+  <p>Polohu Mezinárodní vesmírné stanice poskytuje služba wheretheiss.at.</p>
+  <p class="i-pata">Metodus · <a href="mailto:Metodus@email.cz">Metodus@email.cz</a></p>
+</main>
+<script src="../apps.js"></script>
+<script src="info.js"></script>
+<script>
+  /* souhrnný seznam převzatých obrázků ze stejných dat, ze kterých kostra.js skládá seznam pod stránkou */
+  fetch('../data/obrazky-zdroje.json').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) return;
+    const ol = document.getElementById('zdroje');
+    document.getElementById('zdrojePocet').textContent = d.zdroje.length;
+    const odkaz = (url, text) => { if (!url) return document.createTextNode(text); const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; return a; };
+    d.zdroje.forEach(z => { const li = document.createElement('li'); li.append(odkaz(z.z, z.n), document.createTextNode(' — ' + z.a + ', '), odkaz(z.lu, z.l)); ol.append(li); });
+  }).catch(() => { document.getElementById('zdrojeBox').hidden = true; });
+</script>
+</body></html>

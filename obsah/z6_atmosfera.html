@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atmosféra a počasí</title>
+  <meta name="description" data-kat content="Atmosféra a počasí: Složení vzduchu, vrstvy atmosféry, počasí a podnebné pásy. Interaktivní lekce – Zeměpis, 6.–7. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Atmosféra a počasí – Metodus">
+  <meta property="og:description" content="Atmosféra a počasí: Složení vzduchu, vrstvy atmosféry, počasí a podnebné pásy. Interaktivní lekce – Zeměpis, 6.–7. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -34,12 +40,13 @@
   </style>
 </head>
 <body>
-  <h1>☁️ Atmosféra a počasí</h1>
-  <p class="podtitul">Pro 6.–7. ročník: složení vzduchu, vrstvy atmosféry, počasí a podnebné pásy.</p>
+  <h1>Atmosféra a počasí</h1>
+  <p class="podtitul">Složení vzduchu, vrstvy atmosféry, počasí a podnebné pásy.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Vzduch, počasí a podnebí</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Vzduch, počasí a podnebí</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/z/z6-atmosfera-vrstvy.webp" alt="Vrstvy atmosféry od mraků a letadla přes balon a meteor k polární záři a ISS." width="1152" height="768" loading="lazy" decoding="async"><figcaption>Počasí se odehrává v nejnižší vrstvě atmosféry, v troposféře.</figcaption></figure>
       <p><b>Atmosféra</b> je plynný obal Země. Tvoří ji hlavně <b>dusík (78 %)</b> a <b>kyslík (21 %)</b>, zbytek jsou
         další plyny a vodní pára. S výškou vzduch řídne a dělí se na vrstvy.</p>
       <div class="vyklad-karty">
@@ -61,7 +68,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: počasí, nebo podnebí?</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: počasí, nebo podnebí?</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Rozhodni, zda věta popisuje počasí, nebo podnebí: „V Sahaře prší v průměru méně než 100 mm ročně.“</p>
       <ol class="kroky">
@@ -75,11 +82,11 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="pasy" class="active">🌡️ Podnebné pásy</button>
-    <button data-rezim="vrstvy">🛰️ Vrstvy atmosféry</button>
-    <button data-rezim="pocasi">🌦️ Počasí a podnebí</button>
-    <button data-rezim="jevy">⛈️ Meteorologické jevy</button>
-    <button data-rezim="foto">📷 Poznej jev na fotce</button>
+    <button data-rezim="pasy" class="active">Podnebné pásy</button>
+    <button data-rezim="vrstvy">Vrstvy atmosféry</button>
+    <button data-rezim="pocasi">Počasí a podnebí</button>
+    <button data-rezim="jevy">Meteorologické jevy</button>
+    <button data-rezim="foto">Poznej jev na fotce</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

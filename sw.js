@@ -6,7 +6,7 @@
 /* Při větší aktualizaci webu zvyš číslo verze — stará cache se u návštěvníků
    smaže a vše se stáhne čerstvé (jinak SWR ukáže novou verzi až na druhé načtení). */
 const PREFIX = 'metodus-';
-const CACHE = PREFIX + 'v182';
+const CACHE = PREFIX + 'v185';
 const JADRO = [
   './',
   './index.html',
@@ -39,6 +39,7 @@ const JADRO = [
   './kostra.css',
   './vyklad.js',     // společný výklad a vedený příklad
   './vyklad.css',
+  './ik.js',          // čárové ikony ovládání
   './barvy-predmetu.js',   // pastelové barvy předmětů (Nastavení)
   './ikony.js',            // seznam vlastních ikon stránek (obsah/img/ikony/*.webp se ukládají při prvním zobrazení)
   './nazor.js',       // knihovna názorných prvků (osa, proužek, věta, časová osa)
@@ -65,6 +66,7 @@ const JADRO = [
   './obsah/prehled.html',
   './obsah/predmety-obrazky.js',   // dlaždice předmětů na úvodu (i offline)
   './obsah/predmety-obrazky.css',
+  './obsah/img/00/uvod-ilustrace.webp',   // úvodní ilustrace Přehledu
   './obsah/img/00/prehled-atom.webp',
   './obsah/img/00/prehled-banka.webp',
   './obsah/img/00/prehled-domek-strom.webp',
@@ -83,6 +85,12 @@ const JADRO = [
   './obsah/nastaveni.html',
   './obsah/osnova.html',
   './obsah/predstaveni.html',
+  './obsah/info.css',          // informační stránky
+  './obsah/info.js',
+  './obsah/o_projektu.html',
+  './obsah/napoveda.html',
+  './obsah/soukromi.html',
+  './obsah/licence.html',
 ];
 
 self.addEventListener('install', e => {
@@ -92,13 +100,10 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      // Mazat jen VLASTNÍ staré cache. Na stejném originu běží i service worker
-      // hlavního rozcestníku (webapp-*); bez filtru na prefix by si oba weby
-      // navzájem mazaly offline cache při každé aktualizaci verze.
-      // 'nodus-' je původní název webu (přejmenováno na Metodus) – její cache
-      // už nikdo neobsluhuje, tak ji při první aktivaci uklidíme.
+      // Mazat jen VLASTNÍ staré cache – na stejném originu mohou běžet
+      // i jiné service workery a jejich cache se nás netýkají.
       .then(keys => Promise.all(
-        keys.filter(k => (k.startsWith(PREFIX) && k !== CACHE) || k.startsWith('nodus-'))
+        keys.filter(k => k.startsWith(PREFIX) && k !== CACHE)
             .map(k => caches.delete(k))
       ))
       .then(() => self.clients.claim())
@@ -128,7 +133,7 @@ self.addEventListener('fetch', e => {
           '<meta name="viewport" content="width=device-width, initial-scale=1">' +
           '<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;' +
           'background:#1a1a1a;color:#e0e0e0;font-family:sans-serif;text-align:center;padding:20px">' +
-          '<div><h1 style="font-size:1.2rem">📡 Aplikace není dostupná offline</h1>' +
+          '<div><h1 style="font-size:1.2rem">Stránka není dostupná bez internetu</h1>' +
           '<p style="color:#888;margin-top:8px">Tato stránka se uloží při prvním otevření online.</p></div></body></html>',
           { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
         ));

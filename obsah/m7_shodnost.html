@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shodnost trojúhelníků</title>
+  <meta name="description" data-kat content="Shodnost trojúhelníků: Věty sss, sus, usu, Ssu a jejich užití při konstrukci. Interaktivní lekce – Matematika, 7. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Shodnost trojúhelníků – Metodus">
+  <meta property="og:description" content="Shodnost trojúhelníků: Věty sss, sus, usu, Ssu a jejich užití při konstrukci. Interaktivní lekce – Matematika, 7. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -26,15 +32,23 @@
   </style>
 </head>
 <body>
-  <h1>📐 Shodnost trojúhelníků</h1>
-  <p class="podtitul">Pro 7. ročník: věty sss, sus, usu, Ssu a jejich užití při konstrukci.</p>
+  <h1>Shodnost trojúhelníků</h1>
+  <p class="podtitul">Věty sss, sus, usu, Ssu a jejich užití při konstrukci.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Kdy jsou trojúhelníky shodné</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Kdy jsou trojúhelníky shodné</summary>
     <div class="obsah">
-      <p>Dva trojúhelníky jsou <b>shodné</b>, když je můžeš položit přesně na sebe (případně po překlopení).
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Dva trojúhelníky jsou <b>shodné</b>, když je můžeš položit přesně na sebe (případně po překlopení).
         Pak mají shodné všechny tři strany i všechny tři úhly. Zápis △ABC ≅ △KLM navíc říká, které vrcholy si
         odpovídají: A ↔ K, B ↔ L, C ↔ M. Proto |AB| = |KL|, |BC| = |LM|, |AC| = |KM| a α = κ, β = λ, γ = μ.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Dva shodné trojúhelníky, druhý je překlopený; stejně dlouhé strany mají stejný počet čárek."><path class="a" d="M30 150H150L110 50Z"/><path class="a" d="M330 150H210L250 50Z"/><path class="lb" d="M90 144V156M270 144V156M125.5 105L136.7 100.6M123.3 99.4L134.5 95M234.5 105L223.3 100.6M236.7 99.4L225.5 95M62.8 99.4L72.2 106.9M65.3 96.2L74.7 103.8M67.8 93.1L77.2 100.6M297.2 99.4L287.8 106.9M294.7 96.2L285.3 103.8M292.2 93.1L282.8 100.6"/><text x="22" y="166">A</text><text x="158" y="166">B</text><text x="110" y="42">C</text><text x="338" y="166">A′</text><text x="202" y="166">B′</text><text x="250" y="42">C′</text><text class="tb" x="180" y="192">△ABC ≅ △A′B′C′</text><text class="tm" x="180" y="210">věty o shodnosti: sss · sus · usu</text></svg>
+          <figcaption>Shodné trojúhelníky se kryjí, i když je jeden překlopený. Stejné čárky znamenají stejně dlouhé strany.</figcaption>
+        </figure>
+      </div>
       <p>Abychom shodnost dokázali, nemusíme porovnávat všech šest prvků. Stačí tři správně vybrané – ty, ze kterých
         lze trojúhelník <b>sestrojit jen jedním způsobem</b>. Tak vznikly věty o shodnosti:</p>
       <div class="vyklad-karty">
@@ -52,7 +66,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: odpovídající úhel</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: odpovídající úhel</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Trojúhelník ABC je shodný s trojúhelníkem KLM. Platí α = 50°, β = 60°. Jak velký je úhel μ?</p>
       <ol class="kroky">
@@ -66,10 +80,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="veta" class="active">📏 Podle které věty</button>
-    <button data-rezim="staci">❓ Stačí to k určení?</button>
-    <button data-rezim="odpovidajici">🔁 Odpovídající prvky</button>
-    <button data-rezim="postup">🛠️ Postup konstrukce</button>
+    <button data-rezim="veta" class="active">Podle které věty</button>
+    <button data-rezim="staci">Stačí to k určení?</button>
+    <button data-rezim="odpovidajici">Odpovídající prvky</button>
+    <button data-rezim="postup">Postup konstrukce</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

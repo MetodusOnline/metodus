@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Počítání se zlomky</title>
+  <meta name="description" data-kat content="Počítání se zlomky: Krácení, rozšiřování, sčítání, odčítání, násobení a dělení zlomků. Interaktivní lekce – Matematika, 7. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Počítání se zlomky – Metodus">
+  <meta property="og:description" content="Počítání se zlomky: Krácení, rozšiřování, sčítání, odčítání, násobení a dělení zlomků. Interaktivní lekce – Matematika, 7. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -29,15 +35,23 @@
   </style>
 </head>
 <body>
-  <h1>🍕 Počítání se zlomky</h1>
-  <p class="podtitul">Pro 7. ročník: krácení, rozšiřování, sčítání, odčítání, násobení a dělení zlomků.</p>
+  <h1>Počítání se zlomky</h1>
+  <p class="podtitul">Krácení, rozšiřování, sčítání, odčítání, násobení a dělení zlomků.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Počítání se zlomky</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Počítání se zlomky</summary>
     <div class="obsah">
-      <p>Všechny operace se zlomky stojí na jedné myšlence: zlomek se nezmění, když jeho čitatele i jmenovatele
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Všechny operace se zlomky stojí na jedné myšlence: zlomek se nezmění, když jeho čitatele i jmenovatele
         <b>vynásobíme nebo vydělíme stejným nenulovým číslem</b>. 2/3 = 4/6 = 6/9 – celek je jen rozdělený na
         jemnější díly. Díky tomu můžeme zlomky upravit do tvaru, se kterým se dobře počítá.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Dva stejně dlouhé proužky: první rozdělený na třetiny se dvěma vybarvenými, druhý na šestiny se čtyřmi vybarvenými."><rect class="a" x="30" y="44" width="200" height="44"/><rect class="bez" x="230" y="44" width="100" height="44"/><path class="c ten" d="M130 44V88"/><rect class="a" x="30" y="136" width="200" height="44"/><rect class="bez" x="230" y="136" width="100" height="44"/><path class="c ten" d="M80 136V180M130 136V180M180 136V180M280 136V180"/><text class="l" x="30" y="34">2/3 · celek rozdělený na 3 díly</text><text class="l" x="30" y="126">4/6 · tentýž celek rozdělený na 6 dílů</text><path class="c d ten" d="M230 88V136"/><text class="tm" x="180" y="204">vybarvená část je stejná: 2/3 = 4/6</text></svg>
+          <figcaption>Rozšíření zlomek nezmění, celek je jen rozdělený na jemnější díly.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Krácení a rozšiřování</h3><p>Krátíme dělením společným dělitelem (12/18 = 2/3, dělíme 6),
           rozšiřujeme násobením (3/4 = 15/20, násobíme 5). <b>Základní tvar</b> už nejde dál krátit.</p></article>
@@ -55,7 +69,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: 5/6 − 3/10</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: 5/6 − 3/10</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Vypočítej 5/6 − 3/10 a výsledek zkrať.</p>
       <ol class="kroky">
@@ -70,10 +84,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="kraceni" class="active">✂️ Krať a rozšiřuj</button>
-    <button data-rezim="scitani">➕ Sčítání a odčítání</button>
-    <button data-rezim="nasobeni">✖️ Násobení a dělení</button>
-    <button data-rezim="porovnani">⚖️ Porovnávání</button>
+    <button data-rezim="kraceni" class="active">Krať a rozšiřuj</button>
+    <button data-rezim="scitani">Sčítání a odčítání</button>
+    <button data-rezim="nasobeni">Násobení a dělení</button>
+    <button data-rezim="porovnani">Porovnávání</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

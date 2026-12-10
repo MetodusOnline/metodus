@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rodina a domov</title>
+  <meta name="description" data-kat content="Rodina a domov: Kdo do rodiny patří, jak si říkáme a co se kde doma dělá. Interaktivní lekce – Prvouka a vlastivěda, 1.–2. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Rodina a domov – Metodus">
+  <meta property="og:description" content="Rodina a domov: Kdo do rodiny patří, jak si říkáme a co se kde doma dělá. Interaktivní lekce – Prvouka a vlastivěda, 1.–2. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyklad.css">
   <script src="../vyklad.js" defer></script>
@@ -98,12 +104,13 @@
   </style>
 </head>
 <body>
-  <h1>👨‍👩‍👧 Rodina a domov</h1>
-  <p class="podtitul">Pro 1.–2. ročník: kdo do rodiny patří, jak si říkáme a co se kde doma dělá.</p>
+  <h1>Rodina a domov</h1>
+  <p class="podtitul">Kdo do rodiny patří, jak si říkáme a co se kde doma dělá.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Kdo patří do rodiny</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Kdo patří do rodiny</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/prv/prv1-rodina-vyklad.webp" alt="Prarodiče, rodiče a dvě děti u stolu při svačině." width="575" height="575" loading="lazy" decoding="async"><figcaption>Rodina jsou lidé, kteří k sobě patří a starají se o sebe. Každá je trochu jiná.</figcaption></figure>
       <p>Rodina jsou lidé, kteří k sobě patří a starají se o sebe. Každá rodina je trochu jiná. Někde žije víc lidí,
         někde méně. To je v pořádku.</p>
       <div class="vyklad-karty">
@@ -120,7 +127,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: Kdo je kdo?</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: Kdo je kdo?</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Syn tvého strýce je tvůj… kdo?</p>
       <ol class="kroky">
@@ -134,9 +141,9 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="rodokmen" class="active">🌳 Rodokmen</button>
-    <button data-rezim="vztahy">❓ Kdo je kdo</button>
-    <button data-rezim="domov">🏠 Doma</button>
+    <button data-rezim="rodokmen" class="active">Rodokmen</button>
+    <button data-rezim="vztahy">Kdo je kdo</button>
+    <button data-rezim="domov">Doma</button>
   </div>
 
   <div class="plocha" id="plocha"></div>
@@ -396,7 +403,7 @@ function domov() {
   cteniZadani = d.t;
   const volby = zamichej(Object.keys(MISTNOSTI)).map(k => ({ klic: k, ...MISTNOSTI[k] }));
   tlacitkovaUloha(
-    `<div class="zadani">${d.t}</div><img class="dum-rez" src="img/prv/prv1-rodina-dum-rez.webp" alt="Řez rodinným domem s kuchyní, obývákem, koupelnou, dětským pokojem, ložnicí a předsíní."><div class="obrazek">${d.e}</div>`,
+    `<div class="zadani">${d.t}</div><img class="dum-rez" src="img/prv/prv1-rodina-dum-rez.webp" alt="Řez rodinným domem s kuchyní, obývákem, koupelnou, dětským pokojem, ložnicí a předsíní." width="1152" height="768"><div class="obrazek">${d.e}</div>`,
     volby, d.s, MISTNOSTI[d.s].nazev);
 }
 

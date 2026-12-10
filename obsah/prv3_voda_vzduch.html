@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Voda, vzduch a půda</title>
+  <meta name="description" data-kat content="Voda, vzduch a půda: Skupenství vody, koloběh vody v přírodě, vlastnosti vzduchu a půdy. Interaktivní lekce – Prvouka a vlastivěda, 3.–4. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Voda, vzduch a půda – Metodus">
+  <meta property="og:description" content="Voda, vzduch a půda: Skupenství vody, koloběh vody v přírodě, vlastnosti vzduchu a půdy. Interaktivní lekce – Prvouka a vlastivěda, 3.–4. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -23,14 +29,22 @@
   </style>
 </head>
 <body>
-  <h1>💧 Voda, vzduch a půda</h1>
-  <p class="podtitul">Pro 3.–4. ročník: skupenství vody, koloběh vody v přírodě, vlastnosti vzduchu a půdy.</p>
+  <h1>Voda, vzduch a půda</h1>
+  <p class="podtitul">Skupenství vody, koloběh vody v přírodě, vlastnosti vzduchu a půdy.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Voda, vzduch a půda</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Voda, vzduch a půda</summary>
     <div class="obsah">
-      <p>Bez vody, vzduchu a půdy by na Zemi nemohly žít rostliny, zvířata ani lidé. Voda se navíc umí
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Bez vody, vzduchu a půdy by na Zemi nemohly žít rostliny, zvířata ani lidé. Voda se navíc umí
         měnit: jednou je to led, jindy tekutina, jindy neviditelná pára.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Tři skupenství vody: led, voda a pára, a přechody mezi nimi."><rect class="a" x="18" y="74" width="84" height="64" rx="10"/><rect class="a" x="138" y="74" width="84" height="64" rx="10"/><rect class="a d" x="258" y="74" width="84" height="64" rx="10"/><text x="60" y="102">led</text><text class="tm" x="60" y="122">pevné</text><text x="180" y="102">voda</text><text class="tm" x="180" y="122">kapalné</text><text x="300" y="102">pára</text><text class="tm" x="300" y="122">plynné</text><path class="lb" d="M104 92H136M127 85l9 7l-9 7"/><path class="lb" d="M224 92H256M247 85l9 7l-9 7"/><path class="la" d="M136 120H104M113 113l-9 7l9 7"/><path class="la" d="M256 120H224M233 113l-9 7l9 7"/><text class="tb" x="120" y="62">taje</text><text class="tb" x="240" y="62">vypařuje se</text><text class="ta" x="120" y="160">mrzne</text><text class="ta" x="240" y="160">kapalní</text><text class="tb" x="180" y="34">přidáváme teplo →</text><text class="ta" x="180" y="184">← ubíráme teplo</text><text class="tm" x="120" y="208">při 0 °C</text><text class="tm" x="240" y="208">vaří se při 100 °C</text></svg>
+          <figcaption>Voda je pořád stejná látka, jen mění skupenství podle teploty.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Tři skupenství vody</h3><p><b>pevné</b> – led, sníh, kroupy;
           <b>kapalné</b> – voda v řece, déšť, rosa; <b>plynné</b> – vodní pára. Voda mrzne při 0 °C a vaří se při 100 °C.</p></article>
@@ -49,7 +63,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: jaké skupenství má rosa?</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: jaké skupenství má rosa?</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Ráno jsou na trávě kapky rosy. Jaké mají skupenství?</p>
       <ol class="kroky">
@@ -63,10 +77,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="skupenstvi" class="active">🧊 Skupenství vody</button>
-    <button data-rezim="kolobeh">🔄 Koloběh vody</button>
-    <button data-rezim="kviz">❓ Vzduch a půda</button>
-    <button data-rezim="puda">🌱 Půdní profil</button>
+    <button data-rezim="skupenstvi" class="active">Skupenství vody</button>
+    <button data-rezim="kolobeh">Koloběh vody</button>
+    <button data-rezim="kviz">Vzduch a půda</button>
+    <button data-rezim="puda">Půdní profil</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

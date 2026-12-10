@@ -18,8 +18,24 @@
    ============================================================ */
 
 :root {
-  /* šířka obsahu: na malém displeji 900 px, na širokém roste až do 1600 px */
-  --sirka-obsahu: clamp(900px, 90vw, 1600px);
+  /* ---- škála vzhledu (9. 12. 2026): jedno místo pro šířky, písmo, mezery a zaoblení.
+     Stránky je mají používat místo vlastních čísel. ---- */
+  --sirka-obsahu: 1120px;      /* běžná lekce: záhlaví, výklad, cvičení i „Kam dál“ ve stejné šířce */
+  --sirka-uzka:   760px;       /* nástroje a čtení */
+
+  --pismo-xs: 0.8125rem;       /* 13 px – menší písmo se nepoužívá */
+  --pismo-s:  0.9rem;
+  --pismo-m:  1rem;
+  --pismo-l:  1.125rem;
+  --pismo-xl: 1.375rem;
+  --pismo-h1: clamp(1.6rem, 1.15rem + 1.7vw, 2.25rem);
+
+  --m1: 4px; --m2: 8px; --m3: 12px; --m4: 16px; --m5: 24px; --m6: 32px;
+
+  --radius-karta: 16px;        /* karty a panely; ovládací prvky mají --radius */
+  --stin: 0 1px 2px rgba(0, 0, 0, .05), 0 6px 20px rgba(0, 0, 0, .05);
+  --papir: #faf6ec;            /* „list papíru“ pod akvarelovými ikonami a kartami */
+
   /* plochy */
   --bg:            #1a1a1a;   /* pozadí stránky */
   --bg-deep:       #121212;   /* nejtmavší plocha (pracovní plocha) */
@@ -47,7 +63,7 @@
   --warn:          #e0a63f;
   --danger:        #e05d5d;
 
-  --radius:        8px;
+  --radius:        10px;
   --shadow:        0 2px 10px rgba(0, 0, 0, 0.45);
   --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-psaci: 'Playwrite CZ', cursive;   /* školní psací písmo, viz fonty/LICENCE.md */
@@ -162,6 +178,17 @@
 @media (prefers-reduced-motion: reduce) {
   .trhni { animation: none; }
 }
+
+/* na tmavém podkladu musí být stín výraznější, jinak karta splyne */
+:root[data-tone="dark"] { --stin: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25); }
+
+/* čárové ikony ovládání (ik.js): velikost podle písma, barva podle textu */
+.ik {
+  width: 1.25em; height: 1.25em; flex: none; display: inline-block; vertical-align: -0.24em;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.ik.ik-pred { margin-right: .42em; }
+[data-ik] { display: inline-flex; }
 
 /* základní reset */
 * { margin: 0; padding: 0; box-sizing: border-box; }

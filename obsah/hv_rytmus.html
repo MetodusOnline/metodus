@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rytmus a takt</title>
+  <meta name="description" data-kat content="Rytmus, délky not a takt: Celá, půlová, čtvrťová a osminová nota, pomlky, tečka za notou, takt 2/4, 3/4 a 4/4 a taktová čára. Interaktivní lekce – Hudební výchova, 3.–6. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Rytmus a takt – Metodus">
+  <meta property="og:description" content="Rytmus, délky not a takt: Celá, půlová, čtvrťová a osminová nota, pomlky, tečka za notou, takt 2/4, 3/4 a 4/4 a taktová čára. Interaktivní lekce – Hudební výchova, 3.–6. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -34,16 +40,19 @@
     .prehrat:hover { border-color: var(--accent); }
     .prehrat:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .vyklad-obrazek { max-width: 520px; margin: 8px auto 12px; }
+    .vyklad-obr ~ .vyklad-obrazek { margin-left: 0; }   /* vedle ilustrace, ne pod ní */
+    @media (max-width: 700px) { .vyklad-obr ~ .vyklad-obrazek { margin-left: auto; } }
     .zadani { text-align: center; }
   </style>
 </head>
 <body>
-  <h1>🥁 Rytmus, délky not a takt</h1>
-  <p class="podtitul">Pro 3.–6. ročník: celá, půlová, čtvrťová a osminová nota, pomlky, tečka za notou, takt 2/4, 3/4 a 4/4 a taktová čára.</p>
+  <h1>Rytmus, délky not a takt</h1>
+  <p class="podtitul">Celá, půlová, čtvrťová a osminová nota, pomlky, tečka za notou, takt 2/4, 3/4 a 4/4 a taktová čára.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Jak dlouho nota zní</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Jak dlouho nota zní</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/hv/hv-rytmus-vyklad.webp" alt="Děti sedí v kruhu a tleskají, jedno hraje na bubínek." width="572" height="572" loading="lazy" decoding="async"><figcaption>Rytmus si vytleskej. Doby v taktu se pravidelně opakují.</figcaption></figure>
       <p>Hudba plyne v pravidelných <b>dobách</b> – jako když si potichu počítáš „raz, dva, tři, čtyři“ nebo ťukáš nohou.
         Tvar noty říká, <b>kolik dob tón zní</b>. Ve škole počítáme, že jednu dobu trvá <b>čtvrťová nota</b>.</p>
       <div class="vyklad-obrazek" id="vykladNoty"></div>
@@ -66,7 +75,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: doplň takt 3/4</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: doplň takt 3/4</summary>
     <div class="obsah">
       <p class="zadani-ukazky">V taktu 3/4 je čtvrťová nota a dvě osminové noty. Kolik dob chybí a jakou jednou notou takt doplníš?</p>
       <div class="vyklad-obrazek" id="ukazkaNoty"></div>
@@ -82,11 +91,11 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="delka" class="active">⏱️ Jak dlouhá je nota?</button>
-    <button data-rezim="takt">🔢 Kolik dob má takt?</button>
-    <button data-rezim="chybi">🧩 Doplň takt: kolik chybí?</button>
-    <button data-rezim="dopln">🎵 Čím takt doplníš?</button>
-    <button data-rezim="cara">📏 Kde je taktová čára?</button>
+    <button data-rezim="delka" class="active">Jak dlouhá je nota?</button>
+    <button data-rezim="takt">Kolik dob má takt?</button>
+    <button data-rezim="chybi">Doplň takt: kolik chybí?</button>
+    <button data-rezim="dopln">Čím takt doplníš?</button>
+    <button data-rezim="cara">Kde je taktová čára?</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

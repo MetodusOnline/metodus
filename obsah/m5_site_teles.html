@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sítě těles</title>
+  <meta name="description" data-kat content="Sítě těles: Která síť složí krychli, počet stěn, hran a vrcholů. Interaktivní lekce – Matematika, 5.–6. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Sítě těles – Metodus">
+  <meta property="og:description" content="Sítě těles: Která síť složí krychli, počet stěn, hran a vrcholů. Interaktivní lekce – Matematika, 5.–6. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -29,14 +35,22 @@
   </style>
 </head>
 <body>
-  <h1>📦 Sítě těles</h1>
-  <p class="podtitul">Pro 5.–6. ročník: která síť složí krychli, počet stěn, hran a vrcholů.</p>
+  <h1>Sítě těles</h1>
+  <p class="podtitul">Která síť složí krychli, počet stěn, hran a vrcholů.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Stěny, hrany, vrcholy a síť tělesa</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Stěny, hrany, vrcholy a síť tělesa</summary>
     <div class="obsah">
-      <p>Když krabici od bot rozstřihneš podél některých hran a rozložíš ji na stůl, dostaneš <b>síť</b>
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Když krabici od bot rozstřihneš podél některých hran a rozložíš ji na stůl, dostaneš <b>síť</b>
         tělesa. Síť je rovinný obrazec, ze kterého se dá těleso zase složit. Na tělese rozlišujeme tři části:</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Síť krychle ze šesti čtverců ve tvaru kříže a krychle, která z ní vznikne."><rect class="a" x="86" y="22" width="40" height="40"/><rect class="a" x="86" y="62" width="40" height="40"/><rect class="a" x="86" y="102" width="40" height="40"/><rect class="a" x="86" y="142" width="40" height="40"/><rect class="a" x="46" y="62" width="40" height="40"/><rect class="a" x="126" y="62" width="40" height="40"/><path class="c" d="M186 100H222M214 93l9 7-9 7"/><path class="a" d="M246 84H306V144H246Z"/><path class="a" d="M246 84L270 62H330L306 84Z"/><path class="a" d="M306 84L330 62V122L306 144Z"/><text class="tm" x="106" y="204">síť: 6 čtverců</text><text class="tm" x="288" y="170">krychle: 6 stěn</text></svg>
+          <figcaption>Síť je rozložené těleso. Každý čtverec sítě je jedna stěna krychle.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Stěna</h3><p>Rovná plocha tělesa. Krychle má 6 stěn – všechny jsou stejné čtverce.
           Kvádr má také 6 stěn, ale jsou to obdélníky; protější stěny jsou stejné.</p></article>
@@ -57,7 +71,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: složí tahle síť krychli?</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: složí tahle síť krychli?</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Čtyři čtverce leží v řadě vedle sebe. Nad druhým čtvercem je jeden čtverec a pod třetím také jeden.
         Dá se z této sítě složit krychle?</p>
@@ -80,9 +94,9 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="ktereSit" class="active">🧩 Která síť složí krychli?</button>
-    <button data-rezim="pocty">🔢 Stěny, hrany, vrcholy</button>
-    <button data-rezim="poznejTeleso">📐 Poznej těleso</button>
+    <button data-rezim="ktereSit" class="active">Která síť složí krychli?</button>
+    <button data-rezim="pocty">Stěny, hrany, vrcholy</button>
+    <button data-rezim="poznejTeleso">Poznej těleso</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

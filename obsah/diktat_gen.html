@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Generátor diktátů</title>
+  <meta name="description" data-kat content="Generátor diktátů: Věta se ukáže s vynechanými písmeny, na která je zaměřená – doplň je, nebo přepiš celou větu. Interaktivní lekce – Český jazyk, 3.–9. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Generátor diktátů – Metodus">
+  <meta property="og:description" content="Generátor diktátů: Věta se ukáže s vynechanými písmeny, na která je zaměřená – doplň je, nebo přepiš celou větu. Interaktivní lekce – Český jazyk, 3.–9. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -72,12 +78,13 @@
   </style>
 </head>
 <body>
-  <h1>✍️ Generátor diktátů</h1>
+  <h1>Generátor diktátů</h1>
   <p class="podtitul">Věta se ukáže s vynechanými písmeny, na která je zaměřená – doplň je, nebo přepiš celou větu.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Jak psát diktát bez chyb</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Jak psát diktát bez chyb</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/cj/diktat-gen-vyklad.webp" alt="Dítě píše do sešitu a nad jedním místem se zamyslí." width="578" height="580" loading="lazy" decoding="async"><figcaption>Zastav se tam, kde se rozhoduje, a rozhodni podle pravidla.</figcaption></figure>
       <p>Diktát netrénuje jen rychlé psaní. Učí tě <b>zastavit se na místě, kde se rozhoduje</b>, a rozhodnout podle pravidla,
         ne podle pocitu. V tomto diktátu jsou tři druhy takových míst.</p>
       <div class="vyklad-karty">
@@ -93,7 +100,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: doplň písmena ve větě</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: doplň písmena ve větě</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Doplň: „S_korky s_ na krm_tku zobaly sem_nka.“</p>
       <ol class="kroky">
@@ -108,8 +115,8 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="doplnovani" class="active">✏️ Doplň písmena</button>
-    <button data-rezim="prepis">⌨️ Přepiš celou větu</button>
+    <button data-rezim="doplnovani" class="active">Doplň písmena</button>
+    <button data-rezim="prepis">Přepiš celou větu</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

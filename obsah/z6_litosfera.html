@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Litosféra a povrch Země</title>
+  <meta name="description" data-kat content="Litosféra a povrch Země: Stavba Země, pohyb desek, sopky, zemětřesení a tvary povrchu. Interaktivní lekce – Zeměpis, 6. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Litosféra a povrch Země – Metodus">
+  <meta property="og:description" content="Litosféra a povrch Země: Stavba Země, pohyb desek, sopky, zemětřesení a tvary povrchu. Interaktivní lekce – Zeměpis, 6. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -39,14 +45,22 @@
   </style>
 </head>
 <body>
-  <h1>🪨 Litosféra a povrch Země</h1>
-  <p class="podtitul">Pro 6. ročník: stavba Země, pohyb desek, sopky, zemětřesení a tvary povrchu.</p>
+  <h1>Litosféra a povrch Země</h1>
+  <p class="podtitul">Stavba Země, pohyb desek, sopky, zemětřesení a tvary povrchu.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Stavba Země a síly, které tvarují povrch</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Stavba Země a síly, které tvarují povrch</summary>
     <div class="obsah">
-      <p>Země je stavěná jako cibule ze <b>čtyř vrstev</b>. Jen ta nejsvrchnější, tenká zemská kůra, tvoří povrch,
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Země je stavěná jako cibule ze <b>čtyř vrstev</b>. Jen ta nejsvrchnější, tenká zemská kůra, tvoří povrch,
         po kterém chodíme. Kůra spolu s nejsvrchnější částí pláště je rozlámaná na <b>litosférické desky</b>.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Řez Zemí: kůra, plášť, vnější jádro a vnitřní jádro."><circle class="bez" cx="120" cy="110" r="92"/><circle class="b" cx="120" cy="110" r="86"/><circle class="a" cx="120" cy="110" r="48"/><circle class="g" cx="120" cy="110" r="22"/><path class="c ten" d="M206 60H232M186 92H232M160 126H232M134 158H232"/><text class="l" x="238" y="64">zemská kůra</text><text class="l tm" x="238" y="78">nejtenčí vrstva</text><text class="l tb" x="238" y="100">plášť</text><text class="l ta" x="238" y="130">vnější jádro</text><text class="l tm" x="238" y="144">tekuté</text><text class="l" x="238" y="162" style="fill:var(--ok-text,var(--ok))">vnitřní jádro</text><text class="l tm" x="238" y="176">pevné</text></svg>
+          <figcaption>Země má čtyři vrstvy, kůra je nejtenčí. Tloušťky nejsou v měřítku.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Vrstvy od povrchu</h3><p><b>Kůra</b> (nejtenčí) → <b>plášť</b> (nejmohutnější,
           horké horniny pomalu proudí) → <b>vnější jádro</b> (tekuté železo a nikl) → <b>vnitřní jádro</b> (pevné kvůli obrovskému tlaku).</p></article>
@@ -66,7 +80,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: vnitřní, nebo vnější děj?</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: vnitřní, nebo vnější děj?</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Je vymílání údolí řekou vnitřní, nebo vnější geologický děj?</p>
       <ol class="kroky">
@@ -80,11 +94,11 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="stavba" class="active">🌍 Stavba Země</button>
-    <button data-rezim="deje">🌋 Vnitřní a vnější děje</button>
-    <button data-rezim="tvary">⛰️ Tvary povrchu</button>
-    <button data-rezim="pojmy">📖 Pojmy</button>
-    <button data-rezim="foto">📷 Tvary na fotkách</button>
+    <button data-rezim="stavba" class="active">Stavba Země</button>
+    <button data-rezim="deje">Vnitřní a vnější děje</button>
+    <button data-rezim="tvary">Tvary povrchu</button>
+    <button data-rezim="pojmy">Pojmy</button>
+    <button data-rezim="foto">Tvary na fotkách</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

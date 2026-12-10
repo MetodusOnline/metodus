@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stavba slova</title>
+  <meta name="description" data-kat content="Stavba slova: Kořen, předpona a přípona, slova příbuzná a předpona versus předložka. Interaktivní lekce – Český jazyk, 4.–5. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Stavba slova – Metodus">
+  <meta property="og:description" content="Stavba slova: Kořen, předpona a přípona, slova příbuzná a předpona versus předložka. Interaktivní lekce – Český jazyk, 4.–5. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -34,14 +40,22 @@
   </style>
 </head>
 <body>
-  <h1>🧩 Stavba slova</h1>
-  <p class="podtitul">Pro 4.–5. ročník: kořen, předpona a přípona, slova příbuzná a předpona versus předložka.</p>
+  <h1>Stavba slova</h1>
+  <p class="podtitul">Kořen, předpona a přípona, slova příbuzná a předpona versus předložka.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Z čeho se skládá slovo</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Z čeho se skládá slovo</summary>
     <div class="obsah">
-      <p>Slovo se dá rozložit na menší části. Každá část má svůj úkol. Když části znáš, lépe slovům rozumíš
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Slovo se dá rozložit na menší části. Každá část má svůj úkol. Když části znáš, lépe slovům rozumíš
         a snáz v nich píšeš správná písmena.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Slova přejezd a lesník rozdělená na části: předpona pře a kořen jezd; kořen les a přípona ník."><rect class="b" x="40" y="36" width="70" height="50" rx="8"/><rect class="a" x="114" y="36" width="80" height="50" rx="8"/><text class="tv" x="75" y="71" style="font-size:24px">pře</text><text class="tv" x="154" y="71" style="font-size:24px">jezd</text><text class="tb" x="75" y="104">předpona</text><text class="ta" x="154" y="104">kořen</text><rect class="a" x="40" y="130" width="70" height="50" rx="8"/><rect class="g" x="114" y="130" width="80" height="50" rx="8"/><text class="tv" x="75" y="165" style="font-size:24px">les</text><text class="tv" x="154" y="165" style="font-size:24px">ník</text><text class="ta" x="75" y="198">kořen</text><text x="154" y="198" style="fill:var(--ok-text,var(--ok))">přípona</text><text class="l tm" x="214" y="58">předpona stojí</text><text class="l tm" x="214" y="74">před kořenem</text><text class="l tm" x="214" y="152">přípona stojí</text><text class="l tm" x="214" y="168">za kořenem</text></svg>
+          <figcaption>Kořen nese hlavní význam slova a opakuje se ve slovech příbuzných.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>🌱 Kořen</h3><p>Nese <b>hlavní význam</b>. Je stejný ve všech slovech příbuzných: <i><b>les</b>, <b>les</b>ník, <b>les</b>ní</i>.</p></article>
         <article class="vyklad-karta"><h3>📎 Předpona</h3><p>Stojí <b>před kořenem</b> a mění význam: <i><b>pře</b>jezd, <b>pod</b>chod, <b>vý</b>let</i>. Píše se se slovem dohromady.</p></article>
@@ -58,7 +72,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: rozlož slovo podchod</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: rozlož slovo podchod</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Najdi kořen a předponu ve slově <b>podchod</b>.</p>
       <ol class="kroky">
@@ -73,10 +87,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="koren" class="active">🌱 Najdi kořen</button>
-    <button data-rezim="cast">🔍 Co je to za část?</button>
-    <button data-rezim="pribuzna">👨‍👩‍👦 Slovo příbuzné</button>
-    <button data-rezim="predpona">📎 Předpona, či předložka?</button>
+    <button data-rezim="koren" class="active">Najdi kořen</button>
+    <button data-rezim="cast">Co je to za část?</button>
+    <button data-rezim="pribuzna">Slovo příbuzné</button>
+    <button data-rezim="predpona">Předpona, či předložka?</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

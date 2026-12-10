@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Poměr a měřítko</title>
+  <meta name="description" data-kat content="Poměr a měřítko: Krácení poměru, dělení v poměru, změna v poměru a měřítko mapy. Interaktivní lekce – Matematika, 7. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Poměr a měřítko – Metodus">
+  <meta property="og:description" content="Poměr a měřítko: Krácení poměru, dělení v poměru, změna v poměru a měřítko mapy. Interaktivní lekce – Matematika, 7. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -26,15 +32,23 @@
   </style>
 </head>
 <body>
-  <h1>⚖️ Poměr a měřítko</h1>
-  <p class="podtitul">Pro 7. ročník: krácení poměru, dělení v poměru, změna v poměru a měřítko mapy.</p>
+  <h1>Poměr a měřítko</h1>
+  <p class="podtitul">Krácení poměru, dělení v poměru, změna v poměru a měřítko mapy.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Co říká poměr</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Co říká poměr</summary>
     <div class="obsah">
-      <p><b>Poměr</b> porovnává dvě veličiny dělením: poměr 3 : 2 říká, že na každé 3 díly první části připadají 2 díly druhé.
+      <div class="vyklad-dvoj">
+        <div>
+          <p><b>Poměr</b> porovnává dvě veličiny dělením: poměr 3 : 2 říká, že na každé 3 díly první části připadají 2 díly druhé.
         Celek má tedy 3 + 2 = 5 stejných dílů. Poměr se proto chová jako zlomek – můžeme ho krátit i rozšiřovat
         a jeho význam se nezmění.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Proužek rozdělený na pět stejných dílů: tři díly jedné barvy a dva druhé."><rect class="a" x="30" y="78" width="180" height="50"/><rect class="b" x="210" y="78" width="120" height="50"/><path class="c ten" d="M90 78V128M150 78V128M270 78V128"/><text class="ta" x="120" y="66">3 díly</text><text class="tb" x="270" y="66">2 díly</text><path class="c" d="M30 146V154H330V146"/><text x="180" y="176">celek = 3 + 2 = 5 stejných dílů</text><text class="tv" x="180" y="40">3 : 2</text></svg>
+          <figcaption>Poměr 3 : 2 dělí celek na pět stejných dílů.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Krácení poměru</h3><p>Obě čísla vydělíme jejich <b>největším společným dělitelem</b>:
           12 : 18 = 2 : 3 (dělíme 6). Základní tvar má nesoudělná celá čísla.</p></article>
@@ -52,7 +66,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: rozděl 720 Kč v poměru 5 : 3</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: rozděl 720 Kč v poměru 5 : 3</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Sourozenci si mají rozdělit 720 Kč v poměru 5 : 3. Kolik dostane každý?</p>
       <ol class="kroky">
@@ -67,10 +81,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="kraceni" class="active">➗ Zkrať poměr</button>
-    <button data-rezim="deleni">🍰 Rozděl v poměru</button>
-    <button data-rezim="zmena">📈 Zvětši a zmenši</button>
-    <button data-rezim="meritko">🗺️ Měřítko mapy</button>
+    <button data-rezim="kraceni" class="active">Zkrať poměr</button>
+    <button data-rezim="deleni">Rozděl v poměru</button>
+    <button data-rezim="zmena">Zvětši a zmenši</button>
+    <button data-rezim="meritko">Měřítko mapy</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

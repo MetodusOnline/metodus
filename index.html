@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Metodus | Interaktivní učení</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Metodus – interaktivní učení pro základní školu">
+  <meta property="og:description" content="Metodus – interaktivní výukové aplikace pro 1. a 2. stupeň ZŠ. Čeština, matematika, přírodní vědy, zeměpis, dějepis a cizí jazyky. Zdarma a bez registrace. Uložené lekce lze používat offline; živá data vyžadují internet.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <meta name="description" content="Metodus – interaktivní výukové aplikace pro 1. a 2. stupeň ZŠ. Čeština, matematika, přírodní vědy, zeměpis, dějepis a cizí jazyky. Zdarma a bez registrace. Uložené lekce lze používat offline; živá data vyžadují internet." />
   <link rel="stylesheet" href="common.css" />
   <script src="theme.js"></script>
@@ -844,15 +849,15 @@
       <nav class="menu" id="hlavniMenu">
         <div class="menu-top">
           <div class="menu-search-wrap">
-            <input type="search" id="hledatMenu" class="menu-search" placeholder="🔍 Hledat učivo… (Ctrl+K)" autocomplete="off" />
+            <input type="search" id="hledatMenu" class="menu-search" placeholder="Hledat učivo… (Ctrl+K)" autocomplete="off" />
           </div>
           <div class="filtry" id="filtry">
-            <div class="filtr-nadpis">📅 Ročník</div>
+            <div class="filtr-nadpis">Ročník</div>
             <div class="rocniky" id="rocniky"></div>
-            <div class="filtr-nadpis">📚 Předmět</div>
+            <div class="filtr-nadpis">Předmět</div>
             <div class="predmet-drop">
               <button class="skupiny-toggle" id="skupinyToggle" aria-haspopup="true" aria-expanded="false" aria-controls="skupiny">
-                <span id="skupinyToggleLabel">📚 Vše</span>
+                <span id="skupinyToggleLabel">Vše</span>
                 <span class="sipka">▾</span>
               </button>
               <div class="skupiny" id="skupiny" role="menu"></div>
@@ -916,7 +921,8 @@
     // stránky, které nejsou aplikacemi v katalogu, ale smí se otevřít v ploše
     // (na vyslovnost.html pořád vedou staré odkazy)
     const STRANKY_MIMO_KATALOG = [DOMOVSKA, 'obsah/osnova.html', 'obsah/predstaveni.html',
-      'obsah/vyslovnost.html', 'obsah/priprava_hodiny.html', 'obsah/predmet.html', 'obsah/nastaveni.html'];
+      'obsah/vyslovnost.html', 'obsah/priprava_hodiny.html', 'obsah/predmet.html', 'obsah/nastaveni.html',
+      'obsah/o_projektu.html', 'obsah/napoveda.html', 'obsah/soukromi.html', 'obsah/licence.html'];
     const KEY_PAGE = 'metodus_current_page';
     const KEY_COLLAPSE = 'metodus_collapsed_sections';
     const KEY_SKUPINA = 'metodus_skupina';
@@ -1360,7 +1366,7 @@
       const aktivni = pills.find(p => p.dataset.skupina === aktivniSkupina);
       // popisek pilulky už vlastní emoji obsahuje, další prefix by se zdvojil
       if (aktivni) skupinyToggleLabel.replaceChildren(...[...aktivni.querySelector('span').childNodes].map(n => n.cloneNode(true)));
-      else skupinyToggleLabel.textContent = '📚 Vše';
+      else skupinyToggleLabel.textContent = 'Vše';
     }
     function vyberRocnik(r, zUzivatele = true) {
       if (!rocnikPills.some(p => p.dataset.rocnik === r)) return;
@@ -1406,7 +1412,7 @@
       skupinyEl.appendChild(b);
       pills.push(b);
     }
-    makePill('vse', '📚 Vše');
+    makePill('vse', 'Vše');
     KATALOG_SKUPINY.forEach(g => {
       if (KATALOG_SEKCE.some(s => s.skupina === g.id)) makePill(g.id, g.label);
     });

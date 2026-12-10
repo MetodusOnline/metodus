@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Voda a vzduch</title>
+  <meta name="description" data-kat content="Voda a vzduch: Složení vzduchu, úprava pitné vody a ochrana ovzduší. Interaktivní lekce – Chemie, 8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Voda a vzduch – Metodus">
+  <meta property="og:description" content="Voda a vzduch: Složení vzduchu, úprava pitné vody a ochrana ovzduší. Interaktivní lekce – Chemie, 8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -33,14 +39,22 @@
   </style>
 </head>
 <body>
-  <h1>💨 Voda a vzduch</h1>
-  <p class="podtitul">Pro 8. ročník: složení vzduchu, úprava pitné vody a ochrana ovzduší.</p>
+  <h1>Voda a vzduch</h1>
+  <p class="podtitul">Složení vzduchu, úprava pitné vody a ochrana ovzduší.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Z čeho je vzduch a jak se z řeky stane pitná voda</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Z čeho je vzduch a jak se z řeky stane pitná voda</summary>
     <div class="obsah">
-      <p>Vzduch i voda z kohoutku vypadají jako „čisté látky“, ale vzduch je <b>směs plynů</b> a voda v přírodě
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Vzduch i voda z kohoutku vypadají jako „čisté látky“, ale vzduch je <b>směs plynů</b> a voda v přírodě
         obsahuje rozpuštěné soli, kaly i mikroorganismy. Než ji můžeme pít, musí projít úpravnou.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Složení vzduchu: dusík 78 %, kyslík 21 %, ostatní plyny asi 1 %."><rect class="a" x="20" y="70" width="250" height="56"/><rect class="b" x="270" y="70" width="67" height="56"/><rect class="g" x="337" y="70" width="4" height="56"/><text x="145" y="96">dusík</text><text class="tv" x="145" y="118" style="font-size:18px">78 %</text><text x="303" y="96">kyslík</text><text class="tv" x="303" y="118" style="font-size:18px">21 %</text><path class="c ten" d="M339 126V150"/><text class="tm" x="262" y="166">ostatní plyny: asi 1 %</text><text class="tm" x="180" y="44">ze 100 dílů vzduchu</text></svg>
+          <figcaption>Dýcháme kyslík, ale skoro čtyři pětiny vzduchu tvoří dusík.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Složení vzduchu</h3><p><b>Dusík 78 %</b>, <b>kyslík 21 %</b>, argon a další vzácné plyny asi 0,9 %,
           oxid uhličitý jen asi 0,04 %. Dýcháme kyslík, ale většinu vzduchu tvoří dusík.</p></article>
@@ -60,7 +74,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: seřaď kroky úpravy vody</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: seřaď kroky úpravy vody</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Seřaď kroky: filtrace přes pískové filtry, odběr z řeky, dezinfekce, česle a síta, usazování vloček, čiření, rozvod přes vodojem.</p>
       <ol class="kroky">
@@ -75,10 +89,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="slozeni" class="active">🥧 Složení vzduchu</button>
-    <button data-rezim="uprava">🚰 Úprava vody</button>
-    <button data-rezim="voda">💧 Vlastnosti vody</button>
-    <button data-rezim="znecisteni">🏭 Znečištění</button>
+    <button data-rezim="slozeni" class="active">Složení vzduchu</button>
+    <button data-rezim="uprava">Úprava vody</button>
+    <button data-rezim="voda">Vlastnosti vody</button>
+    <button data-rezim="znecisteni">Znečištění</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

@@ -1,9 +1,5 @@
-Use case: scientific-educational
-Asset type: square comparative anatomy card for Czech grade-7 biology
-Scene/backdrop: plain warm off-white paper background, isolated subject.
-Style/medium: precise natural-history watercolor with fine colored-pencil detail, scientifically credible, consistent museum field-guide style.
-Composition/framing: lower leg and complete foot only, side/three-quarter view, centered at identical scale with every toe and claw visible, generous margin.
-Lighting/mood: soft neutral daylight.
-Constraints: no text, letters, numbers, arrows, labels, border, watermark, whole bird, habitat or perch unless explicitly requested; anatomically correct toe count and orientation.
-Subject: mallard duck foot, orange lower leg, three forward toes connected by one broad intact swimming web, small rear toe free.
+The webbed swimming foot of a mallard duck, seen from the side and slightly from above: orange scaly leg ending at the top in a few brown feathers, three front toes fully joined by orange webbing, small short blunt nails (not hooked talons), one tiny hind toe.
 
+Painting style (must match the reference image(s) in this folder exactly): natural-history watercolor and gouache with fine dark ink outlines, warm ivory paper, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from the upper left, contemporary Czech educational picture book. Central European setting. No text, no letters, no numerals, no labels, no arrows, no speech bubbles, no frame, no watermark, no logos. People are ordinary anonymous children and adults in plain everyday clothes, natural proportions, correct hands. Every person is a different individual: vary age, build, hair colour and hairstyle, glasses and clothing from picture to picture; never repeat the same child in two illustrations and do not copy any person from the reference images (the references show the painting technique only).
+
+Generator: Codex CLI (vestavěný ImageGen), 2026-12-10

@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Šifrování a kódování dat</title>
+  <meta name="description" data-kat content="Šifrování a kódování dat: Caesarova šifra, luštění, komprese a kódování znaků. Interaktivní lekce – Informatika, 7.–8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Šifrování a kódování dat – Metodus">
+  <meta property="og:description" content="Šifrování a kódování dat: Caesarova šifra, luštění, komprese a kódování znaků. Interaktivní lekce – Informatika, 7.–8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -32,12 +38,13 @@
   </style>
 </head>
 <body>
-  <h1>🔐 Šifrování a kódování dat</h1>
-  <p class="podtitul">Pro 7. ročník: Caesarova šifra, luštění, komprese a kódování znaků.</p>
+  <h1>Šifrování a kódování dat</h1>
+  <p class="podtitul">Caesarova šifra, luštění, komprese a kódování znaků.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Kódování, šifrování a komprese</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Kódování, šifrování a komprese</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/inf/inf7-sifrovani-vyklad.webp" alt="Zapečetěná obálka, visací zámek a klíč." width="576" height="576" loading="lazy" decoding="async"><figcaption>Zašifrovaná zpráva je jako zamčený dopis: přečte ji jen ten, kdo má klíč.</figcaption></figure>
       <p>Všechny tři postupy mění zápis dat, ale každý z jiného důvodu. Než začneš počítat, zeptej se:
         <b>chci data jen jinak zapsat, utajit, nebo zmenšit?</b></p>
       <div class="vyklad-karty">
@@ -53,7 +60,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: Caesarova šifra s posunem +3</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: Caesarova šifra s posunem +3</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Zašifruj slovo DATA Caesarovou šifrou s posunem +3.</p>
       <ol class="kroky">
@@ -68,10 +75,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="zasifruj" class="active">🔒 Zašifruj</button>
-    <button data-rezim="rozlusti">🔎 Rozluštit</button>
-    <button data-rezim="komprese">🗜️ Komprese</button>
-    <button data-rezim="kodovani">🔢 Kódování</button>
+    <button data-rezim="zasifruj" class="active">Zašifruj</button>
+    <button data-rezim="rozlusti">Rozluštit</button>
+    <button data-rezim="komprese">Komprese</button>
+    <button data-rezim="kodovani">Kódování</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dělení se zbytkem</title>
+  <meta name="description" data-kat content="Dělení se zbytkem: Kolik celých skupin vznikne a kolik zbude. Interaktivní lekce – Matematika, 3.–4. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Dělení se zbytkem – Metodus">
+  <meta property="og:description" content="Dělení se zbytkem: Kolik celých skupin vznikne a kolik zbude. Interaktivní lekce – Matematika, 3.–4. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -33,15 +39,23 @@
   </style>
 </head>
 <body>
-  <h1>➗ Dělení se zbytkem</h1>
-  <p class="podtitul">Pro 3.–4. ročník: kolik celých skupin vznikne a kolik zbude.</p>
+  <h1>Dělení se zbytkem</h1>
+  <p class="podtitul">Kolik celých skupin vznikne a kolik zbude.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Co je zbytek</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Co je zbytek</summary>
     <div class="obsah">
-      <p>Ne každé dělení vyjde beze zbytku. Když rozděluješ 17 bonbonů po 5, vzniknou 3 plné skupiny
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Ne každé dělení vyjde beze zbytku. Když rozděluješ 17 bonbonů po 5, vzniknou 3 plné skupiny
         (to je 15 bonbonů) a <b>2 bonbony zbydou</b>. Na další celou skupinu už nestačí.
         Zapisujeme to <b>17 : 5 = 3 zb. 2</b>.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Sedmnáct teček rozdělených do tří skupin po pěti, dvě tečky zbývají."><text class="tv" x="180" y="40" style="font-size:26px">17 : 5 = 3 zb. 2</text><rect class="a" x="14" y="62" width="104" height="40" rx="8"/><circle class="p" cx="30" cy="82" r="6"/><circle class="p" cx="48" cy="82" r="6"/><circle class="p" cx="66" cy="82" r="6"/><circle class="p" cx="84" cy="82" r="6"/><circle class="p" cx="102" cy="82" r="6"/><rect class="a" x="126" y="62" width="104" height="40" rx="8"/><circle class="p" cx="142" cy="82" r="6"/><circle class="p" cx="160" cy="82" r="6"/><circle class="p" cx="178" cy="82" r="6"/><circle class="p" cx="196" cy="82" r="6"/><circle class="p" cx="214" cy="82" r="6"/><rect class="a" x="238" y="62" width="104" height="40" rx="8"/><circle class="p" cx="254" cy="82" r="6"/><circle class="p" cx="272" cy="82" r="6"/><circle class="p" cx="290" cy="82" r="6"/><circle class="p" cx="308" cy="82" r="6"/><circle class="p" cx="326" cy="82" r="6"/><text class="ta" x="180" y="124">3 plné skupiny po 5</text><rect class="b d" x="14" y="146" width="50" height="40" rx="8"/><circle class="p" cx="30" cy="166" r="6"/><circle class="p" cx="48" cy="166" r="6"/><text class="tb l" x="76" y="164">zbytek 2</text><text class="tm l" x="76" y="182">na další skupinu už nestačí</text></svg>
+          <figcaption>Zbytek je to, co zůstane, když už nejde udělat další celou skupinu. Je vždy menší než dělitel.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Jména čísel</h3><p>17 je <b>dělenec</b>, 5 je <b>dělitel</b>,
           3 je <b>podíl</b> (počet celých skupin) a 2 je <b>zbytek</b>.</p></article>
@@ -59,7 +73,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: 38 : 6</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: 38 : 6</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Vyděl se zbytkem: 38 : 6.</p>
       <ol class="kroky">
@@ -74,9 +88,9 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="vypocet" class="active">🧮 Vypočítej</button>
-    <button data-rezim="obrazek">🔵 Kolik zbude?</button>
-    <button data-rezim="zkouska">✔️ Zkouška</button>
+    <button data-rezim="vypocet" class="active">Vypočítej</button>
+    <button data-rezim="obrazek">Kolik zbude?</button>
+    <button data-rezim="zkouska">Zkouška</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

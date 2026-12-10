@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Databáze a strukturovaná data</title>
+  <meta name="description" data-kat content="Databáze a strukturovaná data: Tabulky, záznamy, filtrování, řazení a návrh struktury dat. Interaktivní lekce – Informatika, 8.–9. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Databáze a strukturovaná data – Metodus">
+  <meta property="og:description" content="Databáze a strukturovaná data: Tabulky, záznamy, filtrování, řazení a návrh struktury dat. Interaktivní lekce – Informatika, 8.–9. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -27,12 +33,13 @@
   </style>
 </head>
 <body>
-  <h1>🗄️ Databáze a strukturovaná data</h1>
-  <p class="podtitul">Pro 8. ročník: tabulky, záznamy, filtrování, řazení a návrh struktury dat.</p>
+  <h1>Databáze a strukturovaná data</h1>
+  <p class="podtitul">Tabulky, záznamy, filtrování, řazení a návrh struktury dat.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Tabulka, záznam, klíč a dotaz</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Tabulka, záznam, klíč a dotaz</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/inf/inf8-databaze-vyklad.webp" alt="Dřevěná kartotéka s vytaženou zásuvkou plnou lístků." width="579" height="579" loading="lazy" decoding="async"><figcaption>Kartotéka je předchůdce databáze: lístek je záznam, kolonka na lístku je pole.</figcaption></figure>
       <p>Databáze ukládá <b>strukturovaná data</b>: každý údaj má pevné místo, a proto v nich počítač umí rychle
         hledat, filtrovat a řadit. Základem je tabulka – řádky popisují jednotlivé věci, sloupce druhy údajů.</p>
       <div class="vyklad-karty">
@@ -49,7 +56,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: filtr se dvěma podmínkami</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: filtr se dvěma podmínkami</summary>
     <div class="obsah">
       <p class="zadani-ukazky">V tabulce žáků jsou mimo jiné: Adam (8.A, florbal), Bára (8.B, plavání), Eva (8.B, florbal), Honza (8.B, atletika). Který záznam vyhoví podmínce sport = "florbal" A ZÁROVEŇ třída = "8.B"?</p>
       <ol class="kroky">
@@ -63,10 +70,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="filtr" class="active">🔎 Filtrování</button>
-    <button data-rezim="razeni">↕️ Řazení</button>
-    <button data-rezim="navrh">🧱 Návrh tabulky</button>
-    <button data-rezim="pojmy">📖 Pojmy</button>
+    <button data-rezim="filtr" class="active">Filtrování</button>
+    <button data-rezim="razeni">Řazení</button>
+    <button data-rezim="navrh">Návrh tabulky</button>
+    <button data-rezim="pojmy">Pojmy</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

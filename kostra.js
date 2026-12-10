@@ -3,12 +3,16 @@
 
    Stránka nemusí nic vypisovat sama: skript si najde svou položku
    v katalogu (apps.js) a vloží pod nadpis stránky
-     • proužek předmětu (barva a ikona předmětu, sekce, ročník),
-     • cíl lekce z katalogu („Po této lekci …"),
-     • lištu fází  📖 Výuka · 📘 Ukázka · ✏️ Procvič · 🎯 Ověř se · 📌 Tahák
-       – jen ty, které stránka opravdu má,
+     • záhlaví lekce: ikona stránky, řádek předmět · okruh · ročník, nadpis
+       a podtitul stránky (přestěhují se do záhlaví), cíl lekce z katalogu,
+     • cestu fází  Výuka → Ukázka → Procvič → Ověř se  a stranou Tahák
+       – jen ty, které stránka opravdu má (ikony z ik.js),
      • cestu rodiny témat (hlavní lekce, předchozí a další krok)
    a na konec stránky blok „Kam dál".
+
+   Tělo stránky dostane třídu kostra-stranka a k ní kostra-lekce (běžná
+   stránka v toku) nebo kostra-cela (aplikace na celou obrazovku, která má
+   kostru jen jednořádkovou a nadpis si nechává ve své liště).
 
    Fáze se hledají v obsahu stránky. Stránka je může určit i výslovně
    atributem data-faze="vyuka|ukazka|procvic|tahak" na libovolném prvku.
@@ -26,11 +30,11 @@
   const V_RAMU = window.self !== window.top;
 
   const FAZE = [
-    { id: 'vyuka', ikona: '📖', nazev: 'Výuka' },
-    { id: 'ukazka', ikona: '📘', nazev: 'Ukázka' },
-    { id: 'procvic', ikona: '✏️', nazev: 'Procvič' },
-    { id: 'overse', ikona: '🎯', nazev: 'Ověř se' },
-    { id: 'tahak', ikona: '📌', nazev: 'Tahák' },
+    { id: 'vyuka', ik: 'vyuka', emoji: '📖', nazev: 'Výuka' },
+    { id: 'ukazka', ik: 'ukazka', emoji: '📘', nazev: 'Ukázka' },
+    { id: 'procvic', ik: 'procvic', emoji: '✏️', nazev: 'Procvič' },
+    { id: 'overse', ik: 'overse', emoji: '🎯', nazev: 'Ověř se' },
+    { id: 'tahak', ik: 'tahak', emoji: '📌', nazev: 'Tahák' },
   ];
   const OVERENI_KLIC = 'metodus_overeni';
   const OTAZEK = 8;
@@ -69,6 +73,7 @@
   }
   const nactiBarvy = () => nactiSkript('barvy-predmetu.js', () => window.MetodusBarvy);
   const nactiIkony = () => nactiSkript('ikony.js', () => window.MetodusIkony);
+  const nactiIk = () => nactiSkript('ik.js', () => window.MetodusIk);
 
   /* ---- pomocné -------------------------------------------------------- */
   const el = (znacka, trida, text) => {
@@ -80,6 +85,12 @@
   const vsechnyPolozky = () => KATALOG_SEKCE.flatMap(s => s.polozky.map(p => ({ ...p, sekce: s.nazev })));
   const najdi = soubor => vsechnyPolozky().find(p => p.soubor === soubor);
   const nazevBezIkony = n => n.replace(/^[^\p{L}\p{N}]+/u, '').trim();
+  /* Ikona ovládání a text vedle ní. Bez ik.js (selhalo načtení) zůstane náhradní emoji. */
+  function sIkonou(e, ikona, text, emoji) {
+    if (window.MetodusIk) MetodusIk.text(e, ikona, text);
+    else e.textContent = (emoji ? emoji + ' ' : '') + text;
+    return e;
+  }
 
   function rocniky(r) {
     if (!r || !r.length) return '';
@@ -176,7 +187,7 @@
       dlg.addEventListener('close', () => document.body.classList.remove('kostra-tisk-tahaku'));
     }
     dlg.replaceChildren();
-    const h = el('h2', null, '📌 Tahák · ' + nadpis);
+    const h = sIkonou(el('h2'), 'tahak', 'Tahák · ' + nadpis, '📌');
     h.id = 'kostraTahakNadpis';
     const obsah = el('div', 'kostra-tahak-obsah');
     prvky.forEach(p => {
@@ -190,7 +201,7 @@
       obsah.appendChild(kopie);
     });
     const tlacitka = el('div', 'kostra-dialog-tlacitka');
-    const tisk = el('button', null, '🖨️ Vytisknout');
+    const tisk = sIkonou(el('button'), 'tisk', 'Vytisknout', '🖨️');
     tisk.type = 'button';
     tisk.addEventListener('click', () => {
       document.body.classList.add('kostra-tisk-tahaku');
@@ -207,7 +218,7 @@
 
   /* ---- Ověř se -------------------------------------------------------- */
   const Overeni = (function () {
-    let beh = null;   // { rezimy, otazky:[{rezim, ok}], cekaNaRotaci, aktivni, pruh }
+    let beh = null;   // { rezimy, otazky:[{rezim, ok}], cekaNaRotaci, aktivni, pruh, pocet, zadani }
 
     function rezimy() {
       return [...document.querySelectorAll('#rezimy [data-rezim], .rezimy [data-rezim]')]
@@ -258,11 +269,11 @@
       return a;
     }
 
-    function planRezimu(ok) {
+    function planRezimu(ok, pocet) {
       // Rovnoměrně napříč režimy, v náhodném pořadí.
       const plan = [];
-      while (plan.length < OTAZEK) plan.push(...zamichej(ok));
-      return plan.slice(0, OTAZEK);
+      while (plan.length < pocet) plan.push(...zamichej(ok));
+      return plan.slice(0, pocet);
     }
 
     function zapniRezim(r) {
@@ -275,9 +286,10 @@
     function vykresliPruh() {
       if (!beh) return;
       const hotovo = beh.otazky.length;
-      beh.stav.textContent = hotovo < OTAZEK
-        ? `🎯 Ověř se · otázka ${Math.min(hotovo + 1, OTAZEK)} z ${OTAZEK} · bez nápovědy`
-        : `🎯 Ověř se · všech ${OTAZEK} otázek zodpovězeno`;
+      const N = beh.pocet, co = beh.zadani ? 'Zadaná práce' : 'Ověř se';
+      sIkonou(beh.stav, 'overse', hotovo < N
+        ? `${co} · otázka ${Math.min(hotovo + 1, N)} z ${N} · bez nápovědy`
+        : `${co} · všech ${N} otázek zodpovězeno`, '🎯');
       beh.body.replaceChildren(...beh.plan.map((r, i) => {
         const t = el('span', 'kostra-bod');
         const o = beh.otazky[i];
@@ -288,10 +300,14 @@
       }));
     }
 
-    async function spust() {
+    /* volby.zadani = { rezim, pocet } – práce zadaná učitelem odkazem (?zadani=rezim.pocet):
+       jen zvolený režim a zvolený počet otázek, jinak stejná pravidla jako Ověř se. */
+    async function spust(volby) {
       if (beh) return;
+      const zadani = (volby && volby.zadani) || null;
       const tlac = document.querySelector('.kostra-faze [data-faze="overse"]');
-      const ok = await testovatelneRezimy();
+      let ok = await testovatelneRezimy();
+      if (zadani && zadani.rezim && ok.includes(zadani.rezim)) ok = [zadani.rezim];
       if (!ok.length) {
         hlaseni('Tahle stránka zatím nemá úlohy, ze kterých by se dalo sestavit ověření.');
         return;
@@ -310,7 +326,8 @@
       // .rezimy bez tlačítek data-rezim je navigace stránky, ne režimy úloh
       const cil = (document.querySelector('#rezimy [data-rezim], .rezimy [data-rezim]') && document.querySelector('#rezimy, .rezimy')) || plocha();
       cil.parentElement.insertBefore(pruh, cil);
-      beh = { ok, plan: planRezimu(ok), otazky: [], pruh, stav, body, videne: new WeakSet(), cekaNaRotaci: false, tlac };
+      const pocet = zadani ? zadani.pocet : OTAZEK;
+      beh = { ok, plan: planRezimu(ok, pocet), otazky: [], pruh, stav, body, videne: new WeakSet(), cekaNaRotaci: false, tlac, pocet, zadani, start: Date.now() };
       document.body.classList.add('kostra-overuje');
       tlac?.setAttribute('aria-pressed', 'true');
       vykresliPruh();
@@ -319,14 +336,14 @@
     }
 
     function zaznamenej(detail) {
-      if (!beh || !detail.prvniPokus || beh.otazky.length >= OTAZEK) return;
+      if (!beh || !detail.prvniPokus || beh.otazky.length >= beh.pocet) return;
       if (detail.stav) {
         if (beh.videne.has(detail.stav)) return;
         beh.videne.add(detail.stav);
       }
       beh.otazky.push({ rezim: aktivniRezim() || beh.plan[beh.otazky.length], ok: detail.spravne });
       vykresliPruh();
-      if (beh.otazky.length >= OTAZEK) {
+      if (beh.otazky.length >= beh.pocet) {
         // Po poslední otázce ještě chvíli, ať žák uvidí zpětnou vazbu.
         if (detail.spravne) setTimeout(vysledek, 1100);
         else beh.cekaNaOpravu = true;
@@ -366,22 +383,23 @@
 
     function vysledek() {
       if (!beh) return;
-      const { otazky, pruh } = beh;
+      const { otazky, pruh, zadani, start } = beh;
       const spravne = otazky.filter(o => o.ok).length;
       const chybne = {};
       otazky.filter(o => !o.ok).forEach(o => { chybne[o.rezim] = (chybne[o.rezim] || 0) + 1; });
       const d = new Date();
       ulozVysledek({
         datum: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
-        spravne, celkem: otazky.length, chyby: chybne,
+        spravne, celkem: otazky.length, chyby: chybne, ...(zadani ? { zadani: zadani.kod } : {}),
       });
       ukonci(false);
       const karta = el('section', 'kostra-vysledek');
       karta.setAttribute('aria-label', 'Výsledek ověření');
-      karta.append(el('h2', null, `🎯 Správně napoprvé ${spravne} z ${otazky.length}`));
+      karta.append(sIkonou(el('h2'), 'overse', `Správně napoprvé ${spravne} z ${otazky.length}`, '🎯'));
       karta.append(el('p', null, spravne === otazky.length
         ? 'Všechno napoprvé. Můžeš pokračovat další lekcí.'
         : 'Chyby nevadí – ukazují, co si ještě zopakovat. Počítá se jen první odpověď u každé otázky.'));
+      if (zadani) karta.append(sestavDoklad(zadani, spravne, otazky.length, start, d));
       if (Object.keys(chybne).length) {
         const p = el('p', 'kostra-zopakuj', 'Zopakuj si: ');
         Object.entries(chybne).forEach(([r, n]) => {
@@ -392,9 +410,10 @@
         });
         karta.append(p);
       }
-      const znovu = el('button', 'hlavni', '🔄 Nové ověření');
+      const znovu = sIkonou(el('button', 'hlavni'), 'otocit', 'Nové ověření', '🔄');
       znovu.type = 'button';
-      znovu.addEventListener('click', () => { karta.remove(); spust(); });
+      znovu.addEventListener('click', () => { karta.remove(); spust(zadani ? { zadani } : null); });
+      if (zadani) sIkonou(znovu, 'otocit', 'Zkusit znovu', '🔄');
       const zavri = el('button', null, 'Zavřít');
       zavri.type = 'button';
       zavri.addEventListener('click', () => karta.remove());
@@ -405,6 +424,27 @@
       aktualizujNaposledy();
       karta.querySelector('h2').tabIndex = -1;
       karta.querySelector('h2').focus();
+    }
+
+    /* Doklad o zadané práci: co bylo zadáno, výsledek, čas. Žák ho ukáže na obrazovce,
+       vyfotí nebo vytiskne – web nic nikam neposílá. */
+    function sestavDoklad(zadani, spravne, celkem, start, d) {
+      const box = el('div', 'kostra-doklad');
+      const s = Math.max(1, Math.round((Date.now() - start) / 1000));
+      const cas = s >= 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s} s`;
+      const dva = n => String(n).padStart(2, '0');
+      const radek = (popis, hodnota) => { const p = el('p'); p.append(el('span', null, popis), el('b', null, hodnota)); box.append(p); };
+      radek('Lekce', document.querySelector('.kostra-titul h1')?.textContent.trim() || document.title);
+      radek('Zadání', `${zadani.rezim ? popisRezimu(zadani.rezim) : 'všechny režimy'} · ${celkem} otázek`);
+      radek('Výsledek', `${spravne} z ${celkem} správně napoprvé`);
+      radek('Čas', cas);
+      radek('Dokončeno', `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()} v ${d.getHours()}:${dva(d.getMinutes())}`);
+      const jm = el('label', 'kostra-doklad-jmeno');
+      const pole = el('input');
+      pole.type = 'text'; pole.maxLength = 40; pole.autocomplete = 'off'; pole.placeholder = 'nepovinné';
+      jm.append(el('span', null, 'Jméno'), pole);
+      box.append(jm, el('p', 'kostra-doklad-pozn', 'Výsledek ukaž učiteli na obrazovce, nebo ho vyfoť. Jméno ani výsledek se nikam neposílají.'));
+      return box;
     }
 
     function ukonci(odebratPruh) {
@@ -444,40 +484,67 @@
   function sestav(polozka) {
     const predmet = (typeof KATALOG_PREDMETY !== 'undefined' && KATALOG_PREDMETY.find(p => p.id === polozka.predmet)) || null;
     const idPredmetu = predmet ? predmet.id : 'nastroj';
-    document.body.classList.add('kostra-stranka');
+    // umístění – viz najdiMisto(); aplikace na celou obrazovku dostanou
+    // jednořádkovou kostru bez zápatí, ať nepřijdou o pracovní plochu.
+    const misto = najdiMisto();
+    document.body.classList.add('kostra-stranka', misto.kompakt ? 'kostra-cela' : 'kostra-lekce');
     document.documentElement.style.setProperty('--predmet', `var(--predmet-${idPredmetu})`);
 
     const hlava = el('section', 'kostra');
     hlava.setAttribute('aria-label', 'O této lekci');
     nactiBarvy().then(() => { if (window.MetodusBarvy) MetodusBarvy.oznac(hlava, polozka); });
 
-    // 1) proužek předmětu
+    // 1) řádek předmět · okruh · ročník a ikona stránky
     const radek = el('p', 'kostra-radek');
-    const predmetEl = el('span', 'kostra-predmet', predmet ? `${predmet.emoji} ${predmet.label}` : '🧰 Nástroj');
-    radek.append(predmetEl);
-    // ikona stránky před předmětem, ikona předmětu místo emoji
-    nactiIkony().then(() => {
-      const I = window.MetodusIkony;
-      if (!I) return;
-      I.nazev(predmetEl, 'predmet-' + (predmet ? predmet.id : 'nastroje'), predmet ? `${predmet.emoji} ${predmet.label}` : '🧰 Nástroj', { velikost: 20, hned: true });
-      const vlastni = I.img(polozka, { velikost: 40, hned: true, trida: 'kostra-ikona' });
-      if (vlastni) radek.prepend(vlastni);
-    });
+    radek.append(el('span', 'kostra-predmet', predmet ? predmet.label : 'Nástroj'));
     const sekce = nazevBezIkony(polozka.sekce);
     if (!predmet || sekce.toLowerCase() !== predmet.label.toLowerCase()) radek.append(el('span', 'kostra-sekce', sekce));
     const r = rocniky(polozka.rocniky);
     if (r) radek.append(el('span', 'kostra-rocnik', r));
-    hlava.append(radek);
+    const znak = el('span', 'kostra-znak');
+    znak.hidden = true;
+    nactiIkony().then(() => {
+      const vlastni = window.MetodusIkony && MetodusIkony.img(polozka, { velikost: misto.kompakt ? 28 : 64, hned: true, trida: 'kostra-ikona' });
+      if (vlastni) { znak.append(vlastni); znak.hidden = false; }
+    });
+
+    // Běžná stránka: nadpis a podtitul se stěhují do záhlaví, takže lekce má
+    // jedinou hlavičku. Stránka, která si místo kostry určila sama, a aplikace
+    // na celou obrazovku si nadpis nechávají.
+    const h1 = misto.h1;
+    const stehovat = !misto.kompakt && h1 && misto.po && !misto.vyslovne;
+    if (misto.kompakt) {
+      radek.prepend(znak);
+      hlava.append(radek);
+    } else {
+      const titul = el('div', 'kostra-titul');
+      titul.append(radek);
+      if (stehovat) {
+        const nad = h1.previousElementSibling;
+        if (nad && nad.matches('.nadtitul')) {          // „Interaktivní výklad" → druh stránky v řádku nad nadpisem
+          radek.append(el('span', 'kostra-druh', nad.textContent.trim()));
+          nad.remove();
+        } else if (nad && nad.matches('.eyebrow')) nad.remove();   // „Přírodopis · Člověk" opakuje řádek záhlaví
+        const pod = [];
+        for (let d = h1.nextElementSibling; d && d.matches('.podtitul, .subtitle, .pod-nadpisem, .intro, .perex'); d = d.nextElementSibling) pod.push(d);
+        misto.kotva = document.createComment('kostra');
+        h1.before(misto.kotva);
+        titul.append(h1, ...pod);
+      }
+      const top = el('div', 'kostra-top');
+      top.append(znak, titul);
+      hlava.append(top);
+    }
 
     // 2) cíl – jen když ho stránka nemá vlastní (piloty mají rozepsaný blok .cil)
     const vlastniCil = document.querySelector('.cil:not(.kostra *)');
     if (polozka.cil && !vlastniCil) {
       const p = el('p', 'kostra-cil');
-      p.append(el('b', null, '🎯 Po této lekci: '), document.createTextNode(polozka.cil));
+      p.append(sIkonou(el('b'), 'cil', predmet ? 'Po této lekci:' : 'K čemu to je:', '🎯'), document.createTextNode(' ' + polozka.cil));
       hlava.append(p);
     }
 
-    // 3) fáze
+    // 3) fáze: cesta Výuka → Ukázka → Procvič → Ověř se, Tahák stranou
     const faze = najdiFaze();
     const pocet = Object.keys(faze).length;
     if (pocet >= 2 || faze.procvic) {
@@ -488,7 +555,9 @@
         const b = el('button', null);
         b.type = 'button';
         b.dataset.faze = f.id;
-        b.append(el('span', 'kostra-ikona', f.ikona), document.createTextNode(' ' + f.nazev));
+        const i = el('span', 'kostra-ikona');
+        if (window.MetodusIk) i.append(MetodusIk.prvek(f.ik)); else i.textContent = f.emoji;
+        b.append(i, document.createTextNode(f.nazev));
         if (f.id === 'overse') {
           b.setAttribute('aria-pressed', 'false');
           b.title = `Krátké ověření: ${OTAZEK} otázek napříč režimy, bez nápovědy`;
@@ -496,6 +565,12 @@
         }
         if (f.id === 'tahak') b.title = 'Shrnutí na jednu obrazovku, dá se vytisknout';
         b.addEventListener('click', () => aktivujFazi(f.id, faze, polozka));
+        if (f.id !== 'tahak' && nav.querySelector('button') && window.MetodusIk && !misto.kompakt) {
+          const dal = el('span', 'kostra-dal');
+          dal.setAttribute('aria-hidden', 'true');
+          dal.append(MetodusIk.prvek('dal'));
+          nav.append(dal);
+        }
         nav.append(b);
       });
       hlava.append(nav);
@@ -507,16 +582,16 @@
 
     // 4) rodina témat (v jednořádkové kostře jen předchozí/další krok)
     const rodina = typeof KATALOG_RODINY !== 'undefined' && KATALOG_RODINY.find(x => x.cesta.includes(SOUBOR));
-
-    // umístění – viz najdiMisto(); aplikace na celou obrazovku dostanou
-    // jednořádkovou kostru bez zápatí, ať nepřijdou o pracovní plochu.
-    const misto = najdiMisto();
-    const h1 = misto.h1;
     if (misto.kompakt) {
       hlava.classList.add('kostra-kompakt');
       if (rodina) hlava.append(sestavKroky(rodina));
-    } else if (rodina) hlava.append(sestavRodinu(rodina));
-    if (misto.pred) {
+    } else {
+      if (rodina) hlava.append(sestavRodinu(rodina));
+      if (predmet && window.MetodusIk) hlava.append(sestavUcitele(polozka, faze, rodina));
+    }
+
+    if (misto.kotva) misto.kotva.replaceWith(hlava);
+    else if (misto.pred) {
       misto.pred.before(hlava);
       // zarovnat se středěným obsahem stránky (kontejner s max. šířkou)
       if (!misto.kompakt) {
@@ -532,13 +607,136 @@
     const zmer = () => document.documentElement.style.setProperty('--kostra-vyska', hlava.offsetHeight + 'px');
     zmer();
     if (typeof ResizeObserver !== 'undefined') new ResizeObserver(zmer).observe(hlava);
-    if (h1) h1.classList.add('kostra-nadpis');
+    if (h1 && !stehovat) h1.classList.add('kostra-nadpis');
 
     // 5) zápatí „Kam dál" – jen když stránka nemá vlastní návaznosti
     if (rodina && !misto.kompakt && !document.querySelector('.navaznosti:not(.kostra-zapati)')) {
       (misto.zapati || document.body).append(sestavZapati(rodina));
     }
     aktualizujNaposledy();
+    pripravZadani(faze);
+  }
+
+  /* ---- Pro učitele: jak lekci použít a zadání práce odkazem ------------- */
+  const rezimyUloh = () => [...document.querySelectorAll('#rezimy [data-rezim], .rezimy [data-rezim]')]
+    .filter(b => b.dataset.rezim !== 'ukazka' && (!b.dataset.faze || b.dataset.faze === 'procvic'));
+
+  function sestavUcitele(polozka, faze, rodina) {
+    const d = el('details', 'kostra-ucitel');
+    const s = el('summary');
+    s.append(sIkonou(el('span', 'kostra-rodina-stitek'), 'ucitel', 'Pro učitele', ''), document.createTextNode(' jak lekci použít a zadat'));
+    d.append(s);
+    const obsah = el('div', 'kostra-ucitel-obsah');
+    d.append(obsah);
+    d.addEventListener('toggle', () => { if (d.open && !obsah.childElementCount) naplnUcitele(obsah, polozka, faze, rodina); }, { once: true });
+    return d;
+  }
+
+  function naplnUcitele(obsah, polozka, faze, rodina) {
+    const rezimy = rezimyUloh();
+    // 1) jak lekci použít – jen z toho, co stránka opravdu má; vlastní rozpis stránky (.cil details) má přednost
+    if (!document.querySelector('.cil details')) {
+      const ul = el('ul', 'kostra-ucitel-kroky');
+      const krok = (cas, text) => { const li = el('li'); li.append(el('b', null, cas), document.createTextNode(' ' + text)); ul.append(li); };
+      if (faze.vyuka) krok('Úvod, asi 5 minut.', faze.procvic
+        ? 'Promítněte Výuku a projděte výklad společně; u pravidla se zeptejte na vlastní příklad.'
+        : 'Promítněte model a nechte třídu nejdřív odhadnout, co se stane, pak to ukažte.');
+      if (faze.ukazka) krok('Ukázka, 5 minut.', 'Kroky se odkrývají po jednom – před každým nechte třídu říct, co přijde.');
+      if (faze.procvic) krok('Procvičení, 10–15 minut.', rezimy.length > 1
+        ? `Samostatně nebo ve dvojicích. Režimy: ${rezimy.map(b => b.textContent.trim()).join(', ')}.`
+        : 'Samostatně nebo ve dvojicích; po chybě stránka ukáže, proč.');
+      if (faze.overse) krok('Závěr, 5 minut.', `Ověř se: ${OTAZEK} otázek bez nápovědy, počítá se první odpověď. Výsledek zůstane u tlačítka.`);
+      if (faze.tahak) krok('Na doma.', 'Tahák shrnuje lekci na jednu stránku a dá se vytisknout.');
+      if (ul.childElementCount) obsah.append(el('h3', null, 'Jak lekci použít v hodině'), ul);
+    }
+    // 2) návaznost
+    if (rodina) {
+      const i = rodina.cesta.indexOf(SOUBOR);
+      const p = el('p', 'kostra-ucitel-navaznost');
+      const pridej = (popis, f) => {
+        const pol = f && najdi(f);
+        if (!pol) return;
+        if (p.childNodes.length) p.append(' · ');
+        p.append(popis + ' ', odkazNaLekci(f, nazevBezIkony(pol.nazev)));
+      };
+      if (i > 0) pridej('Předtím:', rodina.cesta[i - 1]);
+      if (i < rodina.cesta.length - 1) pridej('Potom:', rodina.cesta[i + 1]);
+      if (p.childNodes.length) obsah.append(el('h3', null, 'Návaznost'), p);
+    }
+    // 3) zadání odkazem – jen u lekcí, které umějí Ověř se
+    if (faze.overse) {
+      obsah.append(el('h3', null, 'Zadat práci odkazem'));
+      obsah.append(el('p', null, 'Vyberte režim a počet otázek. Žák otevře odkaz, vypracuje úlohy bez nápovědy a na konci uvidí výsledek, který vám ukáže. Nic se nikam neodesílá.'));
+      const radek = el('div', 'kostra-zadat');
+      const vyber = el('select');
+      vyber.setAttribute('aria-label', 'Režim');
+      vyber.append(new Option('Všechny režimy', ''));
+      rezimy.forEach(b => vyber.append(new Option(b.textContent.trim(), b.dataset.rezim)));
+      const pocet = el('select');
+      pocet.setAttribute('aria-label', 'Počet otázek');
+      [5, 8, 10, 15, 20].forEach(n => pocet.append(new Option(n + ' otázek', n, n === 10, n === 10)));
+      const adresa = el('input');
+      adresa.type = 'text'; adresa.readOnly = true;
+      adresa.setAttribute('aria-label', 'Odkaz pro žáky');
+      const kopie = sIkonou(el('button'), 'kopirovat', 'Kopírovat odkaz', '📋');
+      kopie.type = 'button';
+      const qrTl = el('button', null, 'QR kód');
+      qrTl.type = 'button';
+      const qr = el('div', 'kostra-qr');
+      qr.hidden = true;
+      const sloz = () => {
+        const u = new URL(location.href);
+        u.search = ''; u.hash = '';
+        u.searchParams.set('zadani', (vyber.value || 'vse') + '.' + pocet.value);
+        adresa.value = u.href;
+        if (!qr.hidden) kresliQr();
+      };
+      function kresliQr() {
+        nactiSkript('obsah/lib/qrcode.min.js', () => window.QRCode).then(() => {
+          qr.replaceChildren();
+          if (!window.QRCode) { qr.textContent = 'QR kód se nepodařilo vytvořit.'; return; }
+          new QRCode(qr, { text: adresa.value, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M });
+        });
+      }
+      vyber.addEventListener('change', sloz);
+      pocet.addEventListener('change', sloz);
+      adresa.addEventListener('focus', () => adresa.select());
+      kopie.addEventListener('click', () => {
+        const hotovo = () => { sIkonou(kopie, 'check', 'Zkopírováno', '✅'); setTimeout(() => sIkonou(kopie, 'kopirovat', 'Kopírovat odkaz', '📋'), 1800); };
+        const nahradni = () => { adresa.select(); try { document.execCommand('copy'); hotovo(); } catch { /* zůstane označený text */ } };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(adresa.value).then(hotovo, nahradni);
+        else nahradni();
+      });
+      qrTl.addEventListener('click', () => { qr.hidden = !qr.hidden; if (!qr.hidden) kresliQr(); });
+      radek.append(vyber, pocet, kopie, qrTl);
+      obsah.append(radek, adresa, qr);
+      sloz();
+    }
+    const tip = el('p', 'kostra-ucitel-tip');
+    tip.append('Na plátno: režim projektor v horní liště (F8). Pracovní list k tisku a nástroje do hodiny jsou v ',
+      odkazNaLekci('obsah/ucitel.html', 'Kabinetu učitele'), '.');
+    obsah.append(tip);
+  }
+
+  /* Stránka otevřená odkazem se zadáním (?zadani=rezim.pocet): pruh s tlačítkem Začít. */
+  function pripravZadani(faze) {
+    const m = (new URLSearchParams(location.search).get('zadani') || '').match(/^([\w-]+)\.(\d{1,2})$/);
+    if (!m) return;
+    const zadani = { rezim: m[1] === 'vse' ? '' : m[1], pocet: Math.min(30, Math.max(3, Number(m[2]))), kod: m[0] };
+    const cil = (document.querySelector('#rezimy [data-rezim], .rezimy [data-rezim]') && document.querySelector('#rezimy, .rezimy'))
+      || document.querySelector('[data-kostra-odpovedi]') || document.querySelector('#plocha, .plocha');
+    if (!faze.overse || !cil) return;
+    const tl = zadani.rezim && rezimoveTlacitko(zadani.rezim);
+    const pruh = el('section', 'kostra-zadani');
+    pruh.setAttribute('aria-label', 'Zadaná práce');
+    const text = el('p');
+    text.append(sIkonou(el('b'), 'ucitel', 'Zadaná práce:', ''), document.createTextNode(
+      ` ${tl ? tl.textContent.trim() : 'všechny režimy'} · ${zadani.pocet} otázek. Bez nápovědy, počítá se první odpověď.`));
+    const start = sIkonou(el('button', 'hlavni'), 'hrat', 'Začít', '▶');
+    start.type = 'button';
+    start.addEventListener('click', () => { pruh.remove(); Overeni.spust({ zadani }); });
+    pruh.append(text, start);
+    cil.parentElement.insertBefore(pruh, cil);
   }
 
   /* Kam kostru vložit:
@@ -555,7 +753,7 @@
     const celaObrazovka = getComputedStyle(document.body).overflow === 'hidden' ||
       getComputedStyle(document.documentElement).overflow === 'hidden';
     if (pred) return { pred, h1: null, kompakt: celaObrazovka, zapati };
-    if (vyslovne) return { po: vyslovne, h1, kompakt: celaObrazovka, zapati };
+    if (vyslovne) return { po: vyslovne, h1, kompakt: celaObrazovka, zapati, vyslovne: true };
     if (!h1) return { po: null, h1, kompakt: true, zapati };
     const vRadku = e => {
       const r = e && e !== document.body && getComputedStyle(e);
@@ -574,7 +772,7 @@
     const i = rodina.cesta.indexOf(SOUBOR);
     const nav = el('nav', 'kostra-kroky');
     nav.setAttribute('aria-label', 'Téma ' + rodina.nazev);
-    nav.append(el('span', 'kostra-rodina-stitek', '🧭 ' + rodina.nazev));
+    nav.append(sIkonou(el('span', 'kostra-rodina-stitek'), 'tema', rodina.nazev, '🧭'));
     const pridej = (f, text) => {
       const p = f && najdi(f);
       if (p) { const a = odkazNaLekci(f, text); a.title = nazevBezIkony(p.nazev); nav.append(a); }
@@ -590,7 +788,7 @@
     const d = el('details');
     const s = el('summary');
     const i = rodina.cesta.indexOf(SOUBOR);
-    s.append(el('span', 'kostra-rodina-stitek', '🧭 Téma'), document.createTextNode(' ' + rodina.nazev + ' '),
+    s.append(sIkonou(el('span', 'kostra-rodina-stitek'), 'tema', 'Téma', '🧭'), document.createTextNode(' ' + rodina.nazev + ' '),
       el('span', 'kostra-rodina-poradi', `· krok ${i + 1} z ${rodina.cesta.length}`));
     d.append(s);
     if (rodina.popis) d.append(el('p', 'kostra-rodina-popis', rodina.popis));
@@ -710,7 +908,7 @@
   /* ---- start ---------------------------------------------------------- */
   pripojStyl();
   function start() {
-    nactiKatalog().then(() => {
+    Promise.all([nactiKatalog(), nactiIk()]).then(() => {
       const polozka = najdi(SOUBOR);
       if (!polozka) return;   // stránka mimo katalog (rozcestníky, testy)
       sestav(polozka);

@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Počítačové sítě a internet</title>
+  <meta name="description" data-kat content="Počítačové sítě a internet: Jak putují data od tvého zařízení k serveru a zpět. Interaktivní lekce – Informatika, 7.–8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Počítačové sítě a internet – Metodus">
+  <meta property="og:description" content="Počítačové sítě a internet: Jak putují data od tvého zařízení k serveru a zpět. Interaktivní lekce – Informatika, 7.–8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -36,12 +42,13 @@
   </style>
 </head>
 <body>
-  <h1>🌐 Počítačové sítě a internet</h1>
-  <p class="podtitul">Pro 7. ročník: jak putují data od tvého zařízení k serveru a zpět.</p>
+  <h1>Počítačové sítě a internet</h1>
+  <p class="podtitul">Jak putují data od tvého zařízení k serveru a zpět.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Jak putují data internetem</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Jak putují data internetem</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/inf/inf7-site-router.webp" alt="Domácí Wi-Fi router se dvěma anténami." width="768" height="768" loading="lazy" decoding="async"><figcaption>Router spojuje domácí síť s internetem a posílá data správným směrem.</figcaption></figure>
       <p>Internet není jeden velký počítač, ale <b>propojení mnoha nezávislých sítí</b>. Když otevřeš webovou stránku,
         tvé zařízení pošle žádost na <b>server</b> a ten pošle stránku zpět. Data přitom necestují vcelku –
         rozdělí se na malé <b>pakety</b>, každý s adresou odesílatele i příjemce, jako obálky s adresou.</p>
@@ -58,7 +65,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: cesta dat k webové stránce</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: cesta dat k webové stránce</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Doma na notebooku napíšeš adresu školního webu. Jakými prvky projdou data, než dorazí na webový server? IP adresu serveru už notebook zná od DNS.</p>
       <ol class="kroky">
@@ -73,10 +80,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="cestaDat" class="active">📦 Cesta dat</button>
-    <button data-rezim="pojmy">📖 Pojmy</button>
-    <button data-rezim="prvky">🔌 Prvky sítě</button>
-    <button data-rezim="bezpecnost">🔒 Bezpečně na síti</button>
+    <button data-rezim="cestaDat" class="active">Cesta dat</button>
+    <button data-rezim="pojmy">Pojmy</button>
+    <button data-rezim="prvky">Prvky sítě</button>
+    <button data-rezim="bezpecnost">Bezpečně na síti</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

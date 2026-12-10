@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tlak v kapalinách a plynech</title>
+  <meta name="description" data-kat content="Tlak v kapalinách a plynech: Hydrostatický tlak, Pascalův zákon, hydraulika a plavání těles. Interaktivní lekce – Fyzika, 7.–8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Tlak v kapalinách a plynech – Metodus">
+  <meta property="og:description" content="Tlak v kapalinách a plynech: Hydrostatický tlak, Pascalův zákon, hydraulika a plavání těles. Interaktivní lekce – Fyzika, 7.–8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -27,16 +33,24 @@
   </style>
 </head>
 <body>
-  <h1>🎈 Tlak v kapalinách a plynech</h1>
-  <p class="podtitul">Pro 7. ročník: hydrostatický tlak, Pascalův zákon, hydraulika a plavání těles.</p>
+  <h1>Tlak v kapalinách a plynech</h1>
+  <p class="podtitul">Hydrostatický tlak, Pascalův zákon, hydraulika a plavání těles.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Tlak v pevných látkách, kapalinách a plynech</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Tlak v pevných látkách, kapalinách a plynech</summary>
     <div class="obsah">
-      <p><b>Tlak</b> říká, jak velká síla připadá na jeden metr čtvereční plochy. Stejná síla rozložená
+      <div class="vyklad-dvoj">
+        <div>
+          <p><b>Tlak</b> říká, jak velká síla připadá na jeden metr čtvereční plochy. Stejná síla rozložená
         na velkou plochu tlačí málo, soustředěná na malou plochu tlačí hodně. Proto se ve sněžnicích
         neboříš do sněhu a jehla snadno propíchne látku. Jednotkou je <b>pascal (Pa)</b>, 1 Pa = 1 N/m²,
         1 kPa = 1000 Pa.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Stejná síla působí jednou na velkou a jednou na malou plochu."><text class="tv" x="180" y="34" style="font-size:24px">p = F : S</text><path class="c" d="M14 150H346"/><rect class="a" x="34" y="132" width="120" height="18"/><path class="lb" d="M94 70V126M86 116l8 10 8-10"/><text class="tb" x="112" y="92">F</text><path class="b" d="M250 110H276L266 150H260Z"/><path class="lb" d="M263 50V104M255 94l8 10 8-10"/><text class="tb" x="281" y="72">F</text><text x="94" y="174">velká plocha</text><text class="tm" x="94" y="192">malý tlak</text><text x="263" y="174">malá plocha</text><text class="tm" x="263" y="192">velký tlak</text></svg>
+          <figcaption>Stejná síla na menší ploše tlačí víc. Proto jehla propíchne látku a sněžnice se neboří.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Tlak pevného tělesa</h3><p><b>p = F : S</b> – síla dělená
           obsahem plochy, na kterou působí. Menší plocha → větší tlak.</p></article>
@@ -58,7 +72,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: tlak v oleji v hloubce 4 m</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: tlak v oleji v hloubce 4 m</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Jak velký je hydrostatický tlak v hloubce 4 m pod hladinou oleje (ρ = 900 kg/m³)? Použij g = 10 N/kg.</p>
       <ol class="kroky">
@@ -72,10 +86,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="hydrostaticky" class="active">🌊 Hydrostatický tlak</button>
-    <button data-rezim="plavani">🛟 Plave, či se potopí</button>
-    <button data-rezim="hydraulika">🔧 Hydraulický lis</button>
-    <button data-rezim="tlakPevne">📌 Tlak pevného tělesa</button>
+    <button data-rezim="hydrostaticky" class="active">Hydrostatický tlak</button>
+    <button data-rezim="plavani">Plave, či se potopí</button>
+    <button data-rezim="hydraulika">Hydraulický lis</button>
+    <button data-rezim="tlakPevne">Tlak pevného tělesa</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

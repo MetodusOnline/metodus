@@ -1,0 +1,5 @@
+A desk with a globe; on the wall behind it a large map of the world with many coloured pins; the map shows only land and sea colours without any writing.
+
+Painting style (must match the reference image(s) in this folder exactly): natural-history watercolor and gouache with fine dark ink outlines, warm ivory paper, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from the upper left, contemporary Czech educational picture book. Central European setting. No text, no letters, no numerals, no labels, no arrows, no speech bubbles, no frame, no watermark, no logos. People are ordinary anonymous children and adults in plain everyday clothes, natural proportions, correct hands. Every person is a different individual: vary age, build, hair colour and hairstyle, glasses and clothing from picture to picture; never repeat the same child in two illustrations and do not copy any person from the reference images (the references show the painting technique only).
+
+Generator: Codex CLI (vestavěný ImageGen), 2026-12-10

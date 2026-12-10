@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mapa, měřítko a souřadnice</title>
+  <meta name="description" data-kat content="Mapa, měřítko a souřadnice: Zeměpisná síť, souřadnice, měřítko a mapové značky. Interaktivní lekce – Zeměpis, 6. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Mapa, měřítko a souřadnice – Metodus">
+  <meta property="og:description" content="Mapa, měřítko a souřadnice: Zeměpisná síť, souřadnice, měřítko a mapové značky. Interaktivní lekce – Zeměpis, 6. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -36,14 +42,22 @@
   </style>
 </head>
 <body>
-  <h1>🗺️ Mapa, měřítko a souřadnice</h1>
-  <p class="podtitul">Pro 6. ročník: zeměpisná síť, souřadnice, měřítko a mapové značky.</p>
+  <h1>Mapa, měřítko a souřadnice</h1>
+  <p class="podtitul">Zeměpisná síť, souřadnice, měřítko a mapové značky.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Zeměpisná síť, souřadnice a měřítko</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Zeměpisná síť, souřadnice a měřítko</summary>
     <div class="obsah">
-      <p>Aby šlo každé místo na Zemi přesně popsat, je glóbus pokrytý pomyslnou <b>zeměpisnou sítí</b>.
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Aby šlo každé místo na Zemi přesně popsat, je glóbus pokrytý pomyslnou <b>zeměpisnou sítí</b>.
         Skládá se ze dvou druhů čar a každá čára má své číslo ve stupních.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Glóbus s rovníkem, rovnoběžkami a poledníky."><circle class="a" cx="130" cy="110" r="84"/><path class="c ten" d="M57 68Q130 92 203 68M57 152Q130 128 203 152M130 26Q78 110 130 194M130 26Q182 110 130 194"/><path class="lb" d="M46 110Q130 134 214 110"/><path class="la" d="M130 26V194"/><text class="ta l" x="226" y="50">nultý poledník 0°</text><text class="l tm" x="226" y="68">poledníky měří</text><text class="l tm" x="226" y="84">zeměpisnou délku</text><text class="tb l" x="226" y="126">rovník 0°</text><text class="l tm" x="226" y="144">rovnoběžky měří</text><text class="l tm" x="226" y="160">zeměpisnou šířku</text><text class="tm" x="130" y="20">severní pól</text><text class="tm" x="130" y="212">jižní pól</text></svg>
+          <figcaption>Rovnoběžky vedou kolem Země, poledníky od pólu k pólu. Jejich průsečík určí místo.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Rovnoběžky → šířka</h3><p>Vodorovné kružnice. Nejdelší je <b>rovník (0°)</b>,
           k pólům se zkracují. <b>Zeměpisná šířka</b> se měří od rovníku k pólům: 0° až 90° <b>s. š.</b> nebo <b>j. š.</b></p></article>
@@ -63,7 +77,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: převod měřítkem</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: převod měřítkem</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Na mapě s měřítkem 1 : 50 000 naměříš mezi dvěma obcemi 7 cm. Kolik kilometrů je to ve skutečnosti?</p>
       <ol class="kroky">
@@ -77,11 +91,11 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="pojmy" class="active">🌐 Zeměpisná síť</button>
-    <button data-rezim="souradnice">📍 Urči souřadnice</button>
-    <button data-rezim="meritko">📏 Měřítko mapy</button>
-    <button data-rezim="druhyMap">🗂️ Druhy map</button>
-    <button data-rezim="ukazkyMap">🖼️ Poznej mapu</button>
+    <button data-rezim="pojmy" class="active">Zeměpisná síť</button>
+    <button data-rezim="souradnice">Urči souřadnice</button>
+    <button data-rezim="meritko">Měřítko mapy</button>
+    <button data-rezim="druhyMap">Druhy map</button>
+    <button data-rezim="ukazkyMap">Poznej mapu</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

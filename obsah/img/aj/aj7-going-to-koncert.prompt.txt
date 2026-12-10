@@ -1,1 +1,14 @@
-Use case: scientific-educational. Square classroom picture card for an English grammar lesson. A cheerful teenage girl is ready to leave for a concert: she wears a light jacket and small crossbody bag, holds two clearly recognizable blank admission tickets, and looks toward a distant concert venue with stage lights and a waiting friend, showing a firm prior plan. Refined watercolor and gouache with delicate ink contours on warm ivory paper, realistic inclusive schoolbook illustration, warm evening colors, one coherent central scene, 12% safe margins. Tickets must be completely blank. No readable text, letters, numbers, labels, arrows, logos, brands, frame, or watermark.
+Square picture card for an English grammar lesson (going to). A cheerful teenage girl ready to leave for a concert: light jacket, small crossbody bag, holding two completely blank admission tickets, looking toward a distant concert venue with stage lights where a friend is waiting. Warm evening colours.
+
+Painting style (must match the reference image(s) in this folder exactly): natural-history watercolor and gouache with fine dark ink outlines, warm ivory paper, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from the upper left, contemporary Czech educational picture book. Central European setting. No text, no letters, no numerals, no labels, no arrows, no speech bubbles, no frame, no watermark, no logos. People are ordinary anonymous children and adults in plain everyday clothes, natural proportions, correct hands.
+
+Generator: Codex CLI (vestavěný ImageGen), 2026-12-10
+
+--- celé zadání ---
+Vygeneruj jeden obrázek nástrojem pro generování obrázků a ulož ho jako vysledek.png do aktuální složky. Nic dalšího nedělej.
+
+Reference images in this folder: vzor-1.png, vzor-2.png.
+Format: square 1:1 (1024 × 1024 px).
+Painting style (must match the reference image(s) in this folder exactly): natural-history watercolor and gouache with fine dark ink outlines, warm ivory paper, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from the upper left, contemporary Czech educational picture book. Central European setting. No text, no letters, no numerals, no labels, no arrows, no speech bubbles, no frame, no watermark, no logos. People are ordinary anonymous children and adults in plain everyday clothes, natural proportions, correct hands. Every person is a different individual: vary age, build, hair colour and hairstyle, glasses and clothing from picture to picture; never repeat the same child in two illustrations and do not copy any person from the reference images (the references show the painting technique only).
+
+Subject: Square picture card for an English grammar lesson (going to). A cheerful teenage girl ready to leave for a concert: light jacket, small crossbody bag, holding two completely blank admission tickets, looking toward a distant concert venue with stage lights where a friend is waiting. Warm evening colours.

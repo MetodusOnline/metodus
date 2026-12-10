@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Síla, těžiště a Newtonovy zákony</title>
+  <meta name="description" data-kat content="Síla, těžiště a Newtonovy zákony: Skládání sil, gravitační síla, těžiště a tři pohybové zákony. Interaktivní lekce – Fyzika, 7. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Síla, těžiště a Newtonovy zákony – Metodus">
+  <meta property="og:description" content="Síla, těžiště a Newtonovy zákony: Skládání sil, gravitační síla, těžiště a tři pohybové zákony. Interaktivní lekce – Fyzika, 7. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -28,15 +34,23 @@
   </style>
 </head>
 <body>
-  <h1>💪 Síla, těžiště a Newtonovy zákony</h1>
-  <p class="podtitul">Pro 7. ročník: skládání sil, gravitační síla, těžiště a tři pohybové zákony.</p>
+  <h1>Síla, těžiště a Newtonovy zákony</h1>
+  <p class="podtitul">Skládání sil, gravitační síla, těžiště a tři pohybové zákony.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Co dělá síla a jak se síly skládají</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Co dělá síla a jak se síly skládají</summary>
     <div class="obsah">
-      <p>Síla je vždy <b>působení jednoho tělesa na druhé</b>. Poznáš ji podle účinku: těleso se rozjede,
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Síla je vždy <b>působení jednoho tělesa na druhé</b>. Poznáš ji podle účinku: těleso se rozjede,
         zastaví, změní směr nebo se zdeformuje. Sílu značíme <b>F</b>, měříme v <b>newtonech (N)</b>
         siloměrem a kreslíme ji šipkou – délka šipky ukazuje velikost, hrot směr.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Dvě síly stejného směru se sčítají, dvě síly opačného směru se odčítají."><rect class="bez" x="120" y="40" width="50" height="38"/><path class="la" d="M170 59H232M223 52l9 7l-9 7"/><path class="lb" d="M236 59H270M261 52l9 7l-9 7"/><text class="ta" x="200" y="48">20 N</text><text class="tb" x="253" y="48">10 N</text><text class="l" x="20" y="100">stejný směr: 20 N + 10 N = 30 N</text><rect class="bez" x="120" y="134" width="50" height="38"/><path class="la" d="M170 153H232M223 146l9 7l-9 7"/><path class="lb" d="M120 153H86M95 146l-9 7l9 7"/><text class="ta" x="200" y="142">20 N</text><text class="tb" x="102" y="142">10 N</text><text class="l" x="20" y="196">opačný směr: 20 N − 10 N = 10 N vpravo</text></svg>
+          <figcaption>Délka šipky ukazuje velikost síly, hrot její směr.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Výslednice</h3><p>Síly <b>stejného směru sčítáš</b>, síly <b>opačného
           směru odčítáš</b>. Výslednice opačných sil míří ke větší z nich; když jsou stejně velké, vyruší se.</p></article>
@@ -58,7 +72,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: výslednice dvou opačných sil</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: výslednice dvou opačných sil</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Na bednu působí síla F₁ = 45 N doprava a síla F₂ = 20 N doleva. Jak velká je výslednice a kam míří?</p>
       <ol class="kroky">
@@ -72,10 +86,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="vyslednice" class="active">➕ Výslednice sil</button>
-    <button data-rezim="gravitacni">🌍 Gravitační síla</button>
-    <button data-rezim="teziste">⚖️ Těžiště</button>
-    <button data-rezim="zakony">📜 Newtonovy zákony</button>
+    <button data-rezim="vyslednice" class="active">Výslednice sil</button>
+    <button data-rezim="gravitacni">Gravitační síla</button>
+    <button data-rezim="teziste">Těžiště</button>
+    <button data-rezim="zakony">Newtonovy zákony</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

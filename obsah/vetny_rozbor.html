@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rozbor věty – větné členy</title>
+  <meta name="description" data-kat content="Rozbor věty – větné členy: Každý větný člen se pozná podle otázky, kterou se na něj ptáme. Interaktivní lekce – Český jazyk, 6.–8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Rozbor věty – větné členy – Metodus">
+  <meta property="og:description" content="Rozbor věty – větné členy: Každý větný člen se pozná podle otázky, kterou se na něj ptáme. Interaktivní lekce – Český jazyk, 6.–8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -47,15 +53,23 @@
   </style>
 </head>
 <body>
-  <h1>✏️ Rozbor věty – větné členy</h1>
-  <p class="podtitul">Pro 6.–8. ročník: každý větný člen se pozná podle otázky, kterou se na něj ptáme.</p>
+  <h1>Rozbor věty – větné členy</h1>
+  <p class="podtitul">Každý větný člen se pozná podle otázky, kterou se na něj ptáme.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Jak rozebrat větu</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Jak rozebrat větu</summary>
     <div class="obsah">
-      <p>Větný člen nepoznáš podle toho, jaké je to slovo, ale podle toho, <b>jakou úlohu má ve větě</b>.
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Větný člen nepoznáš podle toho, jaké je to slovo, ale podle toho, <b>jakou úlohu má ve větě</b>.
         Stejné podstatné jméno může být jednou podmět, jindy předmět. Úlohu prozradí <b>otázka</b> – a ta se
         vždy klade <b>od slova, ke kterému člen patří</b>.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Věta Babička pekla voňavý koláč s vyznačenými větnými členy a otázkami."><text x="52" y="70" style="font-size:17px">Babička</text><text x="130" y="70" style="font-size:17px">pekla</text><text x="212" y="70" style="font-size:17px">voňavý</text><text x="300" y="70" style="font-size:17px">koláč.</text><path d="M20 80H84" style="stroke:var(--clen-podmet);stroke-width:3;fill:none"/><path d="M106 80q4-6 8 0t8 0t8 0t8 0t8 0t8 0" style="stroke:var(--clen-prisudek);stroke-width:3;fill:none"/><text x="52" y="106" style="fill:var(--clen-podmet)">podmět</text><text class="tm" x="52" y="124">kdo? co?</text><text x="130" y="106" style="fill:var(--clen-prisudek)">přísudek</text><text class="tm" x="130" y="124">co dělá?</text><text x="212" y="106" style="fill:var(--clen-privlastek)">přívlastek</text><text class="tm" x="212" y="124">jaký koláč?</text><text x="300" y="106" style="fill:var(--clen-predmet)">předmět</text><text class="tm" x="300" y="124">pekla koho? co?</text><text class="tm" x="180" y="170">Podmět podtrháváme rovnou čarou, přísudek vlnovkou.</text><text class="tm" x="180" y="190">Otázku klademe od slova, ke kterému člen patří.</text></svg>
+          <figcaption>Větný člen určuje úloha slova ve větě, ne slovní druh.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Základní dvojice</h3><p><b>Přísudek</b> – co se děje, co podmět dělá. <b>Podmět</b> – kdo? co? + přísudek: <i>Kdo pekl? – babička.</i></p></article>
         <article class="vyklad-karta"><h3>🎯 Předmět</h3><p>Ptáš se od <b>slovesa</b> pádovou otázkou kromě 1. a 5. pádu: <i>pekla (koho?) co? – koláč</i>.</p></article>
@@ -72,7 +86,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: rozbor celé věty</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: rozbor celé věty</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Urči větné členy: <b>Nový učitel vysvětloval látku trpělivě.</b></p>
       <ol class="kroky">
@@ -87,9 +101,9 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="urci" class="active">🔎 Urči větný člen</button>
-    <button data-rezim="najdi">🖱️ Najdi ve větě</button>
-    <button data-rezim="rozbor">🧩 Rozbor celé věty</button>
+    <button data-rezim="urci" class="active">Urči větný člen</button>
+    <button data-rezim="najdi">Najdi ve větě</button>
+    <button data-rezim="rozbor">Rozbor celé věty</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

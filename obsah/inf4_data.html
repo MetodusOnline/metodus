@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Data, informace a kódování</title>
+  <meta name="description" data-kat content="Data, informace a kódování: Obrázek zapsaný čísly, dvojkové zapisování a tajné zprávy. Interaktivní lekce – Informatika, 4.–5. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Data, informace a kódování – Metodus">
+  <meta property="og:description" content="Data, informace a kódování: Obrázek zapsaný čísly, dvojkové zapisování a tajné zprávy. Interaktivní lekce – Informatika, 4.–5. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -27,12 +33,13 @@
   </style>
 </head>
 <body>
-  <h1>🔣 Data, informace a kódování</h1>
-  <p class="podtitul">Pro 4.–5. ročník: obrázek zapsaný čísly, dvojkové zapisování a tajné zprávy.</p>
+  <h1>Data, informace a kódování</h1>
+  <p class="podtitul">Obrázek zapsaný čísly, dvojkové zapisování a tajné zprávy.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Jak počítač zapisuje data čísly</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Jak počítač zapisuje data čísly</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/inf/inf4-data-vyklad.webp" alt="Maják za soumraku svítí na loď na moři." width="581" height="582" loading="lazy" decoding="async"><figcaption>Světelný signál je kód: zpráva převedená na domluvené znaky.</figcaption></figure>
       <p>Počítač neumí uložit obrázek ani písmeno tak, jak je vidíš ty. Všechno si zapíše jako <b>čísla</b>.
         Aby čísla zase dávala smysl, musí se ten, kdo zapisuje, a ten, kdo čte, dohodnout na stejném pravidle.
         Takovému pravidlu říkáme <b>kód</b>.</p>
@@ -49,7 +56,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: číslo ve dvojkové soustavě</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: číslo ve dvojkové soustavě</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Jaké číslo je dvojkově zapsané jako 1011?</p>
       <ol class="kroky">
@@ -63,9 +70,9 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="obrazekKod" class="active">🖼️ Obrázek podle kódu</button>
-    <button data-rezim="binarne">1️⃣ Dvojkově</button>
-    <button data-rezim="sifra">🔐 Tajná zpráva</button>
+    <button data-rezim="obrazekKod" class="active">Obrázek podle kódu</button>
+    <button data-rezim="binarne">Dvojkově</button>
+    <button data-rezim="sifra">Tajná zpráva</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

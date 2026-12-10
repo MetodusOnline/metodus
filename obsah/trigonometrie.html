@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>📐 Trigonometrie v pravoúhlém trojúhelníku</title>
+<title>Trigonometrie v pravoúhlém trojúhelníku</title>
+<meta name="description" data-kat content="Trigonometrie pravoúhlého trojúhelníku: Sinus, kosinus a tangens v pravoúhlém trojúhelníku. Po chybě máš druhý pokus a na konci přehled chyb. Interaktivní lekce – Matematika, 9. ročník.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Metodus">
+<meta property="og:title" content="Trigonometrie v pravoúhlém trojúhelníku – Metodus">
+<meta property="og:description" content="Trigonometrie pravoúhlého trojúhelníku: Sinus, kosinus a tangens v pravoúhlém trojúhelníku. Po chybě máš druhý pokus a na konci přehled chyb. Interaktivní lekce – Matematika, 9. ročník.">
+<meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
 <link rel="stylesheet" href="../common.css">
 <link rel="stylesheet" href="../vyuka.css">
 <link rel="stylesheet" href="../vyklad.css">
@@ -15,15 +21,23 @@
 <script src="../procvic.js" defer></script>
 </head>
 <body>
-  <h1>📐 Trigonometrie</h1>
+  <h1>Trigonometrie</h1>
   <p class="podtitul">Sinus, kosinus a tangens v pravoúhlém trojúhelníku. Po chybě máš druhý pokus a na konci přehled chyb.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Sinus, kosinus a tangens</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Sinus, kosinus a tangens</summary>
     <div class="obsah">
-      <p>Všechny pravoúhlé trojúhelníky se stejným ostrým úhlem α jsou <b>podobné</b> – liší se jen velikostí.
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Všechny pravoúhlé trojúhelníky se stejným ostrým úhlem α jsou <b>podobné</b> – liší se jen velikostí.
         Poměry jejich stran proto závisí jen na úhlu, ne na velikosti trojúhelníku. Tyto poměry mají jména
         a kalkulačka je zná pro každý úhel.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Pravoúhlý trojúhelník s úhlem alfa: protilehlá odvěsna a, přilehlá odvěsna b, přepona c."><path class="bez" d="M40 180H240V50Z"/><path class="a" d="M74 180A34 34 0 0 0 68.5 161.5L40 180Z"/><path class="c" d="M228 180V168H240"/><path class="lb" d="M240 180V50"/><path class="la" d="M40 180H240"/><text class="ta" x="92" y="172">α</text><text class="l tb" x="250" y="112">protilehlá a</text><text class="ta" x="140" y="200">přilehlá b</text><text x="118" y="100">přepona c</text><text class="l" x="14" y="26">sin α = a : c</text><text class="l" x="14" y="46">cos α = b : c</text><text class="l" x="14" y="66">tg α = a : b</text></svg>
+          <figcaption>Protilehlá odvěsna leží naproti úhlu α, přilehlá u něj. Přepona je vždy naproti pravému úhlu.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Názvy stran vůči úhlu α</h3><p><b>Přepona</b> leží naproti pravému úhlu.
           <b>Protilehlá odvěsna</b> leží naproti úhlu α, <b>přilehlá odvěsna</b> je ta, která úhel α spolu s přeponou
@@ -41,7 +55,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: přilehlá odvěsna z přepony</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: přilehlá odvěsna z přepony</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Přepona c = 12, úhel α = 40°. Vypočti přilehlou odvěsnu b na 1 desetinné místo.</p>
       <ol class="kroky">
@@ -56,9 +70,9 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="odvesna">📏 Odvěsna z přepony</button>
-    <button data-rezim="prepona">📐 Přepona z odvěsny</button>
-    <button data-rezim="mix" class="active">🔀 Mix</button>
+    <button data-rezim="odvesna">Odvěsna z přepony</button>
+    <button data-rezim="prepona">Přepona z odvěsny</button>
+    <button data-rezim="mix" class="active">Mix</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

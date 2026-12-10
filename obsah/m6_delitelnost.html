@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dělitelnost, prvočísla, NSD a NSN</title>
+  <meta name="description" data-kat content="Dělitelnost, prvočísla, NSD a NSN: Znaky dělitelnosti, rozklad na prvočinitele, největší společný dělitel a nejmenší společný násobek. Interaktivní lekce – Matematika, 6. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Dělitelnost, prvočísla, NSD a NSN – Metodus">
+  <meta property="og:description" content="Dělitelnost, prvočísla, NSD a NSN: Znaky dělitelnosti, rozklad na prvočinitele, největší společný dělitel a nejmenší společný násobek. Interaktivní lekce – Matematika, 6. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -26,15 +32,23 @@
   </style>
 </head>
 <body>
-  <h1>🔍 Dělitelnost, prvočísla, NSD a NSN</h1>
-  <p class="podtitul">Pro 6. ročník: znaky dělitelnosti, rozklad na prvočinitele, největší společný dělitel a nejmenší společný násobek.</p>
+  <h1>Dělitelnost, prvočísla, NSD a NSN</h1>
+  <p class="podtitul">Znaky dělitelnosti, rozklad na prvočinitele, největší společný dělitel a nejmenší společný násobek.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Dělitelé, násobky a prvočísla</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Dělitelé, násobky a prvočísla</summary>
     <div class="obsah">
-      <p>Číslo <i>a</i> je <b>dělitelné</b> číslem <i>d</i>, když dělení <i>a</i> : <i>d</i> vyjde beze zbytku.
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Číslo <i>a</i> je <b>dělitelné</b> číslem <i>d</i>, když dělení <i>a</i> : <i>d</i> vyjde beze zbytku.
         Pak je <i>d</i> <b>dělitel</b> čísla <i>a</i> a <i>a</i> je <b>násobek</b> čísla <i>d</i>: 3 je dělitel 12, 12 je násobek 3.
         Znaky dělitelnosti dovolí poznat výsledek bez dělení – stačí se podívat na číslice.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Rozkladový strom čísla 60: 60 je 6 krát 10, 6 je 2 krát 3, 10 je 2 krát 5."><path class="c" d="M168 40L132 68M192 40L228 68M112 96L96 124M128 96L144 124M232 96L216 124M248 96L264 124"/><circle class="a" cx="90" cy="140" r="16"/><circle class="a" cx="150" cy="140" r="16"/><circle class="a" cx="210" cy="140" r="16"/><circle class="a" cx="270" cy="140" r="16"/><text style="font-size:20px" x="180" y="36">60</text><text style="font-size:18px" x="120" y="90">6</text><text style="font-size:18px" x="240" y="90">10</text><text x="90" y="145">2</text><text x="150" y="145">3</text><text x="210" y="145">2</text><text x="270" y="145">5</text><text class="tb" x="180" y="186">60 = 2 · 2 · 3 · 5</text><text class="tm" x="180" y="206">v kroužku jsou prvočísla</text></svg>
+          <figcaption>Rozklad na prvočinitele: rozkládáš tak dlouho, až zbudou samá prvočísla.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Znaky dělitelnosti</h3><p>Na 2, 5 a 10 rozhoduje <b>poslední číslice</b>, na 4 poslední dvojčíslí,
           na 3 a 9 <b>ciferný součet</b>, na 6 dělitelnost 2 i 3. Příklad: 5 742 má ciferný součet 18, je tedy dělitelné 3 i 9.</p></article>
@@ -53,7 +67,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: NSD a NSN čísel 24 a 36</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: NSD a NSN čísel 24 a 36</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Urči NSD(24, 36) a NSN(24, 36).</p>
       <ol class="kroky">
@@ -68,10 +82,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="kriterium" class="active">➗ Je dělitelné?</button>
-    <button data-rezim="prvocislo">🔢 Prvočíslo, či složené</button>
-    <button data-rezim="rozklad">🧩 Rozklad na prvočinitele</button>
-    <button data-rezim="nsdNsn">🔗 NSD a NSN</button>
+    <button data-rezim="kriterium" class="active">Je dělitelné?</button>
+    <button data-rezim="prvocislo">Prvočíslo, či složené</button>
+    <button data-rezim="rozklad">Rozklad na prvočinitele</button>
+    <button data-rezim="nsdNsn">NSD a NSN</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

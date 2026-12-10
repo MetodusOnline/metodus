@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎲 Kombinatorika a pravděpodobnost</title>
+<title>Kombinatorika a pravděpodobnost</title>
+<meta name="description" data-kat content="Kombinatorika a pravděpodobnost: Permutace, kombinace, variace a základní pravděpodobnost. Po chybě máš druhý pokus. Interaktivní lekce – Matematika, 9. ročník.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Metodus">
+<meta property="og:title" content="Kombinatorika a pravděpodobnost – Metodus">
+<meta property="og:description" content="Kombinatorika a pravděpodobnost: Permutace, kombinace, variace a základní pravděpodobnost. Po chybě máš druhý pokus. Interaktivní lekce – Matematika, 9. ročník.">
+<meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
 <link rel="stylesheet" href="../common.css">
 <link rel="stylesheet" href="../vyuka.css">
 <link rel="stylesheet" href="../vyklad.css">
@@ -15,12 +21,13 @@
 <script src="../procvic.js" defer></script>
 </head>
 <body>
-  <h1>🎲 Kombinatorika a pravděpodobnost</h1>
+  <h1>Kombinatorika a pravděpodobnost</h1>
   <p class="podtitul">Permutace, kombinace, variace a základní pravděpodobnost. Po chybě máš druhý pokus.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Kolik je možností a jak je to pravděpodobné</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Kolik je možností a jak je to pravděpodobné</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/m/kombinatorika-vyklad.webp" alt="Dvě hrací kostky a sáček s barevnými kuličkami." width="588" height="587" loading="lazy" decoding="async"><figcaption>Kolik je možností? A jak velká je šance, že vyjde právě ta jedna?</figcaption></figure>
       <p>Kombinatorika počítá, <b>kolika způsoby</b> se něco dá udělat. Základem je pravidlo součinu:
         když vybíráš postupně, vynásobíš počty možností v každém kroku. Tři knihy na poličku: na první místo
         můžeš dát kteroukoli ze 3, na druhé už jen jednu ze 2 zbylých, na třetí poslední – celkem 3 · 2 · 1 = 6 pořadí.</p>
@@ -43,7 +50,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: vlaječky na stožárech</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: vlaječky na stožárech</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Máme 5 různých vlaječek. Kolika způsoby lze vybrat 3 z nich a vyvěsit je na tři stožáry vedle sebe?</p>
       <ol class="kroky">
@@ -57,9 +64,9 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="poradi">🔢 Řazení a výběr</button>
-    <button data-rezim="pravd">🎯 Pravděpodobnost</button>
-    <button data-rezim="mix" class="active">🔀 Mix</button>
+    <button data-rezim="poradi">Řazení a výběr</button>
+    <button data-rezim="pravd">Pravděpodobnost</button>
+    <button data-rezim="mix" class="active">Mix</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

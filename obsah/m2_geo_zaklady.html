@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bod, přímka, úsečka</title>
+  <meta name="description" data-kat content="Bod, přímka, úsečka: Poznávání útvarů, měření úseček a rýsování podle zadání. Interaktivní lekce – Matematika, 2.–3. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Bod, přímka, úsečka – Metodus">
+  <meta property="og:description" content="Bod, přímka, úsečka: Poznávání útvarů, měření úseček a rýsování podle zadání. Interaktivní lekce – Matematika, 2.–3. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -28,13 +34,21 @@
   </style>
 </head>
 <body>
-  <h1>📏 Bod, přímka, úsečka</h1>
-  <p class="podtitul">Pro 2.–3. ročník: poznávání útvarů, měření úseček a rýsování podle zadání.</p>
+  <h1>Bod, přímka, úsečka</h1>
+  <p class="podtitul">Poznávání útvarů, měření úseček a rýsování podle zadání.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Bod, přímka, polopřímka a úsečka</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Bod, přímka, polopřímka a úsečka</summary>
     <div class="obsah">
-      <p>V geometrii kreslíme tužkou a pravítkem. Každý útvar poznáš podle toho, <b>kde začíná a kde končí</b>.</p>
+      <div class="vyklad-dvoj">
+        <div>
+          <p>V geometrii kreslíme tužkou a pravítkem. Každý útvar poznáš podle toho, <b>kde začíná a kde končí</b>.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Bod A, přímka p, polopřímka AB a úsečka AB."><text class="l" x="18" y="40">bod</text><path class="la" d="M214 28l12 12M226 28l-12 12"/><text class="ta" x="240" y="30">A</text><text class="l" x="18" y="90">přímka</text><path class="la" d="M130 86H330"/><text class="ta" x="230" y="76">p</text><text class="l tm" x="18" y="106">nekončí nikde</text><text class="l" x="18" y="140">polopřímka</text><path class="la" d="M150 136H330"/><circle class="p" cx="150" cy="136" r="5"/><text class="ta" x="150" y="124">A</text><text class="l tm" x="18" y="156">začíná v bodě A</text><text class="l" x="18" y="190">úsečka</text><path class="la" d="M150 186H300"/><circle class="p" cx="150" cy="186" r="5"/><circle class="p" cx="300" cy="186" r="5"/><text class="ta" x="150" y="174">A</text><text class="ta" x="300" y="174">B</text><text class="l tm" x="18" y="206">má začátek i konec</text></svg>
+          <figcaption>Útvar poznáš podle toho, kde začíná a kde končí.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Bod</h3><p>Je to jedno místo. Kreslíme ho jako malý kroužek nebo křížek.
           Pojmenujeme ho <b>velkým písmenem</b>, třeba A.</p></article>
@@ -52,7 +66,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: změř úsečku</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: změř úsečku</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Bod A je u čísla 3 na pravítku, bod B u čísla 8. Kolik centimetrů měří úsečka AB?</p>
       <ol class="kroky">
@@ -66,9 +80,9 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="poznej" class="active">🔍 Co je to?</button>
-    <button data-rezim="zmer">📐 Změř úsečku</button>
-    <button data-rezim="narysuj">✏️ Narýsuj úsečku</button>
+    <button data-rezim="poznej" class="active">Co je to?</button>
+    <button data-rezim="zmer">Změř úsečku</button>
+    <button data-rezim="narysuj">Narýsuj úsečku</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

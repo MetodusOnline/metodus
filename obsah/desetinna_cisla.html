@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>0,5 Desetinná čísla</title>
+<meta name="description" data-kat content="Desetinná čísla: Sčítání a odčítání, porovnávání a zaokrouhlování. Po chybě máš druhý pokus, na konci uvidíš přehled chyb. Interaktivní lekce – Matematika, 5.–6. ročník.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Metodus">
+<meta property="og:title" content="0,5 Desetinná čísla – Metodus">
+<meta property="og:description" content="Desetinná čísla: Sčítání a odčítání, porovnávání a zaokrouhlování. Po chybě máš druhý pokus, na konci uvidíš přehled chyb. Interaktivní lekce – Matematika, 5.–6. ročník.">
+<meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
 <link rel="stylesheet" href="../common.css">
 <link rel="stylesheet" href="../vyuka.css">
 <link rel="stylesheet" href="../vyklad.css">
@@ -19,11 +25,19 @@
   <p class="podtitul">Sčítání a odčítání, porovnávání a zaokrouhlování. Po chybě máš druhý pokus, na konci uvidíš přehled chyb.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Desetinná čísla a řády</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Desetinná čísla a řády</summary>
     <div class="obsah">
-      <p>Desetinná čárka odděluje <b>celé</b> od <b>částí celku</b>. První místo za čárkou jsou <b>desetiny</b>,
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Desetinná čárka odděluje <b>celé</b> od <b>částí celku</b>. První místo za čárkou jsou <b>desetiny</b>,
         druhé <b>setiny</b>, třetí tisíciny. V čísle 2,35 jsou 2 celé, 3 desetiny a 5 setin.
         Stejně je to u délek: 2,35 m jsou 2 metry a 35 centimetrů.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Číslo 2,35 rozepsané po řádech: 2 jednotky, 3 desetiny, 5 setin."><rect class="bez" x="62" y="46" width="64" height="74" rx="8"/><rect class="a" x="162" y="46" width="64" height="74" rx="8"/><rect class="b" x="234" y="46" width="64" height="74" rx="8"/><text class="tv" x="94" y="96">2</text><text class="tv" x="144" y="100">,</text><text class="tv" x="194" y="96">3</text><text class="tv" x="266" y="96">5</text><text class="tm" x="94" y="140">jednotky</text><text class="ta" x="194" y="140">desetiny</text><text class="tb" x="266" y="140">setiny</text><text x="180" y="182">2 celé + 3 desetiny + 5 setin</text><text class="tm" x="180" y="202">2,35 m = 2 metry a 35 centimetrů</text></svg>
+          <figcaption>Každé místo za desetinnou čárkou je desetkrát menší díl než to před ním.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Nuly na konci</h3><p>Nula na konci za čárkou nic nemění: <b>0,5 = 0,50</b>.
           Pět desetin je totéž co padesát setin – jako 50 haléřů je půl koruny.</p></article>
@@ -41,7 +55,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: 12,5 + 3,75</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: 12,5 + 3,75</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Vypočítej 12,5 + 3,75.</p>
       <ol class="kroky">
@@ -56,9 +70,9 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="add" class="active">➕ Sčítání a odčítání</button>
-    <button data-rezim="cmp">⚖️ Porovnávání (&lt; &gt; =)</button>
-    <button data-rezim="round">🔵 Zaokrouhlování</button>
+    <button data-rezim="add" class="active">Sčítání a odčítání</button>
+    <button data-rezim="cmp">Porovnávání (&lt; &gt; =)</button>
+    <button data-rezim="round">Zaokrouhlování</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

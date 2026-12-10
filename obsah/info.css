@@ -1,0 +1,55 @@
+/* ============================================================
+   info.css – informační stránky webu (9. 12. 2026):
+   o_projektu.html, soukromi.html, licence.html, napoveda.html.
+   Čtecí sloupec v šířce --sirka-uzka, škála z common.css.
+   ============================================================ */
+body { background-color: var(--bg-deep); padding: var(--m5) clamp(16px, 4vw, 40px) 72px; min-height: 100vh; font-size: var(--pismo-m); line-height: 1.6; }
+.i-obal { max-width: var(--sirka-uzka); margin: 0 auto; }
+.i-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--m5); }
+.i-nav a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 999px;
+  color: var(--text-muted); font-size: var(--pismo-s); font-weight: 600; text-decoration: none;
+}
+.i-nav a:hover { background: var(--bg-control); color: var(--text); }
+.i-nav a[aria-current="page"] { background: var(--accent); color: var(--na-akcentu, #fff); }
+.i-obal h1 { font-size: var(--pismo-h1); line-height: 1.15; letter-spacing: -.012em; font-weight: 700; }
+.i-perex { margin-top: var(--m2); font-size: var(--pismo-l); color: var(--text-muted); max-width: 62ch; }
+.i-obal h2 { font-size: var(--pismo-xl); font-weight: 700; margin: var(--m6) 0 var(--m2); letter-spacing: -.01em; }
+.i-obal h3 { font-size: var(--pismo-l); font-weight: 650; margin: var(--m4) 0 4px; }
+.i-obal p { margin: var(--m2) 0; max-width: 68ch; }
+.i-obal ul, .i-obal ol { margin: var(--m2) 0 var(--m2) 1.3em; max-width: 68ch; }
+.i-obal li { margin: 5px 0; }
+.i-obal a { color: var(--accent-hover); }
+.i-obal a:focus-visible, .i-obal summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.i-karta {
+  margin-top: var(--m4); padding: 16px 20px; background: var(--bg-panel);
+  border: 1px solid var(--border); border-radius: var(--radius-karta); box-shadow: var(--stin);
+}
+.i-karta > :first-child { margin-top: 0; }
+.i-karta > :last-child { margin-bottom: 0; }
+.i-karta.duraz { border-color: var(--accent); background: var(--accent-soft, var(--bg-panel)); }
+.i-kroky { list-style: none; margin-left: 0 !important; padding: 0; counter-reset: krok; }
+.i-kroky li { position: relative; padding: 2px 0 2px 44px; margin: var(--m3) 0; }
+.i-kroky li::before {
+  counter-increment: krok; content: counter(krok); position: absolute; left: 0; top: 0;
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: var(--na-akcentu, #fff); font-weight: 700; font-size: var(--pismo-s);
+}
+.i-tab { width: 100%; border-collapse: collapse; margin-top: var(--m3); font-size: var(--pismo-s); }
+.i-tab th, .i-tab td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.i-tab th { color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+.i-obal details { margin-top: var(--m3); }
+.i-obal summary { cursor: pointer; color: var(--accent-hover); font-weight: 600; }
+.i-zdroje { font-size: var(--pismo-xs); line-height: 1.5; overflow-wrap: anywhere; }
+.i-zdroje li { margin: 3px 0; }
+.i-pata { margin-top: 48px; padding-top: var(--m4); border-top: 1px solid var(--border); color: var(--text-muted); font-size: var(--pismo-s); }
+@media (max-width: 620px) { body { padding: var(--m3) 12px 64px; } .i-tab th { white-space: normal; } }
+@media print { .i-nav { display: none; } .i-karta { box-shadow: none; } }
+
+/* ilustrace informačních stránek (10. 12. 2026) */
+.i-banner { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 42%;
+  margin: var(--m4) 0 0; border-radius: var(--radius-karta); box-shadow: var(--stin); background: var(--papir); }
+.i-obr { float: right; width: min(38%, 250px); height: auto; margin: 4px 0 var(--m3) var(--m5);
+  border-radius: var(--radius-karta); box-shadow: var(--stin); background: var(--papir); }
+.i-obal h2 { clear: none; }
+@media (max-width: 560px) { .i-obr { float: none; display: block; width: min(100%, 280px); margin: var(--m3) auto; } }

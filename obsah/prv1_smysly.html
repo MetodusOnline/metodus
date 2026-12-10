@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lidské tělo a smysly</title>
+  <meta name="description" data-kat content="Lidské tělo a smysly: Pojmenuj části těla a poznej, kterým smyslem co vnímáme. Interaktivní lekce – Prvouka a vlastivěda, 1.–2. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Lidské tělo a smysly – Metodus">
+  <meta property="og:description" content="Lidské tělo a smysly: Pojmenuj části těla a poznej, kterým smyslem co vnímáme. Interaktivní lekce – Prvouka a vlastivěda, 1.–2. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyklad.css">
   <script src="../vyklad.js" defer></script>
@@ -90,12 +96,13 @@
   </style>
 </head>
 <body>
-  <h1>👁️ Lidské tělo a smysly</h1>
-  <p class="podtitul">Pro 1.–2. ročník: pojmenuj části těla a poznej, kterým smyslem co vnímáme.</p>
+  <h1>Lidské tělo a smysly</h1>
+  <p class="podtitul">Pojmenuj části těla a poznej, kterým smyslem co vnímáme.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Pět smyslů</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Pět smyslů</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/prv/prv1-smysly-vyklad.webp" alt="Dítě se zavřenýma očima voní k čerstvě upečenému koláči." width="577" height="575" loading="lazy" decoding="async"><figcaption>Koláč vidíš, cítíš jeho vůni a za chvíli ho ochutnáš. Každý smysl má svůj orgán.</figcaption></figure>
       <p>Jak víš, že venku svítí slunce nebo že voní koláč? Pomáhají ti <b>smysly</b>.
         Každý smysl má svůj <b>orgán</b> – část těla, která to pozná.</p>
       <div class="vyklad-karty">
@@ -116,7 +123,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: čím poznám studený led?</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: čím poznám studený led?</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Kterým smyslem poznáš, že led je studený?</p>
       <ol class="kroky">
@@ -130,9 +137,9 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="telo" class="active">🧍 Části těla</button>
-    <button data-rezim="vjem">🎵 Čím to poznám?</button>
-    <button data-rezim="organ">👂 Smysl a orgán</button>
+    <button data-rezim="telo" class="active">Části těla</button>
+    <button data-rezim="vjem">Čím to poznám?</button>
+    <button data-rezim="organ">Smysl a orgán</button>
   </div>
 
   <div class="plocha" id="plocha"></div>
@@ -254,7 +261,7 @@ function vyhodnot(napoprve) { pokusy++; if (napoprve) spravne++; ulozSkore(); zo
 function svgPostava() {
   return `
   <div class="postava-wrap" role="group" aria-label="Postava dítěte s místy pro části těla">
-    <img class="postava" src="img/prv/prv1-smysly-postava.webp" alt="Dítě stojící zepředu v neutrálním postoji">
+    <img class="postava" src="img/prv/prv1-smysly-postava.webp" alt="Dítě stojící zepředu v neutrálním postoji" width="768" height="1152">
     ${CASTI.map(c => `<button type="button" class="cast hotspot-${c.id}" data-cast="${c.id}" aria-label="${c.nazev}"></button>`).join('')}
   </div>`;
 }

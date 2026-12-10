@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cesta do školy a bezpečnost</title>
+  <meta name="description" data-kat content="Cesta do školy a bezpečnost: Co je na cestě do školy, kdy se smí přecházet a jak se chovat bezpečně. Interaktivní lekce – Prvouka a vlastivěda, 1.–2. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Cesta do školy a bezpečnost – Metodus">
+  <meta property="og:description" content="Cesta do školy a bezpečnost: Co je na cestě do školy, kdy se smí přecházet a jak se chovat bezpečně. Interaktivní lekce – Prvouka a vlastivěda, 1.–2. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyklad.css">
   <script src="../vyklad.js" defer></script>
@@ -93,12 +99,13 @@
   </style>
 </head>
 <body>
-  <h1>🚸 Cesta do školy a bezpečnost</h1>
-  <p class="podtitul">Pro 1.–2. ročník: co je na cestě do školy, kdy se smí přecházet a jak se chovat bezpečně.</p>
+  <h1>Cesta do školy a bezpečnost</h1>
+  <p class="podtitul">Co je na cestě do školy, kdy se smí přecházet a jak se chovat bezpečně.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Jak bezpečně dojdu do školy</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Jak bezpečně dojdu do školy</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/prv/prv1-cesta-skola.webp" alt="Pohled shora na cestu od domu ke škole s přechody, semafory a zastávkou." width="1152" height="768" loading="lazy" decoding="async"><figcaption>Bezpečná cesta vede po chodníku a přes přechod. Rozmysli si ji předem.</figcaption></figure>
       <p>Na cestě do školy jsou auta. Auto jede rychle. Nedokáže zastavit hned. Proto chodíš po <b>chodníku</b>.
         Silnici přecházíš na <b>přechodu</b>.</p>
       <div class="vyklad-karty">
@@ -117,7 +124,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: Smím přejít?</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: Smím přejít?</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Na semaforu pro chodce <b>bliká zelená</b>. Smíš vstoupit na přechod?</p>
       <ol class="kroky">
@@ -131,9 +138,9 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="mapa" class="active">🗺️ Co je na cestě</button>
-    <button data-rezim="semafor">🚦 Smím přejít?</button>
-    <button data-rezim="kviz">❓ Jak se zachovám</button>
+    <button data-rezim="mapa" class="active">Co je na cestě</button>
+    <button data-rezim="semafor">Smím přejít?</button>
+    <button data-rezim="kviz">Jak se zachovám</button>
   </div>
 
   <div class="plocha" id="plocha"></div>
@@ -302,7 +309,7 @@ function vyhodnot(napoprve) { pokusy++; if (napoprve) spravne++; ulozSkore(); zo
 /* ---- Scéna cesty do školy ------------------------------------------------- */
 function svgScena() {
   return `<div class="scena" role="group" aria-label="Cesta od domu ke škole ve vesnici">
-    <img src="img/prv/prv1-cesta-skola.webp" alt="Pohled shora na cestu od domu ke škole se dvěma přechody, chodníky, semafory, zastávkou a auty.">
+    <img src="img/prv/prv1-cesta-skola.webp" alt="Pohled shora na cestu od domu ke škole se dvěma přechody, chodníky, semafory, zastávkou a auty." width="1152" height="768">
     ${MISTA.map(m => `<button type="button" class="misto" data-misto="${m.id}" style="--x:${m.x}%;--y:${m.y}%;--w:${m.w}%;--h:${m.h}%" aria-label="${m.nazev}"></button>`).join('')}
   </div>`;
 }

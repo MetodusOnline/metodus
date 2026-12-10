@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hustota</title>
+  <meta name="description" data-kat content="Hustota: Výpočet hustoty, hmotnosti a objemu, plavání a potápění těles. Interaktivní lekce – Fyzika, 6.–7. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Hustota – Metodus">
+  <meta property="og:description" content="Hustota: Výpočet hustoty, hmotnosti a objemu, plavání a potápění těles. Interaktivní lekce – Fyzika, 6.–7. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -32,14 +38,22 @@
   </style>
 </head>
 <body>
-  <h1>⚖️ Hustota</h1>
-  <p class="podtitul">Pro 6.–7. ročník: výpočet hustoty, hmotnosti a objemu, plavání a potápění těles.</p>
+  <h1>Hustota</h1>
+  <p class="podtitul">Výpočet hustoty, hmotnosti a objemu, plavání a potápění těles.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Co je hustota</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Co je hustota</summary>
     <div class="obsah">
-      <p>Kilogram peří a kilogram železa váží stejně, ale peří zabere mnohem víc místa. Látky se liší tím,
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Kilogram peří a kilogram železa váží stejně, ale peří zabere mnohem víc místa. Látky se liší tím,
         <b>kolik hmotnosti se vejde do stejného objemu</b>. Tuto vlastnost látky popisuje <b>hustota ρ</b> (čti „ró“).</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Tři stejně velké krychle o objemu 1 cm³: voda váží 1 g, hliník 2,7 g, železo 7,8 g."><rect class="a" x="36" y="62" width="76" height="76"/><rect class="bez" x="142" y="62" width="76" height="76"/><rect class="b" x="248" y="62" width="76" height="76"/><text x="74" y="50">voda</text><text x="180" y="50">hliník</text><text x="286" y="50">železo</text><text class="tv" x="74" y="112" style="font-size:22px">1 g</text><text class="tv" x="180" y="112" style="font-size:22px">2,7 g</text><text class="tv" x="286" y="112" style="font-size:22px">7,8 g</text><text class="tm" x="180" y="164">každá krychle má stejný objem 1 cm³</text><text x="180" y="196">hustota ρ = m : V</text></svg>
+          <figcaption>Stejný objem, různá hmotnost. Čím víc hmotnosti se do 1 cm³ vejde, tím větší hustota.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Výpočet</h3><p><b>ρ = m : V</b> – hmotnost tělesa dělená jeho objemem.</p></article>
         <article class="vyklad-karta"><h3>Jednotky</h3><p><b>g/cm³</b> nebo <b>kg/m³</b>; 1 g/cm³ = 1000 kg/m³. Voda má 1 g/cm³.</p></article>
@@ -52,7 +66,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: hustota kostky</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: hustota kostky</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Kostka má hmotnost 54 g a objem 20 cm³. Jaká je její hustota? Bude plavat ve vodě?</p>
       <ol class="kroky">
@@ -66,10 +80,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="vypocet" class="active">🧮 Vypočítej hustotu</button>
-    <button data-rezim="hmotnost">⚖️ Dopočítej hmotnost</button>
-    <button data-rezim="plavani">🛟 Bude plavat?</button>
-    <button data-rezim="porovnej">📊 Co je těžší</button>
+    <button data-rezim="vypocet" class="active">Vypočítej hustotu</button>
+    <button data-rezim="hmotnost">Dopočítej hmotnost</button>
+    <button data-rezim="plavani">Bude plavat?</button>
+    <button data-rezim="porovnej">Co je těžší</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

@@ -1,1 +1,14 @@
-Use the girl in the previous generated train scene as the exact recurring character reference: same face and one long brown braid. Create the third wide 3:2 story card in the same watercolor/gouache schoolbook style. She has arrived on a sunny beach, now wearing the same yellow T-shirt with blue knee-length shorts; her recognizable red jacket and teal backpack lie neatly on a striped towel. She builds a sandcastle near gentle waves with a small bucket and shell, smiling. Clear safe beach scene, no crowd. No readable text, letters, numbers, logos, brands, watermark, speech bubbles, border, or arrows.
+The recurring protagonist is a 12-year-old girl with one long brown braid, wearing a red zip jacket over a yellow T-shirt, blue jeans and a teal backpack. Story card for an English past-tense lesson. She is on a sunny beach, now in the yellow T-shirt and blue knee-length shorts; her red jacket and teal backpack lie on a blue-and-white striped towel. She builds a sandcastle near gentle waves with a small blue bucket and a shell. No crowd.
+
+Painting style (must match the reference image(s) in this folder exactly): natural-history watercolor and gouache with fine dark ink outlines, warm ivory paper, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from the upper left, contemporary Czech educational picture book. Central European setting. No text, no letters, no numerals, no labels, no arrows, no speech bubbles, no frame, no watermark, no logos. People are ordinary anonymous children and adults in plain everyday clothes, natural proportions, correct hands.
+
+Generator: Codex CLI (vestavěný ImageGen), 2026-12-10
+
+--- celé zadání ---
+Vygeneruj jeden obrázek nástrojem pro generování obrázků a ulož ho jako vysledek.png do aktuální složky. Nic dalšího nedělej.
+
+Reference images in this folder: vzor-1.png, vzor-2.png.
+Format: landscape 3:2 (1536 × 1024 px).
+Painting style (must match the reference image(s) in this folder exactly): natural-history watercolor and gouache with fine dark ink outlines, warm ivory paper, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from the upper left, contemporary Czech educational picture book. Central European setting. No text, no letters, no numerals, no labels, no arrows, no speech bubbles, no frame, no watermark, no logos. People are ordinary anonymous children and adults in plain everyday clothes, natural proportions, correct hands. The main character is a recurring story character: keep exactly the same face, hair, age and clothing as described and as shown in the reference picture of the previous scene.
+
+Subject: The recurring protagonist is a 12-year-old girl with one long brown braid, wearing a red zip jacket over a yellow T-shirt, blue jeans and a teal backpack. Story card for an English past-tense lesson. She is on a sunny beach, now in the yellow T-shirt and blue knee-length shorts; her red jacket and teal backpack lie on a blue-and-white striped towel. She builds a sandcastle near gentle waves with a small blue bucket and a shell. No crowd.

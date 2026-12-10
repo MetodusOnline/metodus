@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Krychle a kvádr – povrch a objem</title>
+  <meta name="description" data-kat content="Krychle a kvádr – povrch a objem: Výpočet povrchu a objemu, jednotky a slovní úlohy. Interaktivní lekce – Matematika, 6.–7. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Krychle a kvádr – povrch a objem – Metodus">
+  <meta property="og:description" content="Krychle a kvádr – povrch a objem: Výpočet povrchu a objemu, jednotky a slovní úlohy. Interaktivní lekce – Matematika, 6.–7. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -23,14 +29,22 @@
   </style>
 </head>
 <body>
-  <h1>📦 Krychle a kvádr – povrch a objem</h1>
-  <p class="podtitul">Pro 6.–7. ročník: výpočet povrchu a objemu, jednotky a slovní úlohy.</p>
+  <h1>Krychle a kvádr – povrch a objem</h1>
+  <p class="podtitul">Výpočet povrchu a objemu, jednotky a slovní úlohy.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Objem a povrch kvádru a krychle</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Objem a povrch kvádru a krychle</summary>
     <div class="obsah">
-      <p>U každého tělesa se můžeš ptát na dvě různé věci. <b>Kolik se do něj vejde?</b> To je <b>objem</b>.
+      <div class="vyklad-dvoj">
+        <div>
+          <p>U každého tělesa se můžeš ptát na dvě různé věci. <b>Kolik se do něj vejde?</b> To je <b>objem</b>.
         <b>Kolik materiálu je potřeba na jeho obal?</b> To je <b>povrch</b> – součet obsahů všech stěn.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Kvádr s rozměry a, b, c."><path class="a" d="M70 90H220V180H70Z"/><path class="a" d="M70 90L120 50H270L220 90Z"/><path class="a" d="M220 90L270 50V140L220 180Z"/><path class="c d ten" d="M70 180L120 140H270M120 140V50"/><text class="ta" x="145" y="200">a</text><text class="ta" x="258" y="172">b</text><text class="ta" x="284" y="100">c</text><text class="tm" x="158" y="167">objem V = a · b · c</text><text class="tm" x="170" y="26">povrch = součet obsahů všech 6 stěn</text></svg>
+          <figcaption>Objem říká, kolik se dovnitř vejde. Povrch, kolik materiálu je na obal.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Objem</h3><p>Kvádr si představ poskládaný z krychliček 1 cm³. Na dno jich vejde a · b,
           vrstev je c, proto <b>V = a · b · c</b>. Krychle: <b>V = a · a · a = a³</b>.</p></article>
@@ -48,7 +62,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: objem a povrch krabice</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: objem a povrch krabice</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Krabice tvaru kvádru má rozměry a = 5 cm, b = 3 cm, c = 4 cm. Jaký má objem a jaký povrch?</p>
       <ol class="kroky">
@@ -63,10 +77,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="objem" class="active">🧊 Objem</button>
-    <button data-rezim="povrch">📐 Povrch</button>
-    <button data-rezim="jednotky">📏 Převody jednotek</button>
-    <button data-rezim="slovni">🧠 Slovní úloha</button>
+    <button data-rezim="objem" class="active">Objem</button>
+    <button data-rezim="povrch">Povrch</button>
+    <button data-rezim="jednotky">Převody jednotek</button>
+    <button data-rezim="slovni">Slovní úloha</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

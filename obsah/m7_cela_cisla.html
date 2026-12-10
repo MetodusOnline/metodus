@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Celá čísla</title>
+  <meta name="description" data-kat content="Celá čísla: Záporná čísla na ose, porovnávání, absolutní hodnota a počítání. Interaktivní lekce – Matematika, 7. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Celá čísla – Metodus">
+  <meta property="og:description" content="Celá čísla: Záporná čísla na ose, porovnávání, absolutní hodnota a počítání. Interaktivní lekce – Matematika, 7. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -34,8 +40,8 @@
   </style>
 </head>
 <body>
-  <h1>➖ Celá čísla</h1>
-  <p class="podtitul">Pro 7. ročník: záporná čísla na ose, porovnávání, absolutní hodnota a počítání.</p>
+  <h1>Celá čísla</h1>
+  <p class="podtitul">Záporná čísla na ose, porovnávání, absolutní hodnota a počítání.</p>
 
   <section class="kontexty-celych" aria-label="Kde se setkáme se zápornými čísly">
     <figure class="kontext-cisla">
@@ -56,11 +62,19 @@
   </section>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Celá čísla na ose a počítání s nimi</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Celá čísla na ose a počítání s nimi</summary>
     <div class="obsah">
-      <p>Celá čísla jsou kladná čísla 1, 2, 3…, nula a záporná čísla −1, −2, −3… Na číselné ose leží záporná čísla
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Celá čísla jsou kladná čísla 1, 2, 3…, nula a záporná čísla −1, −2, −3… Na číselné ose leží záporná čísla
         <b>vlevo od nuly</b>. Čím je číslo víc vlevo, tím je <b>menší</b> – proto −8 &lt; −3, i když 8 je víc než 3.
         Pomůže teploměr: −8 °C je větší mráz než −3 °C.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Číselná osa od −6 do 6; čísla −3 a 3 leží stejně daleko od nuly."><path class="c" d="M14 110H346M338 104l8 6-8 6M22 104l-8 6 8 6"/><path class="c" d="M24 104V116"/><text class="tm" x="24" y="136">−6</text><path class="c" d="M50 104V116"/><text class="tm" x="50" y="136">−5</text><path class="c" d="M76 104V116"/><text class="tm" x="76" y="136">−4</text><path class="c" d="M102 104V116"/><text class="t" x="102" y="136">−3</text><path class="c" d="M128 104V116"/><text class="tm" x="128" y="136">−2</text><path class="c" d="M154 104V116"/><text class="tm" x="154" y="136">−1</text><path class="c" d="M180 104V116"/><text class="t" x="180" y="136">0</text><path class="c" d="M206 104V116"/><text class="tm" x="206" y="136">1</text><path class="c" d="M232 104V116"/><text class="tm" x="232" y="136">2</text><path class="c" d="M258 104V116"/><text class="t" x="258" y="136">3</text><path class="c" d="M284 104V116"/><text class="tm" x="284" y="136">4</text><path class="c" d="M310 104V116"/><text class="tm" x="310" y="136">5</text><path class="c" d="M336 104V116"/><text class="tm" x="336" y="136">6</text><path class="lb" d="M102 110H180"/><path class="la" d="M180 110H258"/><circle class="p" cx="102" cy="110" r="5"/><circle class="p" cx="258" cy="110" r="5"/><text class="tb" x="141" y="92">3 kroky</text><text class="ta" x="219" y="92">3 kroky</text><text class="tm" x="180" y="62">−3 a 3 jsou opačná čísla: |−3| = |3| = 3</text><text class="tm" x="60" y="174">← menší čísla</text><text class="tm" x="300" y="174">větší čísla →</text></svg>
+          <figcaption>Čím víc vlevo, tím menší číslo. Opačná čísla leží stejně daleko od nuly.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Opačné číslo a absolutní hodnota</h3><p>Opačné číslo leží na druhé straně
           nuly ve stejné vzdálenosti: k 5 je to −5, k −5 je to 5. <b>Absolutní hodnota</b> |a| je vzdálenost od nuly,
@@ -79,7 +93,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: odčítání záporného čísla</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: odčítání záporného čísla</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Vypočítej (−4) − (−7).</p>
       <ol class="kroky">
@@ -93,11 +107,11 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="osa" class="active">📏 Číslo na ose</button>
-    <button data-rezim="porovnani">⚖️ Porovnávání</button>
-    <button data-rezim="operace">🧮 Sčítání a odčítání</button>
-    <button data-rezim="soucin">✖️ Násobení a dělení</button>
-    <button data-rezim="absolutni">🔁 Opačné číslo a absolutní hodnota</button>
+    <button data-rezim="osa" class="active">Číslo na ose</button>
+    <button data-rezim="porovnani">Porovnávání</button>
+    <button data-rezim="operace">Sčítání a odčítání</button>
+    <button data-rezim="soucin">Násobení a dělení</button>
+    <button data-rezim="absolutni">Opačné číslo a absolutní hodnota</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

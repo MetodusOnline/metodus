@@ -31,3 +31,6 @@ obsah/textures/*.py
 obsah/Prirodopis/ekologie-kontrola.mjs
 obsah/img/kapitola-7-*.md
 obsah/mapovy_pruvodce.md
+/test_local.sh
+
+# Poslední výsledky sady testů (tests/spust-vse.mjs) – tests/ je celé mimo web, viz výše

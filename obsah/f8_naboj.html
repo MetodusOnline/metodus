@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Elektrický náboj</title>
+  <meta name="description" data-kat content="Elektrický náboj a elektrostatika: Kladný a záporný náboj, přitahování a odpuzování, zelektrování třením, elektroskop, bouřka a bleskosvod. Interaktivní lekce – Fyzika, 8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Elektrický náboj – Metodus">
+  <meta property="og:description" content="Elektrický náboj a elektrostatika: Kladný a záporný náboj, přitahování a odpuzování, zelektrování třením, elektroskop, bouřka a bleskosvod. Interaktivní lekce – Fyzika, 8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -32,15 +38,23 @@
   </style>
 </head>
 <body>
-  <h1>🎈 Elektrický náboj a elektrostatika</h1>
-  <p class="podtitul">Pro 8. ročník: kladný a záporný náboj, přitahování a odpuzování, zelektrování třením, elektroskop, bouřka a bleskosvod.</p>
+  <h1>Elektrický náboj a elektrostatika</h1>
+  <p class="podtitul">Kladný a záporný náboj, přitahování a odpuzování, zelektrování třením, elektroskop, bouřka a bleskosvod.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Co je elektrický náboj</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Co je elektrický náboj</summary>
     <div class="obsah">
-      <p>Každá látka se skládá z atomů. V jádře atomu jsou <b>protony</b> s kladným nábojem a neutrony bez náboje,
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Každá látka se skládá z atomů. V jádře atomu jsou <b>protony</b> s kladným nábojem a neutrony bez náboje,
         v obalu jsou <b>elektrony</b> se záporným nábojem. Když má těleso stejně protonů jako elektronů, je
         <b>elektricky neutrální</b> (nenabité). Elektrický náboj se značí <b>Q</b> a jeho jednotkou je <b>coulomb (C)</b>.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Dva kladné náboje se odpuzují, dva záporné se odpuzují, kladný a záporný se přitahují."><circle class="b" cx="110" cy="40" r="17"/><text x="110" y="47" style="font-size:20px">+</text><circle class="b" cx="200" cy="40" r="17"/><text x="200" y="47" style="font-size:20px">+</text><path class="c" d="M90 40H60M69 33l-9 7l9 7"/><path class="c" d="M220 40H250M241 33l9 7l-9 7"/><circle class="a" cx="110" cy="108" r="17"/><text x="110" y="115" style="font-size:20px">−</text><circle class="a" cx="200" cy="108" r="17"/><text x="200" y="115" style="font-size:20px">−</text><path class="c" d="M90 108H60M69 101l-9 7l9 7"/><path class="c" d="M220 108H250M241 101l9 7l-9 7"/><circle class="b" cx="110" cy="176" r="17"/><text x="110" y="183" style="font-size:20px">+</text><circle class="a" cx="200" cy="176" r="17"/><text x="200" y="183" style="font-size:20px">−</text><path class="c" d="M130 176H150M141 169l9 7l-9 7"/><path class="c" d="M180 176H160M169 169l-9 7l9 7"/><text class="l" x="264" y="45">odpuzují se</text><text class="l" x="264" y="113">odpuzují se</text><text class="l" x="264" y="181">přitahují se</text></svg>
+          <figcaption>Stejné náboje se odpuzují, opačné přitahují.</figcaption>
+        </figure>
+      </div>
       <svg class="naboje" viewBox="0 0 380 120" role="img" aria-label="Souhlasné náboje se odpuzují, nesouhlasné se přitahují.">
         <defs><marker id="hrotV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="hrot" d="M0 0 L10 5 L0 10 z"/></marker></defs>
         <circle class="koule kladna" cx="40" cy="50" r="22"/><text class="znak plus" x="40" y="50">+</text>
@@ -65,7 +79,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: balonek a vlasy</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: balonek a vlasy</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Otřeš nafouknutý balonek o suché vlasy. Balonek pak vlasy přitahuje a vlasy samotné stojí do stran. Proč?</p>
       <ol class="kroky">
@@ -80,10 +94,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="sily" class="active">🧲 Přitahují se, nebo odpuzují?</button>
-    <button data-rezim="naboj">➕ Kladný, nebo záporný?</button>
-    <button data-rezim="situace">🎈 Co se stane</button>
-    <button data-rezim="bourka">⛈️ Bezpečně za bouřky</button>
+    <button data-rezim="sily" class="active">Přitahují se, nebo odpuzují?</button>
+    <button data-rezim="naboj">Kladný, nebo záporný?</button>
+    <button data-rezim="situace">Co se stane</button>
+    <button data-rezim="bourka">Bezpečně za bouřky</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

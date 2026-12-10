@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Angličtina – přítomný čas průběhový</title>
+  <meta name="description" data-kat content="Přítomný čas průběhový: Am/is/are + -ing a rozdíl proti prostému času. Interaktivní lekce – Anglický jazyk, 5.–6. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Angličtina – přítomný čas průběhový – Metodus">
+  <meta property="og:description" content="Přítomný čas průběhový: Am/is/are + -ing a rozdíl proti prostému času. Interaktivní lekce – Anglický jazyk, 5.–6. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -44,12 +50,13 @@
   </style>
 </head>
 <body>
-  <h1>🏃 Přítomný čas průběhový</h1>
-  <p class="podtitul">Pro 5.–6. ročník: am/is/are + -ing a rozdíl proti prostému času.</p>
+  <h1>Přítomný čas průběhový</h1>
+  <p class="podtitul">Am/is/are + -ing a rozdíl proti prostému času.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Co se děje právě teď</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Co se děje právě teď</summary>
     <div class="obsah">
+      <figure class="vyklad-obr"><img src="img/aj/aj5-prubehovy-park.webp" alt="Lidé v parku běží, čtou, venčí psa, jedou na kole a krmí kachny." width="1152" height="768" loading="lazy" decoding="async"><figcaption>What are they doing? She is reading. They are running.</figcaption></figure>
       <p>Přítomný čas průběhový (<span lang="en">present continuous</span>) popisuje děj, který
         <b>právě probíhá</b> – teď, v tuto chvíli. Skládá se ze dvou částí: tvaru slovesa
         <b><span lang="en">be</span></b> (<span lang="en">am / is / are</span>) a slovesa s koncovkou <b>-ing</b>.</p>
@@ -74,7 +81,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: prostý, či průběhový?</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: prostý, či průběhový?</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Doplň sloveso <span lang="en">sing</span>: <span lang="en">Listen! They ___ a song.</span></p>
       <ol class="kroky">
@@ -88,10 +95,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="tvarIng" class="active">➕ Tvar s -ing</button>
-    <button data-rezim="pomocne">🔤 am, is, nebo are?</button>
-    <button data-rezim="rozdil">⚖️ Prostý, či průběhový?</button>
-    <button data-rezim="popisObrazku">🖼️ Popiš obrázek</button>
+    <button data-rezim="tvarIng" class="active">Tvar s -ing</button>
+    <button data-rezim="pomocne">am, is, nebo are?</button>
+    <button data-rezim="rozdil">Prostý, či průběhový?</button>
+    <button data-rezim="popisObrazku">Popiš obrázek</button>
   </div>
 
   <div class="plocha" id="plocha"></div>
@@ -243,7 +250,7 @@ function popisObrazku(vybrany = null) {
   p.innerHTML = `<div class="zadani">What is he/she doing?</div>
     <p class="park-vyzva">Popiš činnost osoby označené červeným bodem.</p>
     <div class="park-scena">
-      <img src="img/aj/aj5-prubehovy-park.webp" alt="Deset lidí v parku právě běží, čte, jí zmrzlinu, venčí psa, hraje na kytaru, spí, jede na kole, fotografuje, krmí kachny a maluje.">
+      <img src="img/aj/aj5-prubehovy-park.webp" alt="Deset lidí v parku právě běží, čte, jí zmrzlinu, venčí psa, hraje na kytaru, spí, jede na kole, fotografuje, krmí kachny a maluje." width="1152" height="768">
       ${OBRAZKY.map((x, i) => `<button type="button" class="park-bod ${x === o ? 'cil' : ''}" style="--x:${x.x}%;--y:${x.y}%" aria-label="Vybrat osobu ${i + 1}" data-osoba="${i}" ${x === o ? 'aria-current="true"' : ''}></button>`).join('')}
     </div>`;
   p.querySelectorAll('.park-bod').forEach(b => b.addEventListener('click', () => popisObrazku(OBRAZKY[Number(b.dataset.osoba)])));

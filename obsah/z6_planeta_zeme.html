@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Planeta Země – tvar a pohyby</title>
+  <meta name="description" data-kat content="Planeta Země – tvar a pohyby: Otáčení a oběh Země, střídání dne a noci, roční období a časová pásma. Interaktivní lekce – Zeměpis, 6. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Planeta Země – tvar a pohyby – Metodus">
+  <meta property="og:description" content="Planeta Země – tvar a pohyby: Otáčení a oběh Země, střídání dne a noci, roční období a časová pásma. Interaktivní lekce – Zeměpis, 6. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -24,15 +30,23 @@
   </style>
 </head>
 <body>
-  <h1>🌎 Planeta Země – tvar a pohyby</h1>
-  <p class="podtitul">Pro 6. ročník: otáčení a oběh Země, střídání dne a noci, roční období a časová pásma.</p>
+  <h1>Planeta Země – tvar a pohyby</h1>
+  <p class="podtitul">Otáčení a oběh Země, střídání dne a noci, roční období a časová pásma.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Dva pohyby Země a jejich důsledky</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Dva pohyby Země a jejich důsledky</summary>
     <div class="obsah">
-      <p>Země je koule mírně zploštělá na pólech (přesný tvar se nazývá <b>geoid</b>). Současně dělá
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Země je koule mírně zploštělá na pólech (přesný tvar se nazývá <b>geoid</b>). Současně dělá
         <b>dva různé pohyby</b> a každý z nich má jiné důsledky. Abys je nespletl, ptej se: trvá to
         <b>jeden den</b>, nebo <b>celý rok</b>?</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Země se skloněnou osou otáčení: polovina přivrácená ke Slunci má den, odvrácená noc."><circle class="bez" cx="200" cy="112" r="70"/><path class="a" d="M200 42A70 70 0 0 0 200 182Z"/><path class="g" d="M200 42A70 70 0 0 1 200 182Z" style="fill:var(--bg-control);stroke:var(--text-muted)"/><path class="lb d" d="M228 26L172 198"/><path class="c ten" d="M134 136L266 88"/><path class="lb" d="M20 80H100M91 73l9 7l-9 7"/><path class="lb" d="M20 112H100M91 105l9 7l-9 7"/><path class="lb" d="M20 144H100M91 137l9 7l-9 7"/><text class="tb l" x="18" y="62">sluneční paprsky</text><text x="166" y="118">den</text><text x="236" y="118">noc</text><text class="tb l" x="236" y="30">osa otáčení</text><text class="tm" x="200" y="210">jedna otočka kolem osy = 24 hodin</text></svg>
+          <figcaption>Otáčení Země kolem osy střídá den a noc. Osa je skloněná, proto se během roku střídají roční období.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>🔄 Otáčení (rotace)</h3><p>Země se otočí kolem své osy za <b>24 hodin</b>,
           od západu na východ. Proto se střídá <b>den a noc</b>, Slunce zdánlivě putuje po obloze (vychází na východě)
@@ -54,7 +68,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: který pohyb to způsobuje</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: který pohyb to způsobuje</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Který pohyb Země způsobuje polární den a polární noc?</p>
       <ol class="kroky">
@@ -68,10 +82,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="pohyby" class="active">🔄 Který pohyb</button>
-    <button data-rezim="dusledky">🌗 Důsledky pohybů</button>
-    <button data-rezim="rovnodennost">📅 Významné dny</button>
-    <button data-rezim="fakta">🌍 Fakta o Zemi</button>
+    <button data-rezim="pohyby" class="active">Který pohyb</button>
+    <button data-rezim="dusledky">Důsledky pohybů</button>
+    <button data-rezim="rovnodennost">Významné dny</button>
+    <button data-rezim="fakta">Fakta o Zemi</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

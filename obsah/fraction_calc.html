@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>➗ Kalkulačka zlomků</title>
+<title>Kalkulačka zlomků</title>
+<meta name="description" data-kat content="Kalkulačka zlomků: Ověřím si výsledek početní operace se dvěma zlomky. Interaktivní lekce – Matematika, 6.–7. ročník.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Metodus">
+<meta property="og:title" content="Kalkulačka zlomků – Metodus">
+<meta property="og:description" content="Kalkulačka zlomků: Ověřím si výsledek početní operace se dvěma zlomky. Interaktivní lekce – Matematika, 6.–7. ročník.">
+<meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
 <link rel="stylesheet" href="../common.css">
 <link rel="stylesheet" href="../vyklad.css">
 <script src="../vyklad.js" defer></script>
@@ -38,13 +44,21 @@ h1{font-size:1.6rem;margin-bottom:18px;font-weight:600;text-align:center}
 </head>
 <body>
 <div class="container">
-  <h1>➗ Kalkulačka zlomků</h1>
+  <h1>Kalkulačka zlomků</h1>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Jak kalkulačka počítá se zlomky</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Jak kalkulačka počítá se zlomky</summary>
     <div class="obsah">
-      <p>Kalkulačka ti výsledek nejen řekne, ale ukáže i <b>postup</b>. Abys mu rozuměl, potřebuješ vědět,
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Kalkulačka ti výsledek nejen řekne, ale ukáže i <b>postup</b>. Abys mu rozuměl, potřebuješ vědět,
         proč se se zlomky počítá právě takhle. Zlomek a/b znamená „a dílů z celku rozděleného na b stejných dílů“.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Sčítání zlomků na pruzích: jedna polovina jsou tři šestiny, jedna třetina dvě šestiny, dohromady pět šestin."><rect class="a" x="52" y="22" width="114" height="30" stroke="none"/><path class="c ten" d="M90 22v30M128 22v30M166 22v30M204 22v30M242 22v30"/><rect class="c" x="52" y="22" width="228" height="30"/><rect class="b" x="52" y="86" width="76" height="30" stroke="none"/><path class="c ten" d="M90 86v30M128 86v30M166 86v30M204 86v30M242 86v30"/><rect class="c" x="52" y="86" width="228" height="30"/><rect class="a" x="52" y="158" width="114" height="30" stroke="none"/><rect class="b" x="166" y="158" width="76" height="30" stroke="none"/><path class="c ten" d="M90 158v30M128 158v30M166 158v30M204 158v30M242 158v30"/><rect class="c" x="52" y="158" width="228" height="30"/><text class="tv" x="26" y="112">+</text><text class="tv" x="26" y="184">=</text><text class="l ta" x="290" y="42">1/2 = 3/6</text><text class="l tb" x="290" y="106">1/3 = 2/6</text><text class="l" x="290" y="178">5/6</text><path class="c ten" d="M52 138H280"/></svg>
+          <figcaption>Sčítat jde jen stejně velké díly. Proto oba zlomky nejdřív převedeš na šestiny.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Sčítání a odčítání</h3><p>Sčítat jde jen stejně velké díly, proto zlomky nejdřív
           převedeš na <b>společného jmenovatele</b>. Kalkulačka bere součin jmenovatelů: 1/2 + 1/3 = 3/6 + 2/6 = 5/6.</p></article>
@@ -62,7 +76,7 @@ h1{font-size:1.6rem;margin-bottom:18px;font-weight:600;text-align:center}
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: 3/4 + 5/6</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: 3/4 + 5/6</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Sečti 3/4 + 5/6 stejným postupem jako kalkulačka.</p>
       <ol class="kroky">

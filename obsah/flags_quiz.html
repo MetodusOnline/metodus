@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🏳️ Kvíz vlajky a hlavní města</title>
+<title>Kvíz vlajky a hlavní města</title>
+<meta name="description" data-kat content="Kvíz vlajky a města: Série deseti otázek o státech Evropy nebo celého světa. Po chybě máš druhý pokus, na konci uvidíš přehled chyb a můžeš si je zopakovat. Interaktivní lekce – Zeměpis, 7.–9. ročník.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Metodus">
+<meta property="og:title" content="Kvíz vlajky a hlavní města – Metodus">
+<meta property="og:description" content="Kvíz vlajky a města: Série deseti otázek o státech Evropy nebo celého světa. Po chybě máš druhý pokus, na konci uvidíš přehled chyb a můžeš si je zopakovat. Interaktivní lekce – Zeměpis, 7.–9. ročník.">
+<meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
 <link rel="stylesheet" href="../common.css">
 <link rel="stylesheet" href="../vyuka.css">
 <link rel="stylesheet" href="../vyklad.css">
@@ -27,14 +33,22 @@
 </style>
 </head>
 <body>
-  <h1>🏳️ Kvíz: vlajky a hlavní města</h1>
+  <h1>Kvíz: vlajky a hlavní města</h1>
   <p class="podtitul">Série deseti otázek o státech Evropy nebo celého světa. Po chybě máš druhý pokus, na konci uvidíš přehled chyb a můžeš si je zopakovat.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Jak poznat vlajku a hlavní město</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Jak poznat vlajku a hlavní město</summary>
     <div class="obsah">
-      <p>Mnoho vlajek vypadá skoro stejně, protože státy používají podobné barvy a pruhy. Při poznávání proto nestačí
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Mnoho vlajek vypadá skoro stejně, protože státy používají podobné barvy a pruhy. Při poznávání proto nestačí
         pohled „zhruba“ – postupuj od celku k detailu.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Čtyři podobné vlajky: Polsko, Indonésie, Nizozemsko a Lucembursko."><rect x="50" y="10.0" width="110" height="33.0" fill="#ffffff"/><rect x="50" y="43.0" width="110" height="33.0" fill="#dc143c"/><rect class="c ten" style="opacity:1" x="50" y="10" width="110" height="66"/><text x="105" y="96">Polsko</text><rect x="200" y="10.0" width="110" height="33.0" fill="#ce1126"/><rect x="200" y="43.0" width="110" height="33.0" fill="#ffffff"/><rect class="c ten" style="opacity:1" x="200" y="10" width="110" height="66"/><text x="255" y="96">Indonésie</text><rect x="50" y="116.0" width="110" height="22.0" fill="#ae1c28"/><rect x="50" y="138.0" width="110" height="22.0" fill="#ffffff"/><rect x="50" y="160.0" width="110" height="22.0" fill="#21468b"/><rect class="c ten" style="opacity:1" x="50" y="116" width="110" height="66"/><text x="105" y="202">Nizozemsko</text><rect x="200" y="116.0" width="110" height="22.0" fill="#ed2939"/><rect x="200" y="138.0" width="110" height="22.0" fill="#ffffff"/><rect x="200" y="160.0" width="110" height="22.0" fill="#00a1de"/><rect class="c ten" style="opacity:1" x="200" y="116" width="110" height="66"/><text x="255" y="202">Lucembursko</text></svg>
+          <figcaption>Stejné barvy, jiné pořadí nebo odstín: Polsko má bílou nahoře, Indonésie dole; Lucembursko má modrou světlejší.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>1. Směr pruhů</h3><p>Jsou pruhy <b>svislé</b> (Francie, Itálie, Irsko),
           nebo <b>vodorovné</b> (Německo, Rakousko, Rusko)? Je na vlajce kříž (severské státy)?</p></article>
@@ -53,7 +67,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: vlajka → země</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: vlajka → země</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Vlajka má tři svislé pruhy: zelený u žerdi, uprostřed bílý a vpravo oranžový. Vyber zemi: Itálie, Irsko, Francie, Maďarsko.</p>
       <ol class="kroky">
@@ -67,10 +81,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="flag2country" class="active">🏳️ Vlajka → země</button>
-    <button data-rezim="country2capital">🏛️ Země → hlavní město</button>
-    <button data-rezim="capital2country">📍 Hlavní město → země</button>
-    <button data-rezim="mix">🔀 Smíšené</button>
+    <button data-rezim="flag2country" class="active">Vlajka → země</button>
+    <button data-rezim="country2capital">Země → hlavní město</button>
+    <button data-rezim="capital2country">Hlavní město → země</button>
+    <button data-rezim="mix">Smíšené</button>
   </div>
 
   <div class="plocha" id="plocha"></div>

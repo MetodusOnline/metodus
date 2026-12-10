@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Čtyřúhelníky a hranoly</title>
+  <meta name="description" data-kat content="Čtyřúhelníky a hranoly: Druhy čtyřúhelníků, obsah rovnoběžníku a lichoběžníku, hranoly. Interaktivní lekce – Matematika, 7. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Čtyřúhelníky a hranoly – Metodus">
+  <meta property="og:description" content="Čtyřúhelníky a hranoly: Druhy čtyřúhelníků, obsah rovnoběžníku a lichoběžníku, hranoly. Interaktivní lekce – Matematika, 7. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
   <link rel="stylesheet" href="../vyklad.css">
@@ -26,16 +32,24 @@
   </style>
 </head>
 <body>
-  <h1>🔷 Čtyřúhelníky a hranoly</h1>
-  <p class="podtitul">Pro 7. ročník: druhy čtyřúhelníků, obsah rovnoběžníku a lichoběžníku, hranoly.</p>
+  <h1>Čtyřúhelníky a hranoly</h1>
+  <p class="podtitul">Druhy čtyřúhelníků, obsah rovnoběžníku a lichoběžníku, hranoly.</p>
 
   <details class="vyklad" data-faze="vyuka">
-    <summary>📖 Výklad: Čtyřúhelníky, jejich obsah a hranoly</summary>
+    <summary><span data-ik="vyuka"></span>Výklad: Čtyřúhelníky, jejich obsah a hranoly</summary>
     <div class="obsah">
-      <p>Čtyřúhelníky třídíme podle toho, kolik mají dvojic <b>rovnoběžných stran</b>. <b>Rovnoběžníky</b> mají
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Čtyřúhelníky třídíme podle toho, kolik mají dvojic <b>rovnoběžných stran</b>. <b>Rovnoběžníky</b> mají
         obě dvojice protějších stran rovnoběžné: čtverec, obdélník, kosočtverec a kosodélník. <b>Lichoběžník</b> má
         rovnoběžnou jen jednu dvojici – <b>základny</b> a, c. Deltoid má dvě dvojice stejně dlouhých sousedních stran.
         Čtverec je zvláštní obdélník i zvláštní kosočtverec, proto pro něj platí vlastnosti obou.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Čtverec, obdélník, kosočtverec a kosodélník jsou rovnoběžníky; pod nimi lichoběžník a obecný čtyřúhelník."><rect class="a" x="20" y="20" width="50" height="50"/><rect class="a" x="103" y="28" width="64" height="38"/><path class="a" d="M225 16L255 45L225 74L195 45Z"/><path class="a" d="M286 66L300 24H346L332 66Z"/><text x="45" y="92">čtverec</text><text x="135" y="92">obdélník</text><text x="225" y="92">kosočtverec</text><text x="316" y="92">kosodélník</text><text class="tm" x="180" y="110">rovnoběžníky: dvě dvojice rovnoběžných stran</text><path class="b" d="M62 176L92 126H152L182 176Z"/><path class="bez" d="M232 176L226 138L276 122L312 172Z"/><text x="122" y="195">lichoběžník</text><text class="tm" x="122" y="210">jedna dvojice</text><text x="270" y="195">různoběžník</text><text class="tm" x="270" y="210">žádná dvojice</text></svg>
+          <figcaption>Čtyřúhelníky se třídí podle počtu dvojic rovnoběžných stran.</figcaption>
+        </figure>
+      </div>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Obsah rovnoběžníku</h3><p><b>S = a · v<sub>a</sub></b>. Když od kosodélníku
           odřízneš trojúhelník u jedné strany a přiložíš ho na druhou, vznikne obdélník a × v<sub>a</sub>.</p></article>
@@ -51,7 +65,7 @@
   </details>
 
   <details class="ukazka-kroky" data-faze="ukazka">
-    <summary>📘 Ukázka: obsah lichoběžníku</summary>
+    <summary><span data-ik="ukazka"></span>Ukázka: obsah lichoběžníku</summary>
     <div class="obsah">
       <p class="zadani-ukazky">Lichoběžník má základny a = 10 cm, c = 6 cm a výšku v = 4 cm. Jaký má obsah?</p>
       <ol class="kroky">
@@ -65,10 +79,10 @@
   </details>
 
   <div class="rezimy" id="rezimy">
-    <button data-rezim="poznej" class="active">🔍 Poznej čtyřúhelník</button>
-    <button data-rezim="vlastnosti">📋 Vlastnosti</button>
-    <button data-rezim="obsah">📐 Obsah a obvod</button>
-    <button data-rezim="hranol">🧊 Hranol – povrch a objem</button>
+    <button data-rezim="poznej" class="active">Poznej čtyřúhelník</button>
+    <button data-rezim="vlastnosti">Vlastnosti</button>
+    <button data-rezim="obsah">Obsah a obvod</button>
+    <button data-rezim="hranol">Hranol – povrch a objem</button>
   </div>
 
   <div class="plocha" id="plocha"></div>
