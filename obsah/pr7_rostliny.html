@@ -26,7 +26,7 @@
     h2 { font-size: 1.45rem; line-height: 1.3; margin-bottom: 12px; }
     h3 { font-size: 1.08rem; margin-bottom: 8px; }
     .podtitul { font-size: 1rem; max-width: 760px; }
-    .eyebrow { color: var(--ok-text); font-weight: 700; letter-spacing: .12em; font-size: .75rem; text-transform: uppercase; }
+    .eyebrow { color: var(--ok-text); font-weight: 700; letter-spacing: .12em; font-size: var(--pismo-xs, .8125rem); text-transform: uppercase; }
     .jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 30px; }
     .jump a, .atlas-buttons button, .study-button { padding: 9px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-panel); color: var(--text); text-decoration: none; font: inherit; cursor: pointer; }
     a { color: var(--accent); }
@@ -45,6 +45,8 @@
     .rostlina .cast:hover .hotspot, .rostlina .cast:focus-visible .hotspot, .rostlina .cast.selected .hotspot { fill: #347fc21c; stroke: #246da5; }
     .rostlina .cast.spravne .hotspot { fill: #26955244; stroke: #187840; }
     .rostlina .cast.spatne .hotspot { fill: #c53c3444; stroke: #b12b25; }
+    /* fokus klávesnicí je vidět i na už vybrané části: silnější obrys */
+    .rostlina .cast:focus-visible .hotspot { stroke-width: 10; }
     .rostlina .label { fill: #284331; font: 600 30px var(--font); }
     .rostlina .label-bg { fill: #fffef7; stroke: #9cad99; stroke-width: 2; }
     .rostlina .leader { fill: none; stroke: #536a50; stroke-width: 2; pointer-events: none; }

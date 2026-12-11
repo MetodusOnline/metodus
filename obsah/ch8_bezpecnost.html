@@ -197,7 +197,9 @@ function poznej() {
 function kLatce() {
   const p = $('plocha');
   const latka = Uloha.nahodne(LATKY);
-  const z = ZNACKY.find(x => x.klic === Uloha.nahodne(latka.z));
+  // klíč losujeme jednou – nahodne() uvnitř find() losovalo znovu u každé značky a občas nenašlo nic
+  const klicLatky = Uloha.nahodne(latka.z);
+  const z = ZNACKY.find(x => x.klic === klicLatky);
   const vyrad = [...latka.z, ...(latka.t || [])];
   const nabidka = Uloha.zamichej([z, ...Uloha.zamichej(ZNACKY.filter(x => !vyrad.includes(x.klic))).slice(0, 3)]);
   const stav = { chyboval: false, hotovo: false };

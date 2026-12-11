@@ -353,6 +353,7 @@ function hlaskaUloha(kdePrvni) {
   const odezva = document.createElement('div');
   odezva.className = 'odezva';
   const stav = { chyboval: false, hotovo: false };
+  if (Uloha.reseni) Uloha.reseni(spravnaH);   // řešení pro pracovní list (kostra.js)
   volby.forEach(v => {
     const b = document.createElement('button');
     b.textContent = v;
@@ -387,6 +388,7 @@ function velikost() {
   const odezva = document.createElement('div');
   odezva.className = 'odezva';
   const stav = { chyboval: false, hotovo: false };
+  if (Uloha.reseni) Uloha.reseni(velke.toLowerCase());   // řešení pro pracovní list (kostra.js)
   volby.forEach(v => {
     const b = document.createElement('button');
     b.className = 'mala';

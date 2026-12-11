@@ -42,7 +42,7 @@
 
     /* Rodokmen */
     .patro { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
-    .patro .nazev { color: var(--text-faint); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .patro .nazev { color: var(--text-faint); font-size: var(--pismo-xs, .8125rem); text-transform: uppercase; letter-spacing: 0.5px; }
     .patro .mista { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .misto {
       width: 108px; min-height: 126px; padding: 5px; border-radius: 12px;
@@ -366,6 +366,7 @@ function tlacitkovaUloha(zadaniHtml, volby, spravnyKlic, popisSpravne) {
   const odezva = document.createElement('div');
   odezva.className = 'odezva';
   const stav = { chyboval: false, hotovo: false };
+  if (Uloha.reseni) Uloha.reseni((volby.find(v => v.klic === spravnyKlic) || {}).nazev);   // řešení pro pracovní list (kostra.js)
   volby.forEach(v => {
     const b = document.createElement('button');
     b.innerHTML = v.img

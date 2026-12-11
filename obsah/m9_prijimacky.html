@@ -321,7 +321,7 @@ function vysledkyTestu(vyprselCas) {
     </div>`;
   const znovu = document.createElement('button');
   znovu.textContent = '🔄 Spustit nový test';
-  znovu.style.cssText = 'background:var(--accent);border:none;color:#fff;border-radius:8px;padding:11px 22px;'
+  znovu.style.cssText = 'background:var(--accent);border:none;color:var(--na-akcentu,#fff);border-radius:8px;padding:11px 22px;'
     + 'font-size:0.95rem;font-weight:600;cursor:pointer;margin-top:8px';
   znovu.addEventListener('click', test);
   p.appendChild(znovu);

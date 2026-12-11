@@ -6,11 +6,12 @@
 .transport label { display:flex; align-items:center; gap:8px; font-size:.86rem; color:var(--text-muted); }
 .transport button[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); }
 .timeline { display:block; width:100%; margin:14px 0; accent-color:var(--accent); min-height:24px; cursor:pointer; }
+@media (pointer:coarse) { .timeline { min-height:36px; } }
 .timeline-label { display:flex; justify-content:space-between; font-size:.84rem; color:var(--text-muted); margin-top:15px; }
-.range-ends { display:flex; justify-content:space-between; gap:12px; font-size:.75rem; color:var(--text-muted); margin-bottom:14px; }
+.range-ends { display:flex; justify-content:space-between; gap:12px; font-size:var(--pismo-xs, .8125rem); color:var(--text-muted); margin-bottom:14px; }
 .fission-lab .transport { margin-top:12px; justify-content:flex-start; }
 .fission-lab .panel { border-top:3px solid var(--accent); }
-.eyebrow { display:block; text-transform:uppercase; letter-spacing:.1em; font-size:.7rem; color:var(--accent); margin-bottom:8px; }
+.eyebrow { display:block; text-transform:uppercase; letter-spacing:.1em; font-size:var(--pismo-xs, .8125rem); color:var(--accent); margin-bottom:8px; }
 .particle-key { display:flex; flex-wrap:wrap; gap:10px 18px; justify-content:center; font-size:.78rem; color:var(--text-muted); margin:10px 0; }
 .particle-key span { display:inline-flex; gap:6px; align-items:center; }
 .particle-key i { width:12px; height:12px; display:inline-block; border-radius:50%; }
@@ -46,7 +47,7 @@
 .loop-tools button[data-loop="secondary"] { border-bottom:3px solid #70b5e5; }
 .loop-tools button[data-loop="cooling"] { border-bottom:3px solid #61c9bd; }
 .energy-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:18px; }
-.energy-stats span { display:block; font-size:.7rem; color:var(--text-muted); margin-bottom:5px; }
+.energy-stats span { display:block; font-size:var(--pismo-xs, .8125rem); color:var(--text-muted); margin-bottom:5px; }
 .energy-stats b { font-size:1rem; }
 .plocha .stavovky, .plocha .osudy { width:min(760px,100%); }
 .plocha .verdikt { max-width:760px; font-size:.9rem; }
@@ -54,7 +55,7 @@
 @media(max-width:720px) {
  .reactor-controls, .plant-panels { grid-template-columns:1fr; }
  .fission-lab { gap:14px; }
- .plant-tools .vysvetlivka { font-size:.75rem; }
+ .plant-tools .vysvetlivka { font-size:var(--pismo-xs, .8125rem); }
  .energy-stats b { font-size:.86rem; }
  .reactor-controls .panel { padding:12px; }
  .transport { gap:7px; }
@@ -79,13 +80,13 @@
 .decay-route { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0; }
 .decay-route button { flex:1 1 72px; display:flex; flex-direction:column; align-items:center; gap:5px; padding:9px 5px; }
 .decay-route button[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); }
-.decay-route small { font-size:.72rem; }
+.decay-route small { font-size:var(--pismo-xs, .8125rem); }
 .product-current { background:var(--bg-deep); padding:14px; border-radius:10px; margin-bottom:16px; min-height:150px; }
 .isotope-dots { display:grid; grid-template-columns:repeat(20,minmax(0,1fr)); gap:5px; margin:16px 0; }
 .isotope-dots i { aspect-ratio:1; border-radius:50%; border:1px solid var(--border-strong); }
 .isotope-dots .original { background:var(--accent); border-color:var(--accent); }
 .isotope-dots .changed { background:var(--bg-deep); }
-.inline-sources { text-align:left; color:var(--text-muted); font-size:.76rem; line-height:1.7; margin:18px 0 0; }
+.inline-sources { text-align:left; color:var(--text-muted); font-size:var(--pismo-xs, .8125rem); line-height:1.7; margin:18px 0 0; }
 .inline-sources a { color:var(--accent); }
 .explain-svg { width:100%; display:block; background:var(--bg-deep); border-radius:10px; margin:14px 0; }
 .explain-svg text { fill:var(--text); font-size:15px; font-family:inherit; }
@@ -98,7 +99,7 @@
 .accident-actions > button[aria-pressed="true"] { border-color:var(--ok); background:var(--accent-soft); }
 .accident-actions #havFeedback { margin:12px 0; color:var(--text); font-size:.9rem; }
 .hazard-meters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px; }
-.hazard-meters label { font-size:.72rem; color:var(--text-muted); }
+.hazard-meters label { font-size:var(--pismo-xs, .8125rem); color:var(--text-muted); }
 .hazard-meters b { display:block; font-size:1rem; color:var(--text); margin:5px 0; }
 .hazard-meters meter { display:block; width:100%; height:17px; }
 .hazard-result { width:100%; text-align:left; border:1px solid var(--border); border-left:4px solid var(--warn); background:var(--bg-input); padding:16px; border-radius:10px; line-height:1.65; }

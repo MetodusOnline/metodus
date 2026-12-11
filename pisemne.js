@@ -32,6 +32,7 @@ const Pisemne = (function () {
     i.maxLength = 1;
     i.autocomplete = 'off';
     i.className = 'pb pb-vstup ' + (trida || '');
+    i.setAttribute('aria-label', 'Číslice');   // přesnou polohu v zápisu čtečka nezná, ale pole má jméno
     return i;
   }
 

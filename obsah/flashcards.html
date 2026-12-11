@@ -125,7 +125,7 @@ select{background:var(--bg-input);border:1px solid var(--border-strong);color:va
   <!-- STUDY -->
   <div class="pane active" id="study">
     <div class="toolbar">
-      <select class="deckpick" id="deckPick"></select>
+      <select class="deckpick" id="deckPick" aria-label="Balíček kartiček"></select>
       <button class="btn btn-sec" id="shuffleBtn">🔀 Zamíchat</button>
       <span class="counter" id="counter"></span>
     </div>
@@ -354,7 +354,7 @@ card.addEventListener('click',()=>{if(!state.settings.hold)flip();});
 $('flipBtn').onclick=flip;
 $('nextBtn').onclick=()=>{idx++;show();};
 $('prevBtn').onclick=()=>{idx--;show();};
-$('shuffleBtn').onclick=()=>{curDeck().cards.sort(()=>Math.random()-0.5);idx=0;save();show();};
+$('shuffleBtn').onclick=()=>{const k=curDeck().cards;for(let i=k.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[k[i],k[j]]=[k[j],k[i]];}idx=0;save();show();};
 $('deckPick').onchange=e=>{state.currentId=e.target.value;idx=0;save();show();renderDeckPick();};
 
 /* ---------- editor ---------- */

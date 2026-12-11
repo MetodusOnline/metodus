@@ -23,9 +23,9 @@
     .filtry { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .filtry button { background: var(--bg-control); border: 1px solid var(--border-strong); color: var(--text-muted); border-radius: 6px; padding: 7px 13px; font-size: 0.84rem; cursor: pointer; }
     .filtry button.active { background: var(--accent); border-color: var(--accent); color: var(--na-akcentu, #fff); font-weight: 600; }
-    .mrizka { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; max-width: 1000px; }
+    .mrizka { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; max-width: var(--sirka-obsahu, 1120px); }
     .sada { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; }
-    .sada .predmet { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-faint); }
+    .sada .predmet { font-size: var(--pismo-xs, .8125rem); text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-faint); }
     .sada h3 { font-size: 1.05rem; margin: 4px 0; }
     .sada .info { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px; }
     .sada .ukazka { color: var(--text-faint); font-size: 0.82rem; font-style: italic; margin-bottom: 12px; line-height: 1.5; flex: 1; }
@@ -36,6 +36,9 @@
     .b-stahnout { background: var(--bg-control); color: var(--text); border: 1px solid var(--border-strong) !important; }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ok); color: var(--na-akcentu, #fff); padding: 12px 20px; border-radius: 8px; font-size: 0.9rem; opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
     .toast.show { opacity: 1; }
+    /* jedna osa se záhlavím lekce: bloky stránky jsou vystředěné a nejvýš tak široké jako záhlaví */
+    body.kostra-lekce > :not(.kostra, .kostra-zapati, dialog, script, style, #autor-podpis) { margin-inline: auto; }
+    :where(body.kostra-lekce) > :where(:not(dialog, script, style, #autor-podpis)) { max-width: var(--sirka-obsahu, 1120px); }
   </style>
 </head>
 <body>

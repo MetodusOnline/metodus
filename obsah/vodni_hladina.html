@@ -41,7 +41,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .slapy #boxPristav{background:#0a1826}
 .slapy #boxGraf{background:var(--bg-panel)}
 .slapy .box canvas{cursor:default}
-.popisek{position:absolute;left:10px;top:8px;font-size:.72rem;color:rgba(200,220,240,.72);pointer-events:none}
+.popisek{position:absolute;left:10px;top:8px;font-size:var(--pismo-xs, .8125rem);color:rgba(200,220,240,.72);pointer-events:none}
 /* u Země může Slunce obíhat i horním okrajem – popisek proto patří dolů */
 #boxZeme .popisek{top:auto;bottom:8px;line-height:1.5}
 #boxGraf .popisek{color:var(--text-faint)}
@@ -59,7 +59,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .info .zavri{position:absolute;top:6px;right:8px;background:none;border:none;color:#8fa6bb;font-size:1rem;padding:0;cursor:pointer}
 .info .zavri:hover{background:none;color:#fff}
 /* nápověda leží na vodě, která je jednou tmavá a jednou světlá – proto vlastní podklad */
-.napoveda{position:absolute;left:12px;bottom:12px;font-size:.74rem;color:#cfe1f2;background:rgba(8,20,32,.6);padding:4px 9px;border-radius:6px;pointer-events:none}
+.napoveda{position:absolute;left:12px;bottom:12px;font-size:var(--pismo-xs, .8125rem);color:#cfe1f2;background:rgba(8,20,32,.6);padding:4px 9px;border-radius:6px;pointer-events:none}
 @media(max-width:760px){.info{display:none}.panel{gap:10px;padding:8px 10px}input[type=range]{width:88px}}
 /* ---- horní lišta a panely ---- */
 button{transition:background .12s,border-color .12s,color .12s}
@@ -68,7 +68,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .panel.podpanel{background:var(--bg-elevated);padding-top:7px;padding-bottom:7px}
 .skupina{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .delic{width:1px;align-self:stretch;min-height:26px;background:var(--border-strong);margin:0 3px}
-.nadpisek{font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--text-faint);white-space:nowrap}
+.nadpisek{font-size:var(--pismo-xs, .8125rem);letter-spacing:.04em;text-transform:uppercase;color:var(--text-faint);white-space:nowrap}
 .panel label{white-space:nowrap}
 .ztlumene{opacity:.42;pointer-events:none}
 .foto-slapy{width:min(960px,calc(100% - 24px));max-height:calc(100vh - 24px);padding:0;border:1px solid var(--border-strong);border-radius:14px;background:var(--bg-panel);color:var(--text);box-shadow:0 18px 70px rgba(0,0,0,.55)}
@@ -85,7 +85,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 
 /* nástroje jako velká tlačítka – hlavní ovládání rybníka */
 .nastroje button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  min-width:62px;padding:5px 8px 6px;line-height:1.15;font-size:.68rem;color:var(--text-muted)}
+  min-width:62px;padding:5px 8px 6px;line-height:1.15;font-size:var(--pismo-xs, .8125rem);color:var(--text-muted)}
 .nastroje .ik{font-size:1.3rem;line-height:1.15}
 .nastroje button:hover{color:#fff}
 .nastroje button.zap{background:var(--accent);border-color:var(--accent);color: var(--na-akcentu, #fff);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
@@ -95,7 +95,7 @@ button.vic.zap{background:var(--bg-control);border-color:var(--accent);color:var
 @media(max-width:640px){
   .horni{gap:6px;padding:7px 10px}
   .horni h1{font-size:.9rem}
-  .horni button{padding:6px 9px;font-size:.74rem}
+  .horni button{padding:6px 9px;font-size:var(--pismo-xs, .8125rem)}
   .zalozky{gap:4px}
   .panel{gap:8px 10px}
   .nastroje{gap:4px}
@@ -124,7 +124,7 @@ button.vic.zap{background:var(--bg-control);border-color:var(--accent);color:var
   <div class="panel">
     <div class="skupina nastroje" id="nastroje" role="radiogroup" aria-label="Nástroje">
       <button type="button" class="nastroj zap" data-n="kaminek" title="Kamínek – klikni nebo táhni do hladiny (1)"><span class="ik">🪨</span><span class="tx">Kamínek</span></button>
-      <button type="button" class="nastroj" data-n="zabka" title="Žabka – namáčkni, táhni dozadu a pusť (2)"><span class="ik">🥏</span><span class="tx">Žabka</span></button>
+      <button type="button" class="nastroj" data-n="zabka" title="Žabka – namáčkni, táhni dozadu a pusť (2)"><span class="ik">🐸</span><span class="tx">Žabka</span></button>
       <button type="button" class="nastroj" data-n="kamen" title="Kámen – vlny se od něj odrážejí (3)"><span class="ik">🗿</span><span class="tx">Kámen</span></button>
       <button type="button" class="nastroj" data-n="klada" title="Kláda – houpe se a sama vlní (4)"><span class="ik">🪵</span><span class="tx">Kláda</span></button>
       <button type="button" class="nastroj" data-n="rakosi" title="Rákosí – vlny v něm dohasnou (5)"><span class="ik">🌾</span><span class="tx">Rákosí</span></button>
@@ -202,7 +202,7 @@ button.vic.zap{background:var(--bg-control);border-color:var(--accent);color:var
     <b>Zkus si</b><br>
     • Vyber si nahoře <b>nástroj</b> (jde i klávesami <b>1</b>–<b>6</b>) a klikni do vody.<br>
     • Klikni (nebo táhni) do vody – hodíš kamínek.<br>
-    • Nástrojem <b>🥏 Házet žabky</b> se dá házet naplocho: namáčkni místo,
+    • Nástrojem <b>🐸 Házet žabky</b> se dá házet naplocho: namáčkni místo,
     odkud házíš, táhni myší <b>dozadu</b> (napřáhneš se – žlutá čára ukáže,
     kam kamínek doskáče) a pusť. Každý odraz ubere rychlost, skoky se zkracují
     a nakonec se žabka utopí.<br>
@@ -1025,7 +1025,7 @@ $('nastroj').addEventListener('change', napovedaNastroje);
 
 const NAPOVEDY = {
   kaminek: 'Klikni nebo táhni do hladiny 🪨',
-  zabka: 'Namáčkni, kde stojíš, táhni dozadu a pusť 🥏',
+  zabka: 'Namáčkni, kde stojíš, táhni dozadu a pusť 🐸',
   kamen: 'Klikni do vody – položíš kámen 🗿',
   klada: 'Klikni do vody – spustíš kládu 🪵',
   rakosi: 'Klikni k břehu – zasadíš rákosí 🌾',

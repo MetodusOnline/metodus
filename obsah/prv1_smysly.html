@@ -310,6 +310,7 @@ function tlacitkovaUloha(zadaniHtml, volby, spravnyKlic, popisSpravne, hlaskaOk)
   const odezva = document.createElement('div');
   odezva.className = 'odezva';
   const stav = { chyboval: false, hotovo: false };
+  if (Uloha.reseni) Uloha.reseni((volby.find(v => v.klic === spravnyKlic) || {}).popis);   // řešení pro pracovní list (kostra.js)
   volby.forEach(v => {
     const b = document.createElement('button');
     b.innerHTML = `<span class="ikona">${v.ikona}</span><span>${v.popis}</span>`;

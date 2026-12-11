@@ -12,6 +12,7 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
   <link rel="stylesheet" href="../vyklad.css">
   <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
@@ -19,20 +20,14 @@
   <script src="../kostra.js" defer></script>
   <script src="../rec.js"></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <style>
     .situace { font-size: clamp(1.05rem, 3.6vw, 1.3rem); font-weight: 650; max-width: 600px; line-height: 1.5; text-align: center; }
     .otazka-pod { color: var(--text-muted); font-size: 0.98rem; max-width: 600px; text-align: center; }
     .moznosti.dlouhe button { max-width: 300px; min-width: 200px; }
     .obr-teplo { width: min(360px, 100%); height: auto; }
-    .obr-teplo .hrnec { fill: none; stroke: var(--text-muted); stroke-width: 4; stroke-linejoin: round; }
-    .obr-teplo .voda { fill: var(--accent); fill-opacity: 0.3; }
-    .obr-teplo .plotna { fill: var(--danger); fill-opacity: 0.75; }
-    .obr-teplo .proud { fill: none; stroke: var(--accent); stroke-width: 3; }
-    .obr-teplo .vedeni { stroke: var(--danger); stroke-width: 7; stroke-linecap: round; }
-    .obr-teplo .slunce { fill: var(--danger); fill-opacity: 0.85; }
-    .obr-teplo .paprsek { stroke: var(--danger); stroke-width: 2.5; stroke-dasharray: 6 4; }
+    .obr-teplo .zareni { fill: none; stroke: var(--kr-zluta); stroke-width: 2.6; stroke-linecap: round; }
     .obr-teplo text { fill: var(--text); font-size: 14px; font-weight: 700; }
-    .obr-teplo .sipka { fill: var(--accent); }
     .material { font-size: clamp(2.6rem, 10vw, 3.6rem); line-height: 1; }
   </style>
 </head>
@@ -45,17 +40,9 @@
     <div class="obsah">
       <p>Teplo samo přechází vždy z <b>teplejšího tělesa na chladnější</b>, dokud se teploty nevyrovnají.
         Může se šířit třemi způsoby:</p>
-      <svg class="obr-teplo" viewBox="0 0 360 190" role="img" aria-label="Hrnec na plotně: rukojeť se zahřívá vedením, voda v hrnci proudí, slunce hřeje zářením.">
-        <rect class="plotna" x="60" y="160" width="150" height="12" rx="3"/>
-        <rect class="voda" x="74" y="92" width="122" height="64"/>
-        <path class="hrnec" d="M70 80 V158 H200 V80"/>
-        <line class="vedeni" x1="200" y1="96" x2="262" y2="96"/>
-        <path class="proud" d="M105 146 C90 120 100 104 120 104 M165 104 C180 104 182 128 168 146"/>
-        <polygon class="sipka" points="114,98 126,104 114,110"/><polygon class="sipka" points="162,140 168,152 174,140"/>
-        <text x="96" y="74">proudění</text><text x="226" y="120">vedení</text>
-        <circle class="slunce" cx="318" cy="34" r="18"/>
-        <line class="paprsek" x1="300" y1="44" x2="232" y2="74"/><line class="paprsek" x1="304" y1="54" x2="262" y2="84"/>
-        <text x="270" y="28" text-anchor="end">záření</text>
+      <svg class="obr-teplo" viewBox="0 0 360 200" role="img" aria-label="Hrnec s vodou na plotně v řezu: rukojeť se zahřívá vedením, voda v hrnci proudí (teplá stoupá, chladnější klesá), slunce hřeje zářením.">
+        <!-- kresba ze společné sady kresby.js (vygenerováno, viz README „Kreslené prvky“) -->
+        <ellipse class="kr-stin" cx="134" cy="192" rx="98.6" ry="4"/><rect x="46" y="171" width="176" height="17" rx="5" fill="url(#kr-g-kov)" stroke="var(--kr-kov-tmavy)" stroke-width="1.4"/><rect x="60.1" y="166" width="147.8" height="7" rx="3.5" class="kr-zhavy"/><circle cx="197.4" cy="180" r="3.2" fill="var(--kr-kov-tmavy)"/><circle cx="197.4" cy="180" r="1.2" fill="var(--kr-zar)"/><path d="M67.1 188v4M200.9 188v4" stroke="var(--kr-kov-tmavy)" stroke-width="5" stroke-linecap="round"/><path class="kr-kapalina" d="M75 97V147Q75 157 85 157H183Q193 157 193 147V97Z"/><path class="kr-hloubka" d="M75 97V147Q75 157 85 157H183Q193 157 193 147V97Z"/><path class="kr-hladina" style="fill:none;stroke-width:2.5" d="M75 97H193"/><path d="M126 150C126 128 122 112 106 106" fill="none" stroke="var(--kr-teplo)" stroke-width="3" stroke-linecap="round"/><path d="M100 104l11 -4l-3 11Z" fill="var(--kr-teplo)"/><path d="M142 150C142 128 146 112 162 106" fill="none" stroke="var(--kr-teplo)" stroke-width="3" stroke-linecap="round"/><path d="M168 104l-11 -4l3 11Z" fill="var(--kr-teplo)"/><path d="M90 110C84 126 88 142 102 150" fill="none" stroke="var(--kr-chlad)" stroke-width="3" stroke-linecap="round"/><path d="M108 153l-11 2l4 -10Z" fill="var(--kr-chlad)"/><path d="M178 110C184 126 180 142 166 150" fill="none" stroke="var(--kr-chlad)" stroke-width="3" stroke-linecap="round"/><path d="M160 153l11 2l-4 -10Z" fill="var(--kr-chlad)"/><path d="M71.5 72V150.5Q71.5 160.5 81.5 160.5H186.5Q196.5 160.5 196.5 150.5V72" fill="none" stroke="var(--kr-kov-tmavy)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M71.5 72V150.5Q71.5 160.5 81.5 160.5H186.5Q196.5 160.5 196.5 150.5V72" fill="none" stroke="var(--kr-kov)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M71.5 72V150.5Q71.5 160.5 81.5 160.5H186.5Q196.5 160.5 196.5 150.5V72" fill="none" stroke="var(--kr-kov-svetly)" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round" transform="translate(-1.2 0)"/><rect x="200" y="86.4" width="22.2" height="8" fill="var(--kr-kov)" stroke="var(--kr-kov-tmavy)" stroke-width="1.2"/><rect x="220.7" y="83.9" width="53.3" height="13" rx="6.5" fill="#2c333c" stroke="#161b22" stroke-width="1.2"/><rect class="kr-plocha-lesk" x="220.7" y="83.9" width="53.3" height="13" rx="6.5"/><path class="kr-sipka" stroke="var(--kr-teplo)" stroke-width="3" d="M206 76L255.2 76"/><path class="kr-sipka-hrot" fill="var(--kr-teplo)" d="M266 76L255.2 81.7L255.2 70.3Z"/><path class="kr-paprsek" d="M342.5 36L351.6 36M338.6 48L343 51.2M328.3 55.5L331.1 64.2M315.7 55.5L314 60.7M305.4 48L298.1 53.4M301.5 36L296.1 36M305.4 24L298.1 18.6M315.7 16.5L314 11.3M328.3 16.5L331.1 7.8M338.6 24L343 20.8"/><circle class="kr-slunce" cx="322" cy="36" r="16"/><path class="zareni" d="M298 44q-8 -2 -10 4t-10 4t-10 4t-10 4"/><path class="zareni" d="M306 58q-7 -1 -9 5t-9 5"/><text x="134" y="60" text-anchor="middle">proudění</text><text x="238" y="116" text-anchor="middle">vedení</text><text x="286" y="26" text-anchor="end">záření</text>
       </svg>
       <div class="vyklad-karty">
         <article class="vyklad-karta"><h3>Vedení</h3><p>Hlavně v <b>pevných látkách</b> při dotyku. Částice předávají pohyb sousedům, látka se přitom nepřemisťuje. Lžička v čaji se zahřeje celá.</p></article>

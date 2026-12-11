@@ -21,7 +21,7 @@
 }
 .slovnik { width: 100%; max-width: 720px; border-collapse: collapse; font-size: 0.95rem; }
 .slovnik th, .slovnik td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--border); }
-.slovnik th { color: var(--text-faint); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.slovnik th { color: var(--text-faint); font-size: var(--pismo-xs, .8125rem); text-transform: uppercase; letter-spacing: 0.5px; }
 .slovnik .emoji-bunka { font-size: 1.4rem; width: 2.4rem; text-align: center; }
 .slovnik .emoji-bunka img { width: 3.2rem; height: 3.2rem; object-fit: contain; border-radius: 8px; vertical-align: middle; }
 .slovnik .cist { background: none; border: none; padding: 0; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }

@@ -76,7 +76,7 @@
     }
     .bod {
       position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px;
-      background: none; border: none; font-family: inherit; cursor: pointer; padding: 0 2px;
+      background: none; border: none; font-family: inherit; cursor: pointer; padding: 0 2px; min-width: 24px;   /* ať se dá na dílek trefit */
     }
     .bod .znacka {
       width: 3px; height: 22px; background: var(--border-strong); border-radius: 2px; transition: all 0.12s ease;
@@ -267,6 +267,7 @@ function porovnani() {
   const odezva = document.createElement('div');
   odezva.className = 'odezva';
   const stav = { chyboval: false, hotovo: false };
+  if (Uloha.reseni) Uloha.reseni(spravnyZnak);   // řešení pro pracovní list (kostra.js)
   const slovy = spravnyZnak === '=' ? `${a} se rovná ${b}`
     : spravnyZnak === '<' ? `${a} je menší než ${b}` : `${a} je větší než ${b}`;
   ['<', '=', '>'].forEach(znak => {
@@ -324,6 +325,7 @@ function rada() {
   const odezva = document.createElement('div');
   odezva.className = 'odezva';
   const stav = { chyboval: false, hotovo: false };
+  if (Uloha.reseni) Uloha.reseni(hledane);   // řešení pro pracovní list (kostra.js)
   zamichej([hledane, ...jine]).forEach(v => {
     const btn = document.createElement('button');
     btn.textContent = v;
@@ -386,6 +388,7 @@ function osaCti() {
   const odezva = document.createElement('div');
   odezva.className = 'odezva';
   const stav = { chyboval: false, hotovo: false };
+  if (Uloha.reseni) Uloha.reseni(hledane);   // řešení pro pracovní list (kostra.js)
   zamichej([hledane, ...jine]).forEach(v => {
     const btn = document.createElement('button');
     btn.textContent = v;

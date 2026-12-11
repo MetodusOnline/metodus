@@ -21,7 +21,7 @@
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:20px}
 .container{max-width:1200px;margin:0 auto}
 h1{font-size:1.6rem;margin-bottom:16px;font-weight:600;text-align:center}
-.legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px;font-size:.76rem}
+.legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px;font-size:var(--pismo-xs, .8125rem)}
 .legend span{display:flex;align-items:center;gap:5px;cursor:pointer;padding:3px 8px;border-radius:6px}
 .legend span:hover{background:var(--bg-hover)}
 .legend span.on{background:var(--bg-hover);outline:1px solid var(--accent)}
@@ -43,14 +43,14 @@ h1{font-size:1.6rem;margin-bottom:16px;font-weight:600;text-align:center}
 .modalcard .hlava{display:flex;align-items:center;gap:16px;margin-bottom:10px}
 .modalcard .big{font-size:3.2rem;font-weight:700;line-height:1}
 .modalcard h2{font-size:1.4rem}
-.modalcard .kat{font-size:.75rem;color:var(--text-faint)}
+.modalcard .kat{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint)}
 .prop{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--bg-hover);font-size:.85rem}
 .prop:last-child{border:none}.prop b{color:var(--accent);text-align:right}
 .prop b sup{font-size:.6em}
 .popis{font-size:.83rem;color:var(--text-muted);line-height:1.55;margin:12px 0;background:var(--bg-hover);border-radius:8px;padding:12px}
 .bohrwrap{text-align:center}
 .bohrwrap canvas{background:#20202c;border-radius:10px}
-.bohrwrap .cfg{font-size:.72rem;color:var(--text-faint);margin-top:4px;word-break:break-all}
+.bohrwrap .cfg{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);margin-top:4px;word-break:break-all}
 .close{background:var(--accent);color: var(--na-akcentu, #fff);border:none;padding:10px;border-radius:6px;width:100%;margin-top:14px;cursor:pointer;font-weight:600}
 /* kvíz */
 .kviz .otazka{font-size:1.1rem;text-align:center;margin:14px 0}
@@ -459,7 +459,7 @@ function kvizOtazka(){
     const k=EL[Math.floor(Math.random()*EL.length)];
     if(!moznosti.includes(k))moznosti.push(k);
   }
-  moznosti.sort(()=>Math.random()-0.5);
+  for(let i=moznosti.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[moznosti[i],moznosti[j]]=[moznosti[j],moznosti[i]];}   // Fisher–Yates: řazení náhodným porovnáním míchá nerovnoměrně
   const otazka=typ?`Jakou značku má <b style="color:var(--accent)">${spravny[2]}</b>?`
                   :`Který prvek má značku <b style="color:var(--accent)">${spravny[1]}</b>?`;
   $('modalCard').innerHTML=`<div class="kviz">

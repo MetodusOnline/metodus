@@ -61,6 +61,7 @@
   /* stavové barvy */
   --ok:            #4caf7d;
   --warn:          #e0a63f;
+  --zvyraz-text:   var(--warn);   /* žlutá jako barva TEXTU; ve světlých motivech tmavší, viz níže */
   --danger:        #e05d5d;
 
   --radius:        10px;
@@ -180,6 +181,9 @@
 }
 
 /* na tmavém podkladu musí být stín výraznější, jinak karta splyne */
+/* Žlutá --warn má na světlém papíře kontrast jen 2,2 : 1. Jako výplň a rámeček zůstává, pro text je ve světlých
+   motivech tmavší odstín (6,5 : 1 na bílé). Text proto barvi přes --zvyraz-text, ne přes --warn. */
+:root[data-tone="light"] { --zvyraz-text: #8a5300; }
 :root[data-tone="dark"] { --stin: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25); }
 
 /* čárové ikony ovládání (ik.js): velikost podle písma, barva podle textu */
@@ -196,6 +200,36 @@
    by z height="768" zůstala pevná výška a aspect-ratio v CSS by nic nezměnilo.
    :where() má nulovou specifičnost, takže pevnou výšku ze tříd nepřebije. */
 :where(img[width][height]) { height: auto; }
+
+/* Obrázek místo velkého emoji v úloze (znaky.js): dlaždice ve stylu ikon stránek, velikost podle písma */
+.znak { display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -0.3em; object-fit: contain; border-radius: 20%; }
+.znak-text { font-size: 0 !important; }   /* původní emoji: v textu zůstává, vidět není (!important: stránky mívají vlastní „button span“) */
+/* dlaždice v ovládání simulací (tlačítko, popisek posuvníku): o něco větší než písmo, výšku řádku nemění */
+/* svislé zarovnání platí pro okraj s marginem: dlaždice sahá od −0,45em do 1,2em kolem účaří, řádek ale zabírá jen −0,2em až 0,9em */
+.znak.znak-ovl { width: 1.65em; height: 1.65em; vertical-align: -0.2em; margin: -0.3em 0.12em -0.25em 0; border-radius: 24%; }
+.ik.ik-barva { stroke: none; width: 1.05em; height: 1.05em; vertical-align: -0.14em; }
+
+/* Rozbalovací nadpisy: aspoň 34 px na výšku. Stránka, která souhrnu dává vlastní padding, toto přebije. */
+:where(details) > :where(summary) { padding-block: 6px; }
+
+/* Dotykové ovládání: posuvníky, zaškrtávátka a výběry mají na dotykových zařízeních větší plochu.
+   Na počítači s myší se nemění (hustota panelů simulací zůstává). */
+@media (pointer: coarse) {
+  :where(input[type="range"]) { min-height: 36px; }
+  :where(input[type="checkbox"], input[type="radio"]) { min-width: 24px; min-height: 24px; }
+  :where(select) { min-height: 40px; }
+  /* tlačítka s textem: aspoň 36 px na výšku. Výjimky jsou prvky, jejichž tvar určuje obsah nebo mřížka
+     (buňky tabulek, body a tečky v obrázcích, hvězdičky) – ty mají vlastní rozměry. */
+  :where(button:not([class*="prvek"], [class*="hotspot"], [class*="bod"], [class*="bunka"], [class*="tecka"], [class*="dot"],
+                    [class*="klaves"], [class*="key"], [class*="pole"], [class*="dil"], .el, .adr, .vz, .x, .posun, .zavrit)) { min-height: 36px; min-width: 36px; }
+  :where(details) > :where(summary) { padding-block: 9px; }
+  /* zaškrtávátko s popiskem: popisek je součást cíle, ať má na výšku aspoň 36 px */
+  :where(label:has(> input[type="checkbox"], > input[type="radio"])) { padding-block: 6px; }
+  /* číslované body v obrázcích: jsou středěné posunem o půl vlastní šířky, zvětšení je neposune */
+  :where(button[class*="hotspot"], button[class$="-bod"], button[class*="-bod "]) { min-width: 36px; min-height: 36px; }
+  /* samostatné odkazy v lištách a pod úlohou: větší plocha pro prst */
+  :where(.horni, .odkaz-app, p.napoveda) > :where(a) { display: inline-block; padding-block: 8px; }
+}
 
 body {
   font-family: var(--font);

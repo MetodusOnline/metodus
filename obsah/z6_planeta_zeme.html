@@ -12,6 +12,7 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
   <link rel="stylesheet" href="../vyklad.css">
   <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
@@ -19,13 +20,18 @@
   <script src="../kostra.js" defer></script>
   <script src="../rec.js"></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <style>
-    .schema { width: min(320px, 82vw); }
-    .schema .slunce { fill: #f0b429; }
-    .schema .zeme { fill: #4a90d9; }
-    .schema .draha { fill: none; stroke: var(--border-strong); stroke-width: 2; stroke-dasharray: 5 5; }
-    .schema .osa { stroke: var(--danger); stroke-width: 2.5; }
-    .schema .popisek { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
+    .obeh { width: min(360px, 88vw); }
+    .obeh .draha { fill: none; stroke: var(--kr-obrys-slaby); stroke-width: 1.8; stroke-dasharray: 5 5; }
+    .obeh .draha-hrot { fill: var(--kr-obrys-slaby); }
+    .obeh .osa, .schema .osa-zeme { fill: none; stroke: var(--kr-cervena); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 6 3; }
+    .obeh .otoceni, .schema .otoceni { fill: none; stroke: var(--kr-cervena); stroke-width: 2; stroke-linecap: round; }
+    .obeh .otoceni-hrot, .schema .otoceni-hrot { fill: var(--kr-cervena); }
+    .obeh .popisek { fill: var(--text); font-size: 12.5px; font-weight: 600; text-anchor: middle; }
+    .schema .rovnik-zeme { fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: 1.2; }
+    .schema .paprsek-slunce { fill: none; stroke: var(--kr-zluta); stroke-width: 3.4; stroke-linecap: round; } .schema .paprsek-hrot { fill: var(--kr-zluta); }
+    .schema text.na-zemi { fill: #fff; paint-order: stroke; stroke: #0b162688; stroke-width: 3px; }
     .otazka-t { max-width: 560px; font-size: 1.05rem; line-height: 1.55; }
   </style>
 </head>
@@ -43,7 +49,7 @@
         <b>jeden den</b>, nebo <b>celý rok</b>?</p>
         </div>
         <figure>
-          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Země se skloněnou osou otáčení: polovina přivrácená ke Slunci má den, odvrácená noc."><circle class="bez" cx="200" cy="112" r="70"/><path class="a" d="M200 42A70 70 0 0 0 200 182Z"/><path class="g" d="M200 42A70 70 0 0 1 200 182Z" style="fill:var(--bg-control);stroke:var(--text-muted)"/><path class="lb d" d="M228 26L172 198"/><path class="c ten" d="M134 136L266 88"/><path class="lb" d="M20 80H100M91 73l9 7l-9 7"/><path class="lb" d="M20 112H100M91 105l9 7l-9 7"/><path class="lb" d="M20 144H100M91 137l9 7l-9 7"/><text class="tb l" x="18" y="62">sluneční paprsky</text><text x="166" y="118">den</text><text x="236" y="118">noc</text><text class="tb l" x="236" y="30">osa otáčení</text><text class="tm" x="200" y="210">jedna otočka kolem osy = 24 hodin</text></svg>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Země se skloněnou osou otáčení: polovina přivrácená ke Slunci má den, odvrácená noc."><defs><radialGradient id="zeme-more" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="#7cc0ee"/><stop offset=".6" stop-color="#3f86c8"/><stop offset="1" stop-color="#245c96"/></radialGradient><clipPath id="zeme-more-kruh"><circle cx="200" cy="112" r="70"/></clipPath></defs><ellipse class="kr-stin" cx="200" cy="190" rx="52" ry="4"/><circle cx="200" cy="112" r="70" fill="url(#zeme-more)"/><g transform="translate(200 112) scale(1)" fill="#6fae5a" opacity=".95"><path d="M-42 -34q12 -16 30 -14q8 6 2 14q-8 2 -10 12q-8 8 -18 2q-8 -8 -4 -14ZM-48 8q10 -6 18 2q4 12 12 18q2 14 -6 22q-12 -8 -20 -22q-6 -10 -4 -20ZM-6 36q12 -4 20 6q-2 12 -10 18q-12 -6 -10 -24ZM14 -8q14 -8 26 0q6 12 -2 22q-12 6 -20 -2q-8 -10 -4 -20ZM10 -44q10 -6 20 -2q2 8 -6 12q-10 2 -14 -10Z"/></g><path d="M200 42A70 70 0 0 1 200 182Z" fill="#0b1626" opacity=".62"/><circle class="kr-koule-lesk" cx="200" cy="112" r="70" style="opacity:.4"/><circle cx="200" cy="112" r="70" fill="none" stroke="var(--kr-obrys)" stroke-width="1.6"/><path class="osa-zeme" d="M228 22L175 194"/><path class="rovnik-zeme" clip-path="url(#zeme-more-kruh)" d="M134 133A72 14 -18 0 0 266 91"/><path class="otoceni" d="M243 20q-16 -12 -30 0"/><path class="otoceni-hrot" d="M209 14l2 11l8 -7Z"/><path class="paprsek-slunce" d="M16 80H96"/><path class="paprsek-hrot" d="M104 80l-11 -6v12Z"/><path class="paprsek-slunce" d="M16 112H96"/><path class="paprsek-hrot" d="M104 112l-11 -6v12Z"/><path class="paprsek-slunce" d="M16 144H96"/><path class="paprsek-hrot" d="M104 144l-11 -6v12Z"/><text class="tb l" x="16" y="60">sluneční paprsky</text><text class="na-zemi" x="164" y="118">den</text><text class="na-zemi" x="238" y="118">noc</text><text class="tm l" x="252" y="24">osa otáčení</text><text class="tm" x="200" y="213">jedna otočka kolem osy = 24 hodin</text></svg>
           <figcaption>Otáčení Země kolem osy střídá den a noc. Osa je skloněná, proto se během roku střídají roční období.</figcaption>
         </figure>
       </div>
@@ -154,13 +160,8 @@ function pohyby() {
   const p = $('plocha');
   const u = Uloha.nahodne(DUSLEDKY);
   p.innerHTML = `<div class="zadani">Který pohyb Země to způsobuje?</div>
-    <svg class="schema" viewBox="0 0 320 180">
-      <ellipse class="draha" cx="160" cy="90" rx="130" ry="60"/>
-      <circle class="slunce" cx="160" cy="90" r="24"/>
-      <circle class="zeme" cx="290" cy="90" r="13"/>
-      <line class="osa" x1="290" y1="72" x2="290" y2="108" transform="rotate(23.5 290 90)"/>
-      <text class="popisek" x="160" y="94">Slunce</text>
-      <text class="popisek" x="290" y="122">Země</text>
+    <svg class="obeh" viewBox="0 0 340 190" role="img" aria-label="Země obíhá kolem Slunce a přitom se otáčí kolem skloněné osy.">
+      <defs><radialGradient id="obeh-more" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="#7cc0ee"/><stop offset=".6" stop-color="#3f86c8"/><stop offset="1" stop-color="#245c96"/></radialGradient></defs><ellipse class="draha" cx="160" cy="95" rx="132" ry="62"/><path class="draha-hrot" d="M163 157l-12 -6v12Z"/><path class="draha-hrot" d="M157 33l12 -6v12Z"/>${Kresby.slunce({ cx: 160, cy: 95, r: 22, paprsky: 12 })}<circle cx="292" cy="95" r="17" fill="url(#obeh-more)"/><g transform="translate(292 95) scale(0.2)" fill="#6fae5a" opacity=".95"><path d="M-42 -34q12 -16 30 -14q8 6 2 14q-8 2 -10 12q-8 8 -18 2q-8 -8 -4 -14ZM-48 8q10 -6 18 2q4 12 12 18q2 14 -6 22q-12 -8 -20 -22q-6 -10 -4 -20ZM-6 36q12 -4 20 6q-2 12 -10 18q-12 -6 -10 -24ZM14 -8q14 -8 26 0q6 12 -2 22q-12 6 -20 -2q-8 -10 -4 -20ZM10 -44q10 -6 20 -2q2 8 -6 12q-10 2 -14 -10Z"/></g><circle class="kr-koule-lesk" cx="292" cy="95" r="17" style="opacity:.45"/><path class="osa" d="M301 69L283 121"/><path class="otoceni" d="M309 66q-8 -8 -17 -1"/><path class="otoceni-hrot" d="M289 61l1 9l7 -5Z"/><text class="popisek" x="160" y="140">Slunce</text><text class="popisek" x="292" y="140">Země</text>
     </svg>
     <div class="otazka-t">${u.t}</div>`;
   const odezva = document.createElement('div');

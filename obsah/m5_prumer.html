@@ -44,6 +44,8 @@
     .scena .carka { stroke: var(--ok); stroke-width: 2.5; stroke-dasharray: 7 5; }
     .scena .hodnota { fill: #fff; font-size: 13px; font-weight: 700; text-anchor: middle; }
     .scena .popis { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
+    /* na telefonu se kresba zmenší asi na 60 % – popisky větší, aby zůstaly čitelné */
+    @media (max-width: 560px) { .scena .popis { font-size: 16px; } }
     .scena .popis.prumer { fill: var(--ok); font-weight: 700; }
     .scena .uchyt { fill: var(--bg-panel); stroke: var(--accent); stroke-width: 2; cursor: ns-resize; }
 

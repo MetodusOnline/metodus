@@ -25,25 +25,25 @@ button,a.odkaz{background:#2a2a3a;border:1px solid #3a3a4d;color:var(--text-mute
 button:hover,a.odkaz:hover{background:var(--accent);color: var(--na-akcentu, #fff)}
 button.on{border-color:var(--accent);color:var(--accent)}
 .priklady{display:flex;gap:6px;padding:8px 16px;background:#12121b;border-bottom:1px solid #2a2a3a;flex-wrap:wrap;align-items:center}
-.priklady span{font-size:.76rem;color:var(--text-faint);margin-right:4px}
+.priklady span{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);margin-right:4px}
 .plocha{flex:1;position:relative;overflow:hidden}
 canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
 .panely{position:absolute;top:14px;right:14px;width:284px;max-width:calc(100% - 28px);max-height:calc(100% - 88px);overflow-y:auto;display:flex;flex-direction:column;gap:10px}
 .panel{background:rgba(22,22,31,.94);border:1px solid #3a3a4d;border-radius:10px;padding:12px 15px}
-.panel h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);margin-bottom:7px}
-.panel .radek{padding:5px 0;border-bottom:1px solid #2a2a3a;font-size:.75rem;line-height:1.45;color:#aab}
+.panel h3{font-size:var(--pismo-xs, .8125rem);text-transform:uppercase;letter-spacing:.5px;color:var(--accent);margin-bottom:7px}
+.panel .radek{padding:5px 0;border-bottom:1px solid #2a2a3a;font-size:var(--pismo-xs, .8125rem);line-height:1.45;color:#aab}
 .panel .radek:last-child{border-bottom:none}
 .panel .radek b{color:var(--text)}
-.udaje .telo{font-size:.72rem;line-height:1.5;color:#aab}
+.udaje .telo{font-size:var(--pismo-xs, .8125rem);line-height:1.5;color:#aab}
 .udaje .karta{padding:6px 0;border-bottom:1px solid #2a2a3a}
 .udaje .karta:last-child{border-bottom:none}
-.udaje .jmeno{display:flex;align-items:center;gap:6px;color:var(--text);font-size:.74rem;margin-bottom:2px}
+.udaje .jmeno{display:flex;align-items:center;gap:6px;color:var(--text);font-size:var(--pismo-xs, .8125rem);margin-bottom:2px}
 .udaje .tecka{width:9px;height:9px;border-radius:50%;flex:none}
-.udaje .prazdno{color:var(--text-faint);font-size:.72rem;line-height:1.5}
-.udaje .zakon{margin-top:8px;padding-top:7px;border-top:1px solid #2a2a3a;font-size:.72rem;color:#8b93a8}
+.udaje .prazdno{color:var(--text-faint);font-size:var(--pismo-xs, .8125rem);line-height:1.5}
+.udaje .zakon{margin-top:8px;padding-top:7px;border-top:1px solid #2a2a3a;font-size:var(--pismo-xs, .8125rem);color:#8b93a8}
 .udaje .zakon b{color:#c6cde0}
 .info{display:none;position:absolute;top:14px;right:14px;z-index:2}
-.vysvetleni{position:absolute;bottom:0;left:0;right:0;background:rgba(10,10,20,.85);border-top:1px solid #2a2a3a;padding:9px 16px;font-size:.76rem;color:#8b93a8;line-height:1.5;pointer-events:none}
+.vysvetleni{position:absolute;bottom:0;left:0;right:0;background:rgba(10,10,20,.85);border-top:1px solid #2a2a3a;padding:9px 16px;font-size:var(--pismo-xs, .8125rem);color:#8b93a8;line-height:1.5;pointer-events:none}
 .vysvetleni b{color:#c6cde0}
 @media (max-width:700px){
   .info{display:inline-block}
@@ -77,7 +77,7 @@ canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
   <button id="stopy" class="on">〰️ Stopy</button>
   <button id="plochy" title="II. Keplerův zákon: průvodič opíše za stejný čas stejnou plochu">🍰 Plochy</button>
   <button id="elipsy" title="I. Keplerův zákon: celá elipsa, obě ohniska a hlavní osa">📐 Elipsa</button>
-  <button id="vektory" title="Rychlost (zelená) a gravitační síla (žlutá)">➡️ Vektory</button>
+  <button id="vektory" title="Rychlost (zelená) a gravitační síla (žlutá)">↗️ Vektory</button>
   <button id="znovu" title="Znovu vystřelí poslední planetku / příklad (klávesa R)">↩️ Znovu</button>
   <button id="smazat" title="Delete">🗑 Smazat vše</button>
   <a class="odkaz" href="gravitacni_hriste2.html">🌀 Vzájemná přitažlivost</a>
@@ -88,7 +88,7 @@ canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
   <span>Vyzkoušej:</span>
   <button data-p="kruh">⭕ Kruhová dráha</button>
   <button data-p="elipsa">🥚 Protáhlá elipsa</button>
-  <button data-p="unik">💫 Úniková rychlost</button>
+  <button data-p="unik">🚀 Úniková rychlost</button>
   <button data-p="soustava">🪐 Malá soustava</button>
   <span>(klávesy 1–4)</span>
 </div>
@@ -107,7 +107,7 @@ canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
       <div class="radek"><b>II.</b> Průvodič opíše za stejný čas <b>stejnou plochu</b> — u Slunce těleso letí rychleji (zapni 🍰 Plochy).</div>
       <div class="radek"><b>III.</b> Čím větší dráha, tím (nepoměrně) delší oběh: T² ∝ a³ — v tabulce nahoře vyjde <b>T²/a³ všem stejně</b>.</div>
       <div class="radek">🚀 <b>1. kosmická rychlost</b> (7,9 km/s u Země) = nejmenší rychlost pro kruhovou dráhu.</div>
-      <div class="radek">💫 <b>2. kosmická rychlost</b> (11,2 km/s u Země, √2× první) = únik pryč navždy.</div>
+      <div class="radek">☄️ <b>2. kosmická rychlost</b> (11,2 km/s u Země, √2× první) = únik pryč navždy.</div>
     </div>
   </div>
   <div class="vysvetleni" id="vysvetleni">
@@ -459,7 +459,7 @@ Badani.start({
         moznosti:['Nejdál od Slunce (v odsluní)','Nejblíž Slunci (v přísluní)','Všude stejně rychlá'],
         spravna:1 },
       priprava(){ zacni(); const c=stred(); sledovana=novaPlanetka(c.x+150,c.y,0,-vKruh(150)*0.6); prosla=false; blizko=null; },
-      pokus:'Zapni <b>➡️ Vektory</b> a sleduj zelenou šipku rychlosti, dokud planetka neoblétne Slunce (projde přísluním).',
+      pokus:'Zapni <b>↗️ Vektory</b> a sleduj zelenou šipku rychlosti, dokud planetka neoblétne Slunce (projde přísluním).',
       splneno:()=>{ if(!sledovana||!telesa.includes(sledovana)) return false;
         const r=radialni(sledovana); if(blizko!==null&&blizko<0&&r>=0) prosla=true; blizko=r;
         return prosla&&ukazVektory; },
@@ -499,7 +499,7 @@ Badani.start({
         moznosti:['Poletí po větší elipse a vrátí se','Uletí pryč a už se nevrátí','Spadne do Slunce'],
         spravna:1 },
       priprava(){ zacni(); },
-      pokus:'Spusť příklad <b>💫 Úniková rychlost</b> (nebo vystřel prakem s natažením aspoň 1,5×) a sleduj dráhu v údajích.',
+      pokus:'Spusť příklad <b>🚀 Úniková rychlost</b> (nebo vystřel prakem s natažením aspoň 1,5×) a sleduj dráhu v údajích.',
       splneno:()=>telesa.some(t=>!elementy(t).vazane)||pocitadla.uniklo>0,
       ukaz(){ spustPriklad('unik'); },
       pozorovani:'Dráha je <b>hyperbola</b> – planetka odletí a už se nevrátí. Hranice je √2 ≈ 1,41× kruhové rychlosti.',

@@ -27,8 +27,8 @@ h1{font-size:1.55rem;font-weight:600;text-align:center;margin-bottom:4px}
 
 /* ---------- ovládací panel ---------- */
 .card{background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:14px}
-.card h3{font-size:.75rem;color:var(--text-faint);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
-.field label,.lbl{display:block;font-size:.75rem;color:var(--text-faint);margin-bottom:4px}
+.card h3{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+.field label,.lbl{display:block;font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);margin-bottom:4px}
 select,input[type=text],input[type=number],input[type=search]{background:var(--bg-control);border:1px solid var(--border-strong);border-radius:4px;color:var(--text);padding:8px;width:100%;font-size:.88rem;font-family:inherit}
 select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
 textarea{width:100%;min-height:120px;background:var(--bg-input);border:1px solid var(--border-strong);border-radius:6px;color:var(--text);padding:9px;font-family:ui-monospace,monospace;font-size:.84rem;resize:vertical}
@@ -43,7 +43,7 @@ textarea{width:100%;min-height:120px;background:var(--bg-input);border:1px solid
 .check{display:flex;align-items:center;gap:7px;font-size:.83rem;color:var(--text-muted);cursor:pointer;margin-bottom:7px}
 .check input{accent-color:var(--accent);width:15px;height:15px;flex:0 0 auto}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-.hint{font-size:.72rem;color:var(--text-faint);line-height:1.45;margin-top:6px}
+.hint{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);line-height:1.45;margin-top:6px}
 
 /* ---------- výběr témat ---------- */
 .tsearch{margin-bottom:9px}
@@ -56,7 +56,7 @@ textarea{width:100%;min-height:120px;background:var(--bg-input);border:1px solid
 .filtr{margin-bottom:9px}
 .filtr-hl{display:flex;align-items:baseline;gap:8px}
 .filtr-hl .lbl{flex:1}
-.odkaz{background:none;border:none;color:var(--accent);cursor:pointer;font-family:inherit;font-size:.72rem;padding:0;text-decoration:underline}
+.odkaz{background:none;border:none;color:var(--accent);cursor:pointer;font-family:inherit;font-size:var(--pismo-xs, .8125rem);padding:0;text-decoration:underline}
 .chips.rocniky .chip{min-width:29px;padding:5px 8px;text-align:center;font-variant-numeric:tabular-nums}
 .chip .cnt{opacity:.55;font-size:.85em;margin-left:4px;font-variant-numeric:tabular-nums}
 .chip.on .cnt{opacity:.8}
@@ -67,7 +67,7 @@ textarea{width:100%;min-height:120px;background:var(--bg-input);border:1px solid
 .picker{max-height:330px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;padding:0 8px 8px;background:var(--bg-panel)}
 .picker::-webkit-scrollbar{width:9px}
 .picker::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:5px}
-.tcat{position:sticky;top:0;z-index:1;background:var(--bg-panel);font-size:.72rem;color:var(--text-faint);letter-spacing:.4px;padding:9px 0 4px;margin-bottom:3px;border-bottom:1px solid var(--border)}
+.tcat{position:sticky;top:0;z-index:1;background:var(--bg-panel);font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);letter-spacing:.4px;padding:9px 0 4px;margin-bottom:3px;border-bottom:1px solid var(--border)}
 .tcat .cnt{float:right;opacity:.8}
 .trow{display:flex;align-items:center;gap:7px;width:100%;background:none;border:1px solid transparent;border-radius:5px;padding:5px 6px;cursor:pointer;font-family:inherit;font-size:.81rem;color:var(--text-muted);text-align:left;line-height:1.3}
 .trow:hover{background:var(--bg-hover);border-color:var(--border-strong);color:var(--text)}
@@ -75,27 +75,27 @@ textarea{width:100%;min-height:120px;background:var(--bg-input);border:1px solid
 .trow .tick{flex:0 0 auto;width:.9em;color:var(--accent);visibility:hidden}
 .trow.on .tick{visibility:visible}
 .trow .tname{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.trow .troc{flex:0 0 auto;font-size:.68rem;color:var(--text-faint);font-variant-numeric:tabular-nums;white-space:nowrap}
-.picker-foot{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:.74rem;color:var(--text-faint)}
+.trow .troc{flex:0 0 auto;font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.picker-foot{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:var(--pismo-xs, .8125rem);color:var(--text-faint)}
 .picker-foot .info{flex:1;min-width:0}
-.sel-hl{font-size:.72rem;color:var(--text-faint);letter-spacing:.6px;text-transform:uppercase;margin:13px 0 3px}
+.sel-hl{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);letter-spacing:.6px;text-transform:uppercase;margin:13px 0 3px}
 .picker::-webkit-scrollbar{width:9px}
 .picker::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:5px}
 .sel-row{display:flex;align-items:center;gap:8px;background:var(--bg-hover);border:1px solid var(--border-strong);border-radius:5px;padding:6px 8px;margin-top:6px}
 .sel-row .nm{flex:1;font-size:.8rem;color:var(--text);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sel-row input[type=number]{width:62px;flex:0 0 auto;padding:5px;font-size:.82rem;text-align:center}
-.sel-row .x{background:none;border:none;color:var(--text-faint);cursor:pointer;font-size:1rem;line-height:1;padding:2px 4px}
+.sel-row .x{background:none;border:none;color:var(--text-faint);cursor:pointer;font-size:1rem;line-height:1;padding:2px 4px;min-width:28px;min-height:28px}
 .sel-row .x:hover{color:#ff6b6b}
 .empty{font-size:.8rem;color:var(--text-faint);font-style:italic;padding:8px 0}
-.count-tot{font-size:.75rem;color:var(--text-faint);margin-top:8px;text-align:right}
+.count-tot{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);margin-top:8px;text-align:right}
 .sel-row{flex-wrap:wrap}
 .sel-row .nm{flex:1 1 100%}
 .sel-row .radek2{display:flex;align-items:center;gap:6px;width:100%}
-.sel-row select.dif{flex:0 0 auto;width:auto;padding:4px 6px;font-size:.76rem}
-.sel-row .posun{background:none;border:none;color:var(--text-faint);cursor:pointer;font-size:.8rem;padding:2px 3px;line-height:1}
+.sel-row select.dif{flex:0 0 auto;width:auto;padding:4px 6px;font-size:var(--pismo-xs, .8125rem)}
+.sel-row .posun{background:none;border:none;color:var(--text-faint);cursor:pointer;font-size:.8rem;padding:2px 3px;line-height:1;min-width:26px;min-height:26px}
 .sel-row .posun:hover{color:var(--accent)}
 .sel-row .posun:disabled{opacity:.25;cursor:default}
-.ukazka{flex:1 1 100%;font-size:.72rem;color:var(--text-faint);font-family:ui-monospace,monospace;
+.ukazka{flex:1 1 100%;font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);font-family:ui-monospace,monospace;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .ukazka b{color:var(--ok);font-weight:600}
 .zive{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--text-muted);margin-top:8px}
@@ -103,10 +103,11 @@ textarea{width:100%;min-height:120px;background:var(--bg-input);border:1px solid
 
 /* ---------- náhled ---------- */
 .preview-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.preview-head .ttl{font-size:.75rem;color:var(--text-faint);text-transform:uppercase;letter-spacing:.6px;flex:1}
+.preview-head .ttl{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);text-transform:uppercase;letter-spacing:.6px;flex:1}
 .zoomctl{display:flex;align-items:center;gap:4px}
 .zoomctl button{background:var(--bg-control);border:1px solid var(--border-strong);color:var(--text);width:26px;height:26px;border-radius:4px;cursor:pointer;font-size:.9rem;line-height:1}
-.zoomctl span{font-size:.75rem;color:var(--text-faint);min-width:42px;text-align:center}
+@media (pointer:coarse){.zoomctl button{width:36px;height:36px}}
+.zoomctl span{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);min-width:42px;text-align:center}
 .warn{background:#4a3418;border:1px solid #8a6a2a;color:#ffd894;padding:9px 11px;border-radius:6px;font-size:.8rem;margin-bottom:10px;line-height:1.45}
 .placeholder{border:2px dashed var(--border);border-radius:8px;padding:50px 20px;text-align:center;color:var(--text-faint);font-size:.9rem;line-height:1.6}
 #scaleWrap{overflow:hidden}
@@ -316,7 +317,7 @@ textarea{width:100%;min-height:120px;background:var(--bg-input);border:1px solid
         <span class="ttl">Náhled tisku</span>
         <div class="zoomctl">
           <button id="zOut" title="Zmenšit">−</button><span id="zVal">100 %</span><button id="zIn" title="Zvětšit">+</button>
-          <button id="zFit" title="Přizpůsobit šířce" style="width:auto;padding:0 7px;font-size:.72rem">fit</button>
+          <button id="zFit" title="Přizpůsobit šířce" style="width:auto;padding:0 7px;font-size:var(--pismo-xs, .8125rem)">fit</button>
         </div>
       </div>
       <div id="warnBox"></div>

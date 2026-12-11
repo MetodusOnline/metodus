@@ -29,14 +29,14 @@ input,select{background:var(--bg-input);border:1px solid var(--border-strong);bo
 h2{font-size:1.05rem;color:var(--accent);margin-bottom:12px}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 td,th{padding:8px 6px;border-bottom:1px solid var(--bg-hover);text-align:left}
-th{color:var(--text-faint);font-size:.75rem;text-transform:uppercase}
+th{color:var(--text-faint);font-size:var(--pismo-xs, .8125rem);text-transform:uppercase}
 tr:last-child td{border-bottom:none}
 .moon-emoji{font-size:1.1rem;margin-right:4px}
 .note{font-size:.78rem;color:var(--text-faint);margin-top:10px;line-height:1.5}
 .phase-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .phase-grid figure,.meteor-photo{margin:0;background:#02040a;border:1px solid var(--border);border-radius:8px;overflow:hidden}
 .phase-grid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.phase-grid figcaption,.meteor-photo figcaption{padding:7px 5px;color:var(--text-faint);font-size:.72rem;line-height:1.3;text-align:center;background:var(--bg-elevated)}
+.phase-grid figcaption,.meteor-photo figcaption{padding:7px 5px;color:var(--text-faint);font-size:var(--pismo-xs, .8125rem);line-height:1.3;text-align:center;background:var(--bg-elevated)}
 .meteor-photo{max-width:380px;margin:0 auto 14px}
 .meteor-photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 @media(max-width:560px){body{padding:12px}.card{padding:14px}.phase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{align-items:stretch}.btn{align-self:end}}
@@ -48,7 +48,7 @@ tr:last-child td{border-bottom:none}
   <p class="sub">Meteorické roje, slunovraty/rovnodennosti a fáze měsíce pro zvolený rok</p>
 
   <div class="controls">
-    <div><label>Rok</label><input type="number" id="year" min="1900" max="2200"></div>
+    <div><label for="year">Rok</label><input type="number" id="year" min="1900" max="2200"></div>
     <button class="btn" id="btnGo">Zobrazit</button>
   </div>
 

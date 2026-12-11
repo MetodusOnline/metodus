@@ -87,7 +87,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
     scrollbar-width: thin;
   }
 }
-.osnova h2 { font-size: .72rem; letter-spacing: .13em; text-transform: uppercase; color: var(--text-faint); margin: 0 0 10px 8px; }
+.osnova h2 { font-size: var(--pismo-xs, .8125rem); letter-spacing: .13em; text-transform: uppercase; color: var(--text-faint); margin: 0 0 10px 8px; }
 .osnova ol { list-style: none; margin: 0; padding: 0; }
 .osnova a {
   display: flex; gap: 10px; align-items: center;
@@ -101,7 +101,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
   flex: none; width: 24px; height: 24px; border-radius: 50%;
   border: 1.5px solid var(--border-strong);
   display: grid; place-items: center;
-  font-size: .72rem; font-variant-numeric: tabular-nums; color: var(--text-muted);
+  font-size: var(--pismo-xs, .8125rem); font-variant-numeric: tabular-nums; color: var(--text-muted);
 }
 .osnova li.hotovo .c { background: var(--ok); border-color: var(--ok); color: var(--na-akcentu); font-size: 0; }
 .osnova li.hotovo .c::after { content: '✓'; font-size: .8rem; font-weight: 700; }
@@ -152,7 +152,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
 @media (prefers-reduced-motion: no-preference) { .mapa a:hover { transform: translateY(-2px); } }
 .mapa a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .mapa svg { width: 100%; height: 60px; overflow: visible; }
-.mapa .cislo { font-size: .7rem; letter-spacing: .08em; color: var(--text-faint); text-transform: uppercase; }
+.mapa .cislo { font-size: var(--pismo-xs, .8125rem); letter-spacing: .08em; color: var(--text-faint); text-transform: uppercase; }
 .mapa a.hotovo .cislo::after { content: ' · ✓ hotovo'; color: var(--ok-text, var(--ok)); }
 .mapa b { font-size: .98rem; line-height: 1.3; }
 .mapa small { color: var(--text-muted); font-size: .8rem; line-height: 1.4; }
@@ -459,7 +459,7 @@ svg.model text.t-konec { text-anchor: end; }
 }
 .krokovani[hidden] { display: none; }
 .krokovani p { margin: 0; flex: 1 1 380px; line-height: 1.6; font-size: 1rem; }
-.krokovani .cislo { font-size: .72rem; font-weight: 700; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; display: block; }
+.krokovani .cislo { font-size: var(--pismo-xs, .8125rem); font-weight: 700; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; display: block; }
 .krokovani .tlacitka { display: flex; gap: 8px; }
 
 .rovnice-ziva { font-size: 1.1rem; }
@@ -505,7 +505,7 @@ a.tlacitko:hover { border-color: var(--accent); background: var(--bg-hover); }
 .temata button { min-height: 32px !important; padding: 4px 11px !important; border-radius: 999px !important; font-size: .84rem !important; }
 .temata button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
 .karta-otazky { border: 1px solid var(--border-strong); border-radius: 14px; background: var(--bg-panel); padding: 18px 20px; }
-.karta-otazky .tema { font-size: .74rem; text-transform: uppercase; letter-spacing: .1em; color: var(--text-faint); margin: 0 0 6px; }
+.karta-otazky .tema { font-size: var(--pismo-xs, .8125rem); text-transform: uppercase; letter-spacing: .1em; color: var(--text-faint); margin: 0 0 6px; }
 .karta-otazky .zadani { font-size: 1.1rem; line-height: 1.6; margin: 0 0 10px; }
 .karta-otazky .obrazek { margin: 8px 0 12px; background: var(--bg-deep); border-radius: 10px; border: 1px solid var(--border); }
 .karta-otazky .obrazek svg { display: block; width: 100%; height: auto; max-height: 260px; }

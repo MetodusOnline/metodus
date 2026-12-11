@@ -3266,6 +3266,26 @@ const KATALOG_SEKCE = [
     "skupina": "fyzika",
     "polozky": [
       {
+        "soubor": "obsah/f6_magnetismus.html",
+        "nazev": "🧲 Magnety a magnetické pole",
+        "tagy": [
+          "6. ročník",
+          "9. ročník",
+          "fyzika",
+          "magnet",
+          "póly magnetu",
+          "magnetické pole",
+          "indukční čáry",
+          "kompas",
+          "elektromagnet"
+        ],
+        "predmet": "f",
+        "rocniky": [
+          6,
+          9
+        ]
+      },
+      {
         "soubor": "obsah/elektrina.html",
         "nazev": "⚡ Elektřina – obvody a magnetismus",
         "tagy": [
@@ -3894,6 +3914,27 @@ const KATALOG_SEKCE = [
           "hydroxid",
           "indikátor",
           "neutralizace"
+        ],
+        "predmet": "ch",
+        "rocniky": [
+          9
+        ]
+      },
+      {
+        "soubor": "obsah/ch9_soli.html",
+        "nazev": "🧂 Soli",
+        "tagy": [
+          "9. ročník",
+          "chemie",
+          "soli",
+          "neutralizace",
+          "chloridy",
+          "sírany",
+          "dusičnany",
+          "uhličitany",
+          "názvosloví solí",
+          "vápenec",
+          "použití solí"
         ],
         "predmet": "ch",
         "rocniky": [
@@ -4533,6 +4574,29 @@ const KATALOG_SEKCE = [
     "skupina": "zemepis",
     "polozky": [
       {
+        "soubor": "obsah/z_mistni_region.html",
+        "nazev": "🏡 Místní region: poznej své okolí",
+        "tagy": [
+          "6. ročník",
+          "7. ročník",
+          "8. ročník",
+          "9. ročník",
+          "zeměpis",
+          "místní region",
+          "obec",
+          "mapa",
+          "měřítko",
+          "Česko"
+        ],
+        "predmet": "z",
+        "rocniky": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
         "soubor": "obsah/z8_cr_prirodni.html",
         "nazev": "🇨🇿 ČR – povrch, podnebí a vodstvo",
         "tagy": [
@@ -5088,6 +5152,56 @@ const KATALOG_SEKCE = [
         ]
       },
       {
+        "soubor": "obsah/vo6_osobnost_komunikace.html",
+        "nazev": "🗣️ Já a druzí: osobnost a komunikace",
+        "tagy": [
+          "6. ročník",
+          "7. ročník",
+          "výchova k občanství",
+          "osobnost",
+          "sebepoznání",
+          "komunikace",
+          "mimoslovní komunikace",
+          "aktivní naslouchání",
+          "asertivita",
+          "já-výrok",
+          "konflikt",
+          "kompromis",
+          "šikana",
+          "Linka bezpečí"
+        ],
+        "predmet": "vo",
+        "rocniky": [
+          6,
+          7
+        ]
+      },
+      {
+        "soubor": "obsah/vo7_lidska_prava.html",
+        "nazev": "🕊️ Lidská práva",
+        "tagy": [
+          "7. ročník",
+          "8. ročník",
+          "9. ročník",
+          "výchova k občanství",
+          "lidská práva",
+          "Všeobecná deklarace lidských práv",
+          "Úmluva o právech dítěte",
+          "Listina základních práv a svobod",
+          "práva dítěte",
+          "práva a povinnosti",
+          "diskriminace",
+          "ombudsman",
+          "Linka bezpečí"
+        ],
+        "predmet": "vo",
+        "rocniky": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
         "soubor": "obsah/vo8_ustava_volby.html",
         "nazev": "⚖️ Ústava, dělba moci a volby",
         "tagy": [
@@ -5104,6 +5218,31 @@ const KATALOG_SEKCE = [
           "volby",
           "referendum",
           "lidská práva"
+        ],
+        "predmet": "vo",
+        "rocniky": [
+          8,
+          9
+        ]
+      },
+      {
+        "soubor": "obsah/vo9_penize_spotrebitel.html",
+        "nazev": "💰 Peníze, hospodaření a spotřebitel",
+        "tagy": [
+          "8. ročník",
+          "9. ročník",
+          "výchova k občanství",
+          "finanční gramotnost",
+          "peníze",
+          "rozpočet",
+          "spoření",
+          "půjčka",
+          "RPSN",
+          "pojištění",
+          "daně",
+          "spotřebitel",
+          "reklamace",
+          "bezpečné placení"
         ],
         "predmet": "vo",
         "rocniky": [
@@ -5204,6 +5343,51 @@ const KATALOG_SEKCE = [
         "predmet": "hv",
         "rocniky": [
           6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "soubor": "obsah/hv_formy.html",
+        "nazev": "🧩 Hudební formy",
+        "tagy": [
+          "6. ročník",
+          "7. ročník",
+          "8. ročník",
+          "9. ročník",
+          "hudební výchova",
+          "hudební formy",
+          "rondo",
+          "variace",
+          "sonátová forma",
+          "symfonie"
+        ],
+        "predmet": "hv",
+        "rocniky": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "soubor": "obsah/hv_dejiny_hudby.html",
+        "nazev": "🎻 Dějiny hudby v kostce",
+        "tagy": [
+          "7. ročník",
+          "8. ročník",
+          "9. ročník",
+          "hudební výchova",
+          "dějiny hudby",
+          "slohová období",
+          "skladatelé",
+          "baroko",
+          "klasicismus",
+          "romantismus"
+        ],
+        "predmet": "hv",
+        "rocniky": [
           7,
           8,
           9
@@ -5779,7 +5963,15 @@ const KATALOG_CILE = {
   "obsah/m7_stredova_soumernost.html": "Sestrojím obraz bodu a útvaru ve středové souměrnosti, poznám středově souměrný útvar a odliším středovou souměrnost od osové.",
   "obsah/f8_sireni_tepla.html": "Rozliším vedení, proudění a záření tepla, vyberu vhodný tepelný vodič nebo izolant a vysvětlím teplotní roztažnost v praxi.",
   "obsah/f8_naboj.html": "Určím, zda se nabitá tělesa přitahují, nebo odpuzují, vysvětlím zelektrování třením a vím, jak se chovat za bouřky.",
-  "obsah/f9_polovodice.html": "Rozliším vodič, izolant a polovodič a podle zapojení diody poznám, zda obvodem prochází proud."
+  "obsah/f9_polovodice.html": "Rozliším vodič, izolant a polovodič a podle zapojení diody poznám, zda obvodem prochází proud.",
+  "obsah/hv_formy.html": "Poznám ze schématu i z popisu skladby písňovou formu, rondo, variace a sonátovou formu a rozliším suitu, sonátu, symfonii a koncert.",
+  "obsah/hv_dejiny_hudby.html": "Seřadím slohová období hudby v čase a přiřadím k nim typické znaky, hlavní skladatele a jejich nejznámější díla.",
+  "obsah/vo6_osobnost_komunikace.html": "Popíšu, co tvoří osobnost, rozliším slovní a mimoslovní sdělení i pasivní, asertivní a agresivní jednání, sestavím já-výrok a vím, co dělat při konfliktu, nátlaku a šikaně.",
+  "obsah/vo7_lidska_prava.html": "Vysvětlím, co jsou lidská práva a kde jsou zapsána, zařadím právo do správné skupiny, poznám jeho porušení a vím, kam se obrátit o pomoc.",
+  "obsah/vo9_penize_spotrebitel.html": "Rozliším nutné a zbytné výdaje, poznám vyrovnaný, přebytkový a schodkový rozpočet, rozhodnu se mezi spořením, půjčkou a odkladem nákupu a vím, jak bezpečně platit a jak reklamovat zboží.",
+  "obsah/ch9_soli.html": "Pojmenuji běžné soli a zapíšu jejich vzorce, určím, z které kyseliny vznikly, doplním produkt reakce, při které sůl vzniká, a přiřadím důležitým solím jejich použití.",
+  "obsah/f6_magnetismus.html": "Určím, co magnet přitáhne, jak na sebe působí póly, kam se natočí střelka kompasu a čím zesílím nebo vypnu elektromagnet.",
+  "obsah/z_mistni_region.html": "Popíšu svůj místní region podle osnovy od polohy po problémy a rozvoj, vím, kde k tomu najdu údaje, a přepočítám vzdálenost podle měřítka mapy."
 };
 
 // Rodiny témat: stránky na stejné téma kolem jedné hlavní lekce.
@@ -6173,6 +6365,7 @@ const KATALOG_RODINY = [
     "hlavni": "obsah/elektrina.html",
     "cesta": [
       "obsah/prv5_energie.html",
+      "obsah/f6_magnetismus.html",
       "obsah/f8_naboj.html",
       "obsah/elektrina.html",
       "obsah/f9_stridavy_proud.html",
@@ -6209,7 +6402,8 @@ const KATALOG_RODINY = [
       "obsah/chem_nazvoslovi.html",
       "obsah/vycislovani_rovnic.html",
       "obsah/ch9_redoxni.html",
-      "obsah/ch9_ph.html"
+      "obsah/ch9_ph.html",
+      "obsah/ch9_soli.html"
     ]
   },
   {
@@ -6393,6 +6587,8 @@ const KATALOG_RODINY = [
       "obsah/notes_reading.html",
       "obsah/hv_rytmus.html",
       "obsah/hv_intervaly.html",
+      "obsah/hv_formy.html",
+      "obsah/hv_dejiny_hudby.html",
       "obsah/music_theory.html"
     ]
   }

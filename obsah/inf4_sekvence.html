@@ -20,7 +20,7 @@
   <script src="../rec.js"></script>
   <script src="../uloha.js"></script>
   <style>
-    .hriste { width: min(460px, 94%); display: block; margin: 0 auto 10px; }
+    .hriste { width: 460px; max-width: 100%; display: block; margin: 0 auto 10px; }
     .hriste .policko { fill: var(--bg-control); stroke: var(--border); stroke-width: 1; }
     .hriste .policko.svetle { fill: var(--bg-panel); }
     .hriste .prekazka { fill: var(--bg-deep); stroke: var(--border-strong); }
@@ -48,7 +48,7 @@
       border: 2px solid var(--accent); border-radius: 8px; padding: 4px 9px 4px 6px;
       font-size: 1.15rem; font-weight: 700; cursor: pointer; transition: transform 0.12s ease;
     }
-    .program .prikaz .poradi { font-size: 0.7rem; font-weight: 600; color: var(--text-faint); }
+    .program .prikaz .poradi { font-size: var(--pismo-xs, .8125rem); font-weight: 600; color: var(--text-faint); }
     .program .prikaz:hover { transform: translateY(-2px); border-color: var(--danger); }
     .program .prikaz.bezi { background: var(--accent); color: var(--na-akcentu, #fff); transform: scale(1.12); }
     .program .prikaz.hotovy { opacity: 0.45; }
@@ -70,10 +70,10 @@
 
     .info { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 8px; }
     .info b { color: var(--text); }
-    .klavesy { text-align: center; color: var(--text-faint); font-size: 0.76rem; margin-top: 6px; }
+    .klavesy { text-align: center; color: var(--text-faint); font-size: var(--pismo-xs, .8125rem); margin-top: 6px; }
     .klavesy kbd {
       background: var(--bg-control); border: 1px solid var(--border-strong); border-bottom-width: 2px;
-      border-radius: 4px; padding: 1px 5px; font-family: inherit; font-size: 0.72rem;
+      border-radius: 4px; padding: 1px 5px; font-family: inherit; font-size: var(--pismo-xs, .8125rem);
     }
   </style>
 </head>

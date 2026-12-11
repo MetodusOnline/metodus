@@ -12,6 +12,7 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
   <link rel="stylesheet" href="../vyklad.css">
   <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
@@ -19,17 +20,16 @@
   <script src="../kostra.js" defer></script>
   <script src="../rec.js"></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <style>
     .zadani-vypoctu { font-size: clamp(1.1rem, 4vw, 1.6rem); font-weight: 700; max-width: 560px; line-height: 1.5; }
     .vzorec { color: var(--text-faint); font-size: 0.9rem; }
     .nadoba { width: min(260px, 68vw); }
-    .nadoba .sklo { fill: none; stroke: var(--border-strong); stroke-width: 3; }
-    .nadoba .voda { fill: var(--accent); fill-opacity: 0.35; }
-    .nadoba .telisko { stroke: var(--text); stroke-width: 2; }
+    .nadoba .telisko { stroke: var(--kr-obrys); stroke-width: 2; }
     .tabulka-hustot { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; max-width: var(--sirka-obsahu, 900px); margin-top: 12px; }
     .tabulka-hustot span {
       background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px;
-      padding: 5px 10px; font-size: 0.76rem; color: var(--text-muted);
+      padding: 5px 10px; font-size: var(--pismo-xs, .8125rem); color: var(--text-muted);
     }
     .tabulka-hustot b { color: var(--text); }
     .material-img { width:min(210px,52vw); aspect-ratio:1; object-fit:contain; border-radius:14px; background:#f8f1e5; }
@@ -186,13 +186,15 @@ function plavani() {
   const l = Uloha.nahodne(LATKY.filter(x => x.n !== 'voda'));
   const plave = l.ro < 1;
 
+  /* nádrž ze společné sady; těleso je mezi vodou a předním sklem */
+  const n = Kresby.nadrz({ x: 18, y: 22, w: 164, h: 126, hladina: 0.72 });
+  const cy = plave ? n.vnitrek.y1 - 3 : n.vnitrek.y2 - 18;
   p.innerHTML = `<div class="zadani">Bude těleso ve vodě plavat, nebo se potopí?</div>
     <svg class="nadoba" viewBox="0 0 200 160">
-      <rect class="voda" x="22" y="58" width="156" height="88"/>
-      <path class="sklo" d="M20 20 V146 H180 V20"/>
-      <circle class="telisko" cx="100" cy="${plave ? 58 : 130}" r="17"
-        fill="var(--bg-control)"/>
-      <text x="100" y="${plave ? 64 : 136}" font-size="18" text-anchor="middle">${l.e}</text>
+      ${n.zad}
+      <circle class="telisko" cx="100" cy="${cy}" r="18" fill="var(--bg-panel)"/>
+      <text x="100" y="${cy + 6.5}" font-size="19" text-anchor="middle">${l.e}</text>
+      ${n.pred}
     </svg>
     <div class="zadani-vypoctu">${l.n} – hustota ${String(l.ro).replace('.', ',')} g/cm³</div>`;
   const odezva = document.createElement('div');

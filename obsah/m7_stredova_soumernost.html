@@ -313,6 +313,7 @@ const bbox = pole => [Math.min(...pole.map(b => b[0])), Math.min(...pole.map(b =
 const uvnitr = pole => pole.every(([x, y]) => x >= 0 && y >= 0 && x <= SIRKA && y <= VYSKA);
 
 function genOsova() {
+  mrizkaVyska = VYSKA;      // kresliOsova() se volá dřív než svgMrizka() – po režimu s nižší mřížkou by útvary ujely o dva řádky
   for (;;) {
     /* natočení a případné zrcadlení vzoru, pak posun do mřížky */
     let tvar = L_TVAR.map(b => [...b]);
@@ -476,7 +477,7 @@ function obrazBodu() {
 
   Uloha.zrusPosun();
   const stav = { chyboval: false, hotovo: false };
-  Uloha.ohlas('otazka', { stav });
+  Uloha.ohlas('otazka', { stav, reseni: u.typ === 'obraz' ? bodTxt('A′', u.B) : bodTxt('S', u.S) });
   const svg = p.querySelector('.mrizka');
   const kurzor = svg.querySelector('.kurzor');
   let kx = 5, ky = 4, kurzorVidet = false;

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soli</title>
+  <meta name="description" data-kat content="Soli: Co je sůl a jak vzniká, názvy a vzorce solí, jejich vlastnosti a použití, koloběh vápence. Interaktivní lekce – Chemie, 9. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Soli – Metodus">
+  <meta property="og:description" content="Soli: Co je sůl a jak vzniká, názvy a vzorce solí, jejich vlastnosti a použití, koloběh vápence. Interaktivní lekce – Chemie, 9. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../rec.js"></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.45; max-width: 640px; overflow-wrap: anywhere; }
+    .situace.vzorec { font-size: var(--pismo-xl); font-weight: 700; line-height: 1.7; }
+    .poznamka { font-size: var(--pismo-s); color: var(--text-muted); }
+    .otaznik {
+      display: inline-block; min-width: 2.4em; padding: 0 var(--m2); text-align: center;
+      border: 2px dashed var(--accent); border-radius: var(--radius); color: var(--accent);
+    }
+    .moznosti button { max-width: 100%; white-space: normal; }
+    .moznosti.vzorce button { font-size: var(--pismo-xl); font-weight: 700; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+  </style>
+</head>
+<body>
+  <h1>Soli</h1>
+  <p class="podtitul">Co je sůl a jak vzniká, názvy a vzorce solí, jejich vlastnosti a použití, koloběh vápence.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Co jsou soli a jak vznikají</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p><b>Sůl</b> je sloučenina složená z <b>kationtu kovu</b> (nebo amonného kationtu NH₄⁺) a <b>aniontu kyseliny</b>.
+            Kuchyňská sůl NaCl obsahuje kationty Na⁺ a anionty Cl⁻ z kyseliny chlorovodíkové. Solí je ale obrovské
+            množství – patří k nim vápenec, sádrovec i modrá skalice. Nejznámější cestou ke vzniku soli je
+            <b>neutralizace</b>: kyselina reaguje s hydroxidem a vzniká sůl a voda.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Neutralizace jako čtyři dlaždice: kyselina HCl plus hydroxid NaOH, šipka, sůl NaCl plus voda H₂O."><rect class="b" x="6" y="52" width="66" height="60" rx="8"/><rect class="a" x="94" y="52" width="66" height="60" rx="8"/><rect class="g" x="200" y="52" width="66" height="60" rx="8"/><rect class="bez" x="288" y="52" width="66" height="60" rx="8"/><text x="39" y="40">kyselina</text><text x="127" y="40">hydroxid</text><text x="233" y="40">sůl</text><text x="321" y="40">voda</text><text class="tv" x="39" y="90" style="font-size:20px">HCl</text><text class="tv" x="127" y="90" style="font-size:20px">NaOH</text><text class="tv" x="233" y="90" style="font-size:20px">NaCl</text><text class="tv" x="321" y="90" style="font-size:20px">H₂O</text><text class="tv" x="83" y="90" style="font-size:20px">+</text><text class="tv" x="277" y="90" style="font-size:20px">+</text><path class="c" d="M168 82H192M185 75L192 82L185 89"/><text class="tm" x="180" y="142">H⁺ z kyseliny a OH⁻ z hydroxidu vytvoří vodu,</text><text class="tm" x="180" y="160">kation Na⁺ a anion Cl⁻ zůstanou jako sůl</text><text class="tb" x="180" y="196">kyselina + hydroxid → sůl + voda</text></svg>
+          <figcaption>Neutralizace: z kyseliny chlorovodíkové a hydroxidu sodného vzniká chlorid sodný a voda.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Další cesty ke vzniku</h3><p><b>Neušlechtilý kov + kyselina → sůl + vodík:</b> Zn + 2&nbsp;HCl → ZnCl₂ + H₂. <b>Oxid kovu + kyselina → sůl + voda:</b> CuO + H₂SO₄ → CuSO₄ + H₂O.</p></article>
+        <article class="vyklad-karta"><h3>Názvy podle kyseliny</h3><p>HCl → <b>chloridy</b>, H₂SO₄ → <b>sírany</b>, HNO₃ → <b>dusičnany</b>, H₂CO₃ → <b>uhličitany</b>, H₃PO₄ → <b>fosforečnany</b>. Přídavné jméno patří kationtu: Na₂SO₄ je síran sodný.</p></article>
+        <article class="vyklad-karta"><h3>Vlastnosti</h3><p>Většinou pevné krystalické látky s vysokou teplotou tání. Mnohé se rozpouštějí ve vodě; jejich roztoky a taveniny vedou elektrický proud.</p></article>
+        <article class="vyklad-karta"><h3>Koloběh vápence</h3><p>Pálení: CaCO₃ → CaO + CO₂. Hašení: CaO + H₂O → Ca(OH)₂. Tvrdnutí malty: Ca(OH)₂ + CO₂ → CaCO₃ + H₂O.</p></article>
+      </div>
+      <p>Soli potkáváš denně: <b>NaCl</b> je kuchyňská sůl, <b>CaCO₃</b> vápenec, mramor a křída, <b>NaHCO₃</b> jedlá soda,
+        <b>Na₂CO₃</b> soda na výrobu skla. <b>CuSO₄·5H₂O</b> je modrá skalice, ze sádrovce <b>CaSO₄·2H₂O</b> se vyrábí sádra.
+        <b>KNO₃</b> a <b>NH₄NO₃</b> slouží jako hnojiva, <b>AgNO₃</b> se používá v lékařství a při výrobě zrcadel.</p>
+      <aside class="zapamatuj">Sůl = kation kovu (nebo NH₄⁺) + anion kyseliny. Kyselina + hydroxid → sůl + voda. Název soli tvoří anion podle kyseliny a přídavné jméno kationtu.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: neutralizace kyseliny dusičné</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Jaká sůl vznikne reakcí kyseliny dusičné s hydroxidem vápenatým? Zapiš a vyčísli rovnici.</p>
+      <ol class="kroky">
+        <li>Kyselina dusičná <b>HNO₃</b> dává anion NO₃⁻ – její soli jsou <b>dusičnany</b>. Hydroxid vápenatý <b>Ca(OH)₂</b> dává kation Ca²⁺.</li>
+        <li>Sestavím sůl: kation Ca²⁺ má náboj 2+, anion NO₃⁻ jen 1−. Na jeden vápník proto připadnou dva anionty: <b>Ca(NO₃)₂</b>, dusičnan vápenatý.</li>
+        <li>Je to neutralizace, druhým produktem je <b>voda</b>. Na levou stranu rovnice tedy patří HNO₃ a Ca(OH)₂, na pravou Ca(NO₃)₂ a H₂O.</li>
+        <li>Vyčíslím: v soli jsou dvě skupiny NO₃, potřebuji tedy <b>2&nbsp;HNO₃</b>. Vodíků je vlevo 2 + 2 = 4, vzniknou proto <b>2&nbsp;H₂O</b>.</li>
+        <li>Zkontroluji atomy: Ca 1 = 1, N 2 = 2, H 4 = 4, O 6 + 2 = 8 vlevo a 6 + 2 = 8 vpravo. Sedí.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ 2&nbsp;HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2&nbsp;H₂O – vzniká dusičnan vápenatý a voda.</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="nazvy" class="active">Vzorec a název</button>
+    <button data-rezim="kyselina">Z které kyseliny</button>
+    <button data-rezim="reakce">Doplň produkt reakce</button>
+    <button data-rezim="pouziti">Sůl a použití</button>
+    <button data-rezim="pravda">Pravda, nebo ne</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Sůl</b> = kation kovu (nebo NH₄⁺) + anion kyseliny. <b>Názvy:</b> HCl → chloridy, H₂SO₄ → sírany, HNO₃ → dusičnany,
+    H₂CO₃ → uhličitany, H₃PO₄ → fosforečnany. <b>Vznik:</b> kyselina + hydroxid → sůl + voda; neušlechtilý kov + kyselina →
+    sůl + vodík; oxid kovu + kyselina → sůl + voda. <b>Vápenec:</b> CaCO₃ → CaO + CO₂ (pálení), CaO + H₂O → Ca(OH)₂ (hašení),
+    Ca(OH)₂ + CO₂ → CaCO₃ + H₂O (tvrdnutí malty). Soli jsou většinou pevné krystalické látky; roztoky a taveniny vedou proud.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_ch9_soli', $('skore'));
+let rezim = 'nazvy';
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+const dolni = n => String(n).replace(/\d/g, c => '₀₁₂₃₄₅₆₇₈₉'[c]);
+const nbsp = t => t.replace(/(\d) (?=[A-Z(°<])/g, '$1\u00a0');   // koeficient se nesmí odtrhnout od vzorce, číslo od jednotky
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* ---- ionty a skládání vzorců ------------------------------------------------------ */
+const KATIONTY = {
+  Na: { z: 'Na', n: 1, ion: 'Na⁺', adj: 'sodný', zadny: 'žádný sodík' },
+  K: { z: 'K', n: 1, ion: 'K⁺', adj: 'draselný', zadny: 'žádný draslík' },
+  Ag: { z: 'Ag', n: 1, ion: 'Ag⁺', adj: 'stříbrný', zadny: 'žádné stříbro' },
+  NH4: { z: 'NH₄', n: 1, ion: 'NH₄⁺', adj: 'amonný', slozeny: true },
+  Ca: { z: 'Ca', n: 2, ion: 'Ca²⁺', adj: 'vápenatý', zadny: 'žádný vápník' },
+  Mg: { z: 'Mg', n: 2, ion: 'Mg²⁺', adj: 'hořečnatý', zadny: 'žádný hořčík' },
+  Zn: { z: 'Zn', n: 2, ion: 'Zn²⁺', adj: 'zinečnatý', zadny: 'žádný zinek' },
+  Cu: { z: 'Cu', n: 2, ion: 'Cu²⁺', adj: 'měďnatý', zadny: 'žádná měď' },
+  Fe2: { z: 'Fe', n: 2, ion: 'Fe²⁺', adj: 'železnatý', zadny: 'žádné železo' },
+  Fe3: { z: 'Fe', n: 3, ion: 'Fe³⁺', adj: 'železitý', zadny: 'žádné železo' },
+  Al: { z: 'Al', n: 3, ion: 'Al³⁺', adj: 'hlinitý', zadny: 'žádný hliník' },
+};
+const ANIONTY = {
+  Cl: { z: 'Cl', n: 1, ion: 'Cl⁻', sul: 'chlorid', mn: 'chloridy', kys: 'HCl', kysN: 'kyselina chlorovodíková',
+    kys2: 'kyseliny chlorovodíkové', kys7: 'kyselinou chlorovodíkovou',
+    pasti: [['chlorečnany', 'Ne – chlorečnany jsou soli kyseliny chlorečné HClO₃.']] },
+  NO3: { z: 'NO₃', n: 1, ion: 'NO₃⁻', sul: 'dusičnan', mn: 'dusičnany', kys: 'HNO₃', kysN: 'kyselina dusičná',
+    kys2: 'kyseliny dusičné', kys7: 'kyselinou dusičnou', slozeny: true,
+    pasti: [['dusitany', 'Ne – dusitany jsou soli kyseliny dusité HNO₂.']] },
+  SO4: { z: 'SO₄', n: 2, ion: 'SO₄²⁻', sul: 'síran', mn: 'sírany', kys: 'H₂SO₄', kysN: 'kyselina sírová',
+    kys2: 'kyseliny sírové', kys7: 'kyselinou sírovou', slozeny: true,
+    pasti: [['siřičitany', 'Ne – siřičitany jsou soli kyseliny siřičité H₂SO₃.'],
+      ['sulfidy', 'Ne – sulfidy jsou soli kyseliny sirovodíkové H₂S, neobsahují kyslík.']] },
+  CO3: { z: 'CO₃', n: 2, ion: 'CO₃²⁻', sul: 'uhličitan', mn: 'uhličitany', kys: 'H₂CO₃', kysN: 'kyselina uhličitá',
+    kys2: 'kyseliny uhličité', kys7: 'kyselinou uhličitou', slozeny: true, pasti: [] },
+  PO4: { z: 'PO₄', n: 3, ion: 'PO₄³⁻', sul: 'fosforečnan', mn: 'fosforečnany', kys: 'H₃PO₄', kysN: 'kyselina fosforečná',
+    kys2: 'kyseliny fosforečné', kys7: 'kyselinou fosforečnou', slozeny: true, pasti: [] },
+};
+const nsd = (a, b) => b ? nsd(b, a % b) : a;
+
+/* Složí vzorec a název soli z kationtu a aniontu tak, aby se náboje vyrovnaly. */
+function sul(k, a) {
+  const K = KATIONTY[k], A = ANIONTY[a];
+  const d = nsd(K.n, A.n), pk = A.n / d, pa = K.n / d;
+  const cast = (z, pocet, slozeny) => pocet === 1 ? z : (slozeny ? `(${z})` : z) + dolni(pocet);
+  const krat = (pocet, ion) => (pocet > 1 ? pocet + '× ' : '') + ion;
+  return { v: cast(K.z, pk, K.slozeny) + cast(A.z, pa, A.slozeny), n: `${A.sul} ${K.adj}`, k, a,
+    ionty: `${krat(pk, K.ion)} a ${krat(pa, A.ion)}` };
+}
+
+const SOLI = [
+  ['Na', 'Cl'], ['K', 'Cl'], ['Ca', 'Cl'], ['Mg', 'Cl'], ['Zn', 'Cl'], ['Cu', 'Cl'], ['Ag', 'Cl'], ['Fe2', 'Cl'], ['Fe3', 'Cl'],
+  ['Al', 'Cl'], ['NH4', 'Cl'],
+  ['Na', 'SO4'], ['K', 'SO4'], ['Ca', 'SO4'], ['Mg', 'SO4'], ['Zn', 'SO4'], ['Cu', 'SO4'], ['Fe2', 'SO4'], ['Al', 'SO4'], ['NH4', 'SO4'],
+  ['Na', 'NO3'], ['K', 'NO3'], ['Ca', 'NO3'], ['Ag', 'NO3'], ['NH4', 'NO3'],
+  ['Na', 'CO3'], ['K', 'CO3'], ['Ca', 'CO3'], ['Mg', 'CO3'],
+  ['Na', 'PO4'], ['Ca', 'PO4'],
+].map(([k, a]) => sul(k, a));
+SOLI.push({ v: 'NaHCO₃', n: 'hydrogenuhličitan sodný', k: 'Na', a: 'CO3', hydro: true, ionty: 'Na⁺ a HCO₃⁻' });
+
+/* ---- Vzorec a název ----------------------------------------------------------------- */
+function cimSeLisi(x, s) {
+  if (x.a === s.a && x.k === s.k) return 'Pozor na vodík: hydrogenuhličitan má ve vzorci navíc H.';
+  if (x.a === s.a && x.k.startsWith('Fe') && s.k.startsWith('Fe')) return 'Liší se náboj železa: železnatý je Fe²⁺, železitý Fe³⁺.';
+  if (x.a === s.a) return 'Anion (zbytek kyseliny) sedí, liší se kation.';
+  if (x.k === s.k) return 'Kation sedí, liší se anion (zbytek kyseliny).';
+  return 'Liší se kation i anion.';
+}
+
+function nazvy() {
+  const s = lizni('nazvy', SOLI);
+  const blizke = Uloha.zamichej(SOLI.filter(x => x !== s && (x.a === s.a || x.k === s.k)));
+  const dalsi = Uloha.zamichej(SOLI.filter(x => x !== s && !blizke.includes(x)));
+  const jine = [...blizke.slice(0, 2), ...dalsi].slice(0, 3);
+  const naNazev = Math.random() < 0.5;
+  const chyby = {};
+  jine.forEach(x => {
+    chyby[x.v] = naNazev ? `Ne – ${x.n} má vzorec ${x.v}. ${cimSeLisi(x, s)}` : `Ne – ${x.v} je ${x.n}. ${cimSeLisi(x, s)}`;
+  });
+  return {
+    druh: naNazev ? 'Jak se jmenuje tato sůl?' : 'Jaký vzorec má tato sůl?',
+    text: naNazev ? s.v : velke(s.n), vzorec: true, trida: naNazev ? '' : 'vzorce',
+    moznosti: Uloha.zamichej([s, ...jine]).map(x => ({ klic: x.v, popis: naNazev ? x.n : x.v })),
+    spravny: s.v, ok: `✅ ${s.v} je ${s.n}: ${s.ionty}. Náboje iontů se vyrovnají.`, chyby,
+  };
+}
+
+/* ---- Z které kyseliny -------------------------------------------------------------- */
+function kyselina() {
+  const r = Math.random();
+  const chyby = {};
+  if (r < 0.45) {
+    const s = lizni('kyselina', SOLI);
+    const A = ANIONTY[s.a];
+    const druhSoli = s.hydro ? 'hydrogenuhličitan' : A.sul;
+    Object.keys(ANIONTY).filter(a => a !== s.a).forEach(a => {
+      const X = ANIONTY[a];
+      chyby[a] = `Ne – soli ${X.kys2} jsou ${X.mn}, ve vzorci mají ${X.z}. Tahle sůl je ${druhSoli}.`;
+    });
+    return {
+      druh: 'Z které kyseliny je tato sůl odvozena?', text: `${s.v} – ${s.n}`, vzorec: true, trida: '',
+      moznosti: Object.keys(ANIONTY).map(a => ({ klic: a, popis: `${ANIONTY[a].kys} – ${ANIONTY[a].kysN}` })),
+      spravny: s.a,
+      ok: s.hydro
+        ? `✅ ${velke(s.n)} je sůl ${A.kys2} ${A.kys} – z kyseliny v ní zůstal i jeden atom vodíku.`
+        : `✅ ${velke(s.n)} je sůl ${A.kys2} ${A.kys}. Soli této kyseliny se jmenují ${A.mn}.`,
+      chyby,
+    };
+  }
+  const a = Uloha.nahodne(Object.keys(ANIONTY));
+  const A = ANIONTY[a];
+  if (r < 0.65) {
+    const past = Uloha.zamichej(A.pasti).slice(0, 1);
+    const ostatni = Uloha.zamichej(Object.keys(ANIONTY).filter(x => x !== a)).slice(0, 3 - past.length);
+    past.forEach(([jmeno, proc]) => { chyby[jmeno] = proc; });
+    ostatni.forEach(x => { chyby[ANIONTY[x].mn] = `Ne – ${ANIONTY[x].mn} jsou soli ${ANIONTY[x].kys2} ${ANIONTY[x].kys}.`; });
+    return {
+      druh: 'Jak se nazývají soli této kyseliny?', text: `${A.kys} – ${A.kysN}`, vzorec: true, trida: '',
+      moznosti: Uloha.zamichej([A.mn, ...Object.keys(chyby)]).map(t => ({ klic: t, popis: t })),
+      spravny: A.mn, ok: `✅ Soli ${A.kys2} ${A.kys} jsou ${A.mn}.`, chyby,
+    };
+  }
+  const s = Uloha.nahodne(SOLI.filter(x => x.a === a));
+  const jine = [];
+  for (const x of Uloha.zamichej(SOLI.filter(y => y.a !== a))) {
+    if (jine.length < 3 && !jine.some(y => y.a === x.a)) jine.push(x);
+  }
+  jine.forEach(x => { chyby[x.v] = `Ne – ${x.v} je ${x.n}, sůl ${ANIONTY[x.a].kys2} ${ANIONTY[x.a].kys}.`; });
+  return {
+    druh: 'Která sůl je odvozena od této kyseliny?', text: `${A.kys} – ${A.kysN}`, vzorec: true, trida: 'vzorce',
+    moznosti: Uloha.zamichej([s, ...jine]).map(x => ({ klic: x.v, popis: x.v })),
+    spravny: s.v, ok: `✅ ${s.v} je ${s.n} – sůl ${A.kys2} ${A.kys}.`, chyby,
+  };
+}
+
+/* ---- Doplň produkt reakce ---------------------------------------------------------- */
+// typ: n = neutralizace, k = kov + kyselina, o = oxid kovu + kyselina; kd = koeficient druhého produktu
+const REAKCE = [
+  { typ: 'n', k: 'Na', a: 'Cl', l: 'HCl + NaOH', kd: 1 },
+  { typ: 'n', k: 'K', a: 'Cl', l: 'HCl + KOH', kd: 1 },
+  { typ: 'n', k: 'Na', a: 'NO3', l: 'HNO₃ + NaOH', kd: 1 },
+  { typ: 'n', k: 'K', a: 'NO3', l: 'HNO₃ + KOH', kd: 1 },
+  { typ: 'n', k: 'Na', a: 'SO4', l: 'H₂SO₄ + 2 NaOH', kd: 2 },
+  { typ: 'n', k: 'K', a: 'SO4', l: 'H₂SO₄ + 2 KOH', kd: 2 },
+  { typ: 'n', k: 'Ca', a: 'Cl', l: '2 HCl + Ca(OH)₂', kd: 2 },
+  { typ: 'n', k: 'Mg', a: 'Cl', l: '2 HCl + Mg(OH)₂', kd: 2 },
+  { typ: 'n', k: 'Ca', a: 'SO4', l: 'H₂SO₄ + Ca(OH)₂', kd: 2 },
+  { typ: 'n', k: 'Ca', a: 'NO3', l: '2 HNO₃ + Ca(OH)₂', kd: 2 },
+  { typ: 'n', k: 'Na', a: 'PO4', l: 'H₃PO₄ + 3 NaOH', kd: 3 },
+  { typ: 'k', k: 'Zn', a: 'Cl', l: 'Zn + 2 HCl', kd: 1 },
+  { typ: 'k', k: 'Mg', a: 'Cl', l: 'Mg + 2 HCl', kd: 1 },
+  { typ: 'k', k: 'Fe2', a: 'Cl', l: 'Fe + 2 HCl', kd: 1 },
+  { typ: 'k', k: 'Zn', a: 'SO4', l: 'Zn + H₂SO₄', kd: 1 },
+  { typ: 'k', k: 'Mg', a: 'SO4', l: 'Mg + H₂SO₄', kd: 1 },
+  { typ: 'k', k: 'Fe2', a: 'SO4', l: 'Fe + H₂SO₄', kd: 1 },
+  { typ: 'o', k: 'Cu', a: 'SO4', l: 'CuO + H₂SO₄', kd: 1 },
+  { typ: 'o', k: 'Cu', a: 'Cl', l: 'CuO + 2 HCl', kd: 1 },
+  { typ: 'o', k: 'Cu', a: 'NO3', l: 'CuO + 2 HNO₃', kd: 1 },
+  { typ: 'o', k: 'Mg', a: 'Cl', l: 'MgO + 2 HCl', kd: 1 },
+  { typ: 'o', k: 'Mg', a: 'SO4', l: 'MgO + H₂SO₄', kd: 1 },
+  { typ: 'o', k: 'Ca', a: 'Cl', l: 'CaO + 2 HCl', kd: 1 },
+  { typ: 'o', k: 'Ca', a: 'NO3', l: 'CaO + 2 HNO₃', kd: 1 },
+  { typ: 'o', k: 'Zn', a: 'SO4', l: 'ZnO + H₂SO₄', kd: 1 },
+];
+const TYPY_REAKCI = {
+  n: { nazev: 'neutralizace', druhy: 'H₂O', zdroj: 'hydroxidu', veta: 'Při neutralizaci vzniká sůl a voda.' },
+  k: { nazev: 'neušlechtilý kov a zředěná kyselina', druhy: 'H₂', zdroj: 'kovu', veta: 'Neušlechtilý kov vytěsní z kyseliny vodík a vznikne sůl.' },
+  o: { nazev: 'oxid kovu a kyselina', druhy: 'H₂O', zdroj: 'oxidu', veta: 'Z oxidu kovu a kyseliny vzniká sůl a voda.' },
+};
+const DRUHE_PRODUKTY = { 'H₂O': 'H₂O – voda', 'H₂': 'H₂ – vodík', 'CO₂': 'CO₂ – oxid uhličitý', 'O₂': 'O₂ – kyslík' };
+const CHYBY_DRUHY = {
+  n: { 'H₂': 'Ne – vodík H₂ vzniká, když s kyselinou reaguje neušlechtilý kov. Při neutralizaci se H⁺ z kyseliny spojí s OH⁻ z hydroxidu na vodu.',
+    'CO₂': 'Ne – oxid uhličitý obsahuje uhlík a ten v této reakci vůbec není.',
+    'O₂': 'Ne – kyslík se při neutralizaci neuvolňuje, zůstává vázaný ve sloučeninách.' },
+  k: { 'H₂O': 'Ne – voda vzniká při neutralizaci nebo při reakci oxidu kovu s kyselinou. Samotný kov vytěsní z kyseliny vodík, který unikne jako plyn.',
+    'CO₂': 'Ne – oxid uhličitý obsahuje uhlík a ten v této reakci vůbec není.',
+    'O₂': 'Ne – kyslík se tu neuvolňuje. Plyn, který při reakci kovu s kyselinou uniká, je vodík.' },
+  o: { 'H₂': 'Ne – vodík H₂ vzniká jen při reakci samotného kovu s kyselinou. Tady se kyslík z oxidu spojí s vodíkem z kyseliny na vodu.',
+    'CO₂': 'Ne – oxid uhličitý obsahuje uhlík a ten v této reakci vůbec není.',
+    'O₂': 'Ne – kyslík z oxidu se neuvolní jako plyn, spojí se s vodíkem z kyseliny na vodu.' },
+};
+const KATIONTY_REAKCI = ['Na', 'K', 'Ca', 'Mg', 'Zn', 'Cu', 'Fe2'];
+const ANIONTY_REAKCI = ['Cl', 'NO3', 'SO4'];
+const koef = n => (n > 1 ? n + ' ' : '');
+
+function plnaRovnice(r) {
+  return `${r.l} → ${sul(r.k, r.a).v} + ${koef(r.kd)}${TYPY_REAKCI[r.typ].druhy}`;
+}
+
+// rovnice mimo tři základní typy: koloběh vápence, ušlechtilý kov, amonná sůl
+const REAKCE_VLASTNI = [
+  { text: 'CaCO₃ → ? + CO₂', pozn: 'pálení vápence', plna: 'CaCO₃ → CaO + CO₂', s: 'CaO',
+    ok: 'Pálením vápence vzniká pálené vápno (oxid vápenatý) a oxid uhličitý.',
+    ne: { 'Ca(OH)₂': 'Ne – hydroxid vápenatý obsahuje vodík a ten ve vápenci není. Vzniká až hašením páleného vápna vodou.',
+      'Ca': 'Ne – čistý kov pálením vápence nevzniká, vápník zůstává vázaný s kyslíkem v oxidu.',
+      'CaCl₂': 'Ne – chlorid vápenatý obsahuje chlor a ten v reakci není.' } },
+  { text: 'CaCO₃ → CaO + ?', pozn: 'pálení vápence', plna: 'CaCO₃ → CaO + CO₂', s: 'CO₂',
+    ok: 'Pálením vápence vzniká pálené vápno CaO a uniká oxid uhličitý.',
+    ne: { 'O₂': 'Ne – pak by vpravo chyběl uhlík. Vlevo je 1 atom uhlíku a 3 atomy kyslíku.',
+      'H₂O': 'Ne – voda obsahuje vodík a ten ve vápenci není.',
+      'CO': 'Ne – počty atomů by neseděly: vlevo jsou 3 atomy kyslíku, vpravo by byly jen 2.' } },
+  { text: 'CaO + H₂O → ?', pozn: 'hašení vápna', plna: 'CaO + H₂O → Ca(OH)₂', s: 'Ca(OH)₂',
+    ok: 'Hašením páleného vápna vodou vzniká hašené vápno, hydroxid vápenatý.',
+    ne: { 'CaCO₃': 'Ne – uhličitan obsahuje uhlík a ten v reakci není. Vápenec vzniká až při tvrdnutí malty.',
+      'CaOH': 'Ne – kation Ca²⁺ potřebuje dvě skupiny OH⁻. Neseděl by ani počet atomů vodíku.',
+      'CaSO₄': 'Ne – síran obsahuje síru a ta v reakci není.' } },
+  { text: 'Ca(OH)₂ + CO₂ → ? + H₂O', pozn: 'tvrdnutí malty', plna: 'Ca(OH)₂ + CO₂ → CaCO₃ + H₂O', s: 'CaCO₃',
+    ok: 'Malta tvrdne, protože hydroxid vápenatý přijímá ze vzduchu oxid uhličitý a mění se zpět na uhličitan vápenatý.',
+    ne: { 'CaO': 'Ne – pak by neměl kam přijít uhlík z CO₂. Oxid vápenatý vzniká pálením vápence, ne tvrdnutím malty.',
+      'CaSO₄': 'Ne – síran obsahuje síru a ta v reakci není.',
+      'CaCl₂': 'Ne – chlorid obsahuje chlor a ten v reakci není.' } },
+  { text: 'Ca(OH)₂ + CO₂ → CaCO₃ + ?', pozn: 'tvrdnutí malty', plna: 'Ca(OH)₂ + CO₂ → CaCO₃ + H₂O', s: 'H₂O',
+    ok: 'Při tvrdnutí malty vzniká uhličitan vápenatý a voda, která se postupně odpaří.',
+    ne: { 'H₂': 'Ne – počty atomů by neseděly: vlevo jsou 4 atomy kyslíku, v CaCO₃ jen 3. Čtvrtý je ve vodě.',
+      'O₂': 'Ne – pak by vpravo chyběl vodík z hydroxidu.',
+      'CO₂': 'Ne – oxid uhličitý je výchozí látka. Malta ho ze vzduchu přijímá, neuvolňuje.' } },
+  { text: 'Cu + HCl → ?', pozn: 'měď a zředěná kyselina chlorovodíková', plna: null, s: 'reakce neprobíhá', dlouhe: true,
+    ok: 'Měď je ušlechtilý kov – vodík z kyseliny chlorovodíkové nevytěsní, reakce neprobíhá.',
+    ne: { 'CuCl₂ + H₂': 'Ne – takhle by reagoval neušlechtilý kov, třeba zinek. Měď je ušlechtilá a vodík z kyseliny nevytěsní.',
+      'CuCl₂ + H₂O': 'Ne – sůl a voda vznikají z oxidu měďnatého CuO, ne z kovové mědi. V reakci navíc není žádný kyslík.',
+      'CuO + H₂': 'Ne – v reakci není žádný kyslík, oxid vzniknout nemůže.' } },
+  { text: 'NH₃ + HCl → ?', pozn: 'amoniak a kyselina chlorovodíková', plna: 'NH₃ + HCl → NH₄Cl', s: 'NH₄Cl',
+    ok: 'Amoniak se s kyselinou chlorovodíkovou slučuje na chlorid amonný – sůl, která neobsahuje žádný kov.',
+    ne: { 'NH₄NO₃': 'Ne – dusičnan amonný by vznikl s kyselinou dusičnou HNO₃. Kyslík v této reakci není.',
+      '(NH₄)₂SO₄': 'Ne – síran amonný by vznikl s kyselinou sírovou. Síra v této reakci není.',
+      'NaCl': 'Ne – v reakci není žádný sodík.' } },
+];
+
+function reakce() {
+  const r = lizni('reakce', [...REAKCE, ...REAKCE, ...REAKCE_VLASTNI]);
+  const chyby = {};
+  if (!r.typ) {
+    Object.assign(chyby, r.ne);
+    return {
+      druh: `Doplň produkt reakce – ${r.pozn}`, text: nbsp(r.text).replace('?', '<span class="otaznik">?</span>'), vzorec: true,
+      trida: r.dlouhe ? '' : 'vzorce',
+      moznosti: Uloha.zamichej([r.s, ...Object.keys(r.ne)]).map(t => ({ klic: t, popis: t })),
+      spravny: r.s, ok: `✅ ${r.plna ? nbsp(r.plna) + '. ' : ''}${r.ok}`, chyby,
+    };
+  }
+  const T = TYPY_REAKCI[r.typ], A = ANIONTY[r.a], K = KATIONTY[r.k], s = sul(r.k, r.a);
+  const plna = nbsp(plnaRovnice(r));
+  const dovetek = r.typ === 'k' ? ' Platí to pro zředěnou kyselinu.' : '';
+  if (Math.random() < 0.6) {
+    // chybí sůl: rušivé možnosti jsou soli jiné kyseliny a soli jiného kovu
+    const kyseliny = (r.a === 'PO4' ? ['Cl', 'NO3', 'SO4'] : ANIONTY_REAKCI.filter(a => a !== r.a));
+    const kovy = (r.a === 'PO4' ? ['K', 'Ca'] : KATIONTY_REAKCI).filter(k => k !== r.k);
+    const zKyselin = Uloha.zamichej(kyseliny), zKovu = Uloha.zamichej(kovy);
+    const dvaZKyselin = Math.random() < 0.5;
+    const jine = [
+      ...zKyselin.slice(0, dvaZKyselin ? 2 : 1).map(a => ({ x: sul(r.k, a), a })),
+      ...zKovu.slice(0, dvaZKyselin ? 1 : 2).map(k => ({ x: sul(k, r.a), k })),
+    ];
+    jine.forEach(({ x, a, k }) => {
+      chyby[x.v] = a
+        ? `Ne – ${x.v} je ${x.n}. Ten by vznikl s ${ANIONTY[a].kys7}, tady ale reaguje ${A.kysN} ${A.kys}.`
+        : `Ne – ${x.v} je ${x.n}. V reakci ale není ${KATIONTY[k].zadny} – kation soli pochází z ${T.zdroj}.`;
+    });
+    return {
+      druh: `Doplň produkt reakce – ${T.nazev}`, vzorec: true, trida: 'vzorce',
+      text: nbsp(`${r.l} → `) + '<span class="otaznik">?</span>' + nbsp(` + ${koef(r.kd)}${T.druhy}`),
+      moznosti: Uloha.zamichej([s, ...jine.map(j => j.x)]).map(x => ({ klic: x.v, popis: x.v })),
+      spravny: s.v, ok: `✅ ${plna}. Vzniká ${s.n}: kation ${K.ion} z ${T.zdroj} a anion ${A.ion} z kyseliny.${dovetek}`, chyby,
+    };
+  }
+  // chybí druhý produkt: voda, nebo vodík?
+  Object.assign(chyby, CHYBY_DRUHY[r.typ]);
+  return {
+    druh: `Doplň produkt reakce – ${T.nazev}`, vzorec: true, trida: '',
+    text: nbsp(`${r.l} → ${s.v} + ${koef(r.kd)}`) + '<span class="otaznik">?</span>',
+    moznosti: Uloha.zamichej(Object.keys(DRUHE_PRODUKTY)).map(k => ({ klic: k, popis: DRUHE_PRODUKTY[k] })),
+    spravny: T.druhy, ok: `✅ ${plna}. ${T.veta}${dovetek}`, chyby,
+  };
+}
+
+/* ---- Sůl a použití ------------------------------------------------------------------ */
+// stitky: dvě soli se společným štítkem se nepotkají v jedné nabídce (jejich použití se překrývá)
+const POUZITI = [
+  { v: 'NaCl', n: 'chlorid sodný', t: 'kuchyňská sůl', u: 'solení a konzervování potravin, v zimě posyp silnic', stitky: ['potraviny', 'posyp'] },
+  { v: 'CaCO₃', n: 'uhličitan vápenatý', t: 'vápenec', u: 'stavební kámen a surovina pro výrobu vápna a cementu', stitky: ['stavba', 'sklo'] },
+  { v: 'NaHCO₃', n: 'hydrogenuhličitan sodný', t: 'jedlá soda', u: 'součást kypřicích prášků do pečiva, pomáhá při pálení žáhy', stitky: ['potraviny', 'soda', 'lek'] },
+  { v: 'Na₂CO₃', n: 'uhličitan sodný', t: 'soda', u: 'výroba skla a pracích prostředků, změkčování vody', stitky: ['sklo', 'soda'] },
+  { v: 'CuSO₄·5H₂O', n: 'pentahydrát síranu měďnatého', t: 'modrá skalice', u: 'postřiky proti houbovým chorobám rostlin, například vinné révy', stitky: ['zahrada'] },
+  { v: 'CaSO₄·2H₂O', n: 'dihydrát síranu vápenatého', t: 'sádrovec', u: 'výroba sádry na omítky, odlitky a sádrokarton', stitky: ['stavba'] },
+  { v: 'KNO₃', n: 'dusičnan draselný', t: 'draselný ledek', u: 'hnojivo a součást černého střelného prachu', stitky: ['hnojivo'] },
+  { v: 'NH₄NO₃', n: 'dusičnan amonný', t: 'ledek amonný', u: 'dusíkaté hnojivo', stitky: ['hnojivo'] },
+  { v: 'NaNO₃', n: 'dusičnan sodný', t: 'chilský ledek', u: 'dusíkaté hnojivo, také konzervační látka do uzenin', stitky: ['hnojivo', 'potraviny'] },
+  { v: 'KCl', n: 'chlorid draselný', t: null, u: 'draselné hnojivo', stitky: ['hnojivo'] },
+  { v: 'Ca₃(PO₄)₂', n: 'fosforečnan vápenatý', t: null, u: 'výroba fosforečných hnojiv (v těle tvoří pevnou část kostí a zubů)', stitky: ['hnojivo'] },
+  { v: 'AgNO₃', n: 'dusičnan stříbrný', t: null, u: 'v lékařství k leptání bradavic, dále při výrobě zrcadel', stitky: ['lek'] },
+  { v: 'CaCl₂', n: 'chlorid vápenatý', t: null, u: 'náplň pohlcovačů vlhkosti, v zimě posyp silnic', stitky: ['posyp'] },
+  { v: 'FeSO₄·7H₂O', n: 'heptahydrát síranu železnatého', t: 'zelená skalice', u: 'přípravky proti mechu v trávníku', stitky: ['zahrada'] },
+  { v: 'NH₄Cl', n: 'chlorid amonný', t: 'salmiak', u: 'čištění hrotu páječky při pájení, náplň suchých článků', stitky: [] },
+];
+const jmenoSoli = x => (x.t ? `${x.t} (${x.n})` : x.n);
+const prekryv = (a, b) => a.stitky.some(s => b.stitky.includes(s));
+
+function pouziti() {
+  const r = Math.random();
+  const chyby = {};
+  if (r < 0.3) {
+    // triviální název → vzorec
+    const s = lizni('pouzitiT', POUZITI.filter(x => x.t));
+    const jine = Uloha.zamichej(POUZITI.filter(x => x !== s)).slice(0, 3);
+    jine.forEach(x => { chyby[x.v] = `Ne – ${x.v} je ${jmenoSoli(x)}.`; });
+    return {
+      druh: 'Jaký vzorec má tato sůl?', text: velke(s.t), vzorec: true, trida: 'vzorce',
+      moznosti: Uloha.zamichej([s, ...jine]).map(x => ({ klic: x.v, popis: x.v })),
+      spravny: s.v, ok: `✅ ${velke(s.t)} je ${s.n}, ${s.v}. Použití: ${s.u}.`, chyby,
+    };
+  }
+  const s = lizni('pouziti', POUZITI);
+  const jine = [];
+  for (const x of Uloha.zamichej(POUZITI.filter(y => y !== s && !prekryv(s, y)))) {
+    if (jine.length < 3 && !jine.some(y => y.u === x.u)) jine.push(x);
+  }
+  if (r < 0.7) {
+    jine.forEach(x => { chyby[x.v] = `Ne – tak se používá ${jmenoSoli(x)}, ${x.v}.`; });
+    return {
+      druh: 'K čemu se tato sůl používá?', text: `${velke(s.t || s.n)} – ${s.v}`, vzorec: true, trida: 'dlouhe',
+      moznosti: Uloha.zamichej([s, ...jine]).map(x => ({ klic: x.v, popis: x.u })),
+      spravny: s.v, ok: `✅ ${velke(jmenoSoli(s))}: ${s.u}.`, chyby,
+    };
+  }
+  jine.forEach(x => { chyby[x.v] = `Ne – ${jmenoSoli(x)}: ${x.u}.`; });
+  return {
+    druh: 'Která sůl se takto používá?', text: velke(s.u) + '.', trida: '',
+    moznosti: Uloha.zamichej([s, ...jine]).map(x => ({ klic: x.v, popis: `${x.v} – ${x.t || x.n}` })),
+    spravny: s.v, ok: `✅ ${velke(jmenoSoli(s))}, ${s.v}: ${s.u}.`, chyby,
+  };
+}
+
+/* ---- Pravda, nebo ne ---------------------------------------------------------------- */
+const TVRZENI = [
+  { t: 'Většina solí jsou za běžných podmínek pevné krystalické látky.', a: true, p: 'Ionty jsou v krystalu pravidelně uspořádané a pevně k sobě vázané.' },
+  { t: 'Roztok kuchyňské soli ve vodě vede elektrický proud.', a: true, p: 'V roztoku se volně pohybují ionty Na⁺ a Cl⁻, které přenášejí náboj.' },
+  { t: 'Krystal kuchyňské soli elektrický proud nevede.', a: true, p: 'V pevné látce jsou ionty vázané na svých místech a nemohou se pohybovat.' },
+  { t: 'Tavenina soli vede elektrický proud.', a: true, p: 'Po roztavení se ionty uvolní z krystalu a mohou se pohybovat.' },
+  { t: 'Uhličitan vápenatý (vápenec) se ve vodě téměř nerozpouští.', a: true, p: 'Ne každá sůl je rozpustná – díky tomu vydrží vápencové skály i mramorové sochy.' },
+  { t: 'Soli jsou složené z kationtů a aniontů.', a: true, p: 'Kation pochází z kovu (nebo je to NH₄⁺), anion z kyseliny.' },
+  { t: 'Při neutralizaci kyseliny hydroxidem vzniká sůl a voda.', a: true, p: 'Například HCl + NaOH → NaCl + H₂O.' },
+  { t: 'Soli mají většinou vysokou teplotu tání.', a: true, p: 'Ionty v krystalu drží pevně u sebe – kuchyňská sůl taje až asi při 800 °C.' },
+  { t: 'Modrá skalice zahřátím ztrácí vodu a zbělá.', a: true, p: 'Modrou barvu má jen s vodou vázanou v krystalech (CuSO₄·5H₂O); bezvodý síran měďnatý je bílý.' },
+  { t: 'Dusičnan amonný je sůl, i když neobsahuje žádný kov.', a: true, p: 'Místo kationtu kovu má amonný kation NH₄⁺.' },
+  { t: 'Zinek reaguje s kyselinou chlorovodíkovou za vzniku soli a vodíku.', a: true, p: 'Zn + 2 HCl → ZnCl₂ + H₂. Zinek je neušlechtilý kov.' },
+  { t: 'Krystaly soli lze získat odpařením vody z jejího roztoku.', a: true, p: 'Tomuto ději se říká krystalizace – tak se získává i sůl z mořské vody.' },
+  { t: 'Jedlá soda je sůl kyseliny uhličité.', a: true, p: 'Hydrogenuhličitan sodný NaHCO₃ je odvozen od kyseliny uhličité H₂CO₃.' },
+  { t: 'Všechny soli jsou dobře rozpustné ve vodě.', a: false, p: 'Mnohé rozpustné jsou, ale například uhličitan vápenatý nebo chlorid stříbrný se ve vodě téměř nerozpouštějí.' },
+  { t: 'Všechny soli jsou bílé.', a: false, p: 'Modrá skalice je modrá, zelená skalice zelená.' },
+  { t: 'Každá sůl je slaná a dá se jíst.', a: false, p: 'Jedlá je kuchyňská sůl. Mnohé soli jsou jedovaté, třeba modrá skalice nebo dusičnan stříbrný.' },
+  { t: 'Měď reaguje se zředěnou kyselinou chlorovodíkovou a uvolňuje vodík.', a: false, p: 'Měď je ušlechtilý kov, vodík z kyseliny chlorovodíkové nevytěsní.' },
+  { t: 'Při reakci neušlechtilého kovu s kyselinou vzniká sůl a voda.', a: false, p: 'Vzniká sůl a vodík. Sůl a voda vznikají při neutralizaci nebo z oxidu kovu a kyseliny.' },
+  { t: 'Soli vznikají jedině neutralizací.', a: false, p: 'Vznikají také reakcí neušlechtilého kovu nebo oxidu kovu s kyselinou.' },
+  { t: 'Pálením vápence vzniká hašené vápno.', a: false, p: 'Pálením vzniká pálené vápno CaO. Hašené vápno Ca(OH)₂ vznikne teprve reakcí páleného vápna s vodou.' },
+  { t: 'Roztok cukru vede elektrický proud stejně dobře jako roztok soli.', a: false, p: 'Cukr není sůl a v roztoku netvoří ionty, proto proud nevede.' },
+  { t: 'Soli jsou za běžné teploty většinou kapaliny.', a: false, p: 'Jsou to většinou pevné krystalické látky s vysokou teplotou tání.' },
+  { t: 'Chloridy jsou soli kyseliny sírové.', a: false, p: 'Chloridy jsou soli kyseliny chlorovodíkové HCl. Soli kyseliny sírové jsou sírany.' },
+  { t: 'Sůl musí vždy obsahovat kov.', a: false, p: 'Amonné soli, například NH₄Cl nebo NH₄NO₃, mají místo kationtu kovu kation NH₄⁺.' },
+  { t: 'Kuchyňská sůl ve vroucí vodě taje.', a: false, p: 'Ve vodě se rozpouští, netaje. Taje až asi při 800 °C.' },
+  { t: 'Při tvrdnutí malty se hydroxid vápenatý mění zpět na uhličitan vápenatý.', a: true, p: 'Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. Oxid uhličitý si malta bere ze vzduchu.' },
+];
+
+function pravda() {
+  const q = lizni('pravda', TVRZENI);
+  const chyby = {};
+  chyby[q.a ? 'ne' : 'ano'] = q.a ? `Tohle tvrzení platí. ${q.p}` : `Ne, tohle neplatí. ${q.p}`;
+  return {
+    druh: 'Je to pravda?', text: q.t, trida: 'dve',
+    moznosti: [{ klic: 'ano', popis: 'pravda' }, { klic: 'ne', popis: 'nepravda' }],
+    spravny: q.a ? 'ano' : 'ne', ok: `✅ ${q.a ? 'Pravda.' : 'Nepravda.'} ${q.p}`, chyby,
+  };
+}
+
+const GENERATORY = { nazvy, kyselina, reakce, pouziti, pravda };
+
+/* ---- zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span>
+    <div class="situace${q.vzorec ? ' vzorec' : ''}">${nbsp(q.text)}</div></div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti, spravnyKlic: q.spravny,
+    zpravaOk: nbsp(q.ok), zpravaChyba: k => nbsp(q.chyby[k] || 'Ještě ne – zkus jinou možnost.'),
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => napoprve ? 2600 : 4200,
+  });
+  p.appendChild(odezva);
+}
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

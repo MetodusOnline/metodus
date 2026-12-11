@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Místní region: poznej své okolí</title>
+  <meta name="description" data-kat content="Místní region: poznej své okolí: Jak popsat okolí svého bydliště – poloha, příroda, lidé, hospodářství, doprava, památky a problémy – a kde k tomu najít údaje. Interaktivní lekce – Zeměpis, 6.–9. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Místní region: poznej své okolí – Metodus">
+  <meta property="og:description" content="Místní region: poznej své okolí: Jak popsat okolí svého bydliště – poloha, příroda, lidé, hospodářství, doprava, památky a problémy – a kde k tomu najít údaje. Interaktivní lekce – Zeměpis, 6.–9. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../rec.js"></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.45; max-width: 640px; overflow-wrap: anywhere; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: var(--m2); }
+    .moznosti button { white-space: normal; overflow-wrap: anywhere; }
+    .napoveda a { color: var(--accent); }
+    @media (max-width: 480px) { .plocha .karta { padding: var(--m4); } }
+
+    /* ---- Můj region – pracovní list ---- */
+    .list-regionu {
+      margin-top: var(--m5); background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: var(--radius-karta); box-shadow: var(--stin);
+    }
+    .list-regionu > summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; min-height: 48px;
+      padding: var(--m3) var(--m5); font-size: var(--pismo-l); font-weight: 650;
+    }
+    .list-regionu > summary::-webkit-details-marker { display: none; }
+    .list-regionu > summary::after { content: '▾'; margin-left: auto; color: var(--text-faint); transition: transform .2s ease; }
+    .list-regionu:not([open]) > summary::after { transform: rotate(-90deg); }
+    .list-regionu > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--radius-karta); }
+    .list-regionu > summary .ik { width: 1.3em; height: 1.3em; margin-right: var(--m3); color: var(--predmet, var(--accent)); }
+    .list-telo { padding: 0 var(--m5) var(--m5); line-height: 1.55; }
+    .list-uvod { max-width: 72ch; margin-bottom: var(--m4); color: var(--text-muted); font-size: var(--pismo-s); }
+    .list-cast { margin-bottom: var(--m4); }
+    .list-cast label { display: block; margin-bottom: var(--m1); font-size: var(--pismo-m); font-weight: 650; color: var(--text); }
+    .list-cast .navod { max-width: 80ch; margin-bottom: var(--m2); color: var(--text-muted); font-size: var(--pismo-s); }
+    .list-cast input, .list-cast textarea {
+      display: block; width: 100%; min-height: 44px; padding: var(--m2) var(--m3);
+      border: 1px solid var(--border-strong); border-radius: var(--radius);
+      background: var(--bg-input); color: var(--text);
+      font: inherit; font-size: var(--pismo-m); line-height: 1.5;
+    }
+    .list-cast textarea { min-height: 108px; resize: vertical; }
+    .list-cast input:focus-visible, .list-cast textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    .list-tlacitka { display: flex; flex-wrap: wrap; align-items: center; gap: var(--m2); }
+    .list-tlacitka button {
+      display: inline-flex; align-items: center; min-height: 44px; padding: var(--m2) var(--m4);
+      border: 1px solid var(--border-strong); border-radius: var(--radius);
+      background: var(--bg-elevated); color: var(--text);
+      font: inherit; font-size: var(--pismo-s); font-weight: 600; cursor: pointer;
+    }
+    .list-tlacitka button:hover { border-color: var(--accent); }
+    .list-tlacitka button.hlavni { background: var(--accent); border-color: var(--accent); color: var(--na-akcentu, #fff); }
+    .list-tlacitka button.hlavni:hover { background: var(--accent-hover); }
+    .list-tlacitka button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .list-tlacitka .ik { margin-right: var(--m2); }
+    .list-stav { color: var(--text-muted); font-size: var(--pismo-s); }
+    .tisk-text { display: none; }
+    @media (max-width: 480px) {
+      .list-regionu > summary { padding: var(--m3) var(--m4); }
+      .list-telo { padding: 0 var(--m4) var(--m4); }
+    }
+
+    /* Tisk pracovního listu (tlačítko „Vytisknout list“): na papíře zůstane jen nadpis a vyplněný list. */
+    @media print {
+      body.tisk-listu {
+        background: #fff; color: #000; padding: 0;
+        --text: #000; --text-muted: #333; --text-faint: #333; --border: #999; --border-strong: #777;
+        --bg-panel: #fff; --bg-elevated: #fff; --bg-input: #fff; --accent: #000; --predmet: #000;
+      }
+      body.tisk-listu > :not(.kostra, h1, .list-regionu) { display: none !important; }
+      body.tisk-listu h1 { color: #000; }
+      body.tisk-listu .list-regionu { margin: 0; max-width: none; border: 0; box-shadow: none; background: none; }
+      body.tisk-listu .list-regionu > summary { min-height: 0; padding: 0 0 8pt; font-size: 14pt; }
+      body.tisk-listu .list-regionu > summary::after, body.tisk-listu .list-regionu > summary .ik { display: none; }
+      body.tisk-listu .list-telo { padding: 0; }
+      body.tisk-listu .list-uvod, body.tisk-listu .list-tlacitka,
+      body.tisk-listu .list-cast input, body.tisk-listu .list-cast textarea { display: none !important; }
+      body.tisk-listu .list-cast { margin-bottom: 8pt; break-inside: avoid; }
+      body.tisk-listu .tisk-text {
+        display: block; min-height: 3.4em; padding: 4pt 6pt; border: 1px solid #777; border-radius: 4pt;
+        white-space: pre-wrap; overflow-wrap: anywhere; color: #000;
+      }
+      body.tisk-listu .tisk-text.radek { min-height: 1.9em; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Místní region: poznej své okolí</h1>
+  <p class="podtitul">Jak popsat okolí svého bydliště – poloha, příroda, lidé, hospodářství, doprava, památky a problémy – a kde k tomu najít údaje.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak popsat místní region</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p><b>Místní region</b> je okolí tvého bydliště nebo školy, které dobře znáš – tvoje obec a její blízké okolí.
+            Nemá pevně dané hranice: může to být jedna obec, <b>mikroregion</b> (několik sousedních obcí, které spolupracují)
+            nebo třeba celý okres. Když ho máš popsat, postupuj vždy podle stejné osnovy o sedmi částech. Takovému
+            uspořádanému popisu se říká <b>zeměpisná charakteristika</b>.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Osnova zeměpisné charakteristiky regionu v sedmi dlaždicích: 1 poloha, 2 příroda, 3 lidé a sídla, 4 hospodářství, 5 doprava, 6 památky, 7 problémy a rozvoj."><text x="180" y="19">Osnova charakteristiky regionu</text><rect class="a" x="10" y="28" width="166" height="42" rx="6"/><text x="93" y="46">1 · poloha</text><text class="tm" x="93" y="62">kde leží, s kým sousedí</text><rect class="g" x="184" y="28" width="166" height="42" rx="6"/><text x="267" y="46">2 · příroda</text><text class="tm" x="267" y="62">povrch, vodstvo, podnebí</text><rect class="b" x="10" y="76" width="166" height="42" rx="6"/><text x="93" y="94">3 · lidé a sídla</text><text class="tm" x="93" y="110">kolik lidí a kde bydlí</text><rect class="a" x="184" y="76" width="166" height="42" rx="6"/><text x="267" y="94">4 · hospodářství</text><text class="tm" x="267" y="110">pole, průmysl, služby</text><rect class="g" x="10" y="124" width="166" height="42" rx="6"/><text x="93" y="142">5 · doprava</text><text class="tm" x="93" y="158">silnice, železnice, spoje</text><rect class="b" x="184" y="124" width="166" height="42" rx="6"/><text x="267" y="142">6 · památky</text><text class="tm" x="267" y="158">stavby, muzea, tradice</text><rect class="bez" x="10" y="172" width="340" height="42" rx="6"/><text x="180" y="190">7 · problémy a rozvoj</text><text class="tm" x="180" y="206">co region trápí a co se plánuje změnit</text></svg>
+          <figcaption>Sedm částí, podle kterých se dá popsat každý region – vesnice i velké město.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>1.–2. Poloha a příroda</h3><p><b>Poloha:</b> kraj, okres, obec s rozšířenou působností, sousední obce, směr a vzdálenost od krajského města, nadmořská výška. <b>Příroda:</b> povrch, vodstvo (řeka, povodí, úmoří), podnebí, půdy, rostliny a živočichové, chráněná území.</p></article>
+        <article class="vyklad-karta"><h3>3.–4. Lidé a hospodářství</h3><p><b>Lidé:</b> počet obyvatel, hustota zalidnění, věkové složení, vesnice a města. <b>Hospodářství:</b> zemědělství, průmysl, služby, cestovní ruch, největší zaměstnavatelé a dojížďka za prací.</p></article>
+        <article class="vyklad-karta"><h3>5.–7. Doprava, památky, problémy</h3><p>Silnice, železnice a spoje. Památky a zajímavosti. Nakonec, co region <b>trápí</b> (životní prostředí, vylidňování, doprava) a co se <b>plánuje</b>.</p></article>
+        <article class="vyklad-karta"><h3>Odkud brát údaje</h3><p>Mapy (turistická, obecně zeměpisná, katastrální), web obce a kraje, <b>Český statistický úřad</b>, obecní kronika, pamětníci a vlastní pozorování v terénu.</p></article>
+      </div>
+      <p><b>Obec s rozšířenou působností</b> je obec, jejíž úřad vyřizuje některé věci i pro okolní obce – třeba řidičské průkazy.
+        Vzdálenosti změříš na mapě pravítkem a přepočítáš <b>měřítkem</b>: 1&nbsp;:&nbsp;50&nbsp;000 znamená, že 1 cm na mapě je
+        50&nbsp;000 cm, tedy <b>500 m</b> ve skutečnosti.</p>
+      <p>Ke každému údaji si poznamenej, <b>odkud ho máš</b> a ze kterého roku je – počty obyvatel i jízdní řády se mění.</p>
+      <aside class="zapamatuj">Osnova: poloha – příroda – lidé – hospodářství – doprava – památky – problémy a rozvoj. U každého údaje uveď zdroj. 1&nbsp;:&nbsp;50&nbsp;000 → 1 cm = 500 m.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: jak popsat polohu obce</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Máš popsat polohu své obce. Na turistické mapě 1&nbsp;:&nbsp;50&nbsp;000 naměříš od středu obce do města, kde sídlí úřad obce s rozšířenou působností, 9 cm. Město je na mapě vpravo nahoře od obce. Jak postupovat?</p>
+      <ol class="kroky">
+        <li><b>Správní zařazení:</b> na webu obce zjistím, do kterého <b>kraje</b> a <b>okresu</b> obec patří a která <b>obec s rozšířenou působností</b> je pro ni příslušná.</li>
+        <li><b>Sousedé:</b> na mapě vypíšu sousední obce podle světových stran – na severu, východě, jihu a západě.</li>
+        <li><b>Směr:</b> na mapě je sever nahoře. Město leží vpravo nahoře, tedy <b>severovýchodně</b> od obce. Obec proto leží <b>jihozápadně</b> od města.</li>
+        <li><b>Vzdálenost:</b> měřítko 1&nbsp;:&nbsp;50&nbsp;000 říká, že 1 cm = 500 m. Počítám 9 × 500 m = 4500 m = <b>4,5 km</b> vzdušnou čarou.</li>
+        <li><b>Nadmořská výška:</b> u středu obce přečtu z mapy výškový údaj, nebo ji odhadnu podle nejbližších vrstevnic.</li>
+        <li><b>Složím větu</b> a připíšu zdroje: „Obec leží v … kraji, v okrese …, 4,5 km jihozápadně od města …, v nadmořské výšce … m. Sousedí s obcemi …“ (zdroj: web obce, turistická mapa).</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Poloha = kraj, okres, obec s rozšířenou působností, sousedé, směr a vzdálenost (9 cm → 4,5 km), nadmořská výška – a u všeho zdroj.</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="kam" class="active">Kam údaj patří</button>
+    <button data-rezim="zdroj">Odkud to zjistím</button>
+    <button data-rezim="pojmy">Pojmy</button>
+    <button data-rezim="meritko">Měřítko a vzdálenost</button>
+    <button data-rezim="povrch">Typ povrchu</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Místní region</b> = okolí bydliště nebo školy, které dobře znáš (obec a její okolí, mikroregion).
+    <b>Osnova charakteristiky:</b> 1. poloha (kraj, okres, obec s rozšířenou působností, sousední obce, směr a vzdálenost od krajského města, nadmořská výška) ·
+    2. přírodní poměry (povrch, vodstvo, podnebí, půdy, rostlinstvo a živočišstvo, chráněná území) ·
+    3. obyvatelstvo a sídla (počet obyvatel, hustota zalidnění, věkové složení, vesnice a města) ·
+    4. hospodářství (zemědělství, průmysl, služby, cestovní ruch, zaměstnavatelé, dojížďka za prací) ·
+    5. doprava (silnice, železnice, spoje, dostupnost) · 6. památky a zajímavosti ·
+    7. problémy a rozvoj (co region trápí, co v něm chybí a co se plánuje – i když jde třeba o dopravu nebo přírodu).
+    <b>Zdroje:</b> turistická mapa (značené trasy, vrstevnice) · obecně zeměpisná mapa (pohoří, řeky, velká sídla) · katastrální mapa (pozemky a budovy) ·
+    web obce (úřad, akce, plány) · web kraje · Český statistický úřad (počty obyvatel, sčítání lidu) · obecní kronika (minulost rok po roce) ·
+    pamětníci (vzpomínky) · vlastní pozorování v terénu (jak to vypadá teď).
+    <b>Měřítko:</b> 1&nbsp;:&nbsp;10&nbsp;000 → 1 cm = 100 m · 1&nbsp;:&nbsp;25&nbsp;000 → 250 m · 1&nbsp;:&nbsp;50&nbsp;000 → 500 m · 1&nbsp;:&nbsp;100&nbsp;000 → 1 km.
+    Skutečná vzdálenost = centimetry na mapě × metry na 1 cm; centimetry na mapě = skutečná vzdálenost : metry na 1 cm.
+    <b>Povrch:</b> nížina leží do 200 m n. m., vysočina výš. Podle výškových rozdílů v okolí: rovina (do 30 m), pahorkatina (30–150 m), vrchovina (150–300 m), hornatina (300–600 m), velehornatina (nad 600 m).
+    <b>Vodstvo:</b> povodí = území, ze kterého voda stéká do jedné řeky; úmoří = území, ze kterého řeky tečou do jednoho moře.
+    <b>Chráněná území:</b> velká – národní park a chráněná krajinná oblast (CHKO); malá – přírodní rezervace a přírodní památka.
+    Souvisí: <a href="z6_mapa_souradnice.html">Mapa, měřítko a souřadnice</a>, <a href="z8_cr_prirodni.html">ČR – povrch, podnebí a vodstvo</a>, <a href="vo6_obec_kraj_stat.html">Obec, kraj, stát</a>.
+  </p>
+
+  <details class="list-regionu" id="mujRegion">
+    <summary><span data-ik="soubor"></span>Můj region – pracovní list</summary>
+    <div class="list-telo">
+      <p class="list-uvod">Sem si zapiš, co o svém regionu zjistíš. List se ukládá jen v tomto prohlížeči na tomto zařízení a nikam se neodesílá.
+        Když smažeš data prohlížeče, zmizí i list – hotovou práci si proto vytiskni.</p>
+      <div class="list-cast">
+        <label for="mr_nazev">Můj region (obec, město nebo mikroregion)</label>
+        <input type="text" id="mr_nazev" data-pole="nazev" autocomplete="off" maxlength="120">
+      </div>
+      <div class="list-cast">
+        <label for="mr_poloha">1. Poloha</label>
+        <p class="navod" id="mr_poloha_n">Ve kterém kraji a okrese leží? Ke které obci s rozšířenou působností patří? Se kterými obcemi sousedí? Jak daleko a kterým směrem je krajské město? V jaké nadmořské výšce leží?</p>
+        <textarea id="mr_poloha" data-pole="poloha" rows="4" aria-describedby="mr_poloha_n"></textarea>
+      </div>
+      <div class="list-cast">
+        <label for="mr_priroda">2. Přírodní poměry</label>
+        <p class="navod" id="mr_priroda_n">Jaký je tu povrch – rovina, pahorkatina, vrchovina, nebo hory? Která řeka nebo potok tudy teče a do kterého povodí a úmoří patří? Jaké je tu podnebí a jaké půdy? Co tu roste a žije? Je v okolí chráněné území?</p>
+        <textarea id="mr_priroda" data-pole="priroda" rows="4" aria-describedby="mr_priroda_n"></textarea>
+      </div>
+      <div class="list-cast">
+        <label for="mr_lide">3. Obyvatelstvo a sídla</label>
+        <p class="navod" id="mr_lide_n">Kolik obyvatel tu žije? Přibývá jich, nebo ubývá? Jaká je hustota zalidnění? Je tu víc dětí, nebo seniorů? Z jakých částí se obec skládá a která sídla jsou v okolí?</p>
+        <textarea id="mr_lide" data-pole="lide" rows="4" aria-describedby="mr_lide_n"></textarea>
+      </div>
+      <div class="list-cast">
+        <label for="mr_hospodarstvi">4. Hospodářství</label>
+        <p class="navod" id="mr_hospodarstvi_n">Co se tu pěstuje a chová? Jaké jsou tu továrny a firmy? Jaké obchody a služby? Kdo jsou největší zaměstnavatelé? Kam lidé dojíždějí za prací a do škol?</p>
+        <textarea id="mr_hospodarstvi" data-pole="hospodarstvi" rows="4" aria-describedby="mr_hospodarstvi_n"></textarea>
+      </div>
+      <div class="list-cast">
+        <label for="mr_doprava">5. Doprava</label>
+        <p class="navod" id="mr_doprava_n">Které silnice tudy vedou? Je tu železnice, stanice nebo zastávka? Jak často jezdí autobus nebo vlak? Za jak dlouho se dostaneš do krajského města?</p>
+        <textarea id="mr_doprava" data-pole="doprava" rows="4" aria-describedby="mr_doprava_n"></textarea>
+      </div>
+      <div class="list-cast">
+        <label for="mr_pamatky">6. Památky a zajímavosti</label>
+        <p class="navod" id="mr_pamatky_n">Které stavby a místa stojí za vidění? Je tu muzeum, rozhledna nebo naučná stezka? Jaké tradice se tu drží? Čím je region známý?</p>
+        <textarea id="mr_pamatky" data-pole="pamatky" rows="4" aria-describedby="mr_pamatky_n"></textarea>
+      </div>
+      <div class="list-cast">
+        <label for="mr_problemy">7. Problémy a rozvoj</label>
+        <p class="navod" id="mr_problemy_n">Co lidi v regionu trápí – životní prostředí, doprava, odchod mladých lidí, chybějící služby? Co se v posledních letech zlepšilo a co se chystá?</p>
+        <textarea id="mr_problemy" data-pole="problemy" rows="4" aria-describedby="mr_problemy_n"></textarea>
+      </div>
+      <div class="list-cast">
+        <label for="mr_zdroje">Zdroje, ze kterých čerpám</label>
+        <p class="navod" id="mr_zdroje_n">Zapiš mapy, webové stránky, kroniku, rozhovory s pamětníky a datum vlastního pozorování. U čísel uveď rok, ze kterého pocházejí.</p>
+        <textarea id="mr_zdroje" data-pole="zdroje" rows="3" aria-describedby="mr_zdroje_n"></textarea>
+      </div>
+      <div class="list-tlacitka">
+        <button type="button" class="hlavni" id="btnTiskListu"><span data-ik="tisk"></span>Vytisknout list</button>
+        <button type="button" id="btnVymazList"><span data-ik="kos"></span><span id="btnVymazListText">Vymazat list</span></button>
+        <span class="list-stav" id="listStav" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </details>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_z_mistni_region', $('skore'));
+let rezim = 'kam';
+const NB = '\u00a0';                                   // nedělitelná mezera
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+
+/* Taška: položky banky jdou v náhodném pořadí a žádná se neopakuje, dokud se nevystřídají všechny. */
+function taska(pole) {
+  let fronta = [], posledni = null;
+  return () => {
+    if (!fronta.length) {
+      fronta = Uloha.zamichej(pole);
+      if (fronta.length > 1 && fronta[fronta.length - 1] === posledni) fronta.unshift(fronta.pop());
+    }
+    posledni = fronta.pop();
+    return posledni;
+  };
+}
+
+/* ---- Kam údaj patří: věta o smyšleném místě → část charakteristiky --------------------- */
+const CASTI = {
+  poloha: { n: 'poloha', popis: '1. poloha',
+    dela: 'Poloha říká, kde region leží: kraj, okres, obec s rozšířenou působností, sousední obce, směr a vzdálenost od krajského města, nadmořská výška.' },
+  priroda: { n: 'přírodní poměry', popis: '2. přírodní poměry',
+    dela: 'Přírodní poměry popisují povrch, vodstvo, podnebí, půdy, rostlinstvo, živočišstvo a chráněná území.' },
+  lide: { n: 'obyvatelstvo a sídla', popis: '3. obyvatelstvo a sídla',
+    dela: 'Obyvatelstvo a sídla říkají, kolik lidí tu žije, jak hustě, jak jsou staří a v jakých vesnicích a městech bydlí.' },
+  hospodarstvi: { n: 'hospodářství', popis: '4. hospodářství',
+    dela: 'Hospodářství říká, čím se lidé živí: zemědělství, průmysl, služby, cestovní ruch, zaměstnavatelé a dojížďka za prací.' },
+  doprava: { n: 'doprava', popis: '5. doprava',
+    dela: 'Doprava popisuje silnice, železnice a spoje – jak dobře je region dostupný.' },
+  pamatky: { n: 'památky a zajímavosti', popis: '6. památky a zajímavosti',
+    dela: 'Památky a zajímavosti jsou stavby, muzea, rozhledny a další místa, která stojí za vidění.' },
+  problemy: { n: 'problémy a rozvoj', popis: '7. problémy a rozvoj',
+    dela: 'Problémy a rozvoj hodnotí, co region trápí, co v něm chybí a co se plánuje změnit.' },
+};
+const VETY = [
+  { k: 'poloha', t: 'Obec leží v jižní části kraje, v okrese při hranici se sousedním krajem.', p: 'Kraj a okres jsou správní zařazení obce – tím popis polohy začíná.' },
+  { k: 'poloha', t: 'Obec patří do správního obvodu obce s rozšířenou působností, jejíž úřad sídlí ve městě 9 km odtud.', p: 'Příslušnost k obci s rozšířenou působností je součást polohy.' },
+  { k: 'poloha', t: 'Na severu a východě sousedí obec se třemi dalšími obcemi, na jihu ji ohraničuje hranice okresu.', p: 'Sousední obce podle světových stran patří k poloze.' },
+  { k: 'poloha', t: 'Střed obce leží v nadmořské výšce 420 m.', p: 'Nadmořská výška určuje, kde obec leží – patří k poloze. Tvar krajiny (rovina, pahorkatina) by patřil k přírodním poměrům.' },
+  { k: 'poloha', t: 'Krajské město leží od obce 35 km vzdušnou čarou severozápadním směrem.', p: 'Směr a vzdálenost od krajského města vzdušnou čarou určují polohu.' },
+  { k: 'poloha', t: 'Obec najdeš zhruba uprostřed mezi dvěma okresními městy, vzdušnou čarou 12 km od každého z nich.', p: 'Věta říká, kde obec leží vzhledem k okolním městům – to je poloha.' },
+
+  { k: 'priroda', t: 'Krajina kolem obce je mírně zvlněná pahorkatina.', p: 'Typ povrchu patří k přírodním poměrům.' },
+  { k: 'priroda', t: 'Obcí protéká potok, který se o tři kilometry dál vlévá do řeky.', p: 'Potoky a řeky jsou vodstvo – součást přírodních poměrů.' },
+  { k: 'priroda', t: 'Území patří do povodí řeky, která odvádí vodu do Severního moře.', p: 'Povodí a úmoří patří k vodstvu, tedy k přírodním poměrům.' },
+  { k: 'priroda', t: 'Zimy tu bývají chladnější a sněhu je víc než v nedaleké nížině.', p: 'Teploty a srážky popisují podnebí.' },
+  { k: 'priroda', t: 'V okolí převažují málo úrodné kamenité půdy.', p: 'Půdy jsou součást přírodních poměrů.' },
+  { k: 'priroda', t: 'V lesích kolem obce rostou hlavně smrky a buky, žije tu srnec a káně.', p: 'Rostlinstvo a živočišstvo patří k přírodním poměrům.' },
+  { k: 'priroda', t: 'Mokřad za obcí je vyhlášen přírodní rezervací.', p: 'Chráněná území se uvádějí u přírodních poměrů.' },
+
+  { k: 'lide', t: 'V obci žije 1850 obyvatel.', p: 'Počet obyvatel je základní údaj o obyvatelstvu.' },
+  { k: 'lide', t: 'Na jednom kilometru čtverečním tu žije průměrně 62 obyvatel.', p: 'To je hustota zalidnění – údaj o obyvatelstvu.' },
+  { k: 'lide', t: 'Dětí do 15 let je mezi obyvateli sedmina, lidí nad 65 let pětina.', p: 'Věta popisuje věkové složení obyvatel.' },
+  { k: 'lide', t: 'Obec tvoří tři části: hlavní vesnice a dvě malé osady.', p: 'Vesnice a osady jsou sídla.' },
+  { k: 'lide', t: 'Největším sídlem regionu je město s 12 000 obyvateli, ostatní sídla jsou vesnice.', p: 'Věta popisuje sídla regionu a jejich velikost.' },
+  { k: 'lide', t: 'Loni se v obci narodilo 21 dětí a zemřelo 17 lidí.', p: 'Počty narozených a zemřelých jsou údaje o obyvatelstvu.' },
+
+  { k: 'hospodarstvi', t: 'Na polích kolem obce se pěstuje hlavně pšenice a řepka.', p: 'Co se pěstuje, je zemědělství – část hospodářství.' },
+  { k: 'hospodarstvi', t: 'Největším zaměstnavatelem v regionu je strojírenský závod.', p: 'Zaměstnavatelé a průmysl patří k hospodářství.' },
+  { k: 'hospodarstvi', t: 'Většina lidí tu pracuje ve službách – v obchodech, školách a ve zdravotnictví.', p: 'Služby jsou část hospodářství.' },
+  { k: 'hospodarstvi', t: 'Víc než polovina pracujících dojíždí za prací do jiné obce.', p: 'Dojížďka za prací ukazuje, kde lidé pracují – patří k hospodářství. Spoje, kterými jezdí, by patřily k dopravě.' },
+  { k: 'hospodarstvi', t: 'Z cestovního ruchu tu žijí penziony, restaurace a půjčovna kol.', p: 'Cestovní ruch je část hospodářství.' },
+  { k: 'hospodarstvi', t: 'Místní zemědělské družstvo chová dojnice a dodává mléko do mlékárny.', p: 'Chov dobytka je zemědělství – část hospodářství.' },
+
+  { k: 'doprava', t: 'Obcí prochází silnice II. třídy.', p: 'Silnice patří k dopravě.' },
+  { k: 'doprava', t: 'Vlak v obci nestaví, nejbližší železniční stanice je 6 km daleko.', p: 'Železnice a stanice patří k dopravě.' },
+  { k: 'doprava', t: 'Autobus do okresního města jezdí ve všední dny každou hodinu, o víkendu čtyřikrát denně.', p: 'Počet spojů popisuje dopravní dostupnost.' },
+  { k: 'doprava', t: 'Na nejbližší dálniční nájezd dojedeš autem za čtvrt hodiny.', p: 'Napojení na dálnici patří k dopravě.' },
+  { k: 'doprava', t: 'Do krajského města se odtud vlakem dostaneš za 50 minut s jedním přestupem.', p: 'Čas a spojení popisují dopravní dostupnost. Vzdálenost vzdušnou čarou by patřila k poloze.' },
+
+  { k: 'pamatky', t: 'Na návsi stojí barokní kaple z 18. století.', p: 'Historická stavba je památka.' },
+  { k: 'pamatky', t: 'Nad městem se tyčí zřícenina středověkého hradu.', p: 'Hrad je památka.' },
+  { k: 'pamatky', t: 'V budově bývalé školy je malé muzeum s expozicí o historii obce.', p: 'Muzeum patří k zajímavostem regionu.' },
+  { k: 'pamatky', t: 'Na kopci za obcí stojí rozhledna s výhledem do širokého okolí.', p: 'Rozhledna je zajímavost, kvůli které se sem jezdí.' },
+  { k: 'pamatky', t: 'Ve středu obce se dochovaly roubené chalupy – ukázka lidové architektury.', p: 'Lidová architektura patří k památkám.' },
+  { k: 'pamatky', t: 'Dům, ve kterém se narodil známý malíř, označuje pamětní deska.', p: 'Rodný dům osobnosti je zajímavost regionu.' },
+
+  { k: 'problemy', t: 'Obec trápí, že mladí lidé odcházejí do velkých měst a domy zůstávají prázdné.', p: 'Věta říká, co obec trápí – vylidňování je problém regionu.' },
+  { k: 'problemy', t: 'Největším problémem obce je hluk a prach z kamionů, které projíždějí jejím středem.', p: 'Věta nepopisuje silnice, ale to, co lidem vadí – je to problém regionu.' },
+  { k: 'problemy', t: 'Obec plánuje postavit čistírnu odpadních vod, aby byl potok čistší.', p: 'Je to plán, který řeší znečištění – patří k problémům a rozvoji.' },
+  { k: 'problemy', t: 'V obci chybí lékař a obchod; zastupitelé hledají, jak je sem přilákat.', p: 'Věta říká, co v obci chybí a jak se to řeší.' },
+  { k: 'problemy', t: 'V suchých letech tu vysychají studny, obec proto připravuje stavbu vodovodu.', p: 'Věta jmenuje potíž a plán, jak ji vyřešit.' },
+  { k: 'problemy', t: 'V příštích letech chce obec opravit náves a vysadit aleje podél polních cest.', p: 'Plány na zlepšení jsou rozvoj regionu.' },
+];
+const dalsiVeta = taska(VETY);
+
+function kam() {
+  const q = dalsiVeta();
+  const chyby = {};
+  for (const k of Object.keys(CASTI)) if (k !== q.k) chyby[k] = `Ne. ${CASTI[k].dela} ${q.p}`;
+  return {
+    druh: 'Věta z popisu smyšleného regionu – do které části patří?', text: q.t, trida: '',
+    moznosti: Object.keys(CASTI).map(k => ({ klic: k, popis: CASTI[k].popis })),
+    spravny: q.k, ok: `✅ ${velke(CASTI[q.k].n)}. ${q.p}`, chyby,
+  };
+}
+
+/* ---- Odkud to zjistím: otázka → nejvhodnější zdroj --------------------------------------
+   bez = zdroje, které se v nabídce nesmějí objevit, protože by odpověď mohly dát taky */
+const ZDROJE = {
+  turisticka: { popis: 'turistická mapa', dela: 'Turistická mapa ukazuje podrobně malé území: značené trasy, vrstevnice, cesty a turistické cíle.' },
+  obecne: { popis: 'obecně zeměpisná mapa v atlase', dela: 'Obecně zeměpisná mapa v atlase ukazuje velké území: pohoří, nížiny, řeky, velká sídla a hranice.' },
+  katastr: { popis: 'katastrální mapa', dela: 'Katastrální mapa zachycuje hranice pozemků, parcelní čísla a obrysy budov.' },
+  webobce: { popis: 'webové stránky obce', dela: 'Web obce přináší aktuální informace z obecního úřadu: úřední desku, kontakty, akce a plány obce.' },
+  webkraje: { popis: 'webové stránky kraje', dela: 'Web kraje informuje o celém kraji: o krajském úřadu, o středních školách, které kraj zřizuje, o krajských silnicích a o plánech kraje.' },
+  csu: { popis: 'Český statistický úřad', dela: 'Český statistický úřad zveřejňuje čísla o obyvatelstvu: počty obyvatel, věkové složení a výsledky sčítání lidu.' },
+  kronika: { popis: 'obecní kronika', dela: 'Obecní kronika zaznamenává rok po roce, co se v obci stalo.' },
+  pametnik: { popis: 'pamětníci', dela: 'Pamětníci vyprávějí vlastní vzpomínky na to, jak se v obci dřív žilo.' },
+  teren: { popis: 'vlastní pozorování v terénu', dela: 'Vlastním pozorováním v terénu zjistíš, jak to na místě vypadá právě teď.' },
+};
+const OTAZKY = [
+  { k: 'csu', bez: ['webobce', 'webkraje', 'kronika'], t: 'Kolik obyvatel měla obec při posledním sčítání lidu?', p: 'Výsledky sčítání lidu zveřejňuje Český statistický úřad.' },
+  { k: 'csu', bez: ['webobce', 'webkraje'], t: 'Jaké je věkové složení obyvatel obce – kolik je dětí, kolik lidí v produktivním věku a kolik seniorů?', p: 'Přesné počty obyvatel podle věku má Český statistický úřad.' },
+  { k: 'csu', bez: ['webobce', 'webkraje'], t: 'Kolik lidí z obce vyjíždí za prací do jiných obcí?', p: 'Dojížďku za prací zjišťuje sčítání lidu a jeho výsledky zveřejňuje Český statistický úřad.' },
+  { k: 'csu', bez: ['webobce', 'webkraje', 'kronika', 'pametnik'], t: 'Jak se počet obyvatel obce měnil od 19. století do dneška?', p: 'Výsledky sčítání lidu už od 19. století shromažďuje Český statistický úřad.' },
+
+  { k: 'turisticka', bez: ['teren', 'webobce'], t: 'Kudy vede značená turistická trasa z obce na nejbližší rozhlednu?', p: 'Značené trasy jsou zakreslené v turistické mapě.' },
+  { k: 'turisticka', bez: ['teren'], t: 'Jak prudké je stoupání na kopec za obcí – jak hustě jsou u sebe vrstevnice?', p: 'Podrobné vrstevnice má turistická mapa: čím jsou hustší, tím je svah prudší.' },
+  { k: 'turisticka', bez: ['teren', 'webobce', 'pametnik'], t: 'Kde je v okolí obce studánka, vyhlídka nebo přístřešek pro turisty?', p: 'Turistické cíle v okolí ukazuje turistická mapa svými značkami.' },
+
+  { k: 'obecne', bez: ['turisticka', 'webkraje'], t: 'Ke kterému velkému pohoří nebo nížině tvůj region patří a kudy z něj řeky tečou k moři?', p: 'Velké celky – pohoří, nížiny a celé toky řek – ukazuje obecně zeměpisná mapa v atlase.' },
+  { k: 'obecne', bez: ['turisticka'], t: 'Kterým směrem a jak daleko vzdušnou čarou leží od tvé obce hlavní město?', p: 'Na mapě celého Česka v atlase najdeš obě místa najednou a vzdálenost změříš pravítkem.' },
+
+  { k: 'katastr', bez: ['teren'], t: 'Kudy přesně vede hranice mezi školní zahradou a sousedním pozemkem?', p: 'Hranice pozemků jsou zakreslené v katastrální mapě.' },
+  { k: 'katastr', t: 'Jaké parcelní číslo má pozemek, na kterém stojí škola?', p: 'Parcelní čísla pozemků najdeš v katastrální mapě.' },
+
+  { k: 'webobce', bez: ['teren'], t: 'Kdy má obecní úřad úřední hodiny a kdy se sejde zastupitelstvo obce?', p: 'Úřední hodiny a termíny zasedání zveřejňuje obec na svých webových stránkách.' },
+  { k: 'webobce', bez: ['teren'], t: 'Jaká oznámení jsou právě na elektronické úřední desce obce?', p: 'Elektronická úřední deska je součástí webových stránek obce.' },
+  { k: 'webobce', bez: ['webkraje'], t: 'Co obec plánuje postavit nebo opravit v příštích letech?', p: 'Plány, rozpočet a územní plán zveřejňuje obec na svých webových stránkách.' },
+
+  { k: 'webkraje', t: 'Jak se jmenuje hejtman a kde sídlí krajský úřad?', p: 'O hejtmanovi a krajském úřadu informují webové stránky kraje.' },
+  { k: 'webkraje', t: 'Které střední školy kraj zřizuje a které silnice II. a III. třídy opravuje?', p: 'O svých školách a silnicích informuje kraj na svých webových stránkách.' },
+
+  { k: 'kronika', bez: ['webobce'], t: 'Co se v obci stalo před sto lety – co se ten rok postavilo, jaká byla úroda a jaké počasí?', p: 'Tak dávnou dobu už nikdo nepamatuje – zápis z toho roku najdeš v obecní kronice.' },
+  { k: 'kronika', bez: ['webobce', 'pametnik'], t: 'Ve kterém roce obec postihla velká povodeň a co o ní tehdy zapsal kronikář?', p: 'Zápisy kronikáře jsou v obecní kronice.' },
+
+  { k: 'pametnik', bez: ['kronika'], t: 'Jak vypadal všední den v obci, když byli tvoji prarodiče dětmi – jak si hráli a jak chodili do školy?', p: 'Na všední život vzpomínají pamětníci – stačí se zeptat.' },
+  { k: 'pametnik', bez: ['kronika'], t: 'Jaké osobní vzpomínky mají nejstarší obyvatelé na to, jak se v obci dřív slavily svátky?', p: 'Osobní vzpomínky ti mohou vyprávět jen pamětníci.' },
+
+  { k: 'teren', t: 'Kolik aut projede za hodinu kolem školy?', p: 'To si musíš spočítat přímo na místě – vlastním pozorováním.' },
+  { k: 'teren', bez: ['webobce'], t: 'V jakém stavu je dnes potok za obcí – je voda čistá, nejsou na břehu odpadky?', p: 'Dnešní stav zjistíš jen tak, že se k potoku půjdeš podívat.' },
+  { k: 'teren', bez: ['webobce'], t: 'Které obchody a služby jsou dnes otevřené ve středu obce?', p: 'Současný stav si nejlépe ověříš procházkou – vlastním pozorováním.' },
+  { k: 'teren', t: 'Které druhy stromů rostou v aleji u školy?', p: 'Stromy určíš přímo na místě, vlastním pozorováním.' },
+];
+const dalsiOtazka = taska(OTAZKY);
+
+function zdroj() {
+  const q = dalsiOtazka();
+  const jine = Uloha.zamichej(Object.keys(ZDROJE).filter(k => k !== q.k && !(q.bez || []).includes(k))).slice(0, 3);
+  const chyby = {};
+  jine.forEach(k => { chyby[k] = `Ne. ${ZDROJE[k].dela} ${q.p}`; });
+  return {
+    druh: 'Kde to nejlépe zjistíš?', text: q.t, trida: '',
+    moznosti: Object.keys(ZDROJE).filter(k => k === q.k || jine.includes(k)).map(k => ({ klic: k, popis: ZDROJE[k].popis })),
+    spravny: q.k, ok: `✅ ${velke(ZDROJE[q.k].popis)}. ${q.p}`, chyby,
+  };
+}
+
+/* ---- Pojmy: definice ↔ pojem ----------------------------------------------------------- */
+const POJMY = [
+  { n: 'místní region', d: 'okolí bydliště nebo školy, které dobře znáš – obec a její blízké okolí' },
+  { n: 'mikroregion', d: 'několik sousedních obcí, které se dobrovolně spojily, aby společně řešily rozvoj svého území' },
+  { n: 'zeměpisná charakteristika', d: 'uspořádaný popis území podle stálé osnovy – od polohy po problémy a rozvoj' },
+  { n: 'kraj', d: 'vyšší územní samosprávný celek; v Česku jich je 14' },
+  { n: 'okres', d: 'územní jednotka menší než kraj; okresní úřady už zanikly, ale dál podle ní pracují třeba soudy, policie a statistika' },
+  { n: 'obec s rozšířenou působností', d: 'obec, jejíž úřad vyřizuje část státní správy i pro okolní obce – například řidičské průkazy a cestovní pasy' },
+  { n: 'nadmořská výška', d: 'výška místa nad hladinou moře; udává se v metrech nad mořem (m n. m.)' },
+  { n: 'vrstevnice', d: 'čára na mapě, která spojuje místa se stejnou nadmořskou výškou' },
+  { n: 'nížina', d: 'území s nadmořskou výškou do 200 m, většinou rovinaté nebo jen mírně zvlněné' },
+  { n: 'pahorkatina', d: 'mírně zvlněná krajina s výškovými rozdíly 30–150 m' },
+  { n: 'vrchovina', d: 'členitá krajina s výškovými rozdíly 150–300 m' },
+  { n: 'hornatina', d: 'horská krajina s výškovými rozdíly 300–600 m' },
+  { n: 'povodí', d: 'území, ze kterého všechna voda stéká do jedné řeky' },
+  { n: 'úmoří', d: 'území, ze kterého řeky odvádějí vodu do jednoho moře' },
+  { n: 'rozvodí', d: 'hranice mezi dvěma sousedními povodími' },
+  { n: 'národní park', d: 'rozsáhlé území s mimořádně cennou a málo narušenou přírodou; ochrana je tu přísnější než v chráněné krajinné oblasti' },
+  { n: 'chráněná krajinná oblast (CHKO)', d: 'rozsáhlé území s hodnotnou krajinou, ve které lidé žijí a hospodaří, ale šetrně' },
+  { n: 'přírodní rezervace', d: 'menší chráněné území s cennou přírodou typickou pro danou oblast' },
+  { n: 'přírodní památka', d: 'menší chráněný přírodní útvar, například skála, jeskyně nebo naleziště vzácných druhů' },
+  { n: 'hustota zalidnění', d: 'počet obyvatel, který připadá na 1 km²' },
+  { n: 'věkové složení', d: 'údaj o tom, kolik je mezi obyvateli dětí, lidí v produktivním věku a seniorů' },
+  { n: 'sídlo', d: 'místo, kde lidé trvale bydlí – vesnice nebo město' },
+  { n: 'vylidňování', d: 'dlouhodobý úbytek obyvatel – lidé odcházejí a noví nepřicházejí' },
+  { n: 'zaměstnavatel', d: 'firma nebo instituce, která dává lidem práci a platí jim mzdu' },
+  { n: 'služby', d: 'část hospodářství, která nevyrábí zboží, ale něco pro lidi zajišťuje – obchod, dopravu, školství, zdravotnictví' },
+  { n: 'cestovní ruch', d: 'cestování lidí za odpočinkem a poznáním a služby, které pro ně v regionu vznikají' },
+  { n: 'dojížďka', d: 'pravidelné cestování z místa bydliště do jiné obce za prací nebo do školy' },
+  { n: 'dopravní dostupnost', d: 'údaj o tom, jak snadno a rychle se z místa dostaneš do jiných míst' },
+  { n: 'měřítko mapy', d: 'poměr, který říká, kolikrát jsou vzdálenosti na mapě zmenšené proti skutečnosti' },
+  { n: 'turistická mapa', d: 'podrobná mapa se značenými trasami, vrstevnicemi a turistickými cíli' },
+  { n: 'katastrální mapa', d: 'podrobná mapa s hranicemi pozemků, parcelními čísly a obrysy budov' },
+  { n: 'obecně zeměpisná mapa', d: 'mapa, která ukazuje povrch, vodstvo, sídla a hranice zároveň' },
+  { n: 'obecní kronika', d: 'kniha, do které kronikář rok po roce zapisuje důležité události v obci' },
+  { n: 'pamětník', d: 'člověk, který nějakou dobu nebo událost sám zažil a může o ní vyprávět' },
+];
+const dalsiPojem = taska(POJMY);
+
+function pojmy() {
+  const pojem = dalsiPojem();
+  const jine = Uloha.zamichej(POJMY.filter(x => x !== pojem)).slice(0, 3);
+  const vyber = Uloha.zamichej([pojem, ...jine]);
+  const chyby = {};
+  if (Math.random() < 0.5) {
+    jine.forEach(x => { chyby[x.n] = `Ne – ${x.n}: ${x.d}.`; });
+    return {
+      druh: 'Který pojem to je?', text: velke(pojem.d) + '.', trida: '',
+      moznosti: vyber.map(x => ({ klic: x.n, popis: x.n })),
+      spravny: pojem.n, ok: `✅ ${velke(pojem.n)} – ${pojem.d}.`, chyby,
+    };
+  }
+  jine.forEach(x => { chyby[x.n] = `Ne – tohle popisuje pojem „${x.n}“. ${velke(pojem.n)}: ${pojem.d}.`; });
+  return {
+    druh: 'Co znamená pojem?', text: velke(pojem.n), trida: '',
+    moznosti: vyber.map(x => ({ klic: x.n, popis: x.d })),
+    spravny: pojem.n, ok: `✅ ${velke(pojem.n)}: ${pojem.d}.`, chyby,
+  };
+}
+
+/* ---- Měřítko a vzdálenost: generátor ---------------------------------------------------- */
+const MERITKA = [10000, 25000, 50000, 100000];
+const tisice = n => String(n).replace(/\B(?=(\d{3})+$)/g, NB);          // 50000 → „50 000“
+const meritkoText = m => `1${NB}:${NB}${tisice(m)}`;
+const delka = m => (m >= 1000 ? `${Uloha.cislo(m / 1000)}${NB}km` : `${Uloha.cislo(m)}${NB}m`);
+const naMape = c => `${Uloha.cislo(c)}${NB}cm`;
+
+function meritkoQ(druh, text, spravna, kandidati, ok) {
+  const jine = Uloha.zamichej(kandidati).slice(0, 3);
+  const chyby = {};
+  jine.forEach(x => { chyby[x.klic] = x.proc; });
+  return {
+    druh, text, trida: 'velke',
+    moznosti: Uloha.zamichej([spravna, ...jine]).map(x => ({ klic: x.klic, popis: x.popis })),
+    spravny: spravna.klic, ok, chyby,
+  };
+}
+
+function meritko() {
+  const m = Uloha.nahodne(MERITKA);            // číslo za dvojtečkou
+  const naCm = m / 100;                        // kolik metrů ve skutečnosti připadá na 1 cm mapy
+  const mt = meritkoText(m);
+  const hod = Math.random();
+
+  if (hod < 0.14) {                            // kolik měří 1 cm
+    const kand = [naCm / 10, naCm * 10, naCm * 100].map(v => ({
+      klic: 'm' + v, popis: delka(v),
+      proc: `Ne – 1 cm = ${delka(v)} by platilo na mapě ${meritkoText(v * 100)}. Tady je 1 cm na mapě ${tisice(m)} cm ve skutečnosti, tedy ${delka(naCm)}.`,
+    }));
+    return meritkoQ('Kolik je to ve skutečnosti?', `Kolik ve skutečnosti měří 1 cm na mapě ${mt}?`,
+      { klic: 'm' + naCm, popis: delka(naCm) }, kand,
+      `✅ 1 cm na mapě je ${tisice(m)} cm ve skutečnosti. Protože 100 cm = 1 m, je to ${Uloha.cislo(naCm)} m${naCm >= 1000 ? ` = ${delka(naCm)}` : ''}.`);
+  }
+
+  // u měřítka 1 : 25 000 jen celé centimetry, ať vycházejí rozumná čísla
+  const c = m === 25000 ? Uloha.nahodneCislo(2, 12) : Uloha.nahodneCislo(3, 24) / 2;
+  const sk = c * naCm;                         // skutečná vzdálenost v metrech
+
+  if (hod < 0.57) {                            // mapa → skutečnost
+    const kand = [
+      { v: sk * 10, proc: `Ne – to je desetkrát víc. Pohlídej si nuly: 1 cm na mapě ${mt} je ${delka(naCm)}, ne ${delka(naCm * 10)}.` },
+      { v: sk / 10, proc: `Ne – to je desetkrát méně. Pohlídej si nuly: 1 cm na mapě ${mt} je ${delka(naCm)}, ne ${delka(naCm / 10)}.` },
+      { v: sk * 2, proc: `Ne – tolik by to bylo na mapě ${meritkoText(m * 2)}, kde 1 cm znamená ${delka(naCm * 2)}. Tady 1 cm znamená ${delka(naCm)}.` },
+      { v: sk / 2, proc: `Ne – tolik by to bylo na mapě ${meritkoText(m / 2)}, kde 1 cm znamená ${delka(naCm / 2)}. Tady 1 cm znamená ${delka(naCm)}.` },
+    ].map(x => ({ klic: 'm' + x.v, popis: delka(x.v), proc: x.proc }));
+    return meritkoQ('Jak daleko je to ve skutečnosti?', `Na mapě ${mt} naměříš mezi dvěma místy ${naMape(c)}.`,
+      { klic: 'm' + sk, popis: delka(sk) }, kand,
+      `✅ Na mapě ${mt} je 1 cm = ${delka(naCm)}. ${Uloha.cislo(c)} × ${Uloha.cislo(naCm)} m = ${Uloha.cislo(sk)} m${sk >= 1000 ? ` = ${delka(sk)}` : ''}.`);
+  }
+
+  // skutečnost → mapa
+  const kand = [
+    { v: c * 10, proc: `Ne – ${naMape(c * 10)} na této mapě by bylo ${delka(sk * 10)} ve skutečnosti, desetkrát víc. Pohlídej si nuly: 1 cm = ${delka(naCm)}.` },
+    { v: c / 10, proc: `Ne – ${naMape(c / 10)} na této mapě by bylo jen ${delka(sk / 10)} ve skutečnosti, desetkrát méně. Pohlídej si nuly: 1 cm = ${delka(naCm)}.` },
+    { v: c * 2, proc: `Ne – ${naMape(c * 2)} by to bylo na podrobnější mapě ${meritkoText(m / 2)}, kde 1 cm znamená ${delka(naCm / 2)}. Tady 1 cm znamená ${delka(naCm)}.` },
+    { v: c / 2, proc: `Ne – ${naMape(c / 2)} by to bylo na mapě ${meritkoText(m * 2)}, kde 1 cm znamená ${delka(naCm * 2)}. Tady 1 cm znamená ${delka(naCm)}.` },
+  ].map(x => ({ klic: 'c' + x.v, popis: naMape(x.v), proc: x.proc }));
+  return meritkoQ('Kolik centimetrů to bude na mapě?', `Dvě místa jsou od sebe vzdušnou čarou ${delka(sk)}. Kreslíš je do mapy ${mt}.`,
+    { klic: 'c' + c, popis: naMape(c) }, kand,
+    `✅ Na mapě ${mt} je 1 cm = ${delka(naCm)}. ${sk >= 1000 ? `${delka(sk)} = ${Uloha.cislo(sk)} m; ` : ''}${Uloha.cislo(sk)} : ${Uloha.cislo(naCm)} = ${naMape(c)}.`);
+}
+
+/* ---- Typ povrchu: nadmořská výška a výškové rozdíly -------------------------------------
+   Hraniční hodnoty (30, 150, 300, 600 m a 200 m n. m.) se schválně nezadávají. */
+const POVRCHY = [
+  { k: 'rovina', n: 'rovina', rozsah: 'do 30 m' },
+  { k: 'pahorkatina', n: 'pahorkatina', rozsah: '30–150 m' },
+  { k: 'vrchovina', n: 'vrchovina', rozsah: '150–300 m' },
+  { k: 'hornatina', n: 'hornatina', rozsah: '300–600 m' },
+];
+
+function povrch() {
+  if (Math.random() < 0.3) {                   // nížina × vysočina podle nadmořské výšky
+    const nizina = Math.random() < 0.5;
+    const h = 5 * (nizina ? Uloha.nahodneCislo(24, 39) : Uloha.nahodneCislo(42, 180));   // 120–195 / 210–900 m n. m.
+    return {
+      druh: 'Nížina, nebo vysočina?', text: `Území leží v nadmořské výšce ${h} m.`, trida: 'dve',
+      moznosti: [{ klic: 'nizina', popis: 'nížina' }, { klic: 'vysocina', popis: 'vysočina' }],
+      spravny: nizina ? 'nizina' : 'vysocina',
+      ok: nizina
+        ? `✅ Nížina: ${h} m n. m. je méně než 200 m n. m.`
+        : `✅ Vysočina: ${h} m n. m. je víc než 200 m n. m.`,
+      chyby: nizina
+        ? { vysocina: `Ne – vysočina začíná až nad 200 m n. m. Tohle území leží ve výšce ${h} m n. m., je to tedy nížina.` }
+        : { nizina: `Ne – nížina sahá jen do 200 m n. m. Tohle území leží ve výšce ${h} m n. m., je to tedy vysočina.` },
+    };
+  }
+  const typ = Uloha.nahodne(POVRCHY);
+  const [d, lo] = {
+    rovina: () => [5 * Uloha.nahodneCislo(1, 5), 5 * Uloha.nahodneCislo(30, 90)],          // rozdíl 5–25 m
+    pahorkatina: () => [10 * Uloha.nahodneCislo(4, 14), 10 * Uloha.nahodneCislo(18, 45)],  // 40–140 m
+    vrchovina: () => [10 * Uloha.nahodneCislo(16, 29), 10 * Uloha.nahodneCislo(25, 60)],   // 160–290 m
+    hornatina: () => [10 * Uloha.nahodneCislo(31, 59), 10 * Uloha.nahodneCislo(40, 90)],   // 310–590 m
+  }[typ.k]();
+  const hi = lo + d;
+  const chyby = {};
+  POVRCHY.forEach(x => {
+    if (x !== typ) chyby[x.k] = `Ne – ${x.n} má výškové rozdíly ${x.rozsah}. Tady je rozdíl ${hi} − ${lo} = ${d} m.`;
+  });
+  return {
+    druh: 'Jaký je tu povrch podle výškových rozdílů?',
+    text: `Nejnižší místo v okolí obce leží ve výšce ${lo} m n. m., nejvyšší ve výšce ${hi} m n. m.`, trida: '',
+    moznosti: POVRCHY.map(x => ({ klic: x.k, popis: x.n })),
+    spravny: typ.k,
+    ok: `✅ ${velke(typ.n)}: rozdíl výšek je ${hi} − ${lo} = ${d} m a ${typ.n} má výškové rozdíly ${typ.rozsah}.`,
+    chyby,
+  };
+}
+
+const GENERATORY = { kam, zdroj, pojmy, meritko, povrch };
+
+/* ---- zobrazení ------------------------------------------------------------------------- */
+function poloz(q) {
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span><div class="situace">${q.text}</div></div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti, spravnyKlic: q.spravny,
+    zpravaOk: q.ok, zpravaChyba: k => q.chyby[k] || 'Ještě ne – zkus jinou možnost.',
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => napoprve ? 2200 : 4000,
+  });
+  p.appendChild(odezva);
+}
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (t.closest && t.closest('details, a, input, textarea, select')) return;
+  if (e.key === 'Enter' && t.closest && t.closest('button')) return;   // Enter na tlačítku patří tomu tlačítku
+  if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); novaUloha(); }
+});
+
+/* ---- Můj region – pracovní list ----------------------------------------------------------
+   Ukládá se jen do localStorage tohoto prohlížeče (klíč metodus_mistni_region), nic se neodesílá. */
+const LIST_KLIC = 'metodus_mistni_region';
+const poleListu = [...document.querySelectorAll('#mujRegion [data-pole]')];
+const tiskListu = new Map();                           // pole → jeho textová podoba pro tisk
+poleListu.forEach(pole => {
+  const t = document.createElement('div');
+  t.className = 'tisk-text' + (pole.tagName === 'INPUT' ? ' radek' : '');
+  t.setAttribute('aria-hidden', 'true');
+  pole.after(t);
+  tiskListu.set(pole, t);
+});
+
+function nactiList() {
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(LIST_KLIC)); } catch { data = null; }
+  if (!data || typeof data !== 'object') return;
+  poleListu.forEach(pole => {
+    const v = data[pole.dataset.pole];
+    if (typeof v === 'string') pole.value = v;
+  });
+}
+function stavListu(text) {
+  const s = $('listStav');
+  if (s.textContent !== text) s.textContent = text;
+}
+let casovacListu = null;
+function ulozList() {
+  clearTimeout(casovacListu);
+  casovacListu = null;
+  const data = {};
+  poleListu.forEach(pole => { data[pole.dataset.pole] = pole.value; });
+  try {
+    localStorage.setItem(LIST_KLIC, JSON.stringify(data));
+    stavListu('Uloženo v tomto prohlížeči.');
+  } catch {
+    stavListu('List se nepodařilo uložit – prohlížeč nedovolil zápis. Raději si ho vytiskni.');
+  }
+}
+poleListu.forEach(pole => pole.addEventListener('input', () => {
+  zrusMazani();
+  clearTimeout(casovacListu);
+  casovacListu = setTimeout(ulozList, 400);
+}));
+window.addEventListener('pagehide', () => { if (casovacListu) ulozList(); });
+
+function tiskniList() {
+  if (casovacListu) ulozList();
+  $('mujRegion').open = true;
+  poleListu.forEach(pole => { tiskListu.get(pole).textContent = pole.value.trim(); });
+  document.body.classList.add('tisk-listu');
+  window.print();
+}
+window.addEventListener('afterprint', () => document.body.classList.remove('tisk-listu'));
+$('btnTiskListu').addEventListener('click', tiskniList);
+
+/* Vymazání na dvě klepnutí: první se zeptá, druhé maže. */
+let mazaniCeka = null;
+function zrusMazani() {
+  if (!mazaniCeka) return;
+  clearTimeout(mazaniCeka);
+  mazaniCeka = null;
+  $('btnVymazListText').textContent = 'Vymazat list';
+}
+$('btnVymazList').addEventListener('click', () => {
+  if (!mazaniCeka) {
+    $('btnVymazListText').textContent = 'Opravdu vymazat? Klepni znovu';
+    mazaniCeka = setTimeout(zrusMazani, 5000);
+    return;
+  }
+  zrusMazani();
+  clearTimeout(casovacListu);
+  casovacListu = null;
+  poleListu.forEach(pole => { pole.value = ''; });
+  try { localStorage.removeItem(LIST_KLIC); } catch { /* bez trvalé paměti není co mazat */ }
+  stavListu('List je prázdný.');
+});
+
+nactiList();
+novaUloha();
+</script>
+</body>
+</html>

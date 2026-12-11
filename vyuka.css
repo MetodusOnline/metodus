@@ -54,6 +54,36 @@ h1 { font-size: var(--pismo-h1); line-height: 1.15; letter-spacing: -.012em; mar
 }
 .rezimy button:hover { background: var(--bg-control); color: var(--text); }
 .rezimy button.active { background: var(--accent); border-color: var(--accent); color: var(--na-akcentu, #fff); }
+/* Spouštěcí tlačítko v řádku nastavení (mentální matematika, násobilka) */
+.rezimy > button.hlavni { background: var(--accent); border-color: var(--accent); color: var(--na-akcentu, #fff); border-radius: var(--radius); padding: 8px 18px; }
+.rezimy > button.hlavni:hover { background: var(--accent-hover); color: var(--na-akcentu, #fff); }
+/* Výběry v řádku záložek (obtížnost, délka série) – bez toho mají vzhled prohlížeče */
+.rezimy label { display: inline-flex; align-items: center; gap: 6px; font-size: var(--pismo-s); color: var(--text-muted); }
+:where(.rezimy, .ovladani) :where(select) {
+  min-height: 40px; padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background-color: var(--bg-panel); color: var(--text); font: inherit; font-size: var(--pismo-s); cursor: pointer;
+}
+
+/* Přepínače voleb uvnitř lekce (…-volby, přepínač atlasu, body atlasu). Stránky jim dávají jen stav
+   aria-pressed; základ je tady. :where() má nulovou váhu, takže vlastní pravidla stránky vždy vyhrají. */
+:where([class$="-volby"], [class*="-volby "], .atlas-prepinac, .hotspoty) > :where(button) {
+  min-height: 38px; padding: 7px 14px; border: 1px solid var(--border-strong); border-radius: 999px;
+  background: var(--bg-panel); color: var(--text); font: inherit; font-size: var(--pismo-s); font-weight: 600; cursor: pointer;
+}
+:where([class$="-volby"], [class*="-volby "], .atlas-prepinac, .hotspoty) > :where(button:hover) { border-color: var(--accent); }
+:where([class$="-volby"], [class*="-volby "], .atlas-prepinac, .hotspoty) > :where(button[aria-pressed="true"]) {
+  background: var(--accent); border-color: var(--accent); color: var(--na-akcentu, #fff);
+}
+:where([class$="-volby"], [class*="-volby "], .atlas-prepinac, .hotspoty) > :where(button:disabled) { opacity: .55; cursor: default; }
+:where([class$="-volby"], [class*="-volby "], .atlas-prepinac, .hotspoty) > :where(button:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Hlavní tlačítko uvnitř plochy (např. „Spustit sérii“) */
+:where(.plocha, #plocha) :where(button.hlavni) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 20px;
+  border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent); color: var(--na-akcentu, #fff);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+:where(.plocha, #plocha) :where(button.hlavni:hover) { background: var(--accent-hover); }
 
 /* Pracovní plocha úlohy */
 .plocha {
@@ -77,7 +107,12 @@ h1 { font-size: var(--pismo-h1); line-height: 1.15; letter-spacing: -.012em; mar
   background: var(--bg-elevated); border: 1px solid var(--border);
   border-radius: var(--radius-karta); padding: 18px 28px;
   animation: prilet 0.3s ease;
+  max-width: 100%;
 }
+/* Karta se šířkou řídí obsahem. Kresba v ní proto nesmí mít šířku v procentech (počítala by se z výchozích
+   300 px a kresba by byla menší, než má být) – piš „width: 360px; max-width: 100%“. Na úzké obrazovce se pak
+   karta i její obsah vejdou do plochy. */
+:where(.karta) > :where(*) { max-width: 100%; }
 @keyframes prilet { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* Výběr z možností */
@@ -114,7 +149,7 @@ h1 { font-size: var(--pismo-h1); line-height: 1.15; letter-spacing: -.012em; mar
   background: var(--accent-soft); border: 2px solid var(--accent); color: var(--text);
   border-radius: 8px; padding: 8px 12px; font-size: 0.9rem; font-weight: 600;
 }
-.porada .cislo { color: var(--accent); font-size: 0.72rem; margin-right: 5px; }
+.porada .cislo { color: var(--accent); font-size: var(--pismo-xs, .8125rem); margin-right: 5px; }
 .nabidka { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .nabidka button {
   background: var(--bg-control); border: 2px solid var(--border-strong); color: var(--text);
@@ -159,16 +194,17 @@ h1 { font-size: var(--pismo-h1); line-height: 1.15; letter-spacing: -.012em; mar
   width: 1.15em; height: 1.35em;
 }
 .pb-vstup:focus { border-color: var(--accent); background: var(--bg-control); }
-.pb-prenos { font-size: 0.5em; height: 1.1em; }
-.pb-prenos.pb-vstup { color: var(--warn); border-style: dashed; }
+/* políčko na přenos: přes skoro celý sloupec a aspoň 20 px vysoké, ať se do něj dá trefit i prstem */
+.pb-prenos { font-size: 0.55em; width: 1.9em; height: max(1.5em, 20px); justify-self: center; }
+.pb-prenos.pb-vstup { color: var(--zvyraz-text, var(--warn)); border-style: dashed; }
 .pb-cara { border-top: 3px solid var(--text-muted); }
 .pisemne-lista { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
 .pisemne-lista button {
   background: transparent; border: 1px solid var(--border); color: var(--text-faint);
-  border-radius: 6px; padding: 5px 12px; font-size: 0.78rem; font-family: inherit; cursor: pointer;
+  border-radius: 6px; padding: 5px 12px; font-size: var(--pismo-xs, .8125rem); font-family: inherit; cursor: pointer;
 }
 .pisemne-lista button:hover { color: var(--text); border-color: var(--border-strong); }
-.pisemne-popis { color: var(--text-faint); font-size: 0.78rem; margin-top: 6px; text-align: center; }
+.pisemne-popis { color: var(--text-faint); font-size: var(--pismo-xs, .8125rem); margin-top: 6px; text-align: center; }
 
 /* ---------------------------------------------------------------
    Slepé mapy (mapy.js)
@@ -302,7 +338,7 @@ h1 { font-size: var(--pismo-h1); line-height: 1.15; letter-spacing: -.012em; mar
   border-radius: 10px; padding: 11px 14px;
 }
 .pomucka h2 {
-  font-size: 0.74rem; color: var(--text-faint); font-weight: 600;
+  font-size: var(--pismo-xs, .8125rem); color: var(--text-faint); font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;
 }
 .pomucka .znaky { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -317,11 +353,11 @@ h1 { font-size: var(--pismo-h1); line-height: 1.15; letter-spacing: -.012em; mar
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .pomucka .skupina.sviti { border-color: var(--accent); }
-.pomucka .popis { color: var(--text-faint); font-size: 0.78rem; margin-top: 7px; line-height: 1.45; }
+.pomucka .popis { color: var(--text-faint); font-size: var(--pismo-xs, .8125rem); margin-top: 7px; line-height: 1.45; }
 
 /* Druhý popisek uvnitř velkého tlačítka („y / ý“ + „tvrdé“) */
 .moznosti button .podpisek {
-  display: block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0;
+  display: block; font-size: var(--pismo-xs, .8125rem); font-weight: 500; letter-spacing: 0;
   color: var(--text-faint); margin-top: 2px;
 }
 .moznosti button.spravne .podpisek,
@@ -330,12 +366,12 @@ h1 { font-size: var(--pismo-h1); line-height: 1.15; letter-spacing: -.012em; mar
 /* Klávesové zkratky vypsané tam, kde se hodí – ne až v patičce */
 .klavesy {
   display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center;
-  color: var(--text-faint); font-size: 0.78rem;
+  color: var(--text-faint); font-size: var(--pismo-xs, .8125rem);
 }
 kbd {
   background: var(--bg-control); border: 1px solid var(--border-strong);
   border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px;
-  font-family: inherit; font-size: 0.78rem; color: var(--text-muted);
+  font-family: inherit; font-size: var(--pismo-xs, .8125rem); color: var(--text-muted);
 }
 
 /* Ukazatel postupu série */
@@ -404,6 +440,7 @@ kbd {
 .cil .drobne { margin-top: 6px; font-size: var(--pismo-s); color: var(--text-muted); }
 .cil details { margin-top: 8px; font-size: var(--pismo-s); }
 .cil summary { cursor: pointer; color: var(--accent); padding: 4px 0; }
+@media (pointer: coarse) { .cil summary { padding-block: 8px; } }
 .cil summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .cil details ul { margin: 6px 0 0 18px; color: var(--text-muted); }
 .cil details li { margin: 3px 0; }
@@ -414,7 +451,7 @@ kbd {
   text-align: left; font-size: var(--pismo-m); line-height: 1.5;
 }
 .navaznosti h2 { font-size: var(--pismo-xs); text-transform: uppercase; letter-spacing: .045em; color: var(--text-muted); margin-bottom: 10px; }
-.navaznosti a { color: var(--accent-hover); }
+.navaznosti a { color: var(--accent-hover); display: inline-block; padding: 6px 0; }
 .navaznosti a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .navaznosti .radek { display: flex; flex-wrap: wrap; gap: 8px; }
 /* předchozí / další krok jako dvě až tři karty vedle sebe */

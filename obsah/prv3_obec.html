@@ -12,6 +12,7 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
   <link rel="stylesheet" href="../vyklad.css">
   <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
@@ -19,22 +20,34 @@
   <script src="../kostra.js" defer></script>
   <script src="../rec.js"></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <style>
     .plan { width: min(560px, 94%); border-radius: 10px; }
+    .plan .zeme { fill: #dfe8cf; }
+    .plan .silnice-okraj { fill: none; stroke: #9aa39a; stroke-width: 30; }
+    .plan .silnice { fill: none; stroke: #c9cdc8; stroke-width: 26; }
+    .plan .silnice-cara { fill: none; stroke: #fff; stroke-width: 1.6; stroke-dasharray: 8 7; }
+    .plan .koleje { fill: none; stroke: #5d6468; stroke-width: 1.6; }
+    .plan .prazce { fill: none; stroke: #8d7a63; stroke-width: 3; }
+    .plan .strom { fill: #4f9a55; } .plan .strom-svetlo { fill: #7cc27c; opacity: .7; } .plan .strom-stin, .plan .stin { fill: #1f2a1f; opacity: .22; }
     .plan .budova { cursor: pointer; }
-    .plan .budova .telo { stroke: transparent; stroke-width: 0; transition: stroke 0.15s ease; }
+    .plan .budova .telo { stroke: #00000055; stroke-width: 1.2; transition: stroke 0.15s ease; }
     .plan .budova:hover .telo { stroke: var(--accent); stroke-width: 3; }
-    .plan .budova.spravne .telo { stroke: var(--ok); stroke-width: 4; }
-    .plan .budova.spatne .telo { stroke: var(--danger); stroke-width: 4; }
-    .plan .popisek { fill: #1c1c1c; font-size: 11px; font-weight: 700; text-anchor: middle; }
-    .plan .cesta { fill: #6b6b6b; }
-    .plan .zelen { fill: #3f8a4a; }
-
+    .plan .budova.spravne .telo { stroke: #187840; stroke-width: 4; }
+    .plan .budova.spatne .telo { stroke: #b12b25; stroke-width: 4; }
+    .plan .svetlo { fill: #fff; opacity: .2; pointer-events: none; }
+    .plan .hreben { fill: none; stroke: #00000040; stroke-width: 1.2; pointer-events: none; }
+    .plan .vez { fill: #00000030; stroke: #00000055; stroke-width: 1; pointer-events: none; }
+    .plan .lajny { fill: none; stroke: #ffffffcc; stroke-width: 1.4; pointer-events: none; }
+    .plan .stitek { fill: #ffffffe6; stroke: #00000030; stroke-width: .8; pointer-events: none; }
+    .plan .popisek { fill: #1c1c1c; font-size: 10.5px; font-weight: 700; text-anchor: middle; pointer-events: none; }
     .ruzice { width: min(300px, 70%); }
-    .ruzice .kruh { fill: var(--bg-elevated); stroke: var(--border-strong); stroke-width: 3; }
-    .ruzice .sipka { stroke: var(--danger); stroke-width: 7; stroke-linecap: round; }
-    .ruzice .stred { fill: var(--danger); }
-    .ruzice text { fill: var(--text-muted); font-size: 18px; font-weight: 700; text-anchor: middle; }
+    .ruzice .kruh { fill: var(--bg-elevated); stroke: var(--kr-obrys); stroke-width: 3; }
+    .ruzice .kruh-vnitrni { fill: none; stroke: var(--kr-obrys-slaby); stroke-width: 1; }
+    .ruzice .dilky { fill: none; stroke: var(--kr-obrys); stroke-width: 1.6; stroke-linecap: round; }
+    .ruzice .hvezda-tmava { fill: var(--kr-obrys-slaby); opacity: .75; } .ruzice .hvezda-svetla { fill: var(--kr-obrys-slaby); opacity: .32; }
+    .ruzice .stred { fill: var(--kr-cervena); }
+    .ruzice text { fill: var(--text); font-size: 15px; font-weight: 700; text-anchor: middle; }
     .situace { max-width: 520px; font-size: 1.05rem; line-height: 1.45; }
     .obec-ilustrace { width:min(720px,100%); height:auto; border-radius:16px; box-shadow:var(--shadow); }
   </style>
@@ -165,12 +178,15 @@ function strany() {
   const x = 100 + Math.cos(a) * 62, y = 100 + Math.sin(a) * 62;
 
   p.innerHTML = `<div class="zadani">Kam ukazuje šipka?</div>
-    <svg class="ruzice" viewBox="0 0 200 200">
-      <circle class="kruh" cx="100" cy="100" r="80"/>
-      <text x="100" y="26">S</text><text x="176" y="107">V</text>
-      <text x="100" y="188">J</text><text x="24" y="107">Z</text>
-      <line class="sipka" x1="100" y1="100" x2="${x}" y2="${y}"/>
-      <circle class="stred" cx="100" cy="100" r="7"/>
+    <svg class="ruzice" viewBox="-6 -6 212 212">
+      <circle class="kruh" cx="100" cy="100" r="82"/><circle class="kruh-vnitrni" cx="100" cy="100" r="62"/>
+      <path class="dilky" d="${Array.from({ length: 16 }, (_, i) => { const u = i * Math.PI / 8, d = i % 4 === 0 ? 62 : i % 2 === 0 ? 67 : 71; return `M${(100 + Math.sin(u) * d).toFixed(1)} ${(100 - Math.cos(u) * d).toFixed(1)}L${(100 + Math.sin(u) * 76).toFixed(1)} ${(100 - Math.cos(u) * 76).toFixed(1)}`; }).join('')}"/>
+      <path class="hvezda-tmava" d="M100 46L108 92L100 100ZM154 100L108 108L100 100ZM100 154L92 108L100 100ZM46 100L92 92L100 100Z"/>
+      <path class="hvezda-svetla" d="M100 46L92 92L100 100ZM154 100L108 92L100 100ZM100 154L108 108L100 100ZM46 100L92 108L100 100Z"/>
+      <text x="100" y="17">S</text><text x="190" y="106">V</text>
+      <text x="100" y="198">J</text><text x="10" y="106">Z</text>
+      ${Kresby.sipka(100, 100, x, y, 'var(--kr-cervena)', 6)}
+      <circle class="stred" cx="100" cy="100" r="7"/><circle class="kr-koule-lesk" cx="100" cy="100" r="7"/>
     </svg>`;
   const odezva = document.createElement('div');
   odezva.className = 'odezva';
@@ -189,24 +205,34 @@ function strany() {
 
 /* ---- Plán obce ------------------------------------------------------------- */
 function svgPlan() {
-  const dum = (id, x, y, barva, popis) => `
-    <g class="budova" data-budova="${id}">
-      <rect class="telo" x="${x}" y="${y}" width="86" height="52" rx="7" fill="${barva}"/>
-      <text class="popisek" x="${x + 43}" y="${y + 31}">${popis}</text>
-    </g>`;
+  /* Plán obce shora: silnice s dělicí čárou, střechy budov se stínem, park, hřiště a trať s nádražím.
+     Každá budova je skupina .budova, její hlavní tvar má třídu .telo (obrys při najetí a po odpovědi). */
+  const stitek = (x, y, popis) => `<rect class="stitek" x="${x - popis.length * 3.6 - 5}" y="${y - 8}" width="${popis.length * 7.2 + 10}" height="15" rx="4"/><text class="popisek" x="${x}" y="${y + 3.5}">${popis}</text>`;
+  const strecha = (x, y, w, h, barva) => `<rect class="stin" x="${x + 3}" y="${y + 4}" width="${w}" height="${h}" rx="3"/>
+      <rect class="telo" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${barva}"/>
+      <path class="svetlo" d="M${x} ${y}H${x + w}L${x + w - h / 2} ${y + h / 2}H${x + h / 2}Z"/>
+      <path class="hreben" d="M${x} ${y}L${x + h / 2} ${y + h / 2}L${x} ${y + h}M${x + w} ${y}L${x + w - h / 2} ${y + h / 2}L${x + w} ${y + h}M${x + h / 2} ${y + h / 2}H${x + w - h / 2}"/>`;
+  const dum = (id, x, y, w, h, barva, popis, navic = '') => `
+    <g class="budova" data-budova="${id}">${strecha(x, y, w, h, barva)}${navic}${stitek(x + w / 2, y + h / 2, popis)}</g>`;
+  const strom = (x, y, r) => `<circle class="strom-stin" cx="${x + 2}" cy="${y + 3}" r="${r}"/><circle class="strom" cx="${x}" cy="${y}" r="${r}"/><circle class="strom-svetlo" cx="${x - r * 0.25}" cy="${y - r * 0.3}" r="${r * 0.5}"/>`;
+  let prazce = '';
+  for (let x = 6; x < 400; x += 12) prazce += `M${x} 240v12`;
   return `<svg class="plan" viewBox="0 0 400 260">
-    <rect x="0" y="0" width="400" height="260" fill="#2c3e33" rx="10"/>
-    <rect class="cesta" x="0" y="120" width="400" height="26"/>
-    <rect class="cesta" x="187" y="0" width="26" height="260"/>
-    <circle class="zelen" cx="60" cy="215" r="22"/><circle class="zelen" cx="340" cy="52" r="20"/>
-    ${dum('urad', 20, 30, '#d8c07a', 'ÚŘAD')}
-    ${dum('skola', 110, 30, '#b06a4a', 'ŠKOLA')}
-    ${dum('posta', 230, 30, '#7ba9e8', 'POŠTA')}
-    ${dum('obchod', 20, 160, '#c9a227', 'OBCHOD')}
-    ${dum('hasici', 110, 160, '#d0563f', 'HASIČI')}
-    ${dum('kostel', 230, 160, '#9c8fb0', 'KOSTEL')}
-    ${dum('hriste', 300, 100, '#4f9d5d', 'HŘIŠTĚ')}
-    ${dum('nadrazi', 300, 210, '#8a8a8a', 'NÁDRAŽÍ')}
+    <rect class="zeme" x="0" y="0" width="400" height="260" rx="10"/>
+    <path class="silnice-okraj" d="M0 130H400M200 0V236"/><path class="silnice" d="M0 130H400M200 0V236"/><path class="silnice-cara" d="M0 130H400M200 0V236"/>
+    <path class="prazce" d="${prazce}"/><path class="koleje" d="M0 243H400M0 249H400"/>
+    ${strom(318, 24, 13)}${strom(346, 30, 11)}${strom(372, 22, 13)}${strom(360, 46, 9)}${strom(40, 218, 12)}${strom(66, 224, 10)}${strom(150, 222, 11)}${strom(222, 214, 8)}
+    ${dum('urad', 18, 28, 78, 50, '#d8bd6f', 'ÚŘAD')}
+    ${dum('skola', 106, 22, 74, 62, '#c0734f', 'ŠKOLA')}
+    ${dum('posta', 226, 30, 66, 46, '#6f9fe0', 'POŠTA')}
+    <g class="budova" data-budova="hriste"><rect class="telo" x="300" y="62" width="88" height="50" rx="4" fill="#5fa863"/>
+      <path class="lajny" d="M304 66h80v42h-80zM344 66v42M304 78h10v18h-10M384 78h-10v18h10"/><circle class="lajny" cx="344" cy="87" r="8"/>${stitek(344, 87, 'HŘIŠTĚ')}</g>
+    ${dum('obchod', 18, 156, 78, 46, '#d3a72c', 'OBCHOD')}
+    ${dum('hasici', 106, 152, 74, 52, '#d2553e', 'HASIČI', '<rect class="vez" x="160" y="156" width="14" height="14" rx="2"/>')}
+    <g class="budova" data-budova="kostel"><path class="stin" d="M249 160h22v14h20v22h-20v20h-22v-20h-18v-22h18z" transform="translate(3 4)"/>
+      <path class="telo" d="M249 158h22v14h20v22h-20v22h-22v-22h-18v-22h18z" fill="#a595bd"/><path class="svetlo" d="M249 158h22v14h20l-11 11h-42l-9 -11h20z"/>
+      <path class="hreben" d="M260 158v58M231 183h60"/><circle class="vez" cx="260" cy="166" r="5"/>${stitek(260, 198, 'KOSTEL')}</g>
+    ${dum('nadrazi', 300, 196, 88, 34, '#8f969e', 'NÁDRAŽÍ')}
   </svg>`;
 }
 

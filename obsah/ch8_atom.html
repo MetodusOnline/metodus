@@ -12,19 +12,23 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <style>
     /* ---- model atomu (kreslí svgAtom) ---- */
     .atom { width: min(300px, 84%); }
     .atom.velky { width: min(320px, 92%); }
     .atom .drah { fill: none; stroke: var(--border-strong); stroke-width: 1.2; }
-    .atom .proton { fill: var(--danger); }
-    .atom .neutron { fill: var(--text-faint); }
-    .atom .elektron { fill: var(--accent); }
-    .atom .elektron.valencni { fill: var(--warn); }
+    .atom .proton { fill: var(--danger); fill: url(#kr-g-k-cervena); }
+    .atom .neutron { fill: var(--text-faint); fill: url(#kr-g-k-seda); }
+    .atom .elektron { fill: var(--accent); fill: url(#kr-g-k-modra); }
+    .atom .elektron.valencni { fill: var(--warn); fill: url(#kr-g-k-zluta); }
     .atom .zasah { fill: transparent; }
     .atom.klikaci .cast { cursor: pointer; }
     .atom.klikaci .cast:hover .zasah { fill: var(--accent-soft); }
@@ -87,7 +91,7 @@
       background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 7px 5px;
     }
     .stavovky .nadpis {
-      color: var(--text-faint); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.4px;
+      color: var(--text-faint); font-size: var(--pismo-xs, .8125rem); text-transform: uppercase; letter-spacing: 0.4px;
     }
     .stavovky .cislo { font-size: 1.15rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
     .stavovky .a .cislo { color: var(--danger); }
@@ -97,7 +101,7 @@
 
     .verdikt { font-size: 0.92rem; line-height: 1.6; max-width: 620px; color: var(--text-muted); min-height: 4.2em; }
     .verdikt b { color: var(--text); }
-    .verdikt .zvyraz { color: var(--warn); }
+    .verdikt .zvyraz { color: var(--zvyraz-text, var(--warn)); }
 
     /* ---- molekuly ---- */
     .molBox { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: center; width: 100%; }
@@ -110,7 +114,7 @@
     .molekula .naboj { font-size: 15px; font-weight: 700; text-anchor: middle; fill: var(--text); }
     .molInfo { text-align: left; width: min(280px, 100%); font-size: 0.88rem; }
     .molInfo .hlava { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
-    .molInfo .hlava small { font-size: 0.62rem; color: var(--text-faint); display: block; font-weight: 400; }
+    .molInfo .hlava small { font-size: var(--pismo-xs, .8125rem); color: var(--text-faint); display: block; font-weight: 400; }
     .molInfo .radek {
       display: flex; justify-content: space-between; gap: 10px;
       border-top: 1px solid var(--border); padding: 5px 0; color: var(--text-muted);
@@ -164,6 +168,29 @@
     <p><b>Protony určují prvek.</b> Změna neutronů vytvoří jiný izotop téhož prvku. Změna elektronů mění náboj.</p>
     <p><b>Z = p⁺</b> · <b>A = p⁺ + n</b> · <b>náboj v jednotkách e = p⁺ − e⁻</b>. Začni úkoly ve stavebnici a sleduj, co se při každém kroku mění.</p>
   </details>
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Z čeho se skládá atom</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Atom má <b>jádro</b> a <b>obal</b>. V jádře jsou kladné <b>protony</b> a <b>neutrony</b> bez náboje, v obalu se pohybují záporné <b>elektrony</b>. Skoro všechna hmotnost atomu je v jádře, obal je proti němu obrovský a téměř prázdný.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Model atomu helia: v jádře dva protony a dva neutrony, v obalu dva elektrony."><circle class="c ten d" cx="120" cy="110" r="72"/><circle class="b" cx="111" cy="101" r="12"/><circle class="bez" cx="129" cy="101" r="12"/><circle class="bez" cx="111" cy="119" r="12"/><circle class="b" cx="129" cy="119" r="12"/><text x="111" y="106">+</text><text x="129" y="124">+</text><circle class="p" cx="48" cy="110" r="7"/><circle class="p" cx="192" cy="110" r="7"/><text class="l tb" x="218" y="72">jádro: 2 protony (+)</text><text class="l" x="218" y="92">a 2 neutrony (0)</text><text class="l ta" x="218" y="126">obal: 2 elektrony (−)</text><text class="l tm" x="218" y="160">helium: Z = 2, A = 4</text></svg>
+          <figcaption>Počet protonů určuje prvek. V neutrálním atomu je elektronů stejně jako protonů.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Protonové číslo Z</h3><p>Počet protonů. Určuje, o jaký prvek jde: 1 proton má vodík, 6 uhlík, 8 kyslík. V neutrálním atomu je i stejně elektronů.</p></article>
+        <article class="vyklad-karta"><h3>Nukleonové číslo A</h3><p>Protony a neutrony dohromady. Počet neutronů je <b>A − Z</b>: uhlík s A = 12 má 12 − 6 = 6 neutronů.</p></article>
+        <article class="vyklad-karta"><h3>Ion</h3><p>Atom, který elektron odevzdal, je kladný <b>kation</b> (Na⁺). Atom, který elektron přijal, je záporný <b>anion</b> (Cl⁻). Jádro se přitom nemění.</p></article>
+        <article class="vyklad-karta"><h3>Vazba a molekula</h3><p>Atomy se spojují přes elektrony obalu. Sdílením elektronů vzniká <b>kovalentní</b> vazba (H₂O), přitažlivostí opačných iontů <b>iontová</b> (NaCl).</p></article>
+      </div>
+      <p>Častá chyba: zaměnit elektrony s protony při tvorbě iontu. Kladný ion nevznikne tím, že atom „přibere proton“, ale tím, že <b>ztratí elektron</b>.</p>
+      <aside class="zapamatuj">Protony určují prvek, elektrony v obalu rozhodují o tom, jak se atom váže. Neutronů je A − Z.</aside>
+    </div>
+  </details>
+
   <div class="rezimy" id="rezimy">
     <button data-rezim="stavebnice" data-faze="vyuka" class="active">Stavebnice atomu</button>
     <button data-rezim="vznik" data-faze="vyuka">Vznik vazby</button>

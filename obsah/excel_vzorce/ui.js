@@ -1225,7 +1225,7 @@ obnov.addEventListener('click', () => {
   info('List je ve výchozím stavu.');
 });
 const nacti = $('nactiData');
-nacti.innerHTML = '<option value="">📥 Načíst list lekce…</option>' + LEKCE.map((l, i) => `<option value="${l.id}">${i + 1}. ${esc(l.nazev)}</option>`).join('');
+nacti.innerHTML = '<option value="">Načíst list lekce…</option>' + LEKCE.map((l, i) => `<option value="${l.id}">${i + 1}. ${esc(l.nazev)}</option>`).join('');
 nacti.addEventListener('change', () => {
   if (edit && !potvrd()) { nacti.value = ''; return; }
   const lk = LEKCE.find(l => l.id === nacti.value); nacti.value = '';

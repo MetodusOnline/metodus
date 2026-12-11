@@ -12,6 +12,7 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
   <link rel="stylesheet" href="../vyklad.css">
   <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
@@ -19,10 +20,11 @@
   <script src="../kostra.js" defer></script>
   <script src="../rec.js"></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <style>
     .situace { font-size: clamp(1.05rem, 3.6vw, 1.3rem); font-weight: 650; max-width: 600px; line-height: 1.5; text-align: center; }
     .moznosti.dlouhe button { max-width: 300px; min-width: 200px; }
-    .naboje { width: min(380px, 100%); height: auto; }
+    .naboje { width: 380px; max-width: 100%; height: auto; }
     .naboje .koule { stroke-width: 3; }
     .naboje .kladna { fill: var(--danger); fill-opacity: 0.2; stroke: var(--danger); }
     .naboje .zaporna { fill: var(--accent); fill-opacity: 0.2; stroke: var(--accent); }
@@ -57,12 +59,12 @@
       </div>
       <svg class="naboje" viewBox="0 0 380 120" role="img" aria-label="Souhlasné náboje se odpuzují, nesouhlasné se přitahují.">
         <defs><marker id="hrotV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="hrot" d="M0 0 L10 5 L0 10 z"/></marker></defs>
-        <circle class="koule kladna" cx="40" cy="50" r="22"/><text class="znak plus" x="40" y="50">+</text>
-        <circle class="koule kladna" cx="140" cy="50" r="22"/><text class="znak plus" x="140" y="50">+</text>
+        <circle class="koule kladna" cx="40" cy="50" r="22"/><circle class="kr-koule-lesk" cx="40" cy="50" r="22" style="opacity:.55"/><text class="znak plus" x="40" y="50">+</text>
+        <circle class="koule kladna" cx="140" cy="50" r="22"/><circle class="kr-koule-lesk" cx="140" cy="50" r="22" style="opacity:.55"/><text class="znak plus" x="140" y="50">+</text>
         <line class="sila" style="marker-end:url(#hrotV)" x1="22" y1="50" x2="2" y2="50"/><line class="sila" style="marker-end:url(#hrotV)" x1="158" y1="50" x2="178" y2="50"/>
         <text class="popisek" x="90" y="105">odpuzují se</text>
-        <circle class="koule kladna" cx="240" cy="50" r="22"/><text class="znak plus" x="240" y="50">+</text>
-        <circle class="koule zaporna" cx="340" cy="50" r="22"/><text class="znak minus" x="340" y="50">−</text>
+        <circle class="koule kladna" cx="240" cy="50" r="22"/><circle class="kr-koule-lesk" cx="240" cy="50" r="22" style="opacity:.55"/><text class="znak plus" x="240" y="50">+</text>
+        <circle class="koule zaporna" cx="340" cy="50" r="22"/><circle class="kr-koule-lesk" cx="340" cy="50" r="22" style="opacity:.55"/><text class="znak minus" x="340" y="50">−</text>
         <line class="sila" style="marker-end:url(#hrotV)" x1="264" y1="50" x2="286" y2="50"/><line class="sila" style="marker-end:url(#hrotV)" x1="316" y1="50" x2="294" y2="50"/>
         <text class="popisek" x="290" y="105">přitahují se</text>
       </svg>
@@ -152,7 +154,7 @@ function teleso(x, n, jmeno, pocet) {
       <text class="znak plus" x="${x - 9}" y="${y}">+</text><text class="znak minus" x="${x + 9}" y="${y}">−</text>`;
   } else {
     const tr = n === '+' ? 'kladna' : n === '-' ? 'zaporna' : 'neutralni';
-    s += `<circle class="koule ${tr}" cx="${x}" cy="${y}" r="34"/>`;
+    s += `<ellipse class="kr-stin" cx="${x}" cy="${y + 40}" rx="26" ry="4"/><circle class="koule ${tr}" cx="${x}" cy="${y}" r="34"/><circle class="kr-koule-lesk" cx="${x}" cy="${y}" r="34" style="opacity:.55"/>`;
     const znaky = n === '0' ? ['+', '−', '+', '−'] : Array(pocet).fill(n === '+' ? '+' : '−');
     const poz = [[-14, -12], [14, -12], [-14, 12], [14, 12]];
     znaky.forEach((z, i) => { s += `<text class="znak ${z === '+' ? 'plus' : 'minus'}" x="${x + poz[i][0]}" y="${y + poz[i][1]}">${z}</text>`; });
@@ -171,7 +173,7 @@ function genSily() {
         <div class="karta"><svg class="naboje" viewBox="0 0 380 170" role="img" aria-label="Kulička A a kulička B, které se odpuzují.">
           ${teleso(130, a, 'A', Uloha.nahodneCislo(2, 4))}
           <line class="nit" x1="250" y1="0" x2="262" y2="61"/>
-          <circle class="koule neutralni" cx="268" cy="95" r="34"/><text class="znak" x="268" y="95" style="fill: var(--text)">?</text>
+          <circle class="koule neutralni" cx="268" cy="95" r="34"/><circle class="kr-koule-lesk" cx="268" cy="95" r="34" style="opacity:.55"/><text class="znak" x="268" y="95" style="fill: var(--text)">?</text>
           <text class="jmeno" x="268" y="153">B</text></svg></div>`,
       trida: 'dve',
       moznosti: [

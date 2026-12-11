@@ -234,6 +234,13 @@ const Uloha = (function () {
   const nahodne = pole => pole[Math.floor(Math.random() * pole.length)];
   const nahodneCislo = (od, do_) => od + Math.floor(Math.random() * (do_ - od + 1));
 
+  /* Řešení právě položené úlohy pro pracovní list (kostra.js). Stránka, která si možnosti nebo pole
+     staví sama, ho ohlásí hned po vykreslení otázky: Uloha.reseni('42') nebo Uloha.reseni('3/4 kg').
+     Úlohy přes vyber() to dělat nemusí – řešení se pozná z možností. Mimo sestavování listu se nic neděje. */
+  function reseni(text) {
+    ohlas('reseni', { reseni: text == null ? null : String(text) });
+  }
+
   /* Postaví řádek s možnostmi a rovnou napojí vyhodnocení.
      moznosti: [{ klic, popis, ikona? }] */
   function vyber(volby) {
@@ -246,7 +253,9 @@ const Uloha = (function () {
     const m = document.createElement('div');
     m.className = 'moznosti' + (volby.trida ? ' ' + volby.trida : '');
     const stav = { chyboval: false, hotovo: false };
-    ohlas('otazka', { stav });
+    // reseni: popis správné možnosti – kostra z něj skládá řešení pracovního listu
+    const spravna = volby.moznosti.find(v => v.klic === volby.spravnyKlic);
+    ohlas('otazka', { stav, reseni: spravna ? spravna.popis : null });
     volby.moznosti.forEach(v => {
       const b = document.createElement('button');
       b.dataset.klic = v.klic;
@@ -340,7 +349,7 @@ const Uloha = (function () {
     }
     .posun-nabidka[hidden] { display: none; }
     .posun-nabidka h3 {
-      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;
+      font-size: var(--pismo-xs, .8125rem); text-transform: uppercase; letter-spacing: 0.05em;
       color: var(--text-faint); font-weight: 600; padding: 7px 9px 4px;
     }
     .posun-nabidka button {
@@ -351,7 +360,7 @@ const Uloha = (function () {
     .posun-nabidka button:hover { background: var(--bg-hover); }
     .posun-nabidka button.vybrano { background: var(--accent-soft); color: var(--text); font-weight: 600; }
     .posun-nabidka .vysvetlivka {
-      color: var(--text-faint); font-size: 0.75rem; line-height: 1.4; padding: 6px 9px 8px;
+      color: var(--text-faint); font-size: var(--pismo-xs, .8125rem); line-height: 1.4; padding: 6px 9px 8px;
     }
     button.pokracovat {
       background: var(--accent); border: 1px solid var(--accent); color: var(--na-akcentu, #fff); font-weight: 600;
@@ -499,7 +508,7 @@ const Uloha = (function () {
   }
 
   return {
-    odpoved, trhni, vyber, skore, ohlas, zamichej, nahodne, nahodneCislo, zapisAktivitu, tvar, cislo,
+    odpoved, trhni, vyber, reseni, skore, ohlas, zamichej, nahodne, nahodneCislo, zapisAktivitu, tvar, cislo,
     DENIK, PRODLEVA, posun, pauza, zrusPosun,
     cekaPosun: () => posunCekani !== null,
     nastaveni: () => ({ ...nastaveni }),

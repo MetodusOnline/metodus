@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peníze, hospodaření a spotřebitel</title>
+  <meta name="description" data-kat content="Peníze, hospodaření a spotřebitel: Funkce peněz a placení, rozpočet domácnosti, spoření, investování a půjčky, pojištění, daně, práva spotřebitele a bezpečné placení. Interaktivní lekce – Výchova k občanství, 8.–9. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Peníze, hospodaření a spotřebitel – Metodus">
+  <meta property="og:description" content="Peníze, hospodaření a spotřebitel: Funkce peněz a placení, rozpočet domácnosti, spoření, investování a půjčky, pojištění, daně, práva spotřebitele a bezpečné placení. Interaktivní lekce – Výchova k občanství, 8.–9. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../rec.js"></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.45; max-width: 640px; overflow-wrap: anywhere; }
+    .situace.kratka { font-size: var(--pismo-xl); }
+    .ucet { display: grid; gap: var(--m1); align-self: stretch; text-align: left; font-size: var(--pismo-m); }
+    .ucet div { display: flex; justify-content: space-between; gap: var(--m5); padding: var(--m1) 0; border-bottom: 1px dotted var(--border); }
+    .ucet div.nadpis { border-bottom: none; padding-bottom: 0; font-size: var(--pismo-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .ucet div span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .moznosti button { max-width: 100%; white-space: normal; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+  </style>
+</head>
+<body>
+  <h1>Peníze, hospodaření a spotřebitel</h1>
+  <p class="podtitul">Funkce peněz a placení, rozpočet domácnosti, spoření, investování a půjčky, pojištění, daně, práva spotřebitele a bezpečné placení.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak rozumně hospodařit s penězi</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p><b>Peníze</b> slouží ke třem věcem: <b>platíme</b> jimi, <b>měříme</b> jimi hodnotu věcí (cena) a můžeme je
+            <b>uchovat</b> na později. Platit lze <b>hotově</b> (bankovky a mince), nebo <b>bezhotovostně</b> – kartou,
+            převodem z účtu či QR platbou. Každá domácnost hospodaří s <b>rozpočtem</b>: porovnává příjmy s výdaji.
+            <b>Nutné</b> výdaje (bydlení, jídlo, energie) mají přednost před <b>zbytnými</b> (zábava, značkové věci).</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Tři dvojice sloupců příjmů a výdajů: u vyrovnaného rozpočtu jsou stejně vysoké, u přebytkového jsou vyšší příjmy, u schodkového jsou vyšší výdaje."><rect class="a" x="98" y="14" width="14" height="14"/><text class="l" x="118" y="26">příjmy</text><rect class="b" x="196" y="14" width="14" height="14"/><text class="l" x="216" y="26">výdaje</text><rect class="a" x="29" y="70" width="34" height="80"/><rect class="b" x="69" y="70" width="34" height="80"/><rect class="a" x="143" y="60" width="34" height="90"/><rect class="b" x="183" y="92" width="34" height="58"/><rect class="a" x="257" y="92" width="34" height="58"/><rect class="b" x="297" y="60" width="34" height="90"/><path class="c" d="M16 150H344"/><text x="66" y="172">vyrovnaný</text><text x="180" y="172">přebytkový</text><text x="294" y="172">schodkový</text><text class="tm" x="66" y="190">příjmy = výdaje</text><text class="tm" x="180" y="190">něco zbývá</text><text class="tm" x="294" y="190">peníze chybějí</text><text class="tm" x="180" y="210">z přebytku roste rezerva, schodek vede k dluhu</text></svg>
+          <figcaption>Tři druhy rozpočtu podle toho, jestli jsou vyšší příjmy, nebo výdaje.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Rezerva</h3><p>Z přebytku si domácnost tvoří <b>rezervu</b> na nečekané výdaje. Při schodku musí sáhnout do úspor, nebo se zadlužit.</p></article>
+        <article class="vyklad-karta"><h3>Spořit, investovat, půjčit si</h3><p>Spoření v bance má malé riziko i malý výnos. Investice mohou vynést víc, ale dá se na nich i prodělat: <b>vyšší možný výnos = vyšší riziko</b>. Půjčka něco stojí – úrok a poplatky. Celkovou cenu úvěru ukazuje <b>RPSN</b>.</p></article>
+        <article class="vyklad-karta"><h3>Banka a pojištění</h3><p><b>Běžný účet</b> slouží k placení, <b>spořicí</b> k odkládání peněz. Pojištění kryje velké škody: auto musí mít <b>povinné ručení</b>, ostatní pojištění (majetku, cestovní) jsou dobrovolná.</p></article>
+        <article class="vyklad-karta"><h3>Daně</h3><p>Z daní platí stát, kraje a obce školy, silnice, policii nebo hasiče. Zdravotní péče se hradí hlavně z povinného zdravotního pojištění.</p></article>
+      </div>
+      <p>Jako <b>spotřebitel</b> máš svá práva: vadné zboží můžeš u prodávajícího <b>reklamovat</b> a od smlouvy uzavřené přes
+        internet lze ve lhůtě <b>14&nbsp;dnů</b> odstoupit i bez udání důvodu (až na výjimky). A bezpečnost: <b>PIN ani hesla
+        nikomu nesděluj</b> – banka je po tobě nikdy nechce e-mailem, zprávou ani po telefonu. Podvodné zprávy poznáš
+        podle spěchu, hrozeb a podivných odkazů.</p>
+      <aside class="zapamatuj">Nejdřív nutné výdaje, potom zbytné. Vyšší možný výnos znamená vyšší riziko. U půjčky sleduj RPSN. PIN a hesla patří jen tobě.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: rozbitá pračka a rodinný rozpočet</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Rodina má měsíční příjmy 52&nbsp;000&nbsp;Kč. Za nutné výdaje dá 38&nbsp;000&nbsp;Kč, za zbytné 9&nbsp;000&nbsp;Kč a v rezervě má 20&nbsp;000&nbsp;Kč. Rozbila se pračka, nová stojí 12&nbsp;000&nbsp;Kč. Jaký má rodina rozpočet a jak pračku zaplatit?</p>
+      <ol class="kroky">
+        <li>Sečtu výdaje: 38&nbsp;000 + 9&nbsp;000 = <b>47&nbsp;000&nbsp;Kč</b>.</li>
+        <li>Porovnám je s příjmy: 52&nbsp;000 − 47&nbsp;000 = 5&nbsp;000&nbsp;Kč. Příjmy jsou vyšší, rozpočet je <b>přebytkový</b>.</li>
+        <li>Pračka je <b>nutný výdaj</b>, který nepočká – domácnost se bez ní těžko obejde.</li>
+        <li>Rodina má rezervu 20&nbsp;000&nbsp;Kč, a ta je přesně na nečekané výdaje. Pračku zaplatí <b>z rezervy</b>, bez půjčky a bez úroků.</li>
+        <li>Rezervu pak doplní z měsíčního přebytku: 3&nbsp;× 5&nbsp;000 = 15&nbsp;000&nbsp;Kč, takže <b>za tři měsíce</b> je zpět (a ještě něco přibude).</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Rozpočet je přebytkový. Pračku rodina zaplatí z rezervy a rezervu do tří měsíců doplní z přebytku.</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="vydaj" class="active">Nutný, nebo zbytný výdaj</button>
+    <button data-rezim="rozpocet">Jaký je to rozpočet</button>
+    <button data-rezim="rozhodni">Spořit, půjčit si, nebo počkat</button>
+    <button data-rezim="pojmy">Pojmy</button>
+    <button data-rezim="bezpecne">Je to bezpečné?</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Rozpočet:</b> příjmy = výdaje → vyrovnaný, příjmy &gt; výdaje → přebytkový, příjmy &lt; výdaje → schodkový.
+    <b>Nutné výdaje</b> (bydlení, jídlo, energie, léky) mají přednost před <b>zbytnými</b>; z přebytku se tvoří <b>rezerva</b>.
+    <b>Půjčka</b> dává smysl u nutné věci, která nepočká, a jen když splátky uneseš – nabídky porovnávej podle <b>RPSN</b>.
+    <b>Vyšší možný výnos = vyšší riziko.</b> Vadné zboží <b>reklamuj</b> u prodávajícího; od nákupu přes internet lze
+    do <b>14&nbsp;dnů</b> odstoupit. <b>PIN a hesla</b> nikomu nesděluj a neklikej na odkazy v podezřelých zprávách.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_vo9_penize_spotrebitel', $('skore'));
+let rezim = 'vydaj';
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+// čísla se nesmějí zalomit uprostřed ani odtrhnout od jednotky
+const pevne = t => t.replace(/(\d) (?=\d{3}(?!\d)|Kč|%|×|dnů)/g, '$1\u00a0');
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    // nový balíček nesmí začít položkou, kterou ten minulý skončil
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* ---- Nutný, nebo zbytný výdaj ---------------------------------------------------- */
+const VYDAJE = [
+  { t: 'nájem za byt', n: true, p: 'Bydlení je základní potřeba a nájem se musí platit každý měsíc.' },
+  { t: 'záloha za elektřinu a plyn', n: true, p: 'Bez energie se nedá svítit, vařit ani topit.' },
+  { t: 'potraviny na celý týden', n: true, p: 'Jídlo je základní potřeba.' },
+  { t: 'léky předepsané lékařem', n: true, p: 'Zdraví má přednost a lék na předpis se odložit nedá.' },
+  { t: 'měsíční jízdenka na autobus do školy', n: true, p: 'Do školy a do práce se člověk dostat musí.' },
+  { t: 'vodné a stočné', n: true, p: 'Bez vody se žádná domácnost neobejde.' },
+  { t: 'zimní boty, když ti loňské jsou malé', n: true, p: 'Obuv a oblečení, které opravdu potřebuješ, jsou nutný výdaj.' },
+  { t: 'sešity a pomůcky do školy', n: true, p: 'Školní pomůcky potřebuješ k povinné výuce.' },
+  { t: 'měsíční splátka hypotéky', n: true, p: 'Splátky se musí platit včas – patří k výdajům, které mají přednost.' },
+  { t: 'povinné ručení na rodinné auto', n: true, p: 'Toto pojištění auta nařizuje zákon, bez něj auto jezdit nesmí.' },
+  { t: 'oprava pračky, která přestala prát', n: true, p: 'Pračka patří k základnímu vybavení domácnosti.' },
+  { t: 'brýle předepsané očním lékařem', n: true, p: 'Bez brýlí bys špatně viděl ve škole i na ulici – jde o zdraví.' },
+  { t: 'nový model telefonu, i když ten starý dobře funguje', n: false, p: 'Funkční telefon máš, nový je jen přání. Takový výdaj jde odložit.' },
+  { t: 'lístky do kina', n: false, p: 'Zábava je příjemná, ale dá se bez ní obejít nebo ji odložit.' },
+  { t: 'předplatné služby s filmy a seriály', n: false, p: 'Je to zábava, kterou lze kdykoli zrušit.' },
+  { t: 'skiny do počítačové hry', n: false, p: 'Hra funguje i bez nich – jde jen o ozdobu.' },
+  { t: 'třetí pár značkových tenisek', n: false, p: 'Boty na nošení už máš, další pár je přání, ne potřeba.' },
+  { t: 'energetické nápoje a chipsy', n: false, p: 'Nejde o jídlo, které tělo potřebuje – jsou to pochutiny navíc.' },
+  { t: 'letní dovolená u moře', n: false, p: 'Dovolená je příjemná, ale když je rozpočet napjatý, dá se odložit nebo zlevnit.' },
+  { t: 'pizza z rozvozu, když je doma navařeno', n: false, p: 'Jídlo doma je, rozvoz je jen pohodlí navíc.' },
+  { t: 'druhá herní konzole', n: false, p: 'Jednu konzoli už doma máte, druhá je čistě zábava navíc.' },
+  { t: 'nejnovější chytré hodinky', n: false, p: 'Bez chytrých hodinek se dá dobře žít – je to přání.' },
+  { t: 'lístek na koncert oblíbené kapely', n: false, p: 'Koncert je zážitek, ne potřeba – když peníze nejsou, počká.' },
+  { t: 'nové povlečení s motivem seriálu, i když to staré je v pořádku', n: false, p: 'Povlečení máš, nové je jen pro radost.' },
+];
+
+function vydaj() {
+  const q = lizni('vydaj', VYDAJE);
+  const spravny = q.n ? 'nutny' : 'zbytny';
+  const chyby = {};
+  chyby[q.n ? 'zbytny' : 'nutny'] = q.n
+    ? `Ne, tenhle výdaj vynechat nejde. ${q.p} Je to nutný výdaj.`
+    : `Ne, bez tohohle se domácnost obejde. ${q.p} Je to zbytný výdaj.`;
+  return {
+    druh: 'Je to nutný, nebo zbytný výdaj?', text: velke(q.t), kratka: true, trida: 'dve',
+    moznosti: [{ klic: 'nutny', popis: 'nutný výdaj' }, { klic: 'zbytny', popis: 'zbytný výdaj' }],
+    spravny, ok: `✅ ${q.n ? 'Nutný' : 'Zbytný'} výdaj. ${q.p}`, chyby,
+  };
+}
+
+/* ---- Jaký je to rozpočet ---------------------------------------------------------- */
+// rozsahy jsou v násobcích kroku; 'jedn' převádí násobek na text s jednotkou
+// tisíce se oddělují pevnou mezerou vždy (i 4 000), aby čísla v tabulce vypadala stejně
+const tisice = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+const kc = n => tisice(n) + '\u00a0Kč';
+const ROZPOCTY = [
+  { kdo: 'Rodina Novákových – jeden měsíc', jedn: n => kc(n * 1000), d: [1, 6],
+    prijmy: ['čistá mzda maminky', 'čistá mzda tatínka'],
+    vydaje: [['bydlení a energie', 20, 28], ['jídlo', 12, 16], ['doprava', 3, 6], ['oblečení, zábava a ostatní', 7, 12]] },
+  { kdo: 'Tomáš z 9. A – jeden měsíc', jedn: n => kc(n * 50), d: [1, 6],
+    prijmy: ['kapesné', 'brigáda – roznášení letáků'],
+    vydaje: [['svačiny a pití', 4, 8], ['kino a zábava', 3, 7], ['dárek pro kamaráda', 2, 6]] },
+  { kdo: 'Třída 9. B – školní výlet', jedn: n => kc(n * 100), d: [2, 15],
+    prijmy: ['příspěvky žáků', 'výtěžek z vánočního jarmarku'],
+    vydaje: [['autobus', 30, 50], ['vstupné', 15, 30], ['občerstvení', 5, 12]] },
+  { kdo: 'Obec Lhota – jeden rok', jedn: n => n + '\u00a0mil.\u00a0Kč', d: [1, 4],
+    prijmy: ['podíl na daních', 'dotace a poplatky'],
+    vydaje: [['škola a školka', 8, 14], ['opravy silnic', 5, 12], ['osvětlení a zeleň', 2, 5], ['provoz úřadu', 3, 6]] },
+  { kdo: 'Paní Dvořáková, důchodkyně – jeden měsíc', jedn: n => kc(n * 500), d: [1, 5],
+    prijmy: ['starobní důchod'],
+    vydaje: [['nájem a energie', 14, 18], ['jídlo', 8, 11], ['léky', 1, 3], ['ostatní', 2, 5]] },
+];
+const DRUHY_ROZPOCTU = { vyrovnany: 'vyrovnaný', prebytkovy: 'přebytkový', schodkovy: 'schodkový' };
+
+function rozpocet() {
+  const s = Uloha.nahodne(ROZPOCTY);
+  const typ = Uloha.nahodne(Object.keys(DRUHY_ROZPOCTU));
+  const vydaje = s.vydaje.map(([nazev, od, do_]) => [nazev, Uloha.nahodneCislo(od, do_)]);
+  const V = vydaje.reduce((a, x) => a + x[1], 0);
+  const d = typ === 'vyrovnany' ? 0 : Uloha.nahodneCislo(s.d[0], s.d[1]);
+  const P = typ === 'prebytkovy' ? V + d : V - d;
+  let prijmy;
+  if (s.prijmy.length === 1) prijmy = [[s.prijmy[0], P]];
+  else {
+    const prvni = Math.max(1, Math.min(P - 1, Math.round(P * Uloha.nahodneCislo(45, 55) / 100)));
+    prijmy = [[s.prijmy[0], prvni], [s.prijmy[1], P - prvni]];
+  }
+  const radek = ([nazev, n]) => `<div><span>${nazev}</span><span>${s.jedn(n)}</span></div>`;
+  const extra = `<div class="ucet"><div class="nadpis"><span>Příjmy</span></div>${prijmy.map(radek).join('')}
+    <div class="nadpis"><span>Výdaje</span></div>${vydaje.map(radek).join('')}</div>`;
+
+  const soucty = `Příjmy dělají ${s.jedn(P)}, výdaje ${s.jedn(V)}.`;
+  const ok = {
+    vyrovnany: `✅ ${soucty} Příjmy se rovnají výdajům – rozpočet je vyrovnaný.`,
+    prebytkovy: `✅ ${soucty} Příjmy jsou o ${s.jedn(d)} vyšší – rozpočet je přebytkový. Přebytek může jít do rezervy.`,
+    schodkovy: `✅ ${soucty} Výdaje jsou o ${s.jedn(d)} vyšší – rozpočet je schodkový. Je potřeba omezit zbytné výdaje, zvýšit příjmy, nebo sáhnout do rezervy.`,
+  }[typ];
+  const chyby = {
+    vyrovnany: 'Ne – vyrovnaný rozpočet má příjmy přesně stejné jako výdaje. Sečti zvlášť příjmy a zvlášť výdaje: tady se liší.',
+    prebytkovy: typ === 'schodkovy'
+      ? `Ne – přebytkový rozpočet má vyšší příjmy. Tady jsou vyšší výdaje (${s.jedn(V)} proti ${s.jedn(P)}).`
+      : `Ne – přebytek by znamenal, že po zaplacení výdajů něco zbude. Tady nezbude nic: příjmy i výdaje dělají ${s.jedn(P)}.`,
+    schodkovy: typ === 'prebytkovy'
+      ? `Ne – schodkový rozpočet má vyšší výdaje než příjmy. Tady jsou vyšší příjmy (${s.jedn(P)} proti ${s.jedn(V)}).`
+      : `Ne – schodek by znamenal, že peníze chybějí. Tady příjmy výdaje přesně pokryjí: obojí dělá ${s.jedn(P)}.`,
+  };
+  delete chyby[typ];
+  return {
+    druh: 'Jaký je to rozpočet?', text: s.kdo, extra, trida: '',
+    moznosti: Object.keys(DRUHY_ROZPOCTU).map(k => ({ klic: k, popis: DRUHY_ROZPOCTU[k] })),
+    spravny: typ, ok, chyby,
+  };
+}
+
+/* ---- Spořit, půjčit si, nebo počkat ---------------------------------------------- */
+const VOLBY_ROZHODNI = {
+  sporit: 'spořit – odkládat si a koupit, až bude našetřeno',
+  pujcit: 'půjčit si – mít to hned a splácet',
+  pockat: 'počkat – teď nekupovat a rozmyslet si to',
+};
+const ROZHODNUTI = [
+  { t: 'Za rok jedeš na lyžařský výcvik, který stojí 6 000 Kč. Z brigády si můžeš odkládat 500 Kč měsíčně.', s: 'sporit',
+    ok: 'Spořit: 12 × 500 Kč = 6 000 Kč. Termín znáš dopředu, takže stihneš našetřit bez dluhu.',
+    ne: { pujcit: 'Půjčka není potřeba – na našetření máš celý rok. Za půjčené peníze bys navíc platil úrok.',
+      pockat: 'Jen čekat nestačí: termín je daný a peníze se samy nenašetří. Začni odkládat hned.' } },
+  { t: 'Staré kolo ti začíná být malé. Nové stojí 9 000 Kč, sezona začne za devět měsíců a z kapesného a brigády dáš stranou 1 000 Kč měsíčně.', s: 'sporit',
+    ok: 'Spořit: 9 × 1 000 Kč = 9 000 Kč. Kolo budeš potřebovat a do sezony ho máš našetřené.',
+    ne: { pujcit: 'Na půjčku není důvod – do sezony stihneš našetřit a neplatíš žádný úrok.',
+      pockat: 'Kolo opravdu potřebovat budeš, staré je ti malé. Když nezačneš odkládat, na jaře peníze mít nebudeš.' } },
+  { t: 'Rodina chce příští léto k moři. Dovolená vyjde na 36 000 Kč, do odjezdu zbývá rok a rodině měsíčně zůstává přebytek 4 000 Kč.', s: 'sporit',
+    ok: 'Spořit: 12 × 4 000 Kč = 48 000 Kč. Za rok je na dovolenou našetřeno a ještě něco zbude.',
+    ne: { pujcit: 'Dovolená je zbytný výdaj. Půjčka na ni znamená splácet s úrokem ještě dlouho po návratu.',
+      pockat: 'Odkládat rozhodnutí není nutné: cíl je jasný a rozpočet má přebytek, ze kterého jde šetřit.' } },
+  { t: 'Bratr chce za dva roky do autoškoly. Rodiče mu přispějí, zbytek si má našetřit z brigád.', s: 'sporit',
+    ok: 'Spořit: dva roky jsou dost času odkládat si po menších částkách.',
+    ne: { pujcit: 'Půjčovat si dva roky dopředu nedává smysl – a půjčka by stála úrok navíc.',
+      pockat: 'Čekáním se nic nenašetří. Kdo začne odkládat hned, má za dva roky hotovo.' } },
+  { t: 'Maminka má za čtyři měsíce narozeniny. Vyhlédl sis dárek za 800 Kč, kapesné máš 300 Kč měsíčně.', s: 'sporit',
+    ok: 'Spořit: když dáš stranou 200 Kč měsíčně, za čtyři měsíce máš 800 Kč.',
+    ne: { pujcit: 'Kvůli 800 Kč se nezadlužuj – stihneš je našetřit z kapesného.',
+      pockat: 'Datum narozenin se neposune. Bez odkládání na dárek mít nebudeš.' } },
+  { t: 'Na jaře pojede třída na zájezd do Vídně za 3 000 Kč. Je říjen a rodiče ti slíbili zaplatit polovinu, když si druhou polovinu našetříš.', s: 'sporit',
+    ok: 'Spořit: do jara zbývá zhruba půl roku, 1 500 Kč se dá po částech našetřit.',
+    ne: { pujcit: 'Půjčka na 1 500 Kč je zbytečná – času na šetření je dost.',
+      pockat: 'Zájezd má pevný termín. Bez šetření bys svou polovinu neměl.' } },
+  { t: 'Mladá rodina kupuje byt. Část ceny má našetřenou, oba rodiče mají stálou práci a splátky hypotéky se jim s rezervou vejdou do rozpočtu.', s: 'pujcit',
+    ok: 'Půjčit si: bydlení je tak drahé, že na celou cenu by rodina šetřila desítky let. Hypotéka dává smysl, když ji rodina bezpečně unese.',
+    ne: { sporit: 'Našetřit celou cenu bytu by trvalo desítky let a rodina by mezitím platila nájem.',
+      pockat: 'Čekáním se byt nezaplatí. Rodina má úspory, stálé příjmy a splátky unese – podmínky pro rozumnou půjčku splňuje.' } },
+  { t: 'Uprostřed zimy doslouží kotel. Nový stojí 60 000 Kč, rezerva rodiny je 20 000 Kč a příjmy má rodina stálé.', s: 'pujcit',
+    ok: 'Půjčit si: topení je nutné a nepočká. Rodina použije rezervu, na zbytek si vezme úvěr a nabídky porovná podle RPSN.',
+    ne: { sporit: 'Na šetření není čas – bez topení se v zimě bydlet nedá.',
+      pockat: 'Odklad tu nejde: je to nutný výdaj, který nepočká.' } },
+  { t: 'Tatínek dojíždí do práce autem, autobus tam nejezdí. Staré auto už nejde opravit a úspory stačí na polovinu ceny ojetého vozu.', s: 'pujcit',
+    ok: 'Půjčit si: bez auta by tatínek přišel o příjem. Na chybějící část si rodina půjčí a vybere úvěr s nejnižší RPSN.',
+    ne: { sporit: 'Než by našetřil druhou polovinu, neměl by se jak dostat do práce a rodina by přišla o příjem.',
+      pockat: 'Čekat nejde – auto tatínek potřebuje k tomu, aby vůbec vydělával.' } },
+  { t: 'Prasklé potrubí vytopilo koupelnu. Oprava je nutná hned, rezerva pokryje jen třetinu ceny a pojištění domácnosti rodina nemá.', s: 'pujcit',
+    ok: 'Půjčit si: opravu nelze odložit. Rodina použije rezervu, na zbytek si rozumně půjčí – a příště zváží pojištění domácnosti.',
+    ne: { sporit: 'Šetřit měsíce na opravu nejde, koupelna je potřeba hned.',
+      pockat: 'Odkládáním opravy se škoda jen zvětšuje – vlhkost poškodí zdi i podlahu.' } },
+  { t: 'Babičce se rozbila lednice. Nová stojí 9 000 Kč, babička má našetřeno 3 000 Kč. Syn jí nabídl, že jí zbytek půjčí bez úroku a ona mu bude vracet tisícovku měsíčně.', s: 'pujcit',
+    ok: 'Půjčit si: lednice je nutná a nepočká. Půjčka v rodině bez úroku, kterou babička zvládne splácet, je tu rozumné řešení.',
+    ne: { sporit: 'Půl roku šetřit bez lednice nejde – potraviny by se kazily.',
+      pockat: 'Lednice patří k nutnému vybavení domácnosti, její koupi odkládat nejde.' } },
+  { t: 'V e-shopu bliká nápis „Sleva 50 % jen dnes!“ u herních sluchátek. Jedna funkční máš a ještě před hodinou jsi o nových vůbec nepřemýšlel.', s: 'pockat',
+    ok: 'Počkat: časový tlak je trik prodejců. Když sluchátka budeš chtít i za týden, můžeš na ně začít šetřit.',
+    ne: { sporit: 'Šetřit má smysl na věc, kterou opravdu chceš nebo potřebuješ. Tady tě k nákupu tlačí jen odpočet slevy – nejdřív si to rozmysli.',
+      pujcit: 'Půjčovat si na zbytnou věc kvůli slevě je nejdražší cesta – úrok slevu snadno spolkne.' } },
+  { t: 'Líbí se ti elektrická kytara za 12 000 Kč. Na kytaru jsi ale ještě nikdy nehrál a nevíš, jestli tě to bude bavit.', s: 'pockat',
+    ok: 'Počkat: nejdřív si hraní vyzkoušej, třeba na půjčeném nástroji nebo v kroužku. Teprve potom má smysl na vlastní kytaru šetřit.',
+    ne: { sporit: 'Šetřit 12 000 Kč na věc, o které nevíš, jestli ji využiješ, je předčasné. Nejdřív si hraní vyzkoušej.',
+      pujcit: 'Dluh kvůli koníčku, který jsi ještě nezkusil, je zbytečné riziko.' } },
+  { t: 'Rodina má tento měsíc schodkový rozpočet. Tatínek by přesto rád větší televizi – ta stará funguje.', s: 'pockat',
+    ok: 'Počkat: televize je zbytný výdaj. Nejdřív je potřeba srovnat rozpočet, aby příjmy pokryly výdaje.',
+    ne: { sporit: 'Při schodku není z čeho odkládat – výdaje už teď převyšují příjmy. Nejdřív je třeba rozpočet srovnat.',
+      pujcit: 'Půjčka by schodek ještě prohloubila: k výdajům by přibyly splátky s úrokem.' } },
+  { t: 'Prodejce po telefonu naléhá: „Výhodnou půjčku musíte potvrdit ještě dnes, zítra už nabídka neplatí.“ Rodina přitom žádné peníze naléhavě nepotřebuje.', s: 'pockat',
+    ok: 'Počkat: seriózní nabídka snese rozmyšlenou. Úvěr se vybírá v klidu, porovnáním RPSN – a jen když je opravdu potřeba.',
+    ne: { sporit: 'O spoření tu nejde. Jde o to nenechat se dotlačit ke smlouvě, kterou rodina nepotřebuje.',
+      pujcit: 'Nátlak „jen dnes“ je varovný signál. Rodina peníze nepotřebuje a nabídku si nemohla porovnat s jinými.' } },
+  { t: 'Tvůj rok starý telefon funguje bez potíží. Včera ale vyšel nový model a obchod láká na „nákup na splátky ještě dnes“.', s: 'pockat',
+    ok: 'Počkat: funkční telefon měnit nemusíš. Ceny novinek časem obvykle klesají – a možná zjistíš, že nový model vůbec nepotřebuješ.',
+    ne: { sporit: 'Šetřit na náhradu věci, která dobře slouží, zatím není potřeba. Nejdřív si rozmysli, jestli nový model k něčemu potřebuješ.',
+      pujcit: 'Na splátky zaplatíš obvykle víc, než kolik telefon stojí – a to za věc, kterou už máš.' } },
+];
+
+function rozhodni() {
+  const q = lizni('rozhodni', ROZHODNUTI);
+  return {
+    druh: 'Co je nejrozumnější?', text: q.t, trida: 'dlouhe',
+    moznosti: Object.keys(VOLBY_ROZHODNI).map(k => ({ klic: k, popis: VOLBY_ROZHODNI[k] })),
+    spravny: q.s, ok: `✅ ${q.ok}`, chyby: q.ne,
+  };
+}
+
+/* ---- Pojmy ------------------------------------------------------------------------- */
+const POJMY = [
+  { p: 'hotovost', v: 'bankovky a mince, kterými platíš z ruky do ruky' },
+  { p: 'bezhotovostní platba', v: 'placení bez bankovek a mincí – kartou, převodem z účtu nebo QR kódem' },
+  { p: 'platební karta', v: 'karta vydaná bankou k účtu; platí se jí v obchodě i na internetu a vybírá se s ní z bankomatu' },
+  { p: 'QR platba', v: 'platba, při které aplikace banky načte čtverečkový kód a sama vyplní číslo účtu i částku' },
+  { p: 'běžný účet', v: 'účet v bance pro každodenní příjmy a platby – chodí na něj třeba výplata' },
+  { p: 'spořicí účet', v: 'účet v bance určený k odkládání peněz; banka za uložené peníze připisuje úrok' },
+  { p: 'úrok', v: 'odměna za půjčení peněz – dlužník ji platí tomu, kdo mu půjčil, a banka ji připisuje k úsporám' },
+  { p: 'RPSN', v: 'roční procentní sazba nákladů – jedno číslo, které ukazuje celkovou cenu úvěru za rok včetně úroku a poplatků' },
+  { p: 'rozpočet', v: 'přehled příjmů a výdajů za určité období, například za měsíc' },
+  { p: 'příjmy', v: 'peníze, které domácnost získává – mzda, důchod, sociální dávky nebo kapesné' },
+  { p: 'nutné výdaje', v: 'výdaje, bez kterých se domácnost neobejde – bydlení, jídlo, energie, léky' },
+  { p: 'zbytné výdaje', v: 'výdaje, které lze odložit nebo vynechat – zábava, sladkosti, značkové věci' },
+  { p: 'finanční rezerva', v: 'peníze odložené stranou na nečekané výdaje, třeba na opravu pračky nebo výpadek příjmu' },
+  { p: 'přebytkový rozpočet', v: 'rozpočet, ve kterém jsou příjmy vyšší než výdaje' },
+  { p: 'schodkový rozpočet', v: 'rozpočet, ve kterém jsou výdaje vyšší než příjmy' },
+  { p: 'vyrovnaný rozpočet', v: 'rozpočet, ve kterém se příjmy rovnají výdajům' },
+  { p: 'investování', v: 'nákup například akcií nebo podílů ve fondech s cílem peníze zhodnotit; může vynést víc než spoření, ale hrozí i ztráta' },
+  { p: 'úvěr (půjčka)', v: 'peníze, které ti někdo na čas poskytne a které musíš vrátit – obvykle i s úrokem' },
+  { p: 'pojištění', v: 'smlouva, podle které pravidelně platíš pojistné a pojišťovna ti za to uhradí sjednanou škodu, když nastane' },
+  { p: 'povinné ručení', v: 'zákonem povinné pojištění vozidla; hradí škody, které řidič svým vozidlem způsobí jiným lidem' },
+  { p: 'daň', v: 'povinná platba státu nebo obci, ze které se hradí veřejné služby – školy, silnice, policie' },
+  { p: 'DPH', v: 'daň z přidané hodnoty; je už započítaná v ceně většiny zboží a služeb, které kupuješ' },
+  { p: 'reklamace', v: 'oznámení prodávajícímu, že zboží má vadu, spojené s žádostí o nápravu – opravu, výměnu, slevu nebo vrácení peněz' },
+  { p: 'odstoupení od smlouvy', v: 'zrušení smlouvy z vůle jedné strany; u nákupu přes internet to spotřebitel může udělat do 14 dnů i bez udání důvodu' },
+  { p: 'spotřebitel', v: 'člověk, který kupuje zboží nebo služby pro vlastní potřebu, ne pro podnikání' },
+  { p: 'PIN', v: 'tajný číselný kód ke kartě nebo k telefonu; znáš ho jen ty a nikomu ho neříkáš' },
+  { p: 'phishing', v: 'podvodná zpráva nebo stránka, která se tváří jako banka či dopravce a snaží se vylákat hesla a údaje o kartě' },
+];
+// dvojice, kde je jeden pojem zvláštním případem druhého – nesmějí se potkat v jedné nabídce
+const POJMY_ZAKAZ = [
+  ['bezhotovostní platba', 'platební karta'], ['bezhotovostní platba', 'QR platba'], ['daň', 'DPH'],
+  ['pojištění', 'povinné ručení'], ['rozpočet', 'přebytkový rozpočet'], ['rozpočet', 'schodkový rozpočet'],
+  ['rozpočet', 'vyrovnaný rozpočet'],
+];
+const smiSpolu = (a, b) => !POJMY_ZAKAZ.some(([x, y]) => (x === a.p && y === b.p) || (x === b.p && y === a.p));
+
+function pojmy() {
+  const q = lizni('pojmy', POJMY);
+  const jine = Uloha.zamichej(POJMY.filter(x => x !== q && smiSpolu(q, x))).slice(0, 3);
+  const naVyznam = Math.random() < 0.65;
+  const chyby = {};
+  jine.forEach(x => {
+    chyby[x.p] = naVyznam ? `Ne – tak se popisuje pojem „${x.p}“.` : `Ne – ${x.p}: ${x.v}.`;
+  });
+  return {
+    druh: naVyznam ? 'Co znamená tento pojem?' : 'Který pojem odpovídá popisu?',
+    text: naVyznam ? velke(q.p) : velke(q.v) + '.', kratka: naVyznam, trida: naVyznam ? 'dlouhe' : '',
+    moznosti: Uloha.zamichej([q, ...jine]).map(x => ({ klic: x.p, popis: naVyznam ? x.v : x.p })),
+    spravny: q.p, ok: `✅ ${velke(q.p)}: ${q.v}.`, chyby,
+  };
+}
+
+/* ---- Je to bezpečné? -------------------------------------------------------------- */
+const BEZPECNOST = [
+  { t: 'Přijde ti SMS: „Váš balík nemohl být doručen, doplaťte 29 Kč zde.“ Odkaz vede na neznámou stránku, která chce číslo karty.', b: false,
+    p: 'Je to podvodná zpráva (phishing). Falešná stránka sbírá údaje o kartě – na odkaz neklikej a zprávu smaž.' },
+  { t: 'Volá „pracovník banky“: tvůj účet je prý napaden a peníze máš rychle převést na „bezpečný účet“.', b: false,
+    p: 'Banka nikdy nechce, abys peníze převáděl jinam. „Bezpečný účet“ patří podvodníkovi – zavěs a zavolej bance sám.' },
+  { t: 'Kamarád tě prosí o kartu a PIN, že ti cestou vybere peníze z bankomatu.', b: false,
+    p: 'PIN se neříká nikomu, ani kamarádovi. Kdo má kartu i PIN, může vybrat všechno.' },
+  { t: 'PIN máš napsaný na lístečku, který nosíš v peněžence hned vedle karty.', b: false,
+    p: 'Kdo peněženku najde nebo ukradne, má kartu i PIN pohromadě. PIN si pamatuj a nikam ke kartě ho nepiš.' },
+  { t: 'E-mail s logem banky žádá: „Do 24 hodin potvrďte své heslo kliknutím na odkaz, jinak účet zablokujeme.“', b: false,
+    p: 'Spěch a hrozba jsou typické znaky podvodu. Banka heslo e-mailem nikdy nežádá.' },
+  { t: 'K e-mailu, hrám, sociálním sítím i bankovnictví používáš stejné jednoduché heslo.', b: false,
+    p: 'Když heslo unikne z jedné služby, útočník se dostane do všech. Každá důležitá služba má mít vlastní silné heslo.' },
+  { t: 'Prodáváš na internetu kolo. „Kupující“ pošle odkaz, kde máš pro „přijetí platby“ vyplnit číslo karty, platnost a kód ze zadní strany.', b: false,
+    p: 'K přijetí peněz stačí číslo účtu. Kdo chce údaje z karty včetně kódu ze zadní strany, chce z ní platit – je to podvod.' },
+  { t: 'Na počítači ve školní knihovně se přihlásíš do internetového bankovnictví a necháš prohlížeč zapamatovat heslo.', b: false,
+    p: 'Na sdíleném počítači se k uloženému heslu dostane kdokoli další. Hesla tam neukládej a vždy se odhlas.' },
+  { t: 'Neznámý člověk na sociální síti nabízí odměnu, když si necháš poslat peníze na svůj účet a přepošleš je dál.', b: false,
+    p: 'Takhle podvodníci zahlazují stopy peněz z trestné činnosti. Kdo jim účet propůjčí, může mít sám potíže s policií.' },
+  { t: 'Volající, který se představí jako technik banky, chce, aby sis do telefonu nainstaloval aplikaci pro vzdálený přístup – prý ti tak ochrání účet.', b: false,
+    p: 'Aplikací pro vzdálený přístup získá podvodník kontrolu nad tvým telefonem i bankovnictvím. Banka nic takového nechce.' },
+  { t: 'Přijde zpráva: „Vyhrál jste nový telefon! Pro doručení zaplaťte kartou poplatek 49 Kč.“ Do žádné soutěže ses přitom nehlásil.', b: false,
+    p: 'Výhra v soutěži, které ses neúčastnil, je návnada. Jde o to dostat z tebe údaje o kartě.' },
+  { t: 'Fotku své platební karty z obou stran pošleš kamarádovi do chatu, aby ti něco objednal.', b: false,
+    p: 'Číslo karty, platnost a kód ze zadní strany stačí k placení na internetu. Fotka z chatu se navíc může dostat k cizím lidem.' },
+  { t: 'Při zadávání PINu u pokladny zakryješ klávesnici druhou rukou.', b: true,
+    p: 'Tak PIN neuvidí lidé kolem tebe ani případná skrytá kamera.' },
+  { t: 'Do internetového bankovnictví se přihlašuješ jen přes oficiální aplikaci banky nebo adresu, kterou napíšeš sám – nikdy přes odkaz ze zprávy.', b: true,
+    p: 'Vlastní cestou se na falešnou stránku nedostaneš, i kdyby zpráva vypadala věrohodně.' },
+  { t: 'Podezřelý hovor „z banky“ ukončíš a zavoláš bance sám na číslo z jejích oficiálních stránek.', b: true,
+    p: 'Tak si ověříš, jestli opravdu volala banka.' },
+  { t: 'Ztratil jsi kartu. Hned ji zablokuješ v aplikaci banky nebo na její telefonní lince.', b: true,
+    p: 'Zablokovanou kartou už nikdo nezaplatí. Čím dřív to uděláš, tím menší je riziko škody.' },
+  { t: 'Před potvrzením platby v aplikaci zkontroluješ částku a příjemce.', b: true,
+    p: 'Kontrola odhalí překlep i podvrženou platbu. Potvrzuj jen to, čemu rozumíš.' },
+  { t: 'V bankovnictví máš zapnuté dvoufázové ověření: kromě hesla potvrzuješ přihlášení ještě v telefonu.', b: true,
+    p: 'Samotné ukradené heslo pak útočníkovi nestačí.' },
+  { t: 'Pro každou důležitou službu máš jiné dlouhé heslo a hesla ukládáš do správce hesel.', b: true,
+    p: 'Únik jednoho hesla neohrozí ostatní účty a silná hesla si nemusíš pamatovat.' },
+  { t: 'Platíš fakturu QR kódem: po načtení zkontroluješ číslo účtu a částku podle faktury a teprve pak platbu potvrdíš.', b: true,
+    p: 'QR kód jen vyplní údaje za tebe. Když je zkontroluješ, je to pohodlný a bezpečný způsob placení.' },
+  { t: 'V obchodě platíš kartou přiložením k terminálu a předtím se podíváš na částku na displeji.', b: true,
+    p: 'Kartu nedáváš z ruky a víš, kolik platíš.' },
+  { t: 'Banka ti posílá upozornění na každou platbu kartou a ty je průběžně sleduješ.', b: true,
+    p: 'Cizí platby si všimneš hned a můžeš kartu včas zablokovat.' },
+  { t: 'V e-shopu, který neznáš, si před nákupem najdeš recenze a zkontroluješ kontakt a údaje o provozovateli.', b: true,
+    p: 'Ověřený prodejce snižuje riziko, že zaplatíš a zboží nepřijde.' },
+  { t: 'Mamince přijde zpráva: „Ahoj mami, mám nové číslo, pošli mi rychle peníze.“ Maminka neodpoví a zavolá ti na tvé staré číslo.', b: true,
+    p: 'Ověřit si prosbu o peníze jinou cestou je nejlepší obrana – podvodníci se často vydávají za příbuzné.' },
+];
+
+function bezpecne() {
+  const q = lizni('bezpecne', BEZPECNOST);
+  const chyby = {};
+  chyby[q.b ? 'ne' : 'ano'] = q.b ? `Tohle je naopak správný postup. ${q.p}` : `Ne, tohle bezpečné není. ${q.p}`;
+  return {
+    druh: 'Je to bezpečné?', text: q.t, trida: 'dve',
+    moznosti: [{ klic: 'ano', popis: 'bezpečné' }, { klic: 'ne', popis: 'nebezpečné' }],
+    spravny: q.b ? 'ano' : 'ne', ok: `✅ ${q.b ? 'Bezpečné.' : 'Nebezpečné.'} ${q.p}`, chyby,
+  };
+}
+
+const GENERATORY = { vydaj, rozpocet, rozhodni, pojmy, bezpecne };
+
+/* ---- zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span>
+    <div class="situace${q.kratka ? ' kratka' : ''}">${pevne(q.text)}</div>${q.extra || ''}</div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti.map(m => ({ ...m, popis: pevne(m.popis) })), spravnyKlic: q.spravny,
+    zpravaOk: pevne(q.ok), zpravaChyba: k => pevne(q.chyby[k] || 'Ještě ne – zkus jinou možnost.'),
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => napoprve ? 2600 : 4200,
+  });
+  p.appendChild(odezva);
+}
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

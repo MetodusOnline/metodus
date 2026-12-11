@@ -12,6 +12,7 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
   <link rel="stylesheet" href="../vyklad.css">
   <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
@@ -19,15 +20,19 @@
   <script src="../kostra.js" defer></script>
   <script src="../rec.js"></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <style>
     .globus { width: min(340px, 88vw); }
-    .globus .mrizka { stroke: var(--border-strong); stroke-width: 1; fill: none; }
-    .globus .rovnik { stroke: var(--danger); stroke-width: 2.5; }
-    .globus .polednik { stroke: var(--warn); stroke-width: 2.5; }
-    .globus .pozadi { fill: rgba(74,144,217,0.18); stroke: var(--border-strong); stroke-width: 2; }
+    .globus .mrizka { stroke: #2f5f8c; stroke-opacity: .55; stroke-width: 1; fill: none; }
+    .globus .rovnik { stroke: #c0392b; stroke-width: 3; fill: none; stroke-linecap: round; }
+    .globus .polednik { stroke: #b8780a; stroke-width: 3; fill: none; stroke-linecap: round; }
+    .globus .pozadi { fill: url(#glo-more); }
+    .globus .obrys { fill: none; stroke: var(--kr-obrys); stroke-width: 1.8; }
+    .globus .vodic { fill: none; stroke: var(--kr-obrys); stroke-width: 1.1; }
     .globus .bod { fill: var(--accent); cursor: pointer; }
     .globus .bod.spravne { fill: var(--ok); }
-    .globus .popisek { fill: var(--text-faint); font-size: 10px; text-anchor: middle; }
+    .globus .popisek { fill: var(--text); font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+    .globus .popisek.na-mori { fill: #1d2b3a; paint-order: stroke; stroke: #ffffffd9; stroke-width: 3px; stroke-linejoin: round; }   /* moře je světlé ve všech motivech */
     .zadani-t { font-size: clamp(1.05rem, 4vw, 1.5rem); font-weight: 700; }
     .foto-uloha { display:block; width:min(560px,100%); aspect-ratio:4/3; object-fit:cover; border-radius:14px; border:1px solid var(--border); background:var(--bg-card); }
     .foto-atlas { width:min(1120px,100%); margin:22px auto; }
@@ -183,14 +188,16 @@ function pojmy() {
   const u = Uloha.nahodne(POJMY);
   const jine = Uloha.zamichej(POJMY.filter(x => x.n !== u.n)).slice(0, 3);
   p.innerHTML = `<div class="zadani">O který pojem jde?</div>
-    <svg class="globus" viewBox="0 0 300 170">
-      <ellipse class="pozadi" cx="150" cy="85" rx="130" ry="72"/>
-      <line class="rovnik" x1="20" y1="85" x2="280" y2="85"/>
-      <line class="polednik" x1="150" y1="13" x2="150" y2="157"/>
-      <path class="mrizka" d="M35 50 H265 M35 120 H265"/>
-      <path class="mrizka" d="M85 20 V150 M215 20 V150"/>
-      <text class="popisek" x="150" y="80">rovník</text>
-      <text class="popisek" x="192" y="24">nultý poledník</text>
+    <svg class="globus" viewBox="0 0 300 206">
+      <defs><radialGradient id="glo-more" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="#cfe8fa"/><stop offset=".6" stop-color="#9cc8ee"/><stop offset="1" stop-color="#6fa4d6"/></radialGradient></defs>
+      <ellipse class="kr-stin" cx="150" cy="202" rx="64.4" ry="4.5"/>
+      <circle class="pozadi" cx="150" cy="104" r="92"/>
+      <path class="mrizka" d="M104 183.7A46 7.4 0 0 0 196 183.7M70.3 150A79.7 12.7 0 0 0 229.7 150M70.3 58A79.7 12.7 0 0 0 229.7 58M104 24.3A46 7.4 0 0 0 196 24.3"/><path class="mrizka" d="M150 12A79.7 92 0 0 0 150 196M150 12A46 92 0 0 0 150 196M150 12A46 92 0 0 1 150 196M150 12A79.7 92 0 0 1 150 196"/>
+      <path class="rovnik" d="M58 104A92 14.7 0 0 0 242 104"/>
+      <path class="polednik" d="M150 12V196"/>
+      <circle class="kr-koule-lesk" cx="150" cy="104" r="92" style="opacity:.4"/><circle class="obrys" cx="150" cy="104" r="92"/>
+      <text class="popisek na-mori" x="194" y="134">rovník</text>
+      <path class="vodic" d="M152 44L212 10"/><text class="popisek" x="254" y="13">nultý poledník</text>
     </svg>
     <div class="popis">${u.o}</div>`;
   const odezva = document.createElement('div');

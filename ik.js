@@ -15,6 +15,11 @@
    nemusí měnit texty tlačítek skládané ve skriptech. Emoji uvnitř úloh
    (možnosti odpovědí, obrázky) nechává být.
 
+   Dělba práce se znaky.js (11. 12. 2026): akční emoji (🖨 💾 🔍 ⏭…) → čárová ikona tady,
+   barevné puntíky u popisků (🔵 🟠 ⬛) → kreslená tečka tady, věcné emoji (💧 🪐 🧲) →
+   akvarelová dlaždice ve znaky.js. Na pořadí skriptů nezáleží: když dlaždice přijde dřív
+   a emoji patří sem, ikona ji vystřídá.
+
    Styl ikon (.ik) je v common.css. Načítá ho kostra.js; stránky mimo katalog
    a rozcestník si ho připojují samy: <script src="../ik.js"></script>.
    ============================================================ */
@@ -76,6 +81,22 @@
     osnova: '<path d="M9 4.5L3 6.5v13l6-2 6 2 6-2v-13l-6 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
     ukazky: '<path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8l4 4-4 4-4-4z"/>',
     hvezda: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>',
+    // simulace a nástroje (11. 12. 2026)
+    bublina: '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-4.5 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>',
+    cisla: '<path d="M9.5 4L7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16"/>',
+    prvni: '<path d="M6 5v14"/><path d="M18 5.5l-9 6.5 9 6.5z"/>',
+    posledni: '<path d="M18 5v14"/><path d="M6 5.5l9 6.5-9 6.5z"/>',
+    znovu: '<path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/><path d="M16 5l4 4-4 4"/>',
+    sikmo: '<path d="M7 17L17 7"/><path d="M9 7h8v8"/>',
+    vlna: '<path d="M3 12c1.5-4.5 3-4.5 4.5 0s3 4.5 4.5 0 3-4.5 4.5 0 3 4.5 4.5 0"/>',
+    vysec: '<path d="M12 12V3a9 9 0 1 1-7.79 4.5z"/>',
+    kruh: '<circle cx="12" cy="12" r="8.5"/>',
+    mrizka: '<rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/>',
+    jehlan: '<path d="M12 3.5L3.5 17l6.5 3.5 10.5-4z"/><path d="M12 3.5l-2 17"/>',
+    paprsky: '<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>',
+    jiskra: '<path d="M12 3c.6 4.6 2.4 8.4 9 9-6.6.6-8.4 4.4-9 9-.6-4.6-2.4-8.4-9-9 6.6-.6 8.4-4.4 9-9z"/>',
+    rychle: '<path d="M5 6l6 6-6 6"/><path d="M13 6l6 6-6 6"/>',
+    stetec: '<path d="M14.5 4.5l5 5L11 18l-5-5z"/><path d="M6 13c-2.5 1-3 3.5-3 7 3.5 0 6-.5 7-3"/>',
     historie: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/><path d="M12 8v4.5l3 1.8"/>',
   };
 
@@ -103,45 +124,84 @@
     '🖨': 'tisk', '⬇': 'stahnout', '📤': 'stahnout', '⬆': 'nahrat', '📥': 'nahrat', '💾': 'ulozit', '📋': 'kopirovat',
     '🗑': 'kos', '🧹': 'guma', '🧽': 'guma', '📄': 'soubor', '📁': 'slozka', '🗂': 'sady', '🔗': 'odkaz', '🏷': 'stitek',
     '📷': 'fotak', '⚙': 'nastaveni',
+    // simulace: nástroje a přepínače
+    '🔢': 'cisla', '🆕': 'plus', '⏮': 'prvni', '⏭': 'posledni', '↪': 'znovu', '📂': 'slozka', '↗': 'sikmo', '⤴': 'sikmo',
+    '〰': 'vlna', '🍰': 'vysec', '⭕': 'kruh', '🕸': 'mrizka', '🔻': 'jehlan', '✳': 'paprsky', '✨': 'jiskra', '🎛': 'nastaveni',
+    '⏩': 'rychle', '🤷': 'otaznik', '🗒': 'soubor', '🅰': 'otaznik', '🖌': 'stetec',
+    '🧑‍🏫': 'ucitel', '👩‍🏫': 'ucitel', '👨‍🏫': 'ucitel',
   };
+  /* Barevné značky (🔵 sklon k₁, 🔴 Mars): emoji puntík má na každém zařízení jiný odstín,
+     kreslená tečka je všude stejná. Jen u ovládání s textem – samotný puntík bývá obsah úlohy. */
+  const BARVY = {
+    '🔴': 'k#e0564f', '🟠': 'k#ef8f3a', '🟡': 'k#f0bd3d', '🟢': 'k#4caf7d', '🔵': 'k#4d8fe6', '🟣': 'k#9a6fd0', '🟤': 'k#9a6a44',
+    '⚫': 'k#2f333b', '⚪': 'k#f3f2ee', '🖤': 'k#2f333b',
+    '🟥': 'c#e0564f', '🟧': 'c#ef8f3a', '🟨': 'c#f0bd3d', '🟩': 'c#4caf7d', '🟦': 'c#4d8fe6', '🟪': 'c#9a6fd0', '🟫': 'c#9a6a44',
+    '⬛': 'c#2f333b', '⬜': 'c#f3f2ee', '🔷': 'd#4d8fe6', '🔶': 'd#ef8f3a',
+  };
+  function barva(kod, trida) {
+    const b = ' fill="' + kod.slice(1) + '" stroke="rgba(128,128,128,.7)" stroke-width="1.2"/>';
+    const tvar = kod[0] === 'k' ? '<circle cx="12" cy="12" r="8"' + b
+      : kod[0] === 'c' ? '<rect x="4.5" y="4.5" width="15" height="15" rx="2.5"' + b
+      : '<path d="M12 3l9 9-9 9-9-9z"' + b;
+    const s = document.createElement('span');
+    s.innerHTML = '<svg class="ik ik-barva' + (trida ? ' ' + trida : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + tvar + '</svg>';
+    return s.firstChild;
+  }
   const CIL = { '🎯': 'cil' };
   const EMOJI = /^\s*((?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}]{2}|[0-9#*]\uFE0F?\u20E3|[\u{1F100}-\u{1F1E5}]|[◈↺⛶▦])(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}]|\u200D\p{Extended_Pictographic}\uFE0F?)*)\s*/u;
   // ovládání: emoji z MAPA se nahradí ikonou, ostatní zůstanou
-  const OVLADANI = 'button, summary, [role="tab"], .tab, .btn, .odezva, [data-ik-emoji]';
+  const OVLADANI = 'button, summary, label, legend, th, [role="tab"], .tab, .btn, .odezva, a.odkaz, a.tlacitko, nav.jump a, .toolbar a, [data-ik-emoji]';
   // tady se emoji jen odstraní (nadpisy, záložky režimů)
   const BEZ = 'h1, h2, h3, .rezimy button, [data-bez-emoji]';
   // obsah úloh: možnosti odpovědí, nabídky a karty nesou emoji jako obrázek
-  const NECHAT = '.moznosti, .nabidka, .porada, .karta, .obrazek, [data-emoji-nechat]';
+  const NECHAT = '.moznosti, .nabidka, .porada, .obrazek, [data-emoji-nechat]';
+  // .karta je i obyčejný panel simulace: tlačítko „🔊 Přehrát“ v něm je ovládání, karta jen s emoji je obrázek
+  const KARTA = '.karta';
 
+  /* První obsah prvku: textový uzel, nebo dlaždice ze znaky.js (span.znak-obal), která emoji už nahradila. */
   function prvniText(e) {
     for (let n = e.firstChild; n; n = n.nextSibling) {
       if (n.nodeType === 3) { if (n.nodeValue.trim()) return n; }
       else if (n.nodeType === 1) {
+        if (n.classList && n.classList.contains('znak-obal')) return n;
         if (n.namespaceURI !== 'http://www.w3.org/1999/xhtml' || n.tagName === 'IMG') return null;
+        if (n.tagName === 'INPUT' || n.tagName === 'BR') continue;       // <label><input type="checkbox"> 🏷️ Popisky</label>
         return prvniText(n);
       }
     }
     return null;
   }
-  function uprav(e, jenOdstranit, mapa) {
+  function uprav(e, jenOdstranit, mapa, jenStextem) {
     const t = prvniText(e);
     if (!t) return;
-    const m = t.nodeValue.match(EMOJI);
+    const dlazdice = t.nodeType === 1;                      // emoji už nahradila dlaždice
+    const dalsi = dlazdice ? (t.nextSibling && t.nextSibling.nodeType === 3 ? t.nextSibling : null) : t;
+    const m = dlazdice ? [t.textContent, t.textContent] : t.nodeValue.match(EMOJI);
     if (!m) return;
-    const ikona = jenOdstranit ? '' : (mapa || MAPA)[m[1].replace(/\uFE0F/g, '')];
-    if (!jenOdstranit && !ikona) return;                   // neznámé emoji na tlačítku je obsah, ne ovládání
-    // samotné ➕ ➖ ✔ ❌ bez textu bývá obsah úlohy (početní operace, ano/ne), ne ovládání
-    if (ikona && !t.nodeValue.slice(m[0].length).trim() && /^(plus|minus|check|krizek)$/.test(ikona)) return;
-    const zbytek = t.nodeValue.slice(m[0].length);
-    if (!zbytek.trim() && !ikona) return;                  // nadpis jen z emoji nemazat
-    t.nodeValue = zbytek;
-    if (ikona) t.parentNode.insertBefore(prvek(ikona, zbytek.trim() ? 'ik-pred' : ''), t);
+    const klic = m[1].replace(/\uFE0F/g, '');
+    const zbytek = dlazdice ? (dalsi ? dalsi.nodeValue.replace(/^\s+/, '') : '') : t.nodeValue.slice(m[0].length);
+    const maText = !!zbytek.trim() || (dlazdice && !!t.parentNode.textContent.replace(t.textContent, '').trim());
+    const ikona = jenOdstranit ? '' : (mapa || MAPA)[klic];
+    const tecka = !jenOdstranit && !mapa && !ikona && maText ? BARVY[klic] : '';
+    if (!jenOdstranit && !ikona && !tecka) return;         // neznámé emoji na tlačítku je obsah, ne ovládání
+    // samotné ➕ ➖ ✔ ❌ ⬆ ⬇ bez textu bývá obsah úlohy (početní operace, ano/ne, příkaz „nahoru“ pro robota), ne ovládání
+    if (ikona && !maText && /^(plus|minus|check|krizek|nahrat|stahnout)$/.test(ikona)) return;
+    if (jenStextem && !maText) return;                     // karta jen s emoji je obrázek
+    if (!maText && !ikona) return;                         // nadpis jen z emoji nemazat
+    const novy = ikona ? prvek(ikona, maText ? 'ik-pred' : '') : tecka ? barva(tecka, 'ik-pred') : null;
+    if (dlazdice) {
+      if (dalsi) dalsi.nodeValue = zbytek;
+      if (novy) t.replaceWith(novy); else t.remove();
+    } else {
+      t.nodeValue = zbytek;
+      if (novy) t.parentNode.insertBefore(novy, t);
+    }
   }
   function projdi() {
     document.querySelectorAll('[data-ik]:empty').forEach(e => { e.innerHTML = svg(e.dataset.ik); });
     document.querySelectorAll('.cil b').forEach(e => uprav(e, false, CIL));          // „Po této lekci dokážu“ v rozepsaném cíli
-    document.querySelectorAll(BEZ).forEach(e => { if (!e.closest(NECHAT)) uprav(e, true); });
-    document.querySelectorAll(OVLADANI).forEach(e => { if (!e.matches(BEZ) && !e.closest(NECHAT)) uprav(e, false); });
+    document.querySelectorAll(BEZ).forEach(e => { if (!e.closest(NECHAT) && !e.closest(KARTA)) uprav(e, true); });
+    document.querySelectorAll(OVLADANI).forEach(e => { if (!e.matches(BEZ) && !e.closest(NECHAT)) uprav(e, false, null, !!e.closest(KARTA)); });
   }
 
   /* Po načtení a po změnách stránky; nejvýš pětkrát za sekundu, ať simulace,
@@ -157,6 +217,6 @@
     projdi();
     new MutationObserver(naplanuj).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
-  window.MetodusIk = { svg, prvek, text, IKONY, MAPA, projdi };
+  window.MetodusIk = { svg, prvek, text, IKONY, MAPA, BARVY, projdi };
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();

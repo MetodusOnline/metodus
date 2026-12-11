@@ -4,13 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Slepá mapa Evropy</title>
-  <meta name="description" data-kat content="Slepá mapa Evropy: Procvičování evropských států (6.–9. ročník ZŠ, SŠ). Malé státy jsou vyznačeny tečkou. Tečkou je i Kosovo – nezávislost vyhlásilo v roce 2008, Česko ji uznává, Srbsko a… Interaktivní lekce – Zeměpis, 8. ročník.">
+  <meta name="description" data-kat content="Slepá mapa Evropy: Procvičování evropských států (6.–9. ročník ZŠ, SŠ). Malé státy jsou vyznačeny tečkou. Kosovo má hranici čárkovaně – nezávislost vyhlásilo v roce 2008, Česko ji uznává… Interaktivní lekce – Zeměpis, 8. ročník.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Metodus">
   <meta property="og:title" content="Slepá mapa Evropy – Metodus">
-  <meta property="og:description" content="Slepá mapa Evropy: Procvičování evropských států (6.–9. ročník ZŠ, SŠ). Malé státy jsou vyznačeny tečkou. Tečkou je i Kosovo – nezávislost vyhlásilo v roce 2008, Česko ji uznává, Srbsko a… Interaktivní lekce – Zeměpis, 8. ročník.">
+  <meta property="og:description" content="Slepá mapa Evropy: Procvičování evropských států (6.–9. ročník ZŠ, SŠ). Malé státy jsou vyznačeny tečkou. Kosovo má hranici čárkovaně – nezávislost vyhlásilo v roce 2008, Česko ji uznává… Interaktivní lekce – Zeměpis, 8. ročník.">
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
@@ -58,6 +60,7 @@
     .tecka.spravne .bod { fill: var(--ok); }
     .tecka.blik .bod { fill: var(--danger); }
     .tecka.sporny .bod { stroke-dasharray: 2 1.5; }
+    .stat.sporny { stroke-dasharray: 3 2; }
     .stat:focus, .tecka:focus { outline: none; }
     .stat:focus-visible { stroke: var(--text); stroke-width: 2.5; }
     .tecka:focus-visible .bod { stroke: var(--text); stroke-width: 2.5; r: 7; }
@@ -67,7 +70,22 @@
 </head>
 <body>
   <h1>Slepá mapa Evropy</h1>
-  <p class="podtitul">Procvičování evropských států (6.–9. ročník ZŠ, SŠ). Malé státy jsou vyznačeny tečkou. Tečkou je i <b>Kosovo</b> – nezávislost vyhlásilo v roce 2008, Česko ji uznává, Srbsko a některé další státy ne; na mapě proto leží v obrysu Srbska. Ovládání i klávesnicí: Tab a Enter.</p>
+  <p class="podtitul">Procvičování evropských států (6.–9. ročník ZŠ, SŠ). Malé státy jsou vyznačeny tečkou. <b>Kosovo</b> má hranici čárkovaně – nezávislost vyhlásilo v roce 2008, Česko ji uznává, Srbsko a některé další státy ne. Ovládání i klávesnicí: Tab a Enter.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak se vyznat ve státech Evropy</summary>
+    <div class="obsah">
+      <p>Evropa má necelých padesát států; přesný počet záleží na tom, jak se počítají státy, které leží z větší části v Asii. Na slepé mapě se neuč státy jeden po druhém, ale <b>po oblastech</b> – a v každé si najdi tvar, který se nedá splést.</p>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Poloostrovy</h3><p><b>Pyrenejský</b>: Španělsko a Portugalsko. <b>Apeninský</b>: Itálie ve tvaru boty. <b>Skandinávský</b>: Norsko a Švédsko. <b>Balkánský</b>: Řecko a jeho sousedé.</p></article>
+        <article class="vyklad-karta"><h3>Ostrovy</h3><p>Island daleko na severozápadě, Irsko a Velká Británie u západního pobřeží, Malta a Kypr ve Středozemním moři.</p></article>
+        <article class="vyklad-karta"><h3>Nejmenší státy</h3><p>Vatikán, Monako, San Marino, Lichtenštejnsko, Andorra a Malta jsou na mapě vyznačené tečkou – hledej je mezi velkými sousedy.</p></article>
+        <article class="vyklad-karta"><h3>Střední Evropa</h3><p>Česko sousedí s Německem, Polskem, Slovenskem a Rakouskem. Od nich se dá postupovat dál na všechny strany.</p></article>
+      </div>
+      <p>Časté záměny: Slovensko × Slovinsko (Slovinsko leží jižněji, u Jaderského moře), Švédsko × Švýcarsko (Švýcarsko je malý horský stát v Alpách), a trojice pobaltských států od severu k jihu – <b>Estonsko, Lotyšsko, Litva</b>.</p>
+      <aside class="zapamatuj">Uč se po oblastech a od sousedů k sousedům. Nejdřív velké státy s výrazným tvarem, potom malé mezi nimi.</aside>
+    </div>
+  </details>
 
   <div class="rezimy" id="rezimy">
     <button data-rezim="staty" data-faze="procvic" data-kostra-overeni="ne" class="active">Hledej stát</button>
@@ -107,10 +125,10 @@ const ZEME=[{"n":"Albánie","c":"AL","t":[22.24,-50.14],"p":[[[21.64,-50.15],[21
       ).join('');
     }
 
-    /* Kosovo: hranice s ním data nemají (je v obrysu Srbska) → jako tečka u Prištiny,
-       souřadnice ve stejném Mercatoru (×100 km) jako ostatní data */
-    ZEME.push({ n: 'Kosovo', c: 'XK', sporny: true,
-      dot: [21.0 * Math.PI / 180 * 63.78137, -63.78137 * Math.log(Math.tan(Math.PI / 4 + 42.6 * Math.PI / 360))] });
+    /* Kosovo: původní data ho mají v obrysu Srbska. Hranice je z Natural Earth 1 : 50 000 000 (volné dílo),
+       přepočtená do stejného Mercatoru (×100 km); kreslí se přes Srbsko a čárkovaně (sporné uznání). */
+    ZEME.push({ n: 'Kosovo', c: 'XK', sporny: true, t: [23.21, -52.5],
+      p: [[[22.65,-52.86],[22.79,-52.9],[22.81,-52.94],[22.77,-53.0],[22.79,-53.05],[22.96,-53.17],[22.99,-53.23],[23.0,-53.27],[22.97,-53.32],[22.94,-53.39],[22.96,-53.42],[23.04,-53.46],[23.11,-53.51],[23.16,-53.52],[23.18,-53.48],[23.18,-53.45],[23.2,-53.38],[23.26,-53.35],[23.34,-53.3],[23.44,-53.26],[23.52,-53.19],[23.62,-53.05],[23.64,-52.99],[23.74,-52.93],[23.83,-52.86],[23.81,-52.74],[24.11,-52.64],[24.18,-52.64],[24.22,-52.62],[24.21,-52.59],[24.19,-52.51],[24.07,-52.25],[24.06,-52.19],[23.97,-52.14],[23.95,-52.1],[23.98,-52.03],[24.0,-51.98],[24.0,-51.98],[23.81,-51.94],[23.75,-51.89],[23.71,-51.8],[23.7,-51.76],[23.66,-51.76],[23.61,-51.8],[23.54,-51.87],[23.44,-51.87],[23.13,-51.72],[23.1,-51.64],[23.09,-51.47],[23.07,-51.42],[23.04,-51.39],[22.91,-51.41],[22.89,-51.42],[22.91,-51.49],[22.9,-51.63],[22.85,-51.87],[22.8,-51.95],[22.72,-52.02],[22.65,-52.07],[22.53,-52.12],[22.47,-52.25],[22.38,-52.4],[22.34,-52.43],[22.34,-52.45],[22.36,-52.56],[22.34,-52.64],[22.3,-52.71],[22.32,-52.76],[22.41,-52.75],[22.48,-52.75],[22.5,-52.81]]] });
 
     const tvary = new Map();      // název -> element
     /* zásahová plocha tečky: co největší, ale nejvýš do půli vzdálenosti k nejbližší tečce */
@@ -118,7 +136,11 @@ const ZEME=[{"n":"Albánie","c":"AL","t":[22.24,-50.14],"p":[[[21.64,-50.15],[21
     const zasahTecky = n => {
       const [, x, y] = tecky.find(t => t[0] === n);
       const min = Math.min(...tecky.filter(t => t[0] !== n).map(([, x2, y2]) => Math.hypot(x - x2, y - y2)));
-      return Math.max(6, Math.min(14, min / 2));
+      /* strop podle skutečné velikosti mapy: na telefonu (mapa široká ~340 px) má zásah na obrazovce
+         aspoň ~20 px v průměru, na počítači zůstává 14 jednotek */
+      const meritko = (svg.getBoundingClientRect().width || 1000) / 1000;
+      const strop = Math.max(14, Math.min(30, 10 / meritko));
+      return Math.max(6, Math.min(strop, min / 2));
     };
     ZEME.forEach(z => {
       if (z.dot) {
@@ -137,12 +159,17 @@ const ZEME=[{"n":"Albánie","c":"AL","t":[22.24,-50.14],"p":[[[21.64,-50.15],[21
       } else {
         const p = document.createElementNS(NS, 'path');
         p.setAttribute('d', cesta(z.p));
-        p.classList.add('stat'); p.dataset.nazev = z.n;
+        p.classList.add('stat'); if (z.sporny) p.classList.add('sporny'); p.dataset.nazev = z.n;
         svg.appendChild(p); tvary.set(z.n, p);
       }
     });
     // tečky (malé státy, Kosovo) navrch, aby je nepřekryl obrys sousedního státu
     svg.querySelectorAll('.tecka').forEach(g => svg.appendChild(g));
+    // po změně velikosti okna (otočení telefonu) přepočítat zásahové plochy teček
+    let casZasahu = 0;
+    window.addEventListener('resize', () => { clearTimeout(casZasahu); casZasahu = setTimeout(() => {
+      svg.querySelectorAll('.tecka').forEach(g => g.querySelector('.zasah').setAttribute('r', zasahTecky(g.dataset.nazev).toFixed(1)));
+    }, 200); });
     // ovládání klávesnicí: Tab na stát, Enter/mezerník = klepnutí;
     // popis pro čtečku je neutrální (název by prozradil odpověď), v učení se doplní název
     svg.querySelectorAll('.stat, .tecka').forEach((el, i) => {

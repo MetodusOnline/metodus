@@ -19,7 +19,7 @@
   <script src="../kostra.js" defer></script>
   <script src="../uloha.js"></script>
   <style>
-    .teleso { width: min(280px, 74%); }
+    .teleso { width: 280px; max-width: 100%; }
     .teleso .plocha3d { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
     .teleso .zadni { fill: none; stroke: var(--border-strong); stroke-width: 2; stroke-dasharray: 5 4; }
     .teleso .vyska { stroke: var(--warn); stroke-width: 2.5; stroke-dasharray: 6 4; }
@@ -47,7 +47,7 @@
     .scena .ryska-text { fill: var(--text-faint); font-size: 11px; }
     .scena .mira { stroke: var(--warn); stroke-width: 1.4; stroke-dasharray: 5 5; opacity: 0.7; }
     .ovladace button:disabled { opacity: 0.42; cursor: default; border-color: var(--border); }
-    .vypocet .pomer .vysledek { color: var(--warn); }
+    .vypocet .pomer .vysledek { color: var(--zvyraz-text, var(--warn)); }
     .scena .popis { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
     .scena .popis.v { fill: var(--warn); }
     .scena .popis.s { fill: var(--ok); }
@@ -90,7 +90,7 @@
       background: var(--bg-elevated); border: 1px solid var(--border);
       border-radius: 12px; padding: 10px 12px; text-align: left;
     }
-    .vypocet .nadpis { color: var(--text-faint); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .vypocet .nadpis { color: var(--text-faint); font-size: var(--pismo-xs, .8125rem); text-transform: uppercase; letter-spacing: 0.5px; }
     .vypocet .radek {
       font-family: 'Courier New', monospace; font-size: 0.85rem;
       color: var(--text-muted); margin-top: 3px; word-break: break-word;

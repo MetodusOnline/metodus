@@ -12,6 +12,8 @@
 <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
 <link rel="stylesheet" href="../common.css">
 <link rel="stylesheet" href="../vyuka.css">
+<link rel="stylesheet" href="../vyklad.css">
+<script src="../vyklad.js" defer></script>
 <script src="../theme.js"></script>
 <script src="../podpis.js" defer></script>
 <script src="../kostra.js" defer></script>
@@ -27,7 +29,7 @@
   .breakdown { background: var(--bg-input); border-radius: 8px; padding: 12px; margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
   .part { text-align: center; padding: 8px 12px; background: var(--bg-control); border: 1px solid var(--border); border-radius: 6px; }
   .part .r { font-size: 1.4rem; font-weight: 700; color: var(--accent-hover); }
-  .part .v { font-size: 0.75rem; color: var(--text-muted); }
+  .part .v { font-size: var(--pismo-xs, .8125rem); color: var(--text-muted); }
   .err { color: var(--danger-text, var(--danger)); text-align: center; font-size: 0.88rem; margin-top: 8px; min-height: 1.2em; }
   .ref { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 6px; margin-top: 8px; }
   .ref div { background: var(--bg-input); border-radius: 4px; padding: 6px 8px; text-align: center; font-size: 0.9rem; }
@@ -39,7 +41,7 @@
   .druh { display: block; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px; }
   .rimske { font-family: Georgia, 'Times New Roman', serif; letter-spacing: 0.06em; }
   .prehled-chyb .druh { display: none; }
-  .rimske-kontext { display:block; width:min(430px,88vw); aspect-ratio:1; object-fit:cover; margin:10px auto; border-radius:14px; border:1px solid var(--border); }
+  .rimske-kontext { display:block; width:430px; max-width:100%; aspect-ratio:1; object-fit:cover; margin:10px auto; border-radius:14px; border:1px solid var(--border); }
   .kontext-popis { display:block; max-width:560px; margin:8px auto 0; font-size:.86rem; color:var(--text-muted); line-height:1.45; }
   .plocha .karta { width:min(680px,100%); max-width:100%; box-sizing:border-box; }
   #autor-podpis { max-width:100%; box-sizing:border-box; }
@@ -48,6 +50,28 @@
 <body>
   <h1>Římské číslice</h1>
   <p class="podtitul">Převodník s rozkladem po řádech a procvičování – přečti, zapiš a najdi správný zápis. Po chybě máš druhý pokus a ukáže se rozklad.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak se čtou a píšou římské číslice</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Římané zapisovali čísla sedmi písmeny: <b>I</b> 1, <b>V</b> 5, <b>X</b> 10, <b>L</b> 50, <b>C</b> 100, <b>D</b> 500, <b>M</b> 1000. Nulu neměli a jejich zápis není poziční jako náš: X znamená deset, ať stojí kdekoli, a hodnoty znaků se <b>sčítají</b>. Dodnes je potkáš na hodinách, u panovníků (Karel IV.) nebo u století.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Číslo 1994 zapsané po řádech: M je 1000, CM je 900, XC je 90, IV je 4."><rect class="a" x="24" y="48" width="72" height="56" rx="8"/><text class="tv" x="60" y="88">M</text><text class="tm" x="60" y="124">1000</text><rect class="a" x="104" y="48" width="72" height="56" rx="8"/><text class="tv" x="140" y="88">CM</text><text class="tm" x="140" y="124">900</text><rect class="a" x="184" y="48" width="72" height="56" rx="8"/><text class="tv" x="220" y="88">XC</text><text class="tm" x="220" y="124">90</text><rect class="a" x="264" y="48" width="72" height="56" rx="8"/><text class="tv" x="300" y="88">IV</text><text class="tm" x="300" y="124">4</text><text class="tm" x="60" y="34">tisíce</text><text class="tm" x="140" y="34">stovky</text><text class="tm" x="220" y="34">desítky</text><text class="tm" x="300" y="34">jednotky</text><text class="tb" x="180" y="172">MCMXCIV = 1994</text><text class="tm" x="180" y="196">každý řád se zapíše zvlášť, zleva doprava</text></svg>
+          <figcaption>Velké číslo rozlož po řádech a každý řád zapiš zvlášť.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Sčítání</h3><p>Stojí-li menší znak <b>za</b> větším, přičítá se: VI = 5 + 1 = 6, XV = 15, MDC = 1600.</p></article>
+        <article class="vyklad-karta"><h3>Odčítání</h3><p>Stojí-li menší znak <b>před</b> větším, odečítá se. Smí to jen šest dvojic: IV 4, IX 9, XL 40, XC 90, CD 400, CM 900.</p></article>
+        <article class="vyklad-karta"><h3>Opakování</h3><p>I, X, C a M se opakují nejvýš třikrát (III, XXX). V, L a D se neopakují nikdy – dvě V by bylo X.</p></article>
+      </div>
+      <p>Častá chyba je odčítat „nadvakrát“: 99 není IC, ale XC + IX = XCIX, protože každý řád se zapisuje zvlášť. Stejně 49 je XLIX, ne IL.</p>
+      <aside class="zapamatuj">Čti zleva: menší znak za větším se přičítá, před větším odečítá. Číslo zapisuj po řádech – tisíce, stovky, desítky, jednotky.</aside>
+    </div>
+  </details>
 
   <div class="rezimy" id="rezimy">
     <button data-rezim="prevod" data-faze="vyuka" class="active">Převodník</button>

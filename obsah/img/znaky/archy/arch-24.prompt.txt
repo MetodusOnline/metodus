@@ -1,0 +1,28 @@
+Vygeneruj jeden obrázek a ulož ho jako arch-24.png do aktuální složky.
+
+Asset: icon sprite sheet for the Metodus Czech educational website. Match the painting style of vzor-styl.png and arch-01.png in this folder (watercolor and gouache with fine dark ink outlines, warm ivory paper #faf6ec, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from upper left), SIMPLIFIED FOR SMALL ICONS exactly like arch-01.png: one bold, chunky object or tight group per icon, strong clear silhouette, slightly thicker ink outline, few details, flat even ivory background, readable when shrunk to 24 px.
+
+Layout (very important): square 1:1 image, an exact 4 × 4 grid of 16 equal invisible cells, 4 rows and 4 columns, read left to right, top to bottom. Each icon is centered in its own cell and fills about 70 % of the cell, with clear empty ivory space between icons; nothing may cross into a neighbouring cell. No grid lines, no frames, no borders, no text, no words, no labels, no watermark. Single letters, digits or math symbols only where the description asks for them.
+
+Icons in order:
+1. A spiral galaxy with a bright centre and tiny stars on a round patch of dark blue night sky.
+2. A model of an atom: a small nucleus with three crossed elliptical orbits and three small electrons.
+3. Two fresh green leaves fluttering in the wind.
+4. A tall steel lattice electricity pylon with power lines.
+5. A red-and-white striped road construction barrier on two legs.
+6. A small red triangular flag on a thin pole.
+7. A metal C-clamp (screw clamp) tool.
+8. A bowl of hot water with three wavy wisps of steam rising from it.
+9. A simple family house with a red roof, a door and two windows.
+10. A black square graduation cap with a yellow tassel.
+11. A grey tornado funnel cloud touching the ground.
+12. A red octagonal road sign with a white border on a short pole, completely blank.
+13. A sheet of squared paper with a red line chart rising upward to the right and a small arrow tip.
+14. A sheet of squared paper with a blue line chart falling downward to the right and a small arrow tip.
+15. An empty white thought bubble shaped like a cloud with two small circles below it.
+16. The side profile of a head that is speaking, with three curved sound waves coming from the mouth.
+
+Important: no letters, digits or symbols anywhere; each object is a simple, literal, instantly recognisable picture for children.
+
+Emoji: 🌌 ⚛️ 🍃 🗼 🚧 🚩 🗜️ ♨️ 🏠 🎓 🌪️ 🛑 📈 📉 💭 🗣️
+Generator: Codex CLI (vestavěný ImageGen)

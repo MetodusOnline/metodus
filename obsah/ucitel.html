@@ -73,16 +73,16 @@ select,input[type=text],input[type=number],textarea{background:var(--bg-control)
   border-radius:5px;color:var(--text);padding:8px;font-size:.88rem;font-family:inherit}
 textarea{background:var(--bg-input);width:100%;min-height:120px;line-height:1.5;resize:vertical}
 select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.lbl{font-size:.74rem;color:var(--text-faint);margin-bottom:4px;display:block}
+.lbl{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);margin-bottom:4px;display:block}
 .volba{display:flex;align-items:center;gap:6px;font-size:.83rem;color:var(--text-muted)}
 .volba input[type=checkbox]{width:15px;height:15px;accent-color:var(--accent)}
-.hint{font-size:.75rem;color:var(--text-faint);line-height:1.5;margin-top:10px;text-align:center}
+.hint{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);line-height:1.5;margin-top:10px;text-align:center}
 
 /* Velká čísla a jména – kdo sedí v poslední lavici, musí je přečíst taky. */
 .velke{font-size:clamp(3rem,13vw,8.5rem);font-weight:700;text-align:center;line-height:1.05;
   font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .velke.malo{font-size:clamp(1.8rem,6vw,4rem)}
-.velke.dochazi{color:var(--warn)}
+.velke.dochazi{color:var(--zvyraz-text, var(--warn))}
 .velke.konec{color:var(--danger)}
 .stred{text-align:center}
 
@@ -139,8 +139,8 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .cetnosti .sl{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-width:22px}
 .cetnosti .pruh{width:100%;min-height:2px;background:var(--accent);border-radius:3px 3px 0 0}
 .cetnosti .pruh.nej{background:var(--ok)}
-.cetnosti .pop{font-size:.7rem;color:var(--text-faint);font-variant-numeric:tabular-nums}
-.cetnosti .poc{font-size:.7rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.cetnosti .pop{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);font-variant-numeric:tabular-nums}
+.cetnosti .poc{font-size:var(--pismo-xs, .8125rem);color:var(--text-muted);font-variant-numeric:tabular-nums}
 .cetnosti-hlava{text-align:center;font-size:.78rem;color:var(--text-faint);margin-top:10px}
 .soucet b{color:var(--text);font-size:1.5rem;font-variant-numeric:tabular-nums}
 .historie{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:10px}
@@ -174,7 +174,7 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .skupina h4{font-size:.95rem;color:var(--accent);margin-bottom:8px}
 .skupina li{list-style:none;font-size:1rem;padding:3px 0;border-bottom:1px dashed var(--border)}
 .skupina li:last-child{border-bottom:none}
-.skupina li .role{font-size:.72rem;color:var(--text-faint);margin-left:6px}
+.skupina li .role{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);margin-left:6px}
 #jmenovky{display:none}
 .jmenovka{border:1px dashed #999;border-radius:8px;padding:18px;text-align:center;break-inside:avoid}
 .jmenovka .j{font-size:1.9rem;font-weight:700}
@@ -191,7 +191,7 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .tym .tl button{background:var(--bg-control);border:1px solid var(--border-strong);color:var(--text);
   border-radius:6px;min-width:40px;padding:6px 8px;font-size:1rem;cursor:pointer;font-family:inherit}
 .tym .tl button:hover{background:var(--accent);border-color:var(--accent);color: var(--na-akcentu, #fff)}
-.tym .x{background:none;border:none;color:var(--text-faint);cursor:pointer;font-size:.75rem;margin-top:6px;font-family:inherit}
+.tym .x{background:none;border:none;color:var(--text-faint);cursor:pointer;font-size:var(--pismo-xs, .8125rem);margin-top:6px;font-family:inherit}
 .tym .x:hover{color:var(--danger)}
 
 /* ---------- semafor ---------- */

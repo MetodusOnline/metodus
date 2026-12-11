@@ -12,6 +12,8 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
   <link rel="stylesheet" href="../nazor.css">
   <script src="../nazor.js"></script>
   <script src="../data/udalosti.js"></script>
@@ -32,7 +34,7 @@
     .udalost { position: relative; margin-bottom: 18px; }
     .udalost::before { content: ''; position: absolute; left: -26px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg-deep); }
     .udalost .rok { font-weight: 700; color: var(--accent-hover); font-size: 1.05rem; }
-    .udalost .era { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-faint); margin-left: 8px; }
+    .udalost .era { display: inline-block; font-size: var(--pismo-xs, .8125rem); text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-faint); margin-left: 8px; }
     .udalost .co { margin-top: 2px; font-weight: 600; }
     .udalost .popis { font-size: 0.88rem; line-height: 1.5; color: var(--text-muted); }
     /* kvíz */
@@ -47,6 +49,28 @@
 <body>
   <h1>Časová osa světových dějin</h1>
   <p class="podtitul">Přehled klíčových událostí světových dějin od starověku po současnost a procvičování letopočtů. Po chybě máš druhý pokus, na konci přehled chyb.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak se dělí světové dějiny</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Historici dělí minulost na <b>období</b> a hranice mezi nimi kladou k událostem, které hodně změnily: vznik písma, zánik Západořímské říše (476), plavbu Kryštofa Kolumba do Ameriky (1492) a začátek první světové války (1914).</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Období dějin za sebou: pravěk, starověk, středověk, novověk a nejnovější dějiny, s mezníky asi 3500 před naším letopočtem, 476, 1492 a 1914."><rect class="bez" x="16" y="84" width="60" height="34"/><rect class="a" x="76" y="84" width="80" height="34"/><rect class="b" x="156" y="84" width="80" height="34"/><rect class="g" x="236" y="84" width="64" height="34"/><rect class="a" x="300" y="84" width="44" height="34"/><text x="46" y="106">pravěk</text><text x="116" y="106">starověk</text><text x="196" y="106">středověk</text><text x="268" y="106">novověk</text><text x="344" y="70" style="text-anchor:end">nejnovější dějiny</text><path class="c ten" d="M322 74V84"/><text class="tb" x="76" y="140">3500 př. n. l.</text><text class="tb" x="156" y="140">476</text><text class="tb" x="236" y="140">1492</text><text class="tb" x="300" y="140">1914</text><text class="tm" x="76" y="158">první písmo</text><text class="tm" x="156" y="158">pád Říma</text><text class="tm" x="236" y="158">Kolumbus</text><text class="tm" x="304" y="158">1. sv. válka</text><text class="tm" x="180" y="196">délky pásů neodpovídají délce období</text></svg>
+          <figcaption>Mezníky jsou dohoda historiků: život se v roce 476 ani 1492 nezměnil ze dne na den.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Před naším letopočtem</h3><p>Roky př. n. l. se počítají <b>pozpátku</b>: 776 př. n. l. bylo dřív než 509 př. n. l. Čím větší číslo, tím dávněji. Rok nula neexistuje.</p></article>
+        <article class="vyklad-karta"><h3>Století</h3><p>Rok 476 je 5. století, rok 1492 patří do 15. století. U let př. n. l. to platí stejně: 776 př. n. l. je 8. století př. n. l.</p></article>
+        <article class="vyklad-karta"><h3>Ve stejné době</h3><p>Dějiny různých zemí běží vedle sebe. Když Karel IV. zakládal v Praze univerzitu (1348), Evropou se šířila morová epidemie.</p></article>
+      </div>
+      <p>Mezníky jsou <b>dohoda</b>, ne skutečný zlom: lidé v roce 477 nevěděli, že „skončil starověk“. Hodí se ale k orientaci – u každé události se nejdřív zeptej, do kterého období patří, a teprve potom hledej přesný rok.</p>
+      <aside class="zapamatuj">Starověk končí rokem 476, středověk rokem 1492, novověk rokem 1914. Roky před naším letopočtem se počítají pozpátku.</aside>
+    </div>
+  </details>
 
   <div class="rezimy" id="rezimy">
     <button data-rezim="prehled" data-faze="vyuka" class="active">Časová osa</button>

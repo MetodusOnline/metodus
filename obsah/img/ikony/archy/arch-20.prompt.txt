@@ -1,0 +1,19 @@
+Vygeneruj jeden obrázek a ulož ho jako arch-20.png do aktuální složky.
+
+Asset: icon sprite sheet for the Metodus Czech educational website. Match the painting style of vzor-styl.png and arch-01.png in this folder (watercolor and gouache with fine dark ink outlines, warm ivory paper #faf6ec, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from upper left), SIMPLIFIED FOR SMALL ICONS exactly like arch-01.png: one bold, chunky object or tight group per icon, strong clear silhouette, slightly thicker ink outline, few details, flat even ivory background, readable when shrunk to 24 px.
+
+Layout (very important): square 1:1 image, an exact 3 × 3 grid of 9 equal invisible cells, 3 rows and 3 columns, read left to right, top to bottom. Each icon is centered in its own cell and fills about 70 % of the cell, with clear empty ivory space between icons; nothing may cross into a neighbouring cell. No grid lines, no frames, no borders, no text, no words, no labels, no watermark. Single letters, digits or math symbols only where the description asks for them.
+
+Icons in order:
+1. Three chunky toy building blocks in a row: slate-blue, ochre, slate-blue.
+2. A white marble bust of a classical composer with a curly wig.
+3. A white dove carrying a green olive branch.
+4. Two hands shaking in a friendly handshake.
+5. A pink piggy bank with a gold coin dropping into it.
+6. A glass salt shaker with a small pile of white salt crystals beside it.
+7. A small green leaf.
+8. A red apple.
+9. A yellow pencil.
+
+Id: hv_formy hv_dejiny_hudby vo7_lidska_prava vo6_osobnost_komunikace vo9_penize_spotrebitel ch9_soli - - -
+Generator: Codex CLI (vestavěný ImageGen)

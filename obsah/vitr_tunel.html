@@ -36,12 +36,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .info b{color:#e8f2fb}
 .info .zavri{position:absolute;top:6px;right:8px;background:none;border:none;color:#8fa6bb;font-size:1rem;padding:0;cursor:pointer}
 .info .zavri:hover{background:none;color:#fff}
-.mereni{position:absolute;top:12px;left:12px;background:rgba(9,18,30,.82);border:1px solid rgba(120,170,220,.28);border-radius:10px;padding:8px 12px;font-size:.76rem;line-height:1.65;color:#cfe1f2;font-variant-numeric:tabular-nums;pointer-events:none}
+.mereni{position:absolute;top:12px;left:12px;background:rgba(9,18,30,.82);border:1px solid rgba(120,170,220,.28);border-radius:10px;padding:8px 12px;font-size:var(--pismo-xs, .8125rem);line-height:1.65;color:#cfe1f2;font-variant-numeric:tabular-nums;pointer-events:none}
 .mereni b{color:#fff;font-weight:600}
 .mereni .pruh{display:block;height:4px;border-radius:2px;background:#5aa9ff;margin-top:2px;transition:width .12s linear}
 .mereni .pruh.vztlak{background:#ffb35a}
-.napoveda{position:absolute;left:12px;bottom:12px;font-size:.74rem;color:#cfe1f2;background:rgba(8,20,32,.6);padding:4px 9px;border-radius:6px;pointer-events:none}
-@media(max-width:760px){.info{display:none}.panel{gap:10px;padding:8px 10px}input[type=range]{width:88px}.mereni{font-size:.7rem}}
+.napoveda{position:absolute;left:12px;bottom:12px;font-size:var(--pismo-xs, .8125rem);color:#cfe1f2;background:rgba(8,20,32,.6);padding:4px 9px;border-radius:6px;pointer-events:none}
+@media(max-width:760px){.info{display:none}.panel{gap:10px;padding:8px 10px}input[type=range]{width:88px}.mereni{font-size:var(--pismo-xs, .8125rem)}}
 /* Foto-atlas „Ve skutečnosti“ – skutečné fotografie v okně mimo plátno simulace */
 .foto-dialog{width:min(1120px,calc(100% - 20px));max-height:calc(100% - 20px);padding:0;border:1px solid var(--border-strong);border-radius:14px;background:var(--bg-elevated);color:var(--text);box-shadow:var(--shadow)}
 .foto-dialog::backdrop{background:rgba(0,0,0,.6)}
@@ -52,7 +52,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .foto-mrizka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .foto-karta{margin:0;overflow:hidden;border:1px solid var(--border);border-radius:14px;background:var(--bg-card);box-shadow:var(--shadow-sm)}
 .foto-karta img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.foto-karta img.cele{object-fit:contain;background:#1d1c1a}
+.foto-karta img.cele{object-fit:contain;background:var(--bg-control)}
 .foto-karta figcaption{padding:10px 11px 12px;font-size:.9rem;line-height:1.35;color:var(--text)}
 .foto-karta strong{display:block;margin-bottom:3px;color:var(--accent);font-size:1rem}
 @media(max-width:820px){.foto-mrizka{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -95,7 +95,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
       <option value="kour">Pouštět kouř</option>
     </select></label>
   <label>⭕ Štětec <input type="range" id="stetec" min="2" max="20" step="1" value="7"><span class="hodnota" id="stetecV">7</span></label>
-  <label class="prep"><input type="checkbox" id="trysky" checked> 🚬 Kouřové vlečky</label>
+  <label class="prep"><input type="checkbox" id="trysky" checked> 〰️ Kouřové vlečky</label>
   <label class="prep"><input type="checkbox" id="castice" checked> ✨ Částice</label>
   <label class="prep"><input type="checkbox" id="praporky"> 🚩 Praporky</label>
   <label>⏩ <select id="tempo" title="Kolik výpočtu se stihne za snímek – vyšší tempo = svižnější vítr, ale víc práce pro počítač">

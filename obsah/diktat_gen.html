@@ -235,7 +235,7 @@ function nastaveni() {
           <option value="5">5 vět</option><option value="8">8 vět</option><option value="12">12 vět</option>
         </select></label>
     </div>
-    <div class="moznosti"><button id="btnStart" style="min-width:190px">
+    <div class="moznosti"><button id="btnStart" data-kostra-start style="min-width:190px">
       <span class="ikona">▶️</span><span>Spustit diktát</span></button></div>`;
   $('btnStart').onclick = spust;
 }
@@ -261,6 +261,7 @@ function vetaNaRadu() {
 
   if (rezim === 'doplnovani') vstupyDoVety(p, veta);
   else prepisVety(p, veta);
+  if (Uloha.reseni) Uloha.reseni(veta);     // řešení pro pracovní list
   lista();
 }
 

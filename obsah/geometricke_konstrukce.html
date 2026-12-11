@@ -27,12 +27,12 @@ header h1{font-size:1rem;font-weight:600;white-space:nowrap}
 
 .toolbar{grid-column:1/-1;display:flex;gap:8px;align-items:center;padding:6px 12px;background:var(--bg-elevated);border-bottom:1px solid var(--border);flex-wrap:wrap}
 .tgroup{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
-.tgroup .glab{font-size:.66rem;color:var(--text-faint);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.tgroup .glab{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
 .tool{background:var(--bg-hover);border:1px solid var(--border-strong);border-radius:6px;padding:5px 8px;cursor:pointer;font-size:.79rem;white-space:nowrap;user-select:none}
 .tool:hover{border-color:var(--accent)}
 .tool.active{background:var(--accent);border-color:var(--accent);color: var(--na-akcentu, #fff)}
 .tool.off{opacity:.35;cursor:not-allowed}
-.tool .k{opacity:.55;font-size:.72rem;margin-left:4px;text-transform:uppercase}
+.tool .k{opacity:.55;font-size:var(--pismo-xs, .8125rem);margin-left:4px;text-transform:uppercase}
 
 .btn{background:var(--bg-control);border:1px solid var(--border-strong);color:var(--text);padding:6px 10px;border-radius:6px;cursor:pointer;font-size:.82rem;white-space:nowrap}
 .btn:hover{border-color:var(--accent)}
@@ -61,7 +61,7 @@ select{background:var(--bg-input);border:1px solid var(--border-strong);border-r
 .opts input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
 .opts .optrow{justify-content:space-between}
 .opts select{width:auto;flex:0 0 118px;padding:4px 6px;font-size:.8rem}
-.legend{font-size:.76rem;color:var(--text-faint);line-height:1.6;margin-top:6px}
+.legend{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);line-height:1.6;margin-top:6px}
 .legend b{color:var(--text-muted);font-weight:600}
 
 main{grid-row:3;grid-column:2;position:relative;background:var(--bg-deep);overflow:hidden}
@@ -75,7 +75,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 .menu.open{display:block}
 .menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:7px 10px;border-radius:6px;cursor:pointer;font-size:.84rem;font-family:inherit}
 .menu button:hover{background:var(--bg-hover)}
-.menu .hd{padding:6px 10px;font-size:.74rem;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em}
+.menu .hd{padding:6px 10px;font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em}
 .menu hr{border:0;border-top:1px solid var(--border);margin:4px 2px}
 
 .toast{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);background:var(--bg-panel);border:1px solid var(--border-strong);color:var(--text);padding:8px 14px;border-radius:20px;font-size:.82rem;box-shadow:var(--shadow);opacity:0;transition:opacity .25s;pointer-events:none;z-index:60;max-width:82%;text-align:center}
@@ -116,7 +116,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
   <aside id="aside">
     <h2>Úloha</h2>
     <div class="row">
-      <select id="taskSel"></select>
+      <select id="taskSel" aria-label="Úloha"></select>
       <button class="btn small" id="resetTask" title="Načíst úlohu znovu">↺</button>
     </div>
     <div id="taskDesc" class="legend"></div>
@@ -168,7 +168,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
     <div class="hud" id="hud"></div>
     <div class="zoombar">
       <button class="btn" id="zoomOut">−</button>
-      <button class="btn" id="zoomFit">⛶</button>
+      <button class="btn" id="zoomFit" aria-label="Přizpůsobit zobrazení" title="Přizpůsobit zobrazení">⛶</button>
       <button class="btn" id="zoomIn">+</button>
     </div>
     <div class="dropzone" id="dropzone">📂 Pusť sem soubor .json s konstrukcí</div>

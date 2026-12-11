@@ -12,6 +12,8 @@
 <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
 <link rel="stylesheet" href="../common.css">
 <link rel="stylesheet" href="../vyuka.css">
+<link rel="stylesheet" href="../vyklad.css">
+<script src="../vyklad.js" defer></script>
 <script src="../theme.js"></script>
 <script src="../podpis.js" defer></script>
 <script src="../kostra.js" defer></script>
@@ -42,6 +44,28 @@
 <body>
   <h1>Morseova abeceda</h1>
   <p class="podtitul">Převodník textu na tečky a čárky se zvukem a procvičování – přečti kód, zakóduj písmeno, poznej ho po sluchu.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak funguje Morseova abeceda</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Morseova abeceda převádí písmena a číslice na <b>krátké a dlouhé signály</b> – tečky a čárky. Vznikla v 19. století pro elektrický telegraf, kterým šel poslat jen proud zapnutý krátce nebo dlouze. Stejné signály jdou vysílat i světlem, zvukem nebo ťukáním.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Signál SOS: tři krátké, tři dlouhé a tři krátké signály."><text x="92" y="64">S</text><text x="180" y="64">O</text><text x="268" y="64">S</text><rect class="p" x="72" y="78" width="8" height="12" rx="3"/><rect class="p" x="88" y="78" width="8" height="12" rx="3"/><rect class="p" x="104" y="78" width="8" height="12" rx="3"/><rect class="p" x="136" y="78" width="24" height="12" rx="3"/><rect class="p" x="168" y="78" width="24" height="12" rx="3"/><rect class="p" x="200" y="78" width="24" height="12" rx="3"/><rect class="p" x="248" y="78" width="8" height="12" rx="3"/><rect class="p" x="264" y="78" width="8" height="12" rx="3"/><rect class="p" x="280" y="78" width="8" height="12" rx="3"/><text class="tm" x="180" y="134">čárka trvá jako tři tečky</text><text class="tm" x="180" y="154">mezera mezi písmeny = 3 tečky, mezi slovy = 7</text></svg>
+          <figcaption>SOS v Morseově abecedě. Délku signálů i mezer určuje jedna jednotka – tečka.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Jedna jednotka</h3><p>Základem je délka tečky. Čárka trvá jako <b>tři tečky</b>, mezera uvnitř písmene jednu tečku, mezi písmeny tři a mezi slovy sedm.</p></article>
+        <article class="vyklad-karta"><h3>Krátký kód pro častá písmena</h3><p>E je jediná tečka, T jediná čárka. Vzácnější písmena mají kód delší, třeba Q − − · −. Zpráva je díky tomu kratší.</p></article>
+        <article class="vyklad-karta"><h3>SOS</h3><p>Tísňový signál · · · − − − · · · se vysílá bez mezer mezi písmeny. Vybrali ho proto, že se snadno vysílá a nedá se splést.</p></article>
+      </div>
+      <p>Morseovka je příklad <b>kódování</b>: odesílatel i příjemce mají stejnou tabulku a podle ní převádějí znaky na signály a zpět. Bez mezer by zpráva nešla přečíst – · · · · mohou být čtyři E, dvě I i jedno H.</p>
+      <aside class="zapamatuj">Tečka je jednotka času. Čárka = 3 tečky, mezera mezi písmeny = 3 tečky, mezi slovy = 7.</aside>
+    </div>
+  </details>
 
   <div class="rezimy" id="rezimy">
     <button data-rezim="prevod" data-faze="vyuka" class="active">Převodník</button>

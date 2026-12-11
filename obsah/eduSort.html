@@ -50,7 +50,7 @@
       padding:20px;
     }
     .container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:360px 1fr;gap:20px;}
-    h1{font-size:1.2rem;margin-bottom:8px}
+    h1,.jako-h1{font-size:1.2rem;margin-bottom:8px}
     .panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px}
     .controls .row{margin-bottom:12px}
     label{display:block;color:var(--muted);font-size:0.85rem;margin-bottom:6px}
@@ -77,11 +77,11 @@
     .small{font-size:0.85rem;color:var(--muted)}
     .desc{font-size:0.9rem;color:var(--muted);margin-bottom:6px;line-height:1.4}
     .complexity{display:inline-block;padding:2px 6px;background:var(--bg-hover);border-radius:4px;font-family:monospace;font-size:0.8rem;margin-left:4px}
-    .kbd{display:inline-block;padding:2px 6px;background:var(--bg-hover);border:1px solid var(--border-strong);border-radius:4px;font-family:monospace;font-size:0.75rem;margin:0 2px}
+    .kbd{display:inline-block;padding:2px 6px;background:var(--bg-hover);border:1px solid var(--border-strong);border-radius:4px;font-family:monospace;font-size:var(--pismo-xs, .8125rem);margin:0 2px}
     .progress-bar{height:4px;background:var(--bg-hover);border-radius:2px;overflow:hidden;margin-top:8px}
     .progress-fill{height:100%;background:var(--accent);width:0%;transition:width 0.3s}
     .tooltip{position:relative;display:inline-block;cursor:help}
-    .tooltip:hover::after{content:attr(data-tooltip);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--bg-hover);color:var(--text);padding:6px 10px;border-radius:6px;white-space:nowrap;font-size:0.75rem;z-index:1000;margin-bottom:5px}
+    .tooltip:hover::after{content:attr(data-tooltip);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--bg-hover);color:var(--text);padding:6px 10px;border-radius:6px;white-space:nowrap;font-size:var(--pismo-xs, .8125rem);z-index:1000;margin-bottom:5px}
     .fade-in{animation:fadeIn 0.3s ease-in}
     @keyframes fadeIn{from{opacity:0}to{opacity:1}}
     @media (max-width:900px){
@@ -96,7 +96,7 @@
   <div class="container" data-kostra-misto="pred">
     <!-- levý panel -->
     <div class="panel controls">
-      <h1>Ovládání</h1>
+      <h2 class="jako-h1">Ovládání</h2>
 
       <div class="row">
         <label for="algo">Vyberte algoritmus:</label>

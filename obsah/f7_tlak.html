@@ -12,23 +12,23 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
   <link rel="stylesheet" href="../vyklad.css">
   <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <style>
     .uloha-text { max-width: 620px; font-size: 1.04rem; line-height: 1.6; }
     .uloha-text b { color: var(--accent); }
     .vzorec { font-family: 'Courier New', monospace; color: var(--text-muted); font-size: 0.98rem; }
-    .scena { width: min(360px, 88%); }
-    .scena .voda { fill: rgba(80,150,220,0.35); stroke: #4a90d9; stroke-width: 2; }
-    .scena .nadoba { fill: none; stroke: var(--border-strong); stroke-width: 3; }
-    .scena .teleso { stroke: var(--accent); stroke-width: 2.5; }
-    .scena .kota { stroke: var(--warn); stroke-width: 2; stroke-dasharray: 5 4; }
-    .scena .popis { fill: var(--text-muted); font-size: 13px; text-anchor: middle; }
-    .scena .pist { fill: var(--bg-control); stroke: var(--text-muted); stroke-width: 2.5; }
+    .scena { width: 360px; max-width: 100%; }
+    .scena .kota { fill: none; stroke: var(--kr-zluta); stroke-width: 2; stroke-dasharray: 5 4; }
+    .scena .kota-konec { fill: none; stroke: var(--kr-zluta); stroke-width: 2; stroke-linecap: round; }
+    .scena .popis { fill: var(--text); font-size: 13px; font-weight: 600; text-anchor: middle; }
+    .scena .lis-stena { fill: none; stroke: var(--kr-kov-tmavy); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
     .tlak-kontext { width:min(360px,88%); height:auto; border-radius:14px; box-shadow:var(--shadow); }
   </style>
 </head>
@@ -47,7 +47,7 @@
         1 kPa = 1000 Pa.</p>
         </div>
         <figure>
-          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Stejná síla působí jednou na velkou a jednou na malou plochu."><text class="tv" x="180" y="34" style="font-size:24px">p = F : S</text><path class="c" d="M14 150H346"/><rect class="a" x="34" y="132" width="120" height="18"/><path class="lb" d="M94 70V126M86 116l8 10 8-10"/><text class="tb" x="112" y="92">F</text><path class="b" d="M250 110H276L266 150H260Z"/><path class="lb" d="M263 50V104M255 94l8 10 8-10"/><text class="tb" x="281" y="72">F</text><text x="94" y="174">velká plocha</text><text class="tm" x="94" y="192">malý tlak</text><text x="263" y="174">malá plocha</text><text class="tm" x="263" y="192">velký tlak</text></svg>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Stejná síla tlačí jednou na široké prkno, které se skoro neboří, a jednou na hřebík, jehož špička se zaboří hluboko."><text class="tv" x="180" y="34" style="font-size:24px">p = F : S</text><path d="M14 150H346V168H14Z" fill="var(--kr-sklo-vypln)" fill-opacity=".45"/><path class="c" d="M14 150H346"/><rect class="kr-drevo" x="30" y="134" width="128" height="16" rx="3"/><rect class="kr-plocha-lesk" x="30" y="134" width="128" height="16" rx="3"/><path class="kr-leta" d="M33 139.3H155M33 144.7H155"/><path d="M47.9 134V150M140.1 134V150" stroke="var(--kr-drevo-tmave)" stroke-width="9" opacity=".55"/><path class="kr-sipka" stroke="var(--zvyraz-text, var(--warn))" stroke-width="3.6" d="M94 66L94 117"/><path class="kr-sipka-hrot" fill="var(--zvyraz-text, var(--warn))" d="M94 130L87.2 117L100.8 117Z"/><text class="tb" x="112" y="92">F</text><path d="M257 150l6 16l6 -16Z" fill="var(--bg-elevated)"/><path d="M257 106h12v44l-6 16l-6 -16Z" fill="var(--kr-kov)" stroke="var(--kr-kov-tmavy)" stroke-width="1.3" stroke-linejoin="round"/><path d="M260 108v40" stroke="var(--kr-kov-svetly)" stroke-width="1.6" stroke-linecap="round"/><rect x="248" y="100" width="30" height="7" rx="2.5" fill="var(--kr-kov)" stroke="var(--kr-kov-tmavy)" stroke-width="1.3"/><path class="kr-sipka" stroke="var(--zvyraz-text, var(--warn))" stroke-width="3.6" d="M263 40L263 83"/><path class="kr-sipka-hrot" fill="var(--zvyraz-text, var(--warn))" d="M263 96L256.2 83L269.8 83Z"/><text class="tb" x="281" y="66">F</text><text x="94" y="186">velká plocha</text><text class="tm" x="94" y="203">malý tlak</text><text x="263" y="186">malá plocha</text><text class="tm" x="263" y="203">velký tlak</text></svg>
           <figcaption>Stejná síla na menší ploše tlačí víc. Proto jehla propíchne látku a sněžnice se neboří.</figcaption>
         </figure>
       </div>
@@ -138,13 +138,11 @@ function hydrostaticky() {
 
   p.innerHTML = `<div class="zadani uloha-text">Jak velký je hydrostatický tlak v hloubce
       <b>${h} m</b> pod hladinou (${k.nazev}, ρ = ${k.ro} kg/m³)?</div>
-    <div class="karta"><svg class="scena" viewBox="0 0 360 170">
-      <path class="nadoba" d="M60 20 L60 150 L300 150 L300 20"/>
-      <rect class="voda" x="60" y="40" width="240" height="110"/>
-      <line class="kota" x1="180" y1="40" x2="180" y2="140"/>
-      <text class="popis" x="205" y="95">h = ${h} m</text>
-      <circle cx="180" cy="140" r="5" fill="var(--warn)"/>
-    </svg><div class="vzorec">p = h · ρ · g, g = 10 N/kg</div></div>`;
+    <div class="karta"><svg class="scena" viewBox="0 0 360 170">${(() => {
+      const n = Kresby.nadrz({ x: 56, y: 16, w: 248, h: 138, hladina: 0.86 }), v = n.vnitrek, yb = v.y2 - 12;
+      return n.zad + `<path class="kota" d="M180 ${v.y1}V${yb - 6}"/><path class="kota-konec" d="M172 ${v.y1}h16M172 ${yb - 6}h16"/>`
+        + Kresby.koule(180, yb, 6, 'var(--kr-zluta)') + `<text class="popis" x="222" y="${(v.y1 + yb) / 2 + 4}">h = ${h} m</text>` + n.pred;
+    })()}</svg><div class="vzorec">p = h · ρ · g, g = 10 N/kg</div></div>`;
   const odezva = odezvaEl();
   Uloha.vyber({
     kam: p, odezva, trida: 'velke',
@@ -168,12 +166,13 @@ function plavani() {
 
   p.innerHTML = `<div class="zadani uloha-text">Těleso z materiálu <b>${l.co}</b> (ρ = ${l.ro} kg/m³)
       vhodíme do kapaliny <b>${k.nazev}</b> (ρ = ${k.ro} kg/m³). Co se stane?</div>
-    <div class="karta"><svg class="scena" viewBox="0 0 360 170">
-      <path class="nadoba" d="M60 20 L60 150 L300 150 L300 20"/>
-      <rect class="voda" x="60" y="45" width="240" height="105"/>
-      <rect class="teleso" x="155" y="${vyska}" width="50" height="30" rx="5" fill="var(--accent-soft)"/>
-      <text class="popis" x="180" y="${vyska - 8}">${l.ikona}</text>
-    </svg></div>`;
+    <div class="karta"><svg class="scena" viewBox="0 0 360 170">${(() => {
+      /* těleso se kreslí mezi vodu a přední sklo nádrže, aby bylo dobře vidět i u dna */
+      const n = Kresby.nadrz({ x: 56, y: 16, w: 248, h: 138, hladina: 0.8 }), v = n.vnitrek;
+      const y = spravny === 'plave' ? v.y1 - 13 : spravny === 'vznasi' ? (v.y1 + v.y2) / 2 - 15 : v.y2 - 31;
+      return n.zad + Kresby.teleso({ x: 152, y, w: 56, h: 30, barva: 'var(--kr-drevo)', stin: false })
+        + `<text class="popis" x="180" y="${y + 21}" style="font-size:17px">${l.ikona}</text>` + n.pred;
+    })()}</svg></div>`;
   const odezva = odezvaEl();
   Uloha.vyber({
     kam: p, odezva,
@@ -209,16 +208,20 @@ function hydraulika() {
 
   p.innerHTML = `<div class="zadani uloha-text">Na malý píst o obsahu <b>${S1} cm²</b> působíme silou
       <b>${F1} N</b>. Jak velkou silou působí kapalina na velký píst o obsahu <b>${S2} cm²</b>?</div>
-    <div class="karta"><svg class="scena" viewBox="0 0 360 170">
-      <path class="nadoba" d="M50 60 L50 140 L310 140 L310 45"/>
-      <rect class="voda" x="50" y="80" width="260" height="60"/>
-      <rect class="pist" x="60" y="70" width="46" height="14"/>
-      <rect class="pist" x="230" y="55" width="72" height="14"/>
-      <text class="popis" x="83" y="60">F₁</text>
-      <text class="popis" x="266" y="45">F₂</text>
-      <text class="popis" x="83" y="106">S₁</text>
-      <text class="popis" x="266" y="106">S₂</text>
-    </svg><div class="vzorec">F₁ / S₁ = F₂ / S₂</div></div>`;
+    <div class="karta"><svg class="scena" viewBox="0 0 360 178">${(() => {
+      /* hydraulický lis: úzký a široký válec spojené dole kanálem, v nich písty s táhly */
+      const SILA = 'var(--zvyraz-text, var(--warn))', y1 = 82, y2 = 74, dno = 152;
+      const kap = `M62 ${y1}V${dno}H298V${y2}H208V122H106V${y1}Z`;
+      const pist = (x, w, y) => `<rect x="${x + w / 2 - 4}" y="${y - 44}" width="8" height="34" fill="var(--kr-kov)" stroke="var(--kr-kov-tmavy)" stroke-width="1"/>`
+        + `<rect x="${x}" y="${y - 12}" width="${w}" height="12" rx="2" fill="url(#kr-g-kov)" stroke="var(--kr-kov-tmavy)" stroke-width="1.3"/>`;
+      return `<rect class="kr-stin" x="52" y="${dno + 4}" width="256" height="5" rx="2.5"/>`
+        + `<path class="kr-kapalina" d="${kap}"/><path class="kr-hloubka" d="${kap}"/>`
+        + `<path class="lis-stena" d="M59 30V${dno + 3}H301V30M109 30V119H205V30"/>`
+        + pist(63, 42, y1) + pist(209, 88, y2)
+        + Kresby.sipka(84, 4, 84, y1 - 46, SILA, 3) + Kresby.sipka(253, y2 - 46, 253, 2, SILA, 4.6)
+        + `<text class="popis" x="62" y="22">F₁</text><text class="popis" x="282" y="22">F₂</text>`
+        + `<text class="popis" x="84" y="108">S₁</text><text class="popis" x="253" y="108">S₂</text>`;
+    })()}</svg><div class="vzorec">F₁ / S₁ = F₂ / S₂</div></div>`;
   const odezva = odezvaEl();
   Uloha.vyber({
     kam: p, odezva, trida: 'velke',

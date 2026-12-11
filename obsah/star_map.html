@@ -44,16 +44,16 @@ canvas{width:100%;border-radius:50%;background:#050510;display:block;margin:0 au
   <p class="pod">Nejjasnější hvězdy a známá souhvězdí nad obzorem pro zadané místo a čas. Okraj kruhu = obzor, střed = zenit (nadhlavník). Zkratky níže nastaví typickou večerní oblohu (15. den měsíce, 22:00) nebo souřadnice vybraného místa na Zemi.</p>
   <div class="card">
     <div class="ovladani">
-      <div><label>Datum a čas</label><input type="datetime-local" id="cas"></div>
-      <div><label>Zem. šířka (°)</label><input type="number" id="lat" value="50.1" step="0.1" style="width:90px"></div>
-      <div><label>Zem. délka (°)</label><input type="number" id="lon" value="14.4" step="0.1" style="width:90px"></div>
+      <div><label for="cas">Datum a čas</label><input type="datetime-local" id="cas"></div>
+      <div><label for="lat">Zem. šířka (°)</label><input type="number" id="lat" value="50.1" step="0.1" style="width:90px"></div>
+      <div><label for="lon">Zem. délka (°)</label><input type="number" id="lon" value="14.4" step="0.1" style="width:90px"></div>
       <button class="btn" id="ted">🕐 Teď</button>
     </div>
     <div class="zkratky">
       <div class="skupina"><span class="nazev">Roční období:</span><span id="obdobiChips"></span></div>
       <div class="skupina"><span class="nazev">Měsíc:</span><span id="mesicChips"></span></div>
       <div class="skupina"><span class="nazev">Místo na Zemi:</span>
-        <select id="misto"><option value="">— vlastní souřadnice —</option></select>
+        <select id="misto" aria-label="Místo na Zemi"><option value="">— vlastní souřadnice —</option></select>
       </div>
     </div>
   </div>

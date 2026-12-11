@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magnety a magnetické pole</title>
+  <meta name="description" data-kat content="Magnety a magnetické pole: Póly magnetu, indukční čáry, kompas a magnetické pole Země, elektromagnet a jeho použití. Interaktivní lekce – Fyzika, 6.–9. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Magnety a magnetické pole – Metodus">
+  <meta property="og:description" content="Magnety a magnetické pole: Póly magnetu, indukční čáry, kompas a magnetické pole Země, elektromagnet a jeho použití. Interaktivní lekce – Fyzika, 6.–9. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../rec.js"></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.45; max-width: 640px; overflow-wrap: anywhere; }
+    .uloha-obr { display: block; width: min(420px, 100%); height: auto; }
+    .uloha-obr.na-vysku { width: min(300px, 100%); }
+    .uloha-obr .pol, .vyklad-karta .schema .pol { font-size: 16px; font-weight: 700; }
+    .vyklad-karta .schema { display: block; width: 100%; max-width: 280px; height: auto; margin: var(--m2) auto 0; }
+    .moznosti button { max-width: 100%; white-space: normal; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+  </style>
+</head>
+<body>
+  <h1>Magnety a magnetické pole</h1>
+  <p class="podtitul">Póly magnetu, indukční čáry, kompas a magnetické pole Země, elektromagnet a jeho použití.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Magnet, jeho póly a pole</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p><b>Magnet</b> přitahuje předměty z <b>feromagnetických látek</b> – ze železa, oceli, niklu a kobaltu.
+            Hliník, měď, sklo, dřevo ani plast nepřitáhne. Nejsilněji působí u svých konců, <b>pólů</b>:
+            severního (<b>N</b>) a jižního (<b>S</b>). Uprostřed tyčového magnetu je <b>netečné pásmo</b>, kde téměř
+            nepřitahuje. Kolem magnetu je <b>magnetické pole</b>. Znázorňujeme ho <b>indukčními čarami</b>: jsou
+            uzavřené, vně magnetu míří od severního pólu k jižnímu, a kde jsou hustší, tam je pole silnější.
+            Zviditelnit je umějí železné piliny.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Tyčový magnet se severním pólem N vlevo a jižním pólem S vpravo. Nad ním i pod ním vedou obloukové indukční čáry se šipkami od pólu N k pólu S; u pólů jsou čáry nejhustší."><path class="c" d="M150 86C150 56 210 56 210 86M128 86C108 30 252 30 232 86M110 92C18 0 342 0 250 92"/><path class="c" d="M150 114C150 144 210 144 210 114M128 114C108 170 252 170 232 114M110 108C18 200 342 200 250 108"/><path class="c" d="M174 57.5L181 63.5L174 69.5M174 38L181 44L174 50M174 16.5L181 22.5L174 28.5M174 130.5L181 136.5L174 142.5M174 150L181 156L174 162M174 171.5L181 177.5L174 183.5"/><rect class="b" x="110" y="86" width="70" height="28"/><rect class="a" x="180" y="86" width="70" height="28"/><text class="tv" x="145" y="107" style="font-size:20px">N</text><text class="tv" x="215" y="107" style="font-size:20px">S</text><text class="tb" x="50" y="104">severní pól</text><text class="ta" x="306" y="104">jižní pól</text><text class="tm" x="180" y="208">indukční čáry míří vně magnetu od N k S</text></svg>
+          <figcaption>Magnetické pole tyčového magnetu: indukční čáry vycházejí ze severního pólu a vracejí se k jižnímu.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Póly na sebe působí</h3><p>Nesouhlasné póly (N a S) se <b>přitahují</b>, souhlasné (N a N, S a S) se <b>odpuzují</b>.</p>
+          <svg class="schema" viewBox="0 0 220 104" role="img" aria-label="Nahoře dva magnety otočené k sobě póly S a N: přitahují se. Dole dva magnety otočené k sobě póly S a S: odpuzují se."><rect class="b" x="24" y="10" width="30" height="22"/><rect class="a" x="54" y="10" width="30" height="22"/><rect class="b" x="136" y="10" width="30" height="22"/><rect class="a" x="166" y="10" width="30" height="22"/><text class="pol" x="39" y="27">N</text><text class="pol" x="69" y="27">S</text><text class="pol" x="151" y="27">N</text><text class="pol" x="181" y="27">S</text><path class="la" d="M90 21H104M99 16l5 5l-5 5M130 21H116M121 16l-5 5l5 5"/><text x="110" y="48">přitahují se</text><rect class="b" x="24" y="60" width="30" height="22"/><rect class="a" x="54" y="60" width="30" height="22"/><rect class="a" x="136" y="60" width="30" height="22"/><rect class="b" x="166" y="60" width="30" height="22"/><text class="pol" x="39" y="77">N</text><text class="pol" x="69" y="77">S</text><text class="pol" x="151" y="77">S</text><text class="pol" x="181" y="77">N</text><path class="la" d="M104 71H90M95 66l-5 5l5 5M116 71H130M125 66l5 5l-5 5"/><text x="110" y="98">odpuzují se</text></svg></article>
+        <article class="vyklad-karta"><h3>Dělení magnetu</h3><p>Rozlomením magnetu vzniknou <b>dva celé magnety</b>, každý se severním i jižním pólem. Samotný pól oddělit nejde.</p></article>
+        <article class="vyklad-karta"><h3>Magnetování</h3><p>Železný předmět se u magnetu sám stává magnetem. <b>Měkké železo</b> jen dočasně, <b>ocel</b> trvale.</p></article>
+        <article class="vyklad-karta"><h3>Kompas</h3><p>Střelka je malý magnet. Její severní pól ukazuje k severu, protože v blízkosti severního zeměpisného pólu leží <b>jižní magnetický pól Země</b>.</p></article>
+        <article class="vyklad-karta"><h3>Elektromagnet</h3><p>Cívka se železným jádrem, kterou prochází proud. Dá se <b>zapnout a vypnout</b>; sílí s větším proudem a s větším počtem závitů.</p></article>
+      </div>
+      <p>Magnetické pole Země nás chrání před částicemi ze Slunce; v polárních oblastech část z nich vniká do atmosféry
+        a rozsvěcuje polární záři. Elektromagnety pracují v jeřábu na železný šrot, ve zvonku, v relé i v reproduktoru.
+        <b>Pozor:</b> silné magnety nepatří k platebním kartám, hodinkám ani ke kardiostimulátorům a malé magnety se nikdy
+        nesmějí polykat.</p>
+      <aside class="zapamatuj">Nesouhlasné póly se přitahují, souhlasné odpuzují. Indukční čáry míří vně magnetu od N k S. Rozdělením magnetu vzniknou dva magnety – pól oddělit nejde.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: póly neoznačeného magnetu</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Máš tyčový magnet, na kterém nejsou označené póly, a kompas. Jak zjistíš, který konec magnetu je severní pól?</p>
+      <ol class="kroky">
+        <li>Připomenu si, co vím: střelka kompasu je malý magnet a její <b>severní pól</b> je barevně označený. Nesouhlasné póly se přitahují, souhlasné odpuzují.</li>
+        <li>Magnet položím na stůl dál od železných předmětů. Jeho konce si pojmenuji <b>A</b> a <b>B</b>. Kompas přiložím ke konci A, do osy magnetu.</li>
+        <li>Pozoruji střelku: ke konci A se natočila <b>severním pólem</b>.</li>
+        <li>Usoudím: severní pól střelky přitahuje jen nesouhlasný pól. Konec A je proto <b>jižní pól (S)</b>.</li>
+        <li>Každý magnet má oba póly, konec B je tedy <b>severní pól (N)</b>. Ověřím to: přenesu kompas ke konci B – střelka se k němu natočí jižním pólem.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Konec, ke kterému se střelka natočí severním pólem, je jižní pól magnetu; druhý konec je severní.</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="pritahne" class="active">Přitáhne ho magnet?</button>
+    <button data-rezim="poly">Přitahují se, nebo odpuzují</button>
+    <button data-rezim="kompas">Kompas a póly</button>
+    <button data-rezim="elektro">Elektromagnet</button>
+    <button data-rezim="pravda">Pravda, nebo ne</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Magnet přitahuje</b> železo, ocel, nikl a kobalt (feromagnetické látky); hliník, měď, sklo, dřevo a plast ne.
+    <b>Póly:</b> severní N a jižní S – nesouhlasné se přitahují, souhlasné odpuzují; uprostřed tyčového magnetu je netečné pásmo.
+    Rozdělením magnetu vzniknou dva celé magnety. <b>Indukční čáry</b> (magnetické siločáry) jsou uzavřené, vně magnetu míří
+    od N k S; hustší čáry = silnější pole. <b>Magnetování:</b> měkké železo dočasně, ocel trvale.
+    <b>Kompas:</b> severní pól střelky ukazuje k severu – u severního zeměpisného pólu leží jižní magnetický pól Země.
+    <b>Elektromagnet</b> = cívka se železným jádrem, kterou prochází proud; zesílí ho větší proud a víc závitů, vypne ho přerušení proudu.
+    <b>Bezpečnost:</b> silné magnety nepatří ke kartám, hodinkám a kardiostimulátorům; magnety se nesmějí polykat.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_f6_magnetismus', $('skore'));
+let rezim = 'pritahne';
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* ---- póly a kreslení magnetů ------------------------------------------------------ */
+const POL = {
+  N: { z: 'N', nom: 'severní', gen: 'severního', dat: 'severnímu', ins: 'severním' },
+  S: { z: 'S', nom: 'jižní', gen: 'jižního', dat: 'jižnímu', ins: 'jižním' },
+};
+const opacny = p => (p === 'N' ? 'S' : 'N');
+const sPolem = P => `${P.ins.startsWith('s') ? 'se' : 's'} ${P.ins} pólem`;   // se severním / s jižním pólem
+
+/* Tyčový magnet se středem [x, y]. poly = dva znaky: vodorovně zleva doprava, svisle shora dolů;
+   'N' severní (okrová), 'S' jižní (modrá), '?' neoznačený. d = délka, t = tloušťka. */
+function magnetSvg(x, y, poly, osa = 'h', d = 100, t = 30) {
+  const tr = p => (p === 'N' ? 'b' : p === 'S' ? 'a' : 'bez');
+  const h = d / 2;
+  if (osa === 'h') {
+    return `<rect class="${tr(poly[0])}" x="${x - h}" y="${y - t / 2}" width="${h}" height="${t}"/>`
+      + `<rect class="${tr(poly[1])}" x="${x}" y="${y - t / 2}" width="${h}" height="${t}"/>`
+      + `<text class="pol" x="${x - h / 2}" y="${y + 6}">${poly[0]}</text><text class="pol" x="${x + h / 2}" y="${y + 6}">${poly[1]}</text>`;
+  }
+  return `<rect class="${tr(poly[0])}" x="${x - t / 2}" y="${y - h}" width="${t}" height="${h}"/>`
+    + `<rect class="${tr(poly[1])}" x="${x - t / 2}" y="${y}" width="${t}" height="${h}"/>`
+    + `<text class="pol" x="${x}" y="${y - h / 2 + 6}">${poly[0]}</text><text class="pol" x="${x}" y="${y + h / 2 + 6}">${poly[1]}</text>`;
+}
+const slovyPoly = o => `${o[0]} vlevo a ${o[1]} vpravo`;
+
+/* ---- Přitáhne ho magnet? ---------------------------------------------------------- */
+// a = magnet látku přitáhne; kov = kov, který magnet nepřitahuje (častá past)
+const LATKY = {
+  ocel: { a: true, p: 'ocel je slitina železa, tedy feromagnetická látka, a magnet ji přitáhne.' },
+  zelezo: { a: true, p: 'železo je feromagnetická látka, magnet ho přitáhne.' },
+  litina: { a: true, p: 'litina je slitina železa, magnet ji přitáhne.' },
+  nikl: { a: true, p: 'nikl patří mezi feromagnetické látky stejně jako železo a kobalt, magnet ho přitáhne.' },
+  kobalt: { a: true, p: 'kobalt patří mezi feromagnetické látky stejně jako železo a nikl, magnet ho přitáhne.' },
+  hlinik: { a: false, kov: true, p: 'hliník je sice kov, ale není feromagnetický, magnet ho proto nepřitáhne.' },
+  med: { a: false, kov: true, p: 'měď je sice kov, ale není feromagnetická, magnet ji proto nepřitáhne.' },
+  zlato: { a: false, kov: true, p: 'zlato je sice kov, ale není feromagnetické, magnet ho proto nepřitáhne.' },
+  stribro: { a: false, kov: true, p: 'stříbro je sice kov, ale není feromagnetické, magnet ho proto nepřitáhne.' },
+  mosaz: { a: false, kov: true, p: 'mosaz je slitina mědi a zinku a není feromagnetická, magnet ji proto nepřitáhne.' },
+  olovo: { a: false, kov: true, p: 'olovo je sice kov, ale není feromagnetické, magnet ho proto nepřitáhne.' },
+  cin: { a: false, kov: true, p: 'cín je sice kov, ale není feromagnetický, magnet ho proto nepřitáhne.' },
+  sklo: { a: false, p: 'sklo není feromagnetická látka, magnet ho nepřitáhne.' },
+  drevo: { a: false, p: 'dřevo není feromagnetická látka, magnet ho nepřitáhne.' },
+  plast: { a: false, p: 'plast není feromagnetická látka, magnet ho nepřitáhne.' },
+  pryz: { a: false, p: 'pryž není feromagnetická látka, magnet ji nepřitáhne.' },
+  papir: { a: false, p: 'papír není feromagnetická látka, magnet ho nepřitáhne.' },
+  porcelan: { a: false, p: 'porcelán není feromagnetická látka, magnet ho nepřitáhne.' },
+  korek: { a: false, p: 'korek není feromagnetická látka, magnet ho nepřitáhne.' },
+  bavlna: { a: false, p: 'bavlna není feromagnetická látka, magnet ji nepřitáhne.' },
+  krida: { a: false, p: 'křída není feromagnetická látka, magnet ji nepřitáhne.' },
+  vosk: { a: false, p: 'vosk není feromagnetická látka, magnet ho nepřitáhne.' },
+};
+const PREDMETY = [
+  ['ocelový hřebík', 'ocel'], ['ocelová kancelářská sponka', 'ocel'], ['ocelový šroub', 'ocel'], ['ocelová šicí jehla', 'ocel'],
+  ['ocelový špendlík', 'ocel'], ['ocelová matice', 'ocel'], ['ocelová kulička z ložiska', 'ocel'], ['ocelový pilový list', 'ocel'],
+  ['ocelová pružina', 'ocel'], ['železné piliny', 'zelezo'], ['železná podkova', 'zelezo'], ['kousek železného plechu', 'zelezo'],
+  ['litinová pánev', 'litina'], ['niklový plíšek', 'nikl'], ['kousek kobaltu', 'kobalt'],
+  ['hliníková fólie', 'hlinik'], ['hliníkový ešus', 'hlinik'], ['měděný drát', 'med'], ['měděná trubka', 'med'],
+  ['zlatý prsten', 'zlato'], ['stříbrná lžička', 'stribro'], ['mosazný klíč', 'mosaz'], ['olověné rybářské závaží', 'olovo'],
+  ['cínový vojáček', 'cin'],
+  ['skleněná kulička', 'sklo'], ['dřevěná špejle', 'drevo'], ['plastové pravítko', 'plast'], ['pryžová mazací guma', 'pryz'],
+  ['list papíru', 'papir'], ['porcelánový hrnek', 'porcelan'], ['korková zátka', 'korek'], ['bavlněný kapesník', 'bavlna'],
+  ['kousek křídy', 'krida'], ['vosková svíčka', 'vosk'],
+].map(([n, latka]) => ({ n, latka, ...LATKY[latka] }));
+const PRITAHNE_ANO = PREDMETY.filter(x => x.a);
+const PRITAHNE_NE = PREDMETY.filter(x => !x.a);
+
+function pritahne() {
+  const r = Math.random();
+  const chyby = {};
+  if (r < 0.5) {
+    const x = Math.random() < 0.5 ? lizni('pritahneAno', PRITAHNE_ANO) : lizni('pritahneNe', PRITAHNE_NE);
+    chyby[x.a ? 'ne' : 'ano'] = `Ne – ${x.p}`;
+    return {
+      druh: 'Přitáhne magnet tento předmět?', text: velke(x.n), trida: 'dve',
+      moznosti: [{ klic: 'ano', popis: 'přitáhne' }, { klic: 'ne', popis: 'nepřitáhne' }],
+      spravny: x.a ? 'ano' : 'ne', ok: `✅ ${velke(x.p)}`, chyby,
+    };
+  }
+  if (r < 0.75) {
+    // jeden předmět z feromagnetické látky mezi třemi, které magnet nepřitáhne (aspoň jeden z nich je kov)
+    const s = lizni('kteryAno', PRITAHNE_ANO);
+    const kov = Uloha.nahodne(PRITAHNE_NE.filter(x => x.kov));
+    const jine = [kov, ...Uloha.zamichej(PRITAHNE_NE.filter(x => x !== kov)).slice(0, 2)];
+    jine.forEach(x => { chyby[x.n] = `Ne – ${x.n}: ${x.p}`; });
+    return {
+      druh: 'Který z těchto předmětů magnet přitáhne?', text: 'Vyber jediný předmět, který se k magnetu přitáhne.', trida: '',
+      moznosti: Uloha.zamichej([s, ...jine]).map(x => ({ klic: x.n, popis: x.n })),
+      spravny: s.n, ok: `✅ ${velke(s.n)}: ${s.p}`, chyby,
+    };
+  }
+  const s = lizni('kteryNe', PRITAHNE_NE);
+  const jine = Uloha.zamichej(PRITAHNE_ANO).slice(0, 3);
+  jine.forEach(x => { chyby[x.n] = `Ne – ${x.n}: ${x.p}`; });
+  return {
+    druh: 'Který z těchto předmětů magnet nepřitáhne?', text: 'Vyber jediný předmět, který magnet nechá ležet.', trida: '',
+    moznosti: Uloha.zamichej([s, ...jine]).map(x => ({ klic: x.n, popis: x.n })),
+    spravny: s.n, ok: `✅ ${velke(s.n)}: ${s.p}`, chyby,
+  };
+}
+
+/* ---- Přitahují se, nebo odpuzují -------------------------------------------------- */
+const pritahujiSe = (a, b) => a !== b;      // nesouhlasné póly se přitahují
+const druhDvojice = (a, b) => (a === b ? 'souhlasné' : 'nesouhlasné');
+const coDelaji = (a, b) => (a === b ? 'odpuzují' : 'přitahují');
+const MOZNOSTI_PO = [{ klic: 'p', popis: 'přitahují se' }, { klic: 'o', popis: 'odpuzují se' }];
+const MOZNOSTI_POL = [{ klic: 'N', popis: 'severní pól (N)' }, { klic: 'S', popis: 'jižní pól (S)' }];
+const ORIENTACE = ['NS', 'SN'];
+
+const POLY_ULOHY = [];
+ORIENTACE.forEach(l => ORIENTACE.forEach(p => {
+  POLY_ULOHY.push({ typ: 'dva', l, p });
+  ORIENTACE.forEach(q => POLY_ULOHY.push({ typ: 'tri', l, p, q }));
+}));
+['N', 'S'].forEach(a => {
+  ['N', 'S'].forEach(b => {
+    [0, 1, 2].forEach(s => POLY_ULOHY.push({ typ: 'slovne', a, b, s }));
+    [0, 1].forEach(s => POLY_ULOHY.push({ typ: 'obracene', a, b, s }));
+  });
+  POLY_ULOHY.push({ typ: 'hrebik', a });
+});
+POLY_ULOHY.push({ typ: 'krouzky', vznasi: true }, { typ: 'krouzky', vznasi: false });
+
+function chybaPO(a, b) {
+  // vysvětlení pro opačnou odpověď, než je správná
+  return a === b
+    ? `Ne – k sobě míří dva ${a === 'N' ? 'severní' : 'jižní'} póly. Souhlasné póly se odpuzují.`
+    : 'Ne – k sobě míří severní a jižní pól. Nesouhlasné póly se přitahují.';
+}
+
+function poly() {
+  const u = lizni('poly', POLY_ULOHY);
+  const chyby = {};
+  if (u.typ === 'dva') {
+    const a = u.l[1], b = u.p[0];
+    chyby[pritahujiSe(a, b) ? 'o' : 'p'] = chybaPO(a, b);
+    return {
+      druh: 'Přitahují se, nebo odpuzují?', text: 'Dva tyčové magnety leží v řadě za sebou.', trida: 'dve',
+      obr: `<svg class="schema uloha-obr" viewBox="0 0 320 70" role="img" aria-label="Dva tyčové magnety v řadě. Levý má pól ${slovyPoly(u.l)}, pravý má pól ${slovyPoly(u.p)}.">${magnetSvg(85, 35, u.l)}${magnetSvg(235, 35, u.p)}<text class="tv" x="160" y="43" style="font-size:22px">?</text></svg>`,
+      moznosti: MOZNOSTI_PO, spravny: pritahujiSe(a, b) ? 'p' : 'o',
+      ok: `✅ K sobě míří póly ${a} a ${b} – ${druhDvojice(a, b)} póly se ${coDelaji(a, b)}.`, chyby,
+    };
+  }
+  if (u.typ === 'tri') {
+    const l1 = u.l[1], l2 = u.p[0], p1 = u.p[1], p2 = u.q[0];
+    const spravny = (pritahujiSe(l1, l2) ? 'p' : 'o') + (pritahujiSe(p1, p2) ? 'p' : 'o');
+    const vlevo = `Vlevo k sobě míří póly ${l1} a ${l2} – ${druhDvojice(l1, l2)}, takže se ${coDelaji(l1, l2)}.`;
+    const vpravo = `Vpravo k sobě míří póly ${p1} a ${p2} – ${druhDvojice(p1, p2)}, takže se ${coDelaji(p1, p2)}.`;
+    const popisy = {
+      pp: 's levým i s pravým se přitahuje', po: 's levým se přitahuje, s pravým se odpuzuje',
+      op: 's levým se odpuzuje, s pravým se přitahuje', oo: 's levým i s pravým se odpuzuje',
+    };
+    Object.keys(popisy).filter(k => k !== spravny).forEach(k => {
+      chyby[k] = 'Ne. ' + [k[0] !== spravny[0] ? vlevo : '', k[1] !== spravny[1] ? vpravo : ''].filter(Boolean).join(' ');
+    });
+    return {
+      druh: 'Tři magnety v řadě', text: 'Jak působí prostřední magnet na své dva sousedy?', trida: 'dlouhe',
+      obr: `<svg class="schema uloha-obr" viewBox="0 0 320 72" role="img" aria-label="Tři tyčové magnety v řadě. Levý má pól ${slovyPoly(u.l)}, prostřední ${slovyPoly(u.p)}, pravý ${slovyPoly(u.q)}."><text class="tm" x="58" y="18">levý</text><text class="tm" x="160" y="18">prostřední</text><text class="tm" x="262" y="18">pravý</text>${magnetSvg(58, 46, u.l, 'h', 84)}${magnetSvg(160, 46, u.p, 'h', 84)}${magnetSvg(262, 46, u.q, 'h', 84)}</svg>`,
+      moznosti: Object.keys(popisy).map(k => ({ klic: k, popis: popisy[k] })), spravny,
+      ok: `✅ ${vlevo} ${vpravo}`, chyby,
+    };
+  }
+  if (u.typ === 'slovne') {
+    const A = POL[u.a], B = POL[u.b];
+    const texty = [
+      `K ${A.dat} pólu jednoho magnetu přiblížíš ${B.nom} pól druhého magnetu.`,
+      u.a === u.b
+        ? `Dva tyčové magnety položíš na stůl tak, že k sobě míří oba ${A.ins} pólem.`
+        : `Dva tyčové magnety položíš na stůl tak, že první míří k druhému ${A.ins} pólem a druhý k prvnímu ${B.ins} pólem.`,
+      `Na vozíčku leží magnet otočený ${A.ins} pólem dopředu. Zepředu k němu přiblížíš ${B.nom} pól jiného magnetu.`,
+    ];
+    chyby[pritahujiSe(u.a, u.b) ? 'o' : 'p'] = chybaPO(u.a, u.b);
+    return {
+      druh: 'Přitahují se, nebo odpuzují?', text: texty[u.s], trida: 'dve',
+      moznosti: MOZNOSTI_PO, spravny: pritahujiSe(u.a, u.b) ? 'p' : 'o',
+      ok: u.a === u.b ? `✅ Dva ${A.nom} póly jsou souhlasné – odpuzují se.` : '✅ Severní a jižní pól jsou nesouhlasné – přitahují se.', chyby,
+    };
+  }
+  if (u.typ === 'obracene') {
+    // u.a = známý pól, u.b = hledaný pól
+    const A = POL[u.a], B = POL[u.b], jiny = POL[opacny(u.b)];
+    const prit = pritahujiSe(u.a, u.b);
+    const text = u.s === 0
+      ? `Dva magnety se ${prit ? 'přitahují' : 'odpuzují'}. První je k druhému otočen ${A.ins} pólem. Kterým pólem je k němu otočen druhý magnet?`
+      : `Neoznačený konec magnetu je ${prit ? `přitahován k ${A.dat} pólu` : `odpuzován od ${A.gen} pólu`} jiného magnetu. Jaký pól je na neoznačeném konci?`;
+    chyby[opacny(u.b)] = `Ne – ${jiny.nom} pól by se ${sPolem(A)} ${prit ? 'odpuzoval' : 'přitahoval'}, protože jsou to póly ${prit ? 'souhlasné' : 'nesouhlasné'}.`;
+    return {
+      druh: 'Který je to pól?', text, trida: 'dve',
+      moznosti: MOZNOSTI_POL, spravny: u.b,
+      ok: `✅ ${velke(B.nom)} pól: ${prit ? 'přitahují se jen nesouhlasné póly' : 'odpuzují se jen souhlasné póly'}.`, chyby,
+    };
+  }
+  if (u.typ === 'hrebik') {
+    const A = POL[u.a];
+    chyby.odpudi = 'Ne – odpuzovat se mohou jen dva magnety, a to souhlasnými póly. Nezmagnetovaný hřebík přitáhne severní i jižní pól.';
+    chyby.nic = 'Ne – ocel je feromagnetická látka a magnet ji přitahuje kterýmkoli pólem.';
+    return {
+      druh: 'Co se stane?', text: `K ${A.dat} pólu magnetu přiblížíš ocelový hřebík, který není zmagnetovaný.`, trida: '',
+      moznosti: [{ klic: 'pritahne', popis: 'magnet hřebík přitáhne' }, { klic: 'odpudi', popis: 'magnet hřebík odpudí' },
+        { klic: 'nic', popis: 'nestane se nic' }],
+      spravny: 'pritahne', ok: '✅ Magnet přitahuje ocelové předměty severním i jižním pólem.', chyby,
+    };
+  }
+  // dva kroužkové magnety na svislé tyčce
+  chyby[u.vznasi ? 'ne' : 'so'] = u.vznasi
+    ? 'Ne – nesouhlasné póly by se přitáhly a horní magnet by dosedl na dolní.'
+    : 'Ne – souhlasné póly by se odpuzovaly a horní magnet by se nad dolním vznášel.';
+  return {
+    druh: 'Jak jsou k sobě otočené?',
+    text: `Dva kroužkové magnety jsou navlečené na svislé dřevěné tyčce. Horní magnet ${u.vznasi ? 'se vznáší kousek nad dolním' : 'přiskočil k dolnímu a drží na něm'}.`,
+    trida: 'dve',
+    moznosti: [{ klic: 'so', popis: 'souhlasnými póly' }, { klic: 'ne', popis: 'nesouhlasnými póly' }],
+    spravny: u.vznasi ? 'so' : 'ne',
+    ok: u.vznasi ? '✅ Souhlasné póly se odpuzují – horní magnet proto drží nad dolním.' : '✅ Nesouhlasné póly se přitahují – magnety se spojily.',
+    chyby,
+  };
+}
+
+/* ---- Kompas a póly ---------------------------------------------------------------- */
+const SMERY = {
+  L: { dx: -1, dy: 0, slovo: 'doleva', popis: '← doleva' }, P: { dx: 1, dy: 0, slovo: 'doprava', popis: 'doprava →' },
+  N: { dx: 0, dy: -1, slovo: 'nahoru', popis: '↑ nahoru' }, D: { dx: 0, dy: 1, slovo: 'dolů', popis: '↓ dolů' },
+};
+const PROTI = { L: 'P', P: 'L', N: 'D', D: 'N' };
+
+/* Obrázek: magnet a kompas v jeho ose. osa 'h' / 'v'; poly = póly magnetu (zleva / shora, '?' = neoznačené);
+   strana 0 = kompas před prvním pólem (vlevo / nahoře), 1 = za druhým (vpravo / dole);
+   strelka = směr hrotu (severního pólu střelky), nebo null → otazník. */
+function kompasObr(osa, poly, strana, strelka) {
+  const vod = osa === 'h';
+  const sirka = 320, vyska = vod ? (strelka ? 124 : 92) : 216;
+  const cx = vod ? (strana ? 268 : 52) : 160, cy = vod ? 52 : (strana ? 176 : 40);
+  const mx = vod ? (strana ? 120 : 200) : 160, my = vod ? 52 : (strana ? 70 : 146);
+  const kde = vod ? (strana ? 'vpravo od něj' : 'vlevo od něj') : (strana ? 'pod ním' : 'nad ním');
+  const polyText = poly === '??' ? 'póly magnetu nejsou označené'
+    : vod ? `magnet má pól ${slovyPoly(poly)}` : `magnet má pól ${poly[0]} nahoře a ${poly[1]} dole`;
+  let s = vod ? `<path class="c ten d" d="M12 52H308"/>` : `<path class="c ten d" d="M160 8V208"/>`;
+  s += magnetSvg(mx, my, poly, osa, vod ? 120 : 110);
+  s += `<circle class="bez" cx="${cx}" cy="${cy}" r="28"/>`;
+  s += vod ? `<text class="tm" x="${cx}" y="16">kompas</text>` : `<text class="tm l" x="${cx + 36}" y="${cy + 4}">kompas</text>`;
+  let popisStrelky = 'Směr střelky není zakreslen.';
+  if (strelka) {
+    const { dx, dy, slovo } = SMERY[strelka];
+    const hrot = [cx + 21 * dx, cy + 21 * dy], pata = [cx - 21 * dx, cy - 21 * dy];
+    s += `<path class="c" d="M${cx} ${cy}L${pata[0]} ${pata[1]}"/>`
+      + `<path class="b" d="M${hrot[0]} ${hrot[1]}L${cx - 6 * dy} ${cy + 6 * dx}L${cx + 6 * dy} ${cy - 6 * dx}Z"/>`
+      + `<circle class="p" cx="${cx}" cy="${cy}" r="2.5"/>`;
+    s += vod ? '<text class="tm" x="160" y="114">hrot střelky = její severní pól</text>'
+      : '<text class="tm l" x="12" y="104">hrot střelky =</text><text class="tm l" x="12" y="120">její severní pól</text>';
+    popisStrelky = `Hrot střelky (její severní pól) míří ${slovo}.`;
+  } else {
+    s += `<text class="tv" x="${cx}" y="${cy + 8}" style="font-size:22px">?</text>`;
+  }
+  return `<svg class="schema uloha-obr${vod ? '' : ' na-vysku'}" viewBox="0 0 ${sirka} ${vyska}" role="img" aria-label="Tyčový magnet leží ${vod ? 'vodorovně' : 'svisle'}, ${polyText}. Kompas leží v ose magnetu ${kde}. ${popisStrelky}">${s}</svg>`;
+}
+
+const ZEME_OTAZKY = [
+  { q: 'Kompas leží na stole daleko od magnetů a železných předmětů. Kam ukazuje severní pól jeho střelky?', s: 'k severu',
+    ok: 'Severní pól střelky ukazuje k severu – podle toho dostal jméno.',
+    n: [['k jihu', 'Ne – k jihu míří opačný, jižní pól střelky.'],
+      ['k východu', 'Ne – střelka se ustálí v severojižním směru. Východ najdeš po pravé ruce, když stojíš čelem k severu.'],
+      ['k západu', 'Ne – střelka se ustálí v severojižním směru. Západ najdeš po levé ruce, když stojíš čelem k severu.']] },
+  { q: 'Kompas leží na stole daleko od magnetů a železných předmětů. Kam ukazuje jižní pól jeho střelky?', s: 'k jihu',
+    ok: 'Jižní pól střelky míří k jihu, severní pól k severu.',
+    n: [['k severu', 'Ne – k severu míří severní pól střelky.'],
+      ['k východu', 'Ne – střelka se ustálí v severojižním směru, ne ve směru východ–západ.'],
+      ['k západu', 'Ne – střelka se ustálí v severojižním směru, její jižní pól míří k jihu.']] },
+  { q: 'Který magnetický pól Země leží v blízkosti severního zeměpisného pólu?', s: 'jižní magnetický pól',
+    ok: 'Severní pól střelky míří k severu, protože ho přitahuje nesouhlasný – jižní – magnetický pól Země.',
+    n: [['severní magnetický pól', 'Ne – ten by severní pól střelky odpuzoval. Střelka míří severním pólem k severu, takže tam musí ležet pól nesouhlasný.'],
+      ['žádný, Země magnetické póly nemá', 'Ne – Země má magnetické pole i magnetické póly, díky nim kompas funguje.']] },
+  { q: 'Proč se střelka kompasu natáčí k severu?', s: 'Země má magnetické pole a střelka je malý magnet',
+    ok: 'Na střelku působí magnetické pole Země a natáčí ji do severojižního směru.',
+    n: [['střelku přitahuje hvězda Polárka', 'Ne – hvězdy na střelku nepůsobí. Střelku natáčí magnetické pole Země.'],
+      ['střelku otáčí gravitace', 'Ne – gravitace táhne střelku dolů k zemi, k severu ji nenatáčí.'],
+      ['střelka je z mědi a měď míří k severu', 'Ne – střelka je z oceli a je to malý trvalý magnet. Měď se zmagnetovat nedá.']] },
+  { q: 'Ke kompasu přiblížíš ze strany silný magnet. Co udělá střelka?', s: 'vychýlí se – natočí se podle pole blízkého magnetu',
+    ok: 'Pole blízkého magnetu je u kompasu silnější než pole Země, střelka se natočí podle něj.',
+    n: [['nic, střelka reaguje jen na magnetické pole Země', 'Ne – střelka je magnet a působí na ni každé magnetické pole, nejen zemské.'],
+      ['přestane být magnetem a zastaví se', 'Ne – střelka zůstává magnetem, jen se natočí podle silnějšího pole.']] },
+  { q: 'Co je střelka kompasu?', s: 'malý lehký magnet, který se může volně otáčet',
+    ok: 'Střelka je malý trvalý magnet uložený na hrotu, aby se mohla volně otáčet.',
+    n: [['malý elektromagnet napájený baterií', 'Ne – střelka je trvalý magnet, žádný proud nepotřebuje.'],
+      ['kousek mědi uložený na hrotu', 'Ne – měď není feromagnetická a magnetické pole Země by ji nenatočilo.'],
+      ['plastový ukazatel přilepený ke dnu', 'Ne – plast na magnetické pole nereaguje a přilepená střelka by se nemohla otáčet.']] },
+  { q: 'Před čím chrání Zemi její magnetické pole?', s: 'před proudem částic ze Slunce',
+    ok: 'Magnetické pole Země většinu částic letících ze Slunce odkloní.',
+    n: [['před deštěm a sněhem', 'Ne – počasí vzniká v atmosféře, magnetické pole na ně nemá vliv.'],
+      ['před zemětřesením', 'Ne – zemětřesení vzniká pohybem v zemské kůře, magnetické pole mu nezabrání.'],
+      ['před dopadem meteoritů', 'Ne – tělesa z vesmíru brzdí a spaluje atmosféra, ne magnetické pole.']] },
+];
+
+const KOMPAS_ULOHY = [];
+['h', 'v'].forEach(osa => [0, 1].forEach(strana => {
+  ORIENTACE.forEach(o => KOMPAS_ULOHY.push({ typ: 'kam', osa, strana, poly: o }));
+  [true, false].forEach(k => KOMPAS_ULOHY.push({ typ: 'ktery', osa, strana, kMagnetu: k }));
+}));
+['N', 'S'].forEach(a => KOMPAS_ULOHY.push({ typ: 'slovne', a }));
+ZEME_OTAZKY.forEach(z => KOMPAS_ULOHY.push({ typ: 'zeme', z }));
+
+/* Směr od magnetu ke kompasu (tedy „od magnetu“) pro danou osu a stranu. */
+const smerOd = (osa, strana) => (osa === 'h' ? (strana ? 'P' : 'L') : (strana ? 'D' : 'N'));
+
+function kompas() {
+  const u = lizni('kompas', KOMPAS_ULOHY);
+  const chyby = {};
+  if (u.typ === 'kam') {
+    const blizky = u.poly[u.strana], od = smerOd(u.osa, u.strana), k = PROTI[od];
+    // severní pól střelky míří od severního pólu magnetu a k jižnímu
+    const spravny = blizky === 'N' ? od : k, opak = PROTI[spravny];
+    chyby[opak] = blizky === 'N'
+      ? 'Ne – tak by severní pól střelky mířil k severnímu pólu magnetu. Souhlasné póly se odpuzují, k magnetu se natočí jižní pól střelky.'
+      : 'Ne – tak by k jižnímu pólu magnetu mířil jižní pól střelky. Souhlasné póly se odpuzují, k magnetu se natočí severní pól střelky.';
+    Object.keys(SMERY).filter(s => s !== spravny && s !== opak).forEach(s => {
+      chyby[s] = `${velke(SMERY[s].slovo)} ne – kompas leží v ose magnetu, střelka se proto natočí podél této osy, ne napříč.`;
+    });
+    return {
+      druh: 'Kam se natočí severní pól střelky?', text: 'Kompas leží blízko magnetu, přesně v jeho ose.', trida: '',
+      obr: kompasObr(u.osa, u.poly, u.strana, null),
+      moznosti: ['L', 'P', 'N', 'D'].map(s => ({ klic: s, popis: SMERY[s].popis })), spravny,
+      ok: `✅ ${velke(SMERY[spravny].slovo)}. Blíž ke kompasu je ${POL[blizky].nom} pól magnetu – ${blizky === 'N' ? 'severní pól střelky odpuzuje, hrot míří od magnetu' : 'severní pól střelky přitahuje, hrot míří k magnetu'}.`,
+      chyby,
+    };
+  }
+  if (u.typ === 'ktery') {
+    const od = smerOd(u.osa, u.strana);
+    const spravny = u.kMagnetu ? 'S' : 'N';
+    chyby[opacny(spravny)] = u.kMagnetu
+      ? 'Ne – severní pól magnetu by severní pól střelky odpuzoval a hrot by mířil od magnetu.'
+      : 'Ne – jižní pól magnetu by severní pól střelky přitáhl a hrot by mířil k magnetu.';
+    return {
+      druh: 'Který pól magnetu je blíž ke kompasu?', text: 'Póly magnetu nejsou označené. Pomůže ti střelka kompasu.', trida: 'dve',
+      obr: kompasObr(u.osa, '??', u.strana, u.kMagnetu ? PROTI[od] : od),
+      moznosti: MOZNOSTI_POL, spravny,
+      ok: u.kMagnetu
+        ? '✅ Jižní pól: severní pól střelky míří k magnetu, přitahuje ho tedy pól nesouhlasný.'
+        : '✅ Severní pól: severní pól střelky míří od magnetu, odpuzuje ho tedy pól souhlasný.',
+      chyby,
+    };
+  }
+  if (u.typ === 'slovne') {
+    const A = POL[u.a], B = POL[opacny(u.a)];
+    chyby[u.a] = `Ne – ${A.nom} pól střelky a ${A.nom} pól magnetu jsou souhlasné póly, ty se odpuzují.`;
+    return {
+      druh: 'Který pól střelky?', text: `Kompas položíš těsně k ${A.dat} pólu tyčového magnetu. Který pól střelky se natočí k magnetu?`, trida: 'dve',
+      moznosti: [{ klic: 'N', popis: 'severní pól střelky' }, { klic: 'S', popis: 'jižní pól střelky' }],
+      spravny: opacny(u.a), ok: `✅ ${velke(B.nom)} pól střelky – přitahují se nesouhlasné póly.`, chyby,
+    };
+  }
+  const z = u.z;
+  z.n.forEach(([t, proc]) => { chyby[t] = proc; });
+  return {
+    druh: 'Kompas a Země', text: z.q, trida: z.n.some(([t]) => t.length > 24) || z.s.length > 24 ? 'dlouhe' : '',
+    moznosti: Uloha.zamichej([z.s, ...z.n.map(([t]) => t)]).map(t => ({ klic: t, popis: t })),
+    spravny: z.s, ok: `✅ ${z.ok}`, chyby,
+  };
+}
+
+/* ---- Elektromagnet ----------------------------------------------------------------- */
+const PROUDY = [0.2, 0.5, 1, 1.5, 2, 3];
+const ZAVITY = [50, 100, 150, 200, 300, 400, 500];
+const dve = pole => Uloha.zamichej(pole).slice(0, 2).sort((a, b) => a - b);   // dvě různé hodnoty, menší první
+const amper = i => `${Uloha.cislo(i)}\u00a0A`;
+const zavitu = n => Uloha.tvar(n, 'závit', 'závity', 'závitů').replace(' ', '\u00a0');
+const EM = 'Elektromagnet tvoří cívka se železným jádrem připojená k baterii.';
+
+// v: zesili / zeslabi / vypne / stejne; p = proč
+const ZMENY = [
+  { v: 'zesili', t: () => { const [a, b] = dve(PROUDY); return `${EM} Proud v cívce zvětšíme z ${amper(a)} na ${amper(b)}.`; },
+    p: 'Čím větší proud cívkou prochází, tím je elektromagnet silnější.' },
+  { v: 'zeslabi', t: () => { const [a, b] = dve(PROUDY); return `${EM} Proud v cívce zmenšíme z ${amper(b)} na ${amper(a)}.`; },
+    p: 'S menším proudem je magnetické pole cívky slabší.' },
+  { v: 'zesili', t: () => { const [a, b] = dve(ZAVITY); return `${EM} Na cívku navineme další závity: místo ${a} jich bude ${b}. Proud zůstane stejný.`; },
+    p: 'Čím víc závitů má cívka při stejném proudu, tím je elektromagnet silnější.' },
+  { v: 'zeslabi', t: () => { const [a, b] = dve(ZAVITY); return `${EM} Z cívky odvineme část závitů: místo ${b} jich zůstane ${a}. Proud zůstane stejný.`; },
+    p: 'S menším počtem závitů je při stejném proudu elektromagnet slabší.' },
+  { v: 'zesili', t: () => 'Cívkou bez jádra prochází proud. Zasuneme do ní jádro z měkkého železa.',
+    p: 'Železné jádro se v cívce zmagnetuje a její magnetické pole výrazně zesílí.' },
+  { v: 'zeslabi', t: () => `${EM} Železné jádro z cívky vytáhneme, proud teče dál.`,
+    p: 'Bez železného jádra má cívka s proudem jen slabé magnetické pole.' },
+  { v: 'zeslabi', t: () => `${EM} Železné jádro vyměníme za stejně velkou dřevěnou tyčku, proud teče dál.`,
+    p: 'Dřevo se nezmagnetuje a pole cívky nezesiluje – je to stejné, jako by cívka jádro neměla.' },
+  { v: 'zesili', t: () => `${EM} K baterii připojíme do série druhou stejnou, takže cívkou teče větší proud.`,
+    p: 'Větší proud znamená silnější elektromagnet.' },
+  { v: 'zeslabi', t: () => `${EM} Do obvodu zařadíme rezistor, takže cívkou teče menší proud.`,
+    p: 'Menší proud znamená slabší elektromagnet.' },
+  { v: 'vypne', t: () => `${EM} Rozepneme spínač v obvodu.`,
+    p: 'Bez proudu nemá cívka magnetické pole a jádro z měkkého železa přestane být magnetem.' },
+  { v: 'vypne', t: () => `${EM} Baterii odpojíme.`,
+    p: 'Bez zdroje proud neteče, cívka nemá magnetické pole a jádro z měkkého železa přestane být magnetem.' },
+  { v: 'vypne', t: () => `${EM} Jeden přívodní vodič se utrhne.`,
+    p: 'Přerušeným obvodem proud neteče, cívka nemá magnetické pole a jádro přestane být magnetem.' },
+  { v: 'stejne', t: () => `${EM} Přívody k baterii zaměníme, takže stejně velký proud teče cívkou opačným směrem.`,
+    p: 'Obrácením proudu se jen vymění severní a jižní pól elektromagnetu, jeho síla zůstane stejná.' },
+  { v: 'stejne', t: () => `${EM} Celý elektromagnet otočíme vzhůru nohama, zapojení se nezmění.`,
+    p: 'Síla elektromagnetu závisí na proudu, počtu závitů a jádru – ne na tom, jak je natočený.' },
+];
+const UCINKY = { zesili: 'zesílí', zeslabi: 'zeslabí', vypne: 'přestane přitahovat', stejne: 'nezmění se' };
+
+function chybaZmeny(z, k) {
+  if (z.v === 'zesili') return (k === 'zeslabi' ? 'Právě naopak. ' : k === 'vypne' ? 'Ne – proud cívkou teče dál. ' : 'Změní se. ') + z.p;
+  if (z.v === 'zeslabi') return (k === 'zesili' ? 'Právě naopak. ' : k === 'vypne' ? 'Úplně ne – cívkou pořád teče proud, takže slabé magnetické pole má dál. ' : 'Změní se. ') + z.p;
+  if (z.v === 'vypne') return (k === 'zesili' ? 'Právě naopak. ' : k === 'zeslabi' ? 'Nejen zeslabí – přestane přitahovat úplně. ' : 'Změní se. ') + z.p;
+  return (k === 'vypne' ? 'Ne – proud cívkou teče dál. ' : k === 'zesili' ? 'Nezesílí – proud, počet závitů i jádro zůstaly stejné. ' : 'Nezeslabí – proud, počet závitů i jádro zůstaly stejné. ') + z.p;
+}
+
+const UPRAVY = {
+  zesili: [['zvětšíš proud v cívce', 'větší proud elektromagnet zesílí.'],
+    ['navineš na cívku víc závitů', 'víc závitů při stejném proudu elektromagnet zesílí.']],
+  zeslabi: [['zmenšíš proud v cívce', 'menší proud elektromagnet zeslabí.'],
+    ['odvineš z cívky část závitů', 'méně závitů při stejném proudu elektromagnet zeslabí.'],
+    ['vytáhneš z cívky železné jádro', 'bez železného jádra elektromagnet zeslábne, slabé pole má ale cívka s proudem dál.']],
+  vypne: [['rozepneš spínač v obvodu', 'bez proudu přestane elektromagnet přitahovat.'],
+    ['odpojíš baterii', 'bez zdroje proud neteče a elektromagnet přestane přitahovat.']],
+  stejne: [['obrátíš směr proudu v cívce', 'obrácením proudu se jen vymění severní a jižní pól, síla zůstane stejná.']],
+};
+const CIM = {
+  zesili: { q: 'Čím ho zesílíš?', jine: ['zeslabi', 'vypne', 'stejne'] },
+  zeslabi: { q: 'Čím ho zeslabíš, ale nevypneš?', jine: ['zesili', 'stejne'] },
+  vypne: { q: 'Čím ho úplně vypneš?', jine: ['zesili', 'zeslabi', 'stejne'] },
+};
+
+const POJMY = [
+  { q: 'Co je elektromagnet?', s: [['cívka se železným jádrem, kterou prochází elektrický proud', 'Proud v cívce vytváří magnetické pole a železné jádro ho zesiluje.']],
+    n: [['tyčový magnet připojený k baterii', 'Ne – trvalý magnet baterii nepotřebuje. Elektromagnet je cívka se železným jádrem, kterou prochází proud.'],
+      ['kus železa, který přitahuje sám od sebe', 'Ne – železo se magnetem stává až v magnetickém poli, u elektromagnetu v poli cívky s proudem.'],
+      ['dva trvalé magnety spojené drátem', 'Ne – elektromagnet žádný trvalý magnet nepotřebuje, stačí cívka s proudem a železné jádro.']] },
+  { q: 'Proč jeřáb na šrotišti zvedá železný šrot elektromagnetem, a ne trvalým magnetem?',
+    s: [['elektromagnet jde vypnout – po vypnutí proudu šrot odpadne', 'Trvalý magnet by šrot držel pořád a nedal by se z něj snadno sundat.']],
+    n: [['elektromagnet přitahuje i hliník a měď', 'Ne – ani elektromagnet nepřitahuje hliník a měď, jen feromagnetické látky.'],
+      ['elektromagnet nepotřebuje elektřinu', 'Naopak – elektromagnet pracuje jen tehdy, když cívkou prochází proud.'],
+      ['elektromagnet má jen jeden pól', 'Ne – i elektromagnet má severní a jižní pól, stejně jako tyčový magnet.']] },
+  { q: 'Z čeho má být jádro elektromagnetu, aby šel dobře vypínat?',
+    s: [['z měkkého železa', 'Měkké železo je magnetem jen dočasně – po vypnutí proudu přestane přitahovat.']],
+    n: [['z tvrdé oceli', 'Ne – ocel by zůstala zmagnetovaná i po vypnutí proudu a elektromagnet by dál přitahoval.'],
+      ['z mědi', 'Ne – měď není feromagnetická, pole cívky by nezesílila.'],
+      ['z plastu', 'Ne – plast se nezmagnetuje, pole cívky by nezesílil.']] },
+  { q: 'Co platí o pólech elektromagnetu?',
+    s: [['má severní a jižní pól jako tyčový magnet', 'Cívka s proudem se chová jako tyčový magnet; obrácením proudu se póly vymění.']],
+    n: [['nemá žádné póly', 'Ne – každý magnet, i elektromagnet, má severní a jižní pól.'],
+      ['má jen severní pól', 'Ne – samotný pól neexistuje, magnet má vždy oba.'],
+      ['póly má jen tehdy, když proud neteče', 'Naopak – bez proudu elektromagnet magnetem není, póly má jen se zapnutým proudem.']] },
+  { q: 'Ve kterém z těchto zařízení pracuje elektromagnet?',
+    s: [['elektrický zvonek', 'Elektromagnet ve zvonku přitahuje kotvu s paličkou, která tluče do zvonku.'],
+      ['relé', 'V relé elektromagnet přitáhne kotvu a ta sepne nebo rozepne jiný obvod.'],
+      ['jeřáb na železný šrot', 'Jeřáb zapnutým elektromagnetem šrot zvedne a po vypnutí proudu ho pustí.']],
+    n: [['kompas', 'Ne – střelka kompasu je trvalý magnet, proud nepotřebuje.'],
+      ['magnetka na lednici', 'Ne – magnetka na lednici je trvalý magnet, drží bez proudu.'],
+      ['lihový teploměr', 'Ne – lihový teploměr využívá roztažnost kapaliny, žádný magnet v něm není.'],
+      ['svíčka', 'Ne – svíčka svítí hořením vosku, žádný magnet ani proud v ní není.']] },
+];
+
+const ELEKTRO_ULOHY = [
+  ...ZMENY.map(z => ({ typ: 'zmena', z })),
+  ...['zavity', 'proud', 'oboji', 'jadro', 'smer'].map(co => ({ typ: 'porovnej', co })),
+  ...POJMY.map(o => ({ typ: 'pojem', o })),
+  ...Object.keys(CIM).map(cil => ({ typ: 'cim', cil })),
+];
+
+function porovnej(co) {
+  const [n1, n2] = dve(ZAVITY), [i1, i2] = dve(PROUDY);
+  const popis = (n, i, jadro, navic = '') => `${zavitu(n)}, proud ${amper(i)}, ${jadro}${navic}`;
+  let silny, slaby, duvod, slabsiMa, stejneNe;
+  if (co === 'zavity') {
+    silny = popis(n2, i1, 'železné jádro'); slaby = popis(n1, i1, 'železné jádro');
+    duvod = 'při stejném proudu má víc závitů'; slabsiMa = 'má při stejném proudu méně závitů';
+    stejneNe = 'Ne – proud je stejný, ale počet závitů se liší. Víc závitů znamená silnější elektromagnet.';
+  } else if (co === 'proud') {
+    silny = popis(n1, i2, 'železné jádro'); slaby = popis(n1, i1, 'železné jádro');
+    duvod = 'při stejném počtu závitů jím teče větší proud'; slabsiMa = 'jím při stejném počtu závitů teče menší proud';
+    stejneNe = 'Ne – počet závitů je stejný, ale proud se liší. Větší proud znamená silnější elektromagnet.';
+  } else if (co === 'oboji') {
+    silny = popis(n2, i2, 'železné jádro'); slaby = popis(n1, i1, 'železné jádro');
+    duvod = 'má víc závitů a teče jím větší proud'; slabsiMa = 'má méně závitů a teče jím menší proud';
+    stejneNe = 'Ne – liší se počet závitů i proud, jeden z elektromagnetů má obojí větší.';
+  } else if (co === 'jadro') {
+    silny = popis(n1, i1, 'železné jádro'); slaby = popis(n1, i1, 'bez jádra');
+    duvod = 'železné jádro pole cívky výrazně zesiluje'; slabsiMa = 'nemá železné jádro, které pole cívky zesiluje';
+    stejneNe = 'Ne – závity i proud jsou stejné, ale jen jeden má železné jádro. To pole cívky výrazně zesiluje.';
+  }
+  const prvniA = Math.random() < 0.5;
+  const moznosti = [{ klic: 'A', popis: 'elektromagnet A' }, { klic: 'B', popis: 'elektromagnet B' }, { klic: 'stejne', popis: 'oba jsou stejně silné' }];
+  if (co === 'smer') {
+    const zaklad = popis(n1, i1, 'železné jádro'), obraceny = popis(n1, i1, 'železné jádro', ', proud teče opačným směrem');
+    return {
+      druh: 'Který elektromagnet je silnější?', trida: '',
+      text: `<b>A:</b> ${prvniA ? zaklad : obraceny}<br><b>B:</b> ${prvniA ? obraceny : zaklad}`,
+      moznosti, spravny: 'stejne',
+      ok: '✅ Oba jsou stejně silné: mají stejný počet závitů, stejný proud i jádro. Opačný směr proudu jen vymění póly.',
+      chyby: {
+        A: 'Ne – elektromagnet A nemá víc závitů ani větší proud než B. Směr proudu sílu nemění, jen vymění severní a jižní pól.',
+        B: 'Ne – elektromagnet B nemá víc závitů ani větší proud než A. Směr proudu sílu nemění, jen vymění severní a jižní pól.',
+      },
+    };
+  }
+  const spravny = prvniA ? 'A' : 'B', slabsi = prvniA ? 'B' : 'A';
+  return {
+    druh: 'Který elektromagnet je silnější?', trida: '',
+    text: `<b>A:</b> ${prvniA ? silny : slaby}<br><b>B:</b> ${prvniA ? slaby : silny}`,
+    moznosti, spravny,
+    ok: `✅ Silnější je elektromagnet ${spravny}: ${duvod}.`,
+    chyby: { [slabsi]: `Ne – elektromagnet ${slabsi} je slabší, protože ${slabsiMa}.`, stejne: stejneNe },
+  };
+}
+
+function elektro() {
+  const u = lizni('elektro', ELEKTRO_ULOHY);
+  const chyby = {};
+  if (u.typ === 'zmena') {
+    const z = u.z;
+    Object.keys(UCINKY).filter(k => k !== z.v).forEach(k => { chyby[k] = chybaZmeny(z, k); });
+    return {
+      druh: 'Jak se změní síla elektromagnetu?', text: z.t(), trida: '',
+      moznosti: Object.keys(UCINKY).map(k => ({ klic: k, popis: UCINKY[k] })), spravny: z.v,
+      ok: `✅ ${velke(UCINKY[z.v])}. ${z.p}`, chyby,
+    };
+  }
+  if (u.typ === 'porovnej') return porovnej(u.co);
+  if (u.typ === 'pojem') {
+    const o = u.o;
+    const [s, proc] = Uloha.nahodne(o.s);
+    const jine = Uloha.zamichej(o.n).slice(0, 3);
+    jine.forEach(([t, ne]) => { chyby[t] = ne; });
+    return {
+      druh: 'Elektromagnet', text: o.q, trida: 'dlouhe',
+      moznosti: Uloha.zamichej([s, ...jine.map(([t]) => t)]).map(t => ({ klic: t, popis: t })),
+      spravny: s, ok: `✅ ${proc}`, chyby,
+    };
+  }
+  const c = CIM[u.cil];
+  const [s, proc] = Uloha.nahodne(UPRAVY[u.cil]);
+  const jine = Uloha.zamichej(c.jine.flatMap(k => UPRAVY[k].map(([t, ne]) => [t, ne, k]))).slice(0, 3);
+  jine.forEach(([t, ne, k]) => { chyby[t] = `Ne – ${ne}${u.cil === 'vypne' && k === 'zeslabi' ? ' Úplně ho ale nevypne.' : ''}`; });
+  return {
+    druh: 'Elektromagnet', text: `${EM} ${c.q}`, trida: 'dlouhe',
+    moznosti: Uloha.zamichej([s, ...jine.map(([t]) => t)]).map(t => ({ klic: t, popis: t })),
+    spravny: s, ok: `✅ Ano – ${proc}`, chyby,
+  };
+}
+
+/* ---- Pravda, nebo ne ---------------------------------------------------------------- */
+const TVRZENI = [
+  { t: 'Každý magnet má dva póly – severní a jižní.', a: true, p: 'Značí se N a S a magnet u nich působí nejsilněji.' },
+  { t: 'Nesouhlasné póly dvou magnetů se přitahují.', a: true, p: 'Severní pól jednoho magnetu přitahuje jižní pól druhého.' },
+  { t: 'Dva jižní póly se navzájem odpuzují.', a: true, p: 'Souhlasné póly – dva jižní nebo dva severní – se vždy odpuzují.' },
+  { t: 'Uprostřed tyčového magnetu je netečné pásmo.', a: true, p: 'V netečném pásmu magnet drobné železné předměty téměř nepřitahuje.' },
+  { t: 'Rozlomením tyčového magnetu vzniknou dva magnety a každý má severní i jižní pól.', a: true, p: 'Samotný pól se od magnetu oddělit nedá.' },
+  { t: 'Indukční čáry míří vně magnetu od severního pólu k jižnímu.', a: true, p: 'Stejným směrem se v poli natočí severní pól malé magnetky.' },
+  { t: 'Kde jsou indukční čáry hustší, tam je magnetické pole silnější.', a: true, p: 'Nejhustší jsou u pólů magnetu.' },
+  { t: 'Železné piliny se kolem magnetu seřadí do řetízků podél indukčních čar.', a: true, p: 'Každá pilina se v poli zmagnetuje a natočí jako malá střelka.' },
+  { t: 'Magnet působí na železný hřebík i přes list papíru.', a: true, p: 'Magnetické pole prochází papírem, sklem i dřevem.' },
+  { t: 'Magnet přitahuje železné předměty severním i jižním pólem.', a: true, p: 'Odpuzovat se mohou jen dva magnety, a to souhlasnými póly.' },
+  { t: 'Hřebík z měkkého železa je u magnetu sám magnetem, ale jen dočasně.', a: true, p: 'Po oddálení magnetu své magnetické vlastnosti rychle ztrácí.' },
+  { t: 'Ocelová jehla, kterou několikrát přetřeš magnetem stejným směrem, zůstane magnetem.', a: true, p: 'Ocel se dá zmagnetovat trvale.' },
+  { t: 'Střelka kompasu je malý magnet.', a: true, p: 'Proto se natáčí v magnetickém poli Země i v poli jiného magnetu.' },
+  { t: 'V blízkosti severního zeměpisného pólu leží jižní magnetický pól Země.', a: true, p: 'Proto k severu míří severní pól střelky – nesouhlasné póly se přitahují.' },
+  { t: 'Magnetické pole Země chrání naši planetu před částicemi ze Slunce.', a: true, p: 'Většinu těchto částic odkloní.' },
+  { t: 'Elektromagnet přestane přitahovat, když vypneme proud.', a: true, p: 'Bez proudu nemá cívka magnetické pole a jádro z měkkého železa přestane být magnetem.' },
+  { t: 'Silný magnet může narušit činnost kardiostimulátoru.', a: true, p: 'Lidé s kardiostimulátorem se proto silným magnetům vyhýbají.' },
+  { t: 'Magnet přitahuje všechny kovy.', a: false, p: 'Přitahuje jen feromagnetické látky – železo, ocel, nikl a kobalt. Hliník, měď ani zlato ne.' },
+  { t: 'Měděný drát magnet přitáhne, protože měď je kov.', a: false, p: 'Měď není feromagnetická látka, magnet ji nepřitahuje.' },
+  { t: 'Když tyčový magnet rozřízneš uprostřed, získáš zvlášť severní a zvlášť jižní pól.', a: false, p: 'Vzniknou dva celé magnety, každý s oběma póly.' },
+  { t: 'Dva severní póly se přitahují.', a: false, p: 'Souhlasné póly se odpuzují.' },
+  { t: 'Indukční čáry míří vně magnetu od jižního pólu k severnímu.', a: false, p: 'Je to naopak: vně magnetu míří od severního pólu k jižnímu.' },
+  { t: 'Indukční čáry magnetu nejsou uzavřené – na severním pólu začínají a na jižním končí.', a: false, p: 'Jsou to uzavřené čáry, pokračují i uvnitř magnetu.' },
+  { t: 'Tyčový magnet přitahuje nejsilněji uprostřed.', a: false, p: 'Nejsilněji přitahuje u pólů; uprostřed je netečné pásmo.' },
+  { t: 'Magnetické pole je kolem magnetu vidět pouhým okem.', a: false, p: 'Vidět není. Zviditelní ho železné piliny nebo malé magnetky.' },
+  { t: 'Severní pól střelky kompasu ukazuje k jihu.', a: false, p: 'Ukazuje k severu – podle toho se jmenuje.' },
+  { t: 'V blízkosti severního zeměpisného pólu leží severní magnetický pól Země.', a: false, p: 'Leží tam jižní magnetický pól – jinak by severní pól střelky nemířil k severu.' },
+  { t: 'Elektromagnet je stejně silný, ať jím teče velký, nebo malý proud.', a: false, p: 'S větším proudem je elektromagnet silnější.' },
+  { t: 'Síla elektromagnetu nezávisí na počtu závitů cívky.', a: false, p: 'Čím víc závitů při stejném proudu, tím silnější elektromagnet.' },
+  { t: 'Magnet působí jen na předměty, kterých se dotýká.', a: false, p: 'Působí i na dálku – kolem magnetu je magnetické pole.' },
+  { t: 'Silný magnet můžeš klidně položit na platební kartu.', a: false, p: 'Silný magnet může kartu poškodit. Nepatří ani k hodinkám.' },
+  { t: 'Spolknutý malý magnet je neškodný.', a: false, p: 'Spolknuté magnety jsou nebezpečné – v těle se mohou přitáhnout k sobě a vážně poranit střeva. Je nutné hned vyhledat lékaře.' },
+  { t: 'Hřebík z měkkého železa zůstane po oddálení magnetu trvalým magnetem.', a: false, p: 'Měkké železo se magnetuje jen dočasně. Trvale se dá zmagnetovat ocel.' },
+  { t: 'Magnet přitahuje sklo a plast, jen slaběji než železo.', a: false, p: 'Sklo ani plast nejsou feromagnetické látky, magnet je nepřitahuje.' },
+];
+
+function pravda() {
+  const q = lizni('pravda', TVRZENI);
+  const chyby = {};
+  chyby[q.a ? 'ne' : 'ano'] = q.a ? `Tohle tvrzení platí. ${q.p}` : `Ne, tohle neplatí. ${q.p}`;
+  return {
+    druh: 'Je to pravda?', text: q.t, trida: 'dve',
+    moznosti: [{ klic: 'ano', popis: 'pravda' }, { klic: 'ne', popis: 'nepravda' }],
+    spravny: q.a ? 'ano' : 'ne', ok: `✅ ${q.a ? 'Pravda.' : 'Nepravda.'} ${q.p}`, chyby,
+  };
+}
+
+const GENERATORY = { pritahne, poly, kompas, elektro, pravda };
+
+/* ---- zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span>${q.obr || ''}
+    <div class="situace">${q.text}</div></div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti, spravnyKlic: q.spravny,
+    zpravaOk: q.ok, zpravaChyba: k => q.chyby[k] || 'Ještě ne – zkus jinou možnost.',
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => napoprve ? 2600 : 4200,
+  });
+  p.appendChild(odezva);
+}
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

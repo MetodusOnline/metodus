@@ -38,8 +38,6 @@
     .lab-controls button:disabled { opacity:.45;cursor:default; }
     .lab-scene { width:100%; max-width:460px; background:var(--bg-deep); border:1px solid var(--border); border-radius:14px; }
     .lab-scene text { fill:var(--text); font:15px sans-serif; text-anchor:middle; }
-    .lab-scene .glass { fill:none;stroke:var(--text-muted);stroke-width:3; }
-    .lab-scene .water { fill:var(--accent-soft); }
     .lab-panel { width:100%; background:var(--bg-deep);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:left;line-height:1.65; }
     .lab-panel h2 { font-size:1.2rem;margin-bottom:8px; } .lab-panel p { margin:8px 0; }
     .lab-panel input[type=range] { width:100%;accent-color:var(--accent); }
@@ -67,6 +65,7 @@
     @media(max-width:850px) { .realita-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:650px) { .lab-grid { grid-template-columns:1fr; } .plocha { padding:16px 12px; } .realita-grid { grid-template-columns:1fr; } }
   </style>
+  <link rel="stylesheet" href="../kresby.css">
   <link rel="stylesheet" href="ch8_smesi.css">
 </head>
 <body>
@@ -75,14 +74,7 @@
     <h1>Smíchat je snadné.<br>Jak to oddělit?</h1>
     <p class="podtitul">Prozkoumej, co se skrývá ve směsi. Rozhýbej aparatury, získej složky zpět a zjisti, kdy už se další látka nerozpustí.</p>
     <div class="hero-links"><a href="#rezimy">Otevřít laboratoř ↓</a><a href="#tahak">Pravidla na jednom místě</a></div></div>
-    <svg class="hero-art" viewBox="0 0 390 230" aria-hidden="true">
-      <path d="M35 30v153q50 20 100 0V30M238 30v153q50 20 100 0V30" fill="none" stroke="var(--text-muted)" stroke-width="3"/>
-      <path d="M37 82h96v98q-48 20-96 0zM240 82h96v98q-48 20-96 0z" fill="var(--accent-soft)"/>
-      <g fill="var(--warn)"><circle class="particle" cx="64" cy="100" r="6"/><circle class="particle" cx="103" cy="139" r="5"/><circle class="particle" cx="73" cy="163" r="5"/><circle class="particle" cx="109" cy="98" r="5"/></g>
-      <path d="M51 171h14v10H51zM89 160h13v11H89zM108 171h12v10h-12z" fill="#bd9253"/>
-      <path d="M160 112h54m-13-13 13 13-13 13" fill="none" stroke="var(--accent)" stroke-width="3"/>
-      <g fill="var(--warn)"><circle class="particle" cx="267" cy="103" r="5"/><circle class="particle" cx="301" cy="134" r="5"/><circle class="particle" cx="275" cy="166" r="5"/></g>
-      <text x="85" y="219">směs</text><text x="288" y="219">oddělené složky</text>
+    <svg class="hero-art" viewBox="0 0 390 230" aria-hidden="true"><!-- kreslí heroArt() v ch8_smesi.js ze společné sady kresby.js -->
     </svg>
   </header>
   <div class="learning-path"><article><b>01 · Pozoruj</b><p>Částice a aparatury v pohybu.</p></article><article><b>02 · Experimentuj</b><p>Koncentrace, rozpustnost a teplota.</p></article><article><b>03 · Rozhoduj</b><p>Vyřeš misi a vysvětli svůj postup.</p></article></div>
@@ -127,6 +119,7 @@
     Hmotnostní zlomek <b>w = m<sub>složky</sub> / m<sub>roztoku</sub></b>, často se udává v procentech.
   </p>
 
+<script src="../kresby.js"></script>
 <script src="ch8_smesi.js"></script>
 <script src="ch8_smesi_experiments.js"></script>
 <script>
@@ -293,6 +286,7 @@ document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('cli
 }));
 document.querySelectorAll('#rezimy button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rezim===rezim));
 $('btnDalsi').addEventListener('click', novaUloha);
+document.querySelector('.hero-art').innerHTML = heroArt();   // úvodní obrázek ze společné sady
 novaUloha();
 </script>
 </body>

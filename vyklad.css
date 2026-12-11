@@ -13,6 +13,10 @@
   box-shadow: var(--stin);
   padding: 0;
 }
+/* dvojice Výklad + Ukázka (obal staví vyklad.js): na širokém displeji zavřené vedle sebe */
+.vyklad-par { max-width: var(--sirka-obsahu, 1120px); margin: 0 auto; }
+.vyklad-par.vedle { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.vyklad-par.vedle > :is(.vyklad, .ukazka-kroky) { min-width: 0; max-width: none; margin: 0 0 var(--m3); }   /* v mřížce přes celou buňku (auto okraje by kartu smrštily) */
 .vyklad > summary, .ukazka-kroky > summary {
   list-style: none;
   cursor: pointer;
@@ -90,10 +94,18 @@
 .ukazka-kroky .ovladani-kroku .stav { color: var(--text-faint); font-size: .82rem; }
 @keyframes vyklad-objev { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ukazka-kroky ol.kroky li.novy { animation: none; } }
+/* Tisk lekce (Ctrl+P): na papír jde studijní část – výklad, vedená ukázka se všemi kroky a tahák.
+   Úlohy k procvičení se netisknou; na papír je připraví Pracovní list v bloku Pro učitele.
+   Výklad a ukázku před tiskem otevře vyklad.js (zavřené <details> by se nevytiskly). */
 @media print {
-  .vyklad, .ukazka-kroky { break-inside: avoid; border-color: #999; }
+  /* výklad bývá delší než stránka: nesmí se odsouvat vcelku na další list, zalomit se smí jen mezi bloky */
+  .vyklad, .ukazka-kroky { break-inside: auto; border-color: #999; box-shadow: none !important; margin-bottom: 10pt; }
+  .vyklad-karta, .vyklad-dvoj > figure, .vyklad-obr, .zapamatuj, .ukazka-kroky ol.kroky li { break-inside: avoid; }
+  .vyklad > summary::after, .ukazka-kroky > summary::after, .vyklad > summary::marker, .ukazka-kroky > summary::marker { content: ''; }
   .ukazka-kroky ol.kroky li.skryty, .ukazka-kroky .vysledek-ukazky.skryty { display: list-item; }
   .ukazka-kroky .ovladani-kroku { display: none; }
+  body:has(> details.vyklad, > .vyklad-par) > :is(.rezimy, #rezimy, .plocha, #plocha, .ovladani) { display: none !important; }
+  #autor-podpis { display: none !important; }
 }
 
 /* ---- schémata ve výkladu (9. 12. 2026) -------------------------------------
@@ -112,7 +124,7 @@
 .schema .d { stroke-dasharray: 5 4; }
 .schema .p { fill: var(--accent); stroke: none; }
 .schema text { font-family: var(--font); font-size: 13px; font-weight: 600; fill: var(--text); text-anchor: middle; stroke: none; }
-.schema .tm { font-size: 11.5px; font-weight: 500; fill: var(--text-muted); }
+.schema .tm { font-size: 12.5px; font-weight: 500; fill: var(--text-muted); }
 .schema .ta { fill: var(--accent-hover); }
 .schema .tb { fill: var(--zvyraz-text, var(--warn)); }
 .schema .tv { font-size: 34px; font-weight: 700; }

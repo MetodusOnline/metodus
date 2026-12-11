@@ -53,6 +53,31 @@
     if (rodic) rodic.appendChild(e);
     return e;
   }
+  /* Na úzké obrazovce se písmo zvětšuje (--k), popisek u kraje by pak vyjel z obrázku a ořízl se.
+     Po vykreslení se takový popisek posune zpět dovnitř (popisky v otočených skupinách se nechávají). */
+  function srovnejPopisky(g, W, H, k) {
+    if (k < 1.15) return;
+    for (const e of g.querySelectorAll('text')) {
+      if (e.closest('[transform]')) continue;
+      if (e.dataset.x0 !== undefined) e.setAttribute('x', e.dataset.x0);
+      let b;
+      try { b = e.getBBox(); } catch { continue; }
+      if (!b.width || b.width > W - 16) continue;
+      const okraj = 3 + 2 * k;                 // písmo má kolem sebe obrys, i ten se musí vejít
+      const posun = b.x < okraj ? okraj - b.x : (b.x + b.width > W - okraj ? W - okraj - (b.x + b.width) : 0);
+      if (posun) {
+        if (e.dataset.x0 === undefined) e.dataset.x0 = e.getAttribute('x');
+        e.setAttribute('x', r1(+e.getAttribute('x') + posun));
+      }
+      // totéž svisle (popisek pod spodním nebo nad horním okrajem)
+      if (e.dataset.y0 !== undefined) e.setAttribute('y', e.dataset.y0);
+      const dolu = b.y < 2 ? 2 - b.y : (b.y + b.height > H - 2 ? H - 2 - (b.y + b.height) : 0);
+      if (dolu) {
+        if (e.dataset.y0 === undefined) e.dataset.y0 = e.getAttribute('y');
+        e.setAttribute('y', r1(+e.getAttribute('y') + dolu));
+      }
+    }
+  }
   function txt(g, x, y, t, cls, extra) {
     const e = sv('text', Object.assign({ x: r1(x), y: r1(y), class: cls || '' }, extra || {}), g);
     e.textContent = t;
@@ -123,6 +148,7 @@
         this._zmereno = true;
         this.k = k;
         this.svg.style.setProperty('--k', k.toFixed(4));
+        srovnejPopisky(this.staticka, this.W, this.H, k);
         this.naplanuj();
       };
       if ('ResizeObserver' in window) new ResizeObserver(zmer).observe(this.svg);
@@ -143,6 +169,7 @@
     vykresli() {
       this.vrstva.replaceChildren();
       this.kresli(this.vrstva);
+      srovnejPopisky(this.vrstva, this.W, this.H, this.k);
       for (const u of this.seznamUchopu) u.aktualizuj();
       Ukoly.kontrola();
     }
@@ -375,7 +402,7 @@
       for (const k of this.kapitoly) {
         const li = document.createElement('li');
         if (k.zvlast) li.className = 'zvlast';
-        li.innerHTML = `<a href="#${k.id}"><span class="c">${k.zvlast ? k.cislo : k.cislo}</span><span>${k.nazev}</span></a>`;
+        li.innerHTML = `<a href="#${k.id}"><span class="c" data-ik-emoji>${k.cislo}</span><span>${k.nazev}</span></a>`;
         ol.append(li);
         k.odkazOsnova = li;
         const a = document.createElement('a');
@@ -1290,9 +1317,17 @@
       sv('rect', { x: 0, y: 0, width: 1000, height: ZEM, class: 'nebe' }, g);
       sv('rect', { x: 0, y: ZEM, width: 1000, height: 60, class: 'zeme' }, g);
       // dům s komínem
-      mnohouhelnik(g, [[80, ZEM], [80, 236], [155, 190], [230, 236], [230, ZEM]], 'teleso');
-      sv('rect', { x: 194, y: 188, width: 20, height: 40, class: 'teleso' }, g);
-      sv('rect', { x: 110, y: 256, width: 30, height: 26, fill: 'var(--bg-deep)' }, g);
+      sv('rect', { x: 194, y: 190, width: 20, height: 44, fill: '#9a5a44', stroke: '#6b3b2c', 'stroke-width': 1.5 }, g);
+      sv('rect', { x: 191, y: 186, width: 26, height: 6, rx: 1.5, fill: '#6b3b2c' }, g);
+      sv('rect', { x: 86, y: 236, width: 138, height: ZEM - 236, fill: '#e9dfc8', stroke: '#8f8672', 'stroke-width': 1.5 }, g);
+      sv('rect', { x: 86, y: ZEM - 10, width: 138, height: 10, fill: '#a39a86' }, g);
+      mnohouhelnik(g, [[72, 242], [155, 188], [238, 242], [226, 242], [155, 197], [84, 242]], '', 'fill:#8f3f2d');
+      mnohouhelnik(g, [[84, 242], [155, 197], [226, 242]], '', 'fill:#b5533c');
+      sv('path', { d: 'M108 228H202M120 220H190M132 212H178M144 204H166', stroke: '#8f3f2d', 'stroke-width': 1.4, fill: 'none', opacity: 0.7 }, g);
+      sv('rect', { x: 104, y: 254, width: 34, height: 30, fill: '#bfe0f2', stroke: '#fff', 'stroke-width': 3 }, g);
+      sv('path', { d: 'M121 254v30M104 269h34', stroke: '#fff', 'stroke-width': 2, fill: 'none' }, g);
+      sv('rect', { x: 172, y: 268, width: 28, height: ZEM - 268, rx: 2, fill: '#7a5632', stroke: '#4f3820', 'stroke-width': 1.5 }, g);
+      sv('circle', { cx: 194, cy: 296, r: 2, fill: '#d9a441' }, g);
       if (b >= 9) {   // uvolněné tašky
         [[250, 170], [290, 140], [340, 160]].forEach(([x, y], i) => sv('rect', { x, y, width: 14, height: 7, transform: `rotate(${20 + i * 25} ${x} ${y})`, fill: '#b5533c' }, g));
       }

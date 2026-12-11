@@ -41,7 +41,7 @@
     .vysledky .blok h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-faint); margin-bottom: 6px; }
     .vysledky .radka { display: flex; justify-content: space-between; gap: 16px; font-size: 0.95rem; padding: 3px 0; font-family: monospace; }
     .vysledky .radka span:last-child { color: var(--text-muted); }
-    .fenotyp .dom { color: var(--accent); } .fenotyp .rec { color: var(--warn); }
+    .fenotyp .dom { color: var(--accent); } .fenotyp .rec { color: var(--zvyraz-text, var(--warn)); }
     .legenda { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
     .prikladbtn { background: var(--bg-control); border: 1px solid var(--border-strong); color: var(--text-muted); border-radius: 6px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; margin-right: 6px; margin-top: 6px; }
     .prikladbtn:hover { border-color: var(--accent); color: var(--text); }
@@ -52,7 +52,7 @@
     .fenotyp-volba { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; background: var(--bg-control); color: var(--text); border: 1px solid var(--border-strong); border-radius: 9px; cursor: pointer; }
     .fenotyp-volba:hover,.fenotyp-volba:focus-visible,.fenotyp-volba[aria-pressed="true"] { border-color: var(--accent); outline: 2px solid var(--accent-soft); }
     .fenotyp-volba img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
-    .fenotyp-volba span { grid-column: 1/-1; font-size: .76rem; font-weight: 700; text-align: center; padding: 3px; }
+    .fenotyp-volba span { grid-column: 1/-1; font-size: var(--pismo-xs, .8125rem); font-weight: 700; text-align: center; padding: 3px; }
     @media(max-width:680px){.fenotyp-grid{grid-template-columns:repeat(2,minmax(120px,1fr))}}
   
     /* simulace potomků: kolik jich skutečně vyjde s každým projevem */

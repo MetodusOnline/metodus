@@ -50,6 +50,31 @@
     if (rodic) rodic.appendChild(e);
     return e;
   }
+  /* Na úzké obrazovce se písmo zvětšuje (--k), popisek u kraje by pak vyjel z obrázku a ořízl se.
+     Po vykreslení se takový popisek posune zpět dovnitř (popisky v otočených skupinách se nechávají). */
+  function srovnejPopisky(g, W, H, k) {
+    if (k < 1.15) return;
+    for (const e of g.querySelectorAll('text')) {
+      if (e.closest('[transform]')) continue;
+      if (e.dataset.x0 !== undefined) e.setAttribute('x', e.dataset.x0);
+      let b;
+      try { b = e.getBBox(); } catch { continue; }
+      if (!b.width || b.width > W - 16) continue;
+      const okraj = 3 + 2 * k;                 // písmo má kolem sebe obrys, i ten se musí vejít
+      const posun = b.x < okraj ? okraj - b.x : (b.x + b.width > W - okraj ? W - okraj - (b.x + b.width) : 0);
+      if (posun) {
+        if (e.dataset.x0 === undefined) e.dataset.x0 = e.getAttribute('x');
+        e.setAttribute('x', r1(+e.getAttribute('x') + posun));
+      }
+      // totéž svisle (popisek pod spodním nebo nad horním okrajem)
+      if (e.dataset.y0 !== undefined) e.setAttribute('y', e.dataset.y0);
+      const dolu = b.y < 2 ? 2 - b.y : (b.y + b.height > H - 2 ? H - 2 - (b.y + b.height) : 0);
+      if (dolu) {
+        if (e.dataset.y0 === undefined) e.dataset.y0 = e.getAttribute('y');
+        e.setAttribute('y', r1(+e.getAttribute('y') + dolu));
+      }
+    }
+  }
   function txt(g, x, y, t, cls, extra) {
     const e = sv('text', Object.assign({ x: r1(x), y: r1(y), class: cls || '' }, extra || {}), g);
     e.textContent = t;
@@ -149,6 +174,7 @@
         this._zmereno = true;
         this.k = k;
         this.svg.style.setProperty('--k', k.toFixed(4));
+        srovnejPopisky(this.staticka, this.W, this.H, k);
         this.naplanuj();
       };
       if ('ResizeObserver' in window) new ResizeObserver(zmer).observe(this.svg);
@@ -169,6 +195,7 @@
     vykresli() {
       this.vrstva.replaceChildren();
       this.kresli(this.vrstva);
+      srovnejPopisky(this.vrstva, this.W, this.H, this.k);
       for (const u of this.seznamUchopu) u.aktualizuj();
       Ukoly.kontrola();
     }
@@ -437,7 +464,7 @@
       for (const k of this.kapitoly) {
         const li = document.createElement('li');
         if (k.zvlast) li.className = 'zvlast';
-        li.innerHTML = `<a href="#${k.id}"><span class="c">${k.zvlast ? k.cislo : k.cislo}</span><span>${k.nazev}</span></a>`;
+        li.innerHTML = `<a href="#${k.id}"><span class="c" data-ik-emoji>${k.cislo}</span><span>${k.nazev}</span></a>`;
         ol.append(li);
         k.odkazOsnova = li;
         const a = document.createElement('a');

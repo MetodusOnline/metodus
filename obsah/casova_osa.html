@@ -12,6 +12,8 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
   <link rel="stylesheet" href="../nazor.css">
   <script src="../nazor.js"></script>
   <script src="../data/udalosti.js"></script>
@@ -32,7 +34,7 @@
     .udalost { position: relative; margin-bottom: 18px; }
     .udalost::before { content: ''; position: absolute; left: -26px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg-deep); }
     .udalost .rok { font-weight: 700; color: var(--accent-hover); font-size: 1.05rem; }
-    .udalost .era { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-faint); margin-left: 8px; }
+    .udalost .era { display: inline-block; font-size: var(--pismo-xs, .8125rem); text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-faint); margin-left: 8px; }
     .udalost .co { margin-top: 2px; font-weight: 600; }
     .udalost .popis { font-size: 0.88rem; line-height: 1.5; color: var(--text-muted); }
     /* kvíz */
@@ -47,6 +49,28 @@
 <body>
   <h1>Časová osa českých dějin</h1>
   <p class="podtitul">Přehled klíčových událostí českých dějin a procvičování letopočtů. Po chybě máš druhý pokus, na konci přehled chyb.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak se vyznat v českých dějinách</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Letopočty se lépe pamatují, když víš, <b>kam na ose patří</b>. České dějiny si můžeš rozdělit podle toho, kdo zemi vládl: Přemyslovci, Lucemburkové, Jagellonci, Habsburkové a od roku 1918 republika. Každou událost pak zařadíš do „její“ doby.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Pás panovnických rodů v českých zemích: Přemyslovci do roku 1306, Lucemburkové 1310 až 1437, Jagellonci 1471 až 1526, Habsburkové 1526 až 1918, od roku 1918 republika."><path class="c ten" d="M20 107H340"/><rect class="a" x="28.3" y="92" width="118.5" height="30"/><rect class="b" x="148.0" y="92" width="35.3" height="30"/><rect class="g" x="192.8" y="92" width="15.3" height="30"/><rect class="a" x="208.1" y="92" width="109.1" height="30"/><rect class="b" x="317.2" y="92" width="22.8" height="30"/><text x="88" y="80">Přemyslovci</text><text x="166" y="60">Lucemburkové</text><text x="200" y="80">Jagellonci</text><text x="263" y="60">Habsburkové</text><text x="346" y="80" style="text-anchor:end">republika</text><circle class="p" cx="23.6" cy="107" r="3.5"/><text class="tm" x="24" y="144">863</text><circle class="p" cx="120.7" cy="107" r="3.5"/><text class="tm" x="121" y="144">1212</text><circle class="p" cx="158.6" cy="107" r="3.5"/><text class="tm" x="159" y="160">1348</text><circle class="p" cx="177.2" cy="107" r="3.5"/><text class="tm" x="177" y="144">1415</text><circle class="p" cx="234.3" cy="107" r="3.5"/><text class="tm" x="234" y="144">1620</text><circle class="p" cx="317.2" cy="107" r="3.5"/><text class="tm" x="317" y="144">1918</text><text class="tm" x="180" y="196">tečky: opěrné letopočty z taháku</text></svg>
+          <figcaption>Kdo v českých zemích vládl. Mezi Lucemburky a Jagellonci vládl mimo jiné Jiří z Poděbrad.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Století z letopočtu</h3><p>Odtrhni poslední dvě číslice a ke zbytku přičti jedničku: 1348 → 13 + 1 = <b>14. století</b>, 863 → 8 + 1 = 9. století.</p></article>
+        <article class="vyklad-karta"><h3>Opěrné body</h3><p>Stačí jich pár: 863, 1212, 1348, 1415, 1620, 1918, 1989. Ostatní události určuješ podle nich – před, nebo po?</p></article>
+        <article class="vyklad-karta"><h3>Příčina a následek</h3><p>Události na sebe navazují: po upálení Husa (1415) přišly husitské války, po Bílé hoře (1620) rekatolizace a posílení Habsburků.</p></article>
+      </div>
+      <p>Častá chyba je učit se letopočty jako telefonní čísla. Když se spleteš o desítky let, obvykle to prozradí souvislost: Karel IV. nemohl založit univerzitu po husitských válkách, protože zemřel roku 1378.</p>
+      <aside class="zapamatuj">Nejdřív doba (kdo vládl, které století), potom přesný rok. Opěrné letopočty ti pomohou zařadit všechno ostatní.</aside>
+    </div>
+  </details>
 
   <div class="rezimy" id="rezimy">
     <button data-rezim="prehled" data-faze="vyuka" class="active">Časová osa</button>

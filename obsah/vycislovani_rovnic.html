@@ -12,6 +12,8 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
@@ -43,7 +45,7 @@
     /* bilance atomů – živě se přepočítává */
     .bilance { border-collapse: collapse; margin: 12px auto 0; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
     .bilance th, .bilance td { padding: 4px 14px; text-align: center; border-bottom: 1px solid var(--border); }
-    .bilance th { color: var(--text-faint); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+    .bilance th { color: var(--text-faint); font-size: var(--pismo-xs, .8125rem); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
     .bilance td.prvek { font-weight: 700; }
     .bilance td.stav { font-weight: 700; }
     .bilance tr.sedi td.stav { color: var(--ok-text); }
@@ -64,7 +66,7 @@
     .pravidla { margin: 0 0 14px 20px; color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
     .pravidla b { color: var(--text); }
     .priklad { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
-    .krok-cislo { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+    .krok-cislo { font-size: var(--pismo-xs, .8125rem); letter-spacing: 0.1em; color: var(--accent); font-weight: 700; text-transform: uppercase; }
     .krok-text { color: var(--text); font-size: 1rem; line-height: 1.55; margin: 6px auto 10px; max-width: 620px; }
     .krok-tlacitka { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
     .krok-tlacitka button {
@@ -79,6 +81,28 @@
 <body>
   <h1>Vyčíslování chemických rovnic</h1>
   <p class="podtitul">Doplň stechiometrické koeficienty tak, aby počet atomů každého prvku byl vlevo i vpravo stejný. Tabulka pod rovnicí průběžně počítá atomy na obou stranách. 8.–9. ročník ZŠ, SŠ.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Proč a jak se rovnice vyčísluje</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Chemická rovnice zapisuje, které látky do reakce vstupují (<b>reaktanty</b>, vlevo od šipky) a které vznikají (<b>produkty</b>, vpravo). Při reakci atomy nevznikají ani nemizí, jen se <b>přeskupí</b> do jiných látek. Každého prvku proto musí být na obou stranách stejně.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Dvě molekuly vodíku a jedna molekula kyslíku vlevo, dvě molekuly vody vpravo; na obou stranách čtyři atomy vodíku a dva atomy kyslíku."><text class="tm" x="90" y="28">reaktanty</text><text class="tm" x="272" y="28">produkty</text><circle class="bez" cx="36" cy="66" r="9"/><circle class="bez" cx="54" cy="66" r="9"/><circle class="bez" cx="36" cy="106" r="9"/><circle class="bez" cx="54" cy="106" r="9"/><text x="84" y="92">+</text><circle class="b" cx="112" cy="86" r="14"/><circle class="b" cx="136" cy="86" r="14"/><path class="c" d="M164 86H196M187 79l10 7l-10 7"/><circle class="bez" cx="223" cy="88" r="9"/><circle class="bez" cx="253" cy="88" r="9"/><circle class="b" cx="238" cy="72" r="14"/><circle class="bez" cx="291" cy="88" r="9"/><circle class="bez" cx="321" cy="88" r="9"/><circle class="b" cx="306" cy="72" r="14"/><text class="tm" x="90" y="146">4 atomy H, 2 atomy O</text><text class="tm" x="272" y="146">4 atomy H, 2 atomy O</text><text class="tb" x="180" y="186">2 H₂ + O₂ → 2 H₂O</text></svg>
+          <figcaption>Atomy se při reakci jen přeskupí. Malé kroužky jsou vodík, velké kyslík.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Koeficient</h3><p>Číslo <b>před vzorcem</b> říká, kolik molekul se účastní. 2 H₂O jsou dvě molekuly vody, tedy 4 atomy vodíku a 2 atomy kyslíku.</p></article>
+        <article class="vyklad-karta"><h3>Index</h3><p>Malé číslo <b>ve vzorci</b> patří k látce a měnit se nesmí. H₂O je voda, H₂O₂ už peroxid vodíku – jiná látka.</p></article>
+        <article class="vyklad-karta"><h3>Pořadí</h3><p>Začni prvkem, který je na každé straně jen v jedné látce. Vodík a kyslík nech na konec, bývají ve více látkách.</p></article>
+      </div>
+      <p>Příklad: H₂ + O₂ → H₂O. Kyslíku je vlevo 2, vpravo 1, proto před vodu napíšeš 2. Tím je vpravo vodíku 4, a tak dáš 2 i před H₂. Častá chyba je „opravit“ rovnici změnou indexu (H₂O₂ místo 2 H₂O) – tím bys napsal jinou reakci.</p>
+      <aside class="zapamatuj">Vyčíslit rovnici znamená doplnit koeficienty tak, aby počet atomů každého prvku byl vlevo i vpravo stejný. Indexy ve vzorcích se nemění.</aside>
+    </div>
+  </details>
 
   <div class="rezimy" id="rezimy">
     <button data-rezim="postup" data-faze="vyuka" class="active">Jak na to</button>

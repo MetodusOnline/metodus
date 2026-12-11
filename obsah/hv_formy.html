@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hudební formy</title>
+  <meta name="description" data-kat content="Hudební formy: Motiv, téma a perioda, písňová forma dvoudílná a třídílná, rondo, variace, sonátová forma a cyklické skladby. Interaktivní lekce – Hudební výchova, 6.–9. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Hudební formy – Metodus">
+  <meta property="og:description" content="Hudební formy: Motiv, téma a perioda, písňová forma dvoudílná a třídílná, rondo, variace, sonátová forma a cyklické skladby. Interaktivní lekce – Hudební výchova, 6.–9. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../rec.js"></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .zadani { text-align: center; }
+    .karta.siroka { width: min(100%, 600px); padding: var(--m4) var(--m3); gap: var(--m3); }
+    .citat { margin: 0; font-size: var(--pismo-l); line-height: 1.5; color: var(--text); text-align: center; }
+    /* pás dílů: stejné písmeno = stejná barva; význam nese vždy i písmeno */
+    .pasy { display: flex; flex-wrap: wrap; gap: var(--m1); justify-content: center; }
+    .pasy .dil {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
+      padding: var(--m1) var(--m3); border: 2px solid var(--text-muted); border-radius: var(--radius);
+      background: var(--bg-panel); color: var(--text); font-size: var(--pismo-l); font-weight: 700;
+    }
+    .pasy .da { background: var(--accent-soft); border-color: var(--accent); }
+    .pasy .db { background: color-mix(in srgb, var(--warn) 24%, transparent); border-color: var(--zvyraz-text, var(--warn)); }
+    .pasy .dc { background: color-mix(in srgb, var(--ok) 22%, transparent); border-color: var(--ok-text, var(--ok)); }
+    .pasy .chybi { border-style: dashed; border-color: var(--accent); color: var(--accent); background: transparent; }
+    .pasy .hraje { outline: 3px solid var(--text); outline-offset: 2px; }
+    .prehrat {
+      display: inline-flex; align-items: center; min-height: 40px; font: inherit; font-size: var(--pismo-s); font-weight: 600;
+      background: var(--bg-control); color: var(--text); border: 1px solid var(--border-strong);
+      border-radius: var(--radius); padding: var(--m2) var(--m4); cursor: pointer;
+    }
+    .prehrat:hover { border-color: var(--accent); }
+    .prehrat:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .ukazka-poslech { display: flex; flex-wrap: wrap; gap: var(--m3); align-items: center; margin: 0 0 var(--m3); }
+    .moznosti.slova button { min-width: 130px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Hudební formy</h1>
+  <p class="podtitul">Motiv, téma a perioda, písňová forma dvoudílná a třídílná, rondo, variace, sonátová forma a cyklické skladby.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak je skladba postavená</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Skladba není náhodný sled tónů – má svou stavbu, <b>hudební formu</b>. Nejmenším stavebním kamenem je
+            <b>motiv</b>: několik tónů s výrazným rytmem, které si hned zapamatuješ. Z motivů vyrůstá <b>téma</b>,
+            hlavní hudební myšlenka skladby. Větší úseky hudby, <b>díly</b>, označujeme malými písmeny:
+            stejná hudba dostane stejné písmeno, nová hudba další písmeno.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Dva barevné pásy dílů. Malá třídílná forma: díly a, b, a. Rondo: díly a, b, a, c, a."><text class="l" x="20" y="32">malá třídílná forma</text><rect class="a" x="20" y="42" width="100" height="40" rx="4"/><rect class="b" x="130" y="42" width="100" height="40" rx="4"/><rect class="a" x="240" y="42" width="100" height="40" rx="4"/><text class="tv" x="70" y="70" style="font-size:22px">a</text><text class="tv" x="180" y="70" style="font-size:22px">b</text><text class="tv" x="290" y="70" style="font-size:22px">a</text><text class="l" x="20" y="116">rondo</text><rect class="a" x="20" y="126" width="56" height="40" rx="4"/><rect class="b" x="86" y="126" width="56" height="40" rx="4"/><rect class="a" x="152" y="126" width="56" height="40" rx="4"/><rect class="g" x="218" y="126" width="56" height="40" rx="4"/><rect class="a" x="284" y="126" width="56" height="40" rx="4"/><text class="tv" x="48" y="154" style="font-size:22px">a</text><text class="tv" x="114" y="154" style="font-size:22px">b</text><text class="tv" x="180" y="154" style="font-size:22px">a</text><text class="tv" x="246" y="154" style="font-size:22px">c</text><text class="tv" x="312" y="154" style="font-size:22px">a</text><text class="tm" x="180" y="198">stejné písmeno i barva = stejná hudba</text></svg>
+          <figcaption>V třídílné formě se začátek vrátí jednou, v rondu se hlavní díl a vrací stále znovu.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Perioda</h3><p>Uzavřená hudební myšlenka o dvou polovinách: <b>předvětí</b> zní jako otázka,
+          <b>závětí</b> jako odpověď. Často tvoří jeden díl písně.</p></article>
+        <article class="vyklad-karta"><h3>Písňové formy</h3><p>Nejkratší písnička má jediný díl <b>a</b>. Malá dvoudílná forma <b>a–b</b>
+          má dva různé díly. Malá třídílná forma <b>a–b–a</b>: po kontrastním dílu se vrátí začátek.</p></article>
+        <article class="vyklad-karta"><h3>Rondo</h3><p>Hlavní díl (refrén) se stále vrací a střídá se s novými mezidíly: <b>a–b–a–c–a</b>.</p></article>
+        <article class="vyklad-karta"><h3>Variace</h3><p>Téma a jeho obměny: <b>a–a1–a2–a3</b>… Mění se ozdoby, rytmus, tempo
+          nebo doprovod, ale téma stále poznáš.</p></article>
+        <article class="vyklad-karta"><h3>Sonátová forma</h3><p><b>Expozice</b> témata představí, <b>provedení</b> je zpracovává,
+          <b>repríza</b> je vrátí. Bývá to první věta sonát a symfonií.</p></article>
+        <article class="vyklad-karta"><h3>Cyklické formy</h3><p>Skladby o několika samostatných <b>větách</b>. <b>Suita</b>: řada tanců,
+          počet není pevný. <b>Sonáta</b>: 3–4 věty, jeden nebo dva nástroje. <b>Symfonie</b>: obvykle 4 věty, orchestr.
+          <b>Koncert</b>: obvykle 3 věty, sólista s orchestrem.</p></article>
+      </div>
+      <p>Pozor na slovo <b>věta</b>: tady znamená samostatnou část velké skladby (třeba první větu symfonie).</p>
+      <aside class="zapamatuj">a–b dvoudílná forma · a–b–a třídílná forma · a–b–a–c–a rondo · a–a1–a2 variace ·
+        expozice – provedení – repríza je sonátová forma.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: urči formu písně</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Jakou formu má píseň Twinkle, twinkle, little star? Tóny melodie:
+        1. díl c c g g a a g – f f e e d d c, 2. díl g g f f e e d – g g f f e e d, 3. díl c c g g a a g – f f e e d d c.</p>
+      <div class="ukazka-poslech">
+        <div class="pasy" id="ukazkaPasy" role="img" aria-label="Tři díly písně za sebou: první, druhý a třetí díl."><span class="dil">1. díl</span><span class="dil">2. díl</span><span class="dil">3. díl</span></div>
+        <span id="ukazkaHrat"></span>
+      </div>
+      <ol class="kroky">
+        <li>Píseň si zazpívám nebo přehraju a rozdělím ji na díly – tam, kde melodie končí a nadechuje se. Jsou <b>tři</b>.</li>
+        <li>První díl označím písmenem <b>a</b>.</li>
+        <li>Druhý díl má jinou melodii (začíná výš a jen klesá), dostane proto nové písmeno <b>b</b>.</li>
+        <li>Třetí díl má stejné tóny jako první – je to návrat, tedy znovu <b>a</b>.</li>
+        <li>Schéma je <b>a–b–a</b>: po jednom kontrastním dílu se vrátil začátek.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Píseň má malou třídílnou formu a–b–a.</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="schema" class="active">Urči formu ze schématu</button>
+    <button data-rezim="dopln">Doplň chybějící díl</button>
+    <button data-rezim="pojmy">Pojem k popisu</button>
+    <button data-rezim="skladby">Poznej formu skladby</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Motiv</b> = nejmenší hudební myšlenka, <b>téma</b> = hlavní myšlenka skladby, <b>perioda</b> = předvětí (otázka) + závětí (odpověď).
+    <b>a–b</b> malá dvoudílná forma · <b>a–b–a</b> malá třídílná forma · <b>a–b–a–c–a</b> rondo (refrén se vrací) ·
+    <b>a–a1–a2…</b> variace (téma a obměny) · <b>expozice – provedení – repríza</b> sonátová forma.
+    Cyklické formy: <b>suita</b> (řada tanců), <b>sonáta</b> (3–4 věty, 1–2 nástroje), <b>symfonie</b> (obvykle 4 věty, orchestr),
+    <b>koncert</b> (obvykle 3 věty, sólista s orchestrem).
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_hv_formy', $('skore'));
+let rezim = 'schema';
+const velke = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* ---- formy jedné věty (dílu) ---------------------------------------------------
+   co   = čím se forma pozná (vysvětlení, když ji žák zvolí omylem)
+   tady = co je vidět na schématu, které k ní patří */
+const FORMY = {
+  jednodilna: { n: 'malá jednodílná forma', co: 'Malá jednodílná forma má jediný díl: a.',
+    tady: 'Tady je jen jeden díl.' },
+  dvoudilna: { n: 'malá dvoudílná forma', co: 'Malá dvoudílná forma má dva různé díly a–b a tím končí.',
+    tady: 'Tady jsou právě dva různé díly a první se nevrací.' },
+  tridilna: { n: 'malá třídílná forma', co: 'Malá třídílná forma má tři díly a–b–a: po jednom kontrastním dílu se jednou vrátí začátek.',
+    tady: 'Tady se po jediném kontrastním dílu b vrátí díl a a skladba končí.' },
+  rondo: { n: 'rondo', co: 'V rondu zazní hlavní díl a aspoň třikrát a střídá se s různými mezidíly (a–b–a–c–a).',
+    tady: 'Tady se díl a několikrát vrací a mezi návraty jsou různé mezidíly.' },
+  variace: { n: 'variace', co: 'Variace se zapisují a–a1–a2…: téma a jeho obměny, žádný nový díl b.',
+    tady: 'Tady zní pořád totéž téma a, jen obměněné (a1, a2…).' },
+  sonatova: { n: 'sonátová forma', co: 'Sonátová forma má díly expozice – provedení – repríza.',
+    tady: 'Tady se díly jmenují expozice, provedení a repríza.' },
+};
+const IDS_FOREM = Object.keys(FORMY);
+
+const SCHEMATA = {
+  jednodilna: [['a']],
+  dvoudilna: [['a', 'b']],
+  tridilna: [['a', 'b', 'a']],
+  rondo: [['a', 'b', 'a', 'c', 'a'], ['a', 'b', 'a', 'c', 'a', 'b', 'a'], ['a', 'b', 'a', 'c', 'a', 'd', 'a']],
+  variace: [['a', 'a1', 'a2'], ['a', 'a1', 'a2', 'a3'], ['a', 'a1', 'a2', 'a3', 'a4'], ['a', 'a1', 'a2', 'a3', 'a4', 'a5']],
+  sonatova: [['expozice', 'provedení', 'repríza'], ['expozice', 'provedení', 'repríza', 'coda'],
+    ['úvod', 'expozice', 'provedení', 'repríza', 'coda']],
+};
+
+/* ---- kreslení pásu dílů ---------------------------------------------------------- */
+const BARVA = {
+  a: 'da', b: 'db', c: 'dc', d: '',
+  expozice: 'da', provedení: 'db', repríza: 'da', coda: '', úvod: '',
+  rychlá: 'da', pomalá: 'db', 'menuet nebo scherzo': 'dc', 'rychlé finále': 'da',
+};
+const barva = d => (d in BARVA ? BARVA[d] : BARVA[d.charAt(0)] || '');
+function pasy(dily, skryty = -1) {
+  const popis = dily.map((d, i) => (i === skryty ? 'chybějící díl' : d)).join(', ');
+  return `<div class="pasy" role="img" aria-label="Schéma dílů za sebou: ${popis}">`
+    + dily.map((d, i) => (i === skryty ? '<span class="dil chybi">?</span>' : `<span class="dil ${barva(d)}">${d}</span>`)).join('')
+    + '</div>';
+}
+const zapis = dily => dily.join(' – ');
+
+/* ---- přehrání schématu (nepovinné – stránka funguje i bez zvuku) -------------------
+   Každý díl má svou krátkou melodii: [MIDI tón, počet dob]. Obměny a1…a5 jsou
+   opravdu obměny melodie a (ozdoby, moll, tečkovaný rytmus, opakované tóny, bas). */
+const FRAZE = {
+  a: [[60, 1], [64, 1], [67, 1], [64, 1], [65, 1], [62, 1], [60, 2]],
+  b: [[67, 0.5], [69, 0.5], [71, 0.5], [72, 0.5], [74, 1], [72, 1], [71, 1], [69, 1], [67, 2]],
+  c: [[57, 2], [60, 1], [59, 1], [57, 1], [56, 1], [57, 2]],
+  d: [[65, 1.5], [67, 0.5], [69, 1], [65, 1], [62, 1], [64, 1], [65, 2]],
+  a1: [[60, 0.5], [62, 0.5], [64, 0.5], [65, 0.5], [67, 0.5], [65, 0.5], [64, 0.5], [62, 0.5], [65, 0.5], [64, 0.5], [62, 0.5], [59, 0.5], [60, 2]],
+  a2: [[60, 1], [63, 1], [67, 1], [63, 1], [65, 1], [62, 1], [60, 2]],
+  a3: [[72, 1.5], [76, 0.5], [79, 1.5], [76, 0.5], [77, 1.5], [74, 0.5], [72, 2]],
+  a4: [[60, 0.5], [60, 0.5], [64, 0.5], [64, 0.5], [67, 0.5], [67, 0.5], [64, 0.5], [64, 0.5], [65, 0.5], [65, 0.5], [62, 0.5], [62, 0.5], [60, 2]],
+  a5: [[48, 1], [52, 1], [55, 1], [52, 1], [53, 1], [50, 1], [48, 2]],
+  /* ukázka: Twinkle, twinkle, little star */
+  tw_a: [[60, 1], [60, 1], [67, 1], [67, 1], [69, 1], [69, 1], [67, 2], [65, 1], [65, 1], [64, 1], [64, 1], [62, 1], [62, 1], [60, 2]],
+  tw_b: [[67, 1], [67, 1], [65, 1], [65, 1], [64, 1], [64, 1], [62, 2], [67, 1], [67, 1], [65, 1], [65, 1], [64, 1], [64, 1], [62, 2]],
+};
+const hratelne = dily => dily.every(d => FRAZE[d]);
+
+const AudioTrida = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
+let actx = null, hlas = null, casovace = [], poDohrani = null;
+function zastav() {
+  casovace.forEach(clearTimeout); casovace = [];
+  if (hlas) { try { hlas.disconnect(); } catch { /* už odpojeno */ } hlas = null; }
+  document.querySelectorAll('.dil.hraje').forEach(e => e.classList.remove('hraje'));
+  if (poDohrani) { const f = poDohrani; poDohrani = null; f(); }
+}
+function prehraj(dily, prvky, hotovo) {
+  if (!AudioTrida) return false;
+  try { actx = actx || new AudioTrida(); } catch { return false; }
+  if (actx.state === 'suspended') actx.resume();
+  zastav();
+  hlas = actx.createGain(); hlas.gain.value = 0.9; hlas.connect(actx.destination);
+  poDohrani = hotovo || null;
+  const DOBA = 0.36, NABEH = 0.12, t0 = actx.currentTime + NABEH;
+  let t = 0;
+  dily.forEach((d, i) => {
+    const zacatek = t;
+    FRAZE[d].forEach(([midi, doby]) => {
+      const od = t0 + t, delka = doby * DOBA;
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'triangle'; o.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+      o.connect(g); g.connect(hlas);
+      g.gain.setValueAtTime(0.0001, od);
+      g.gain.exponentialRampToValueAtTime(0.28, od + 0.015);
+      g.gain.setValueAtTime(0.28, od + delka * 0.7);
+      g.gain.exponentialRampToValueAtTime(0.0001, od + delka * 0.95);
+      o.start(od); o.stop(od + delka);
+      t += delka;
+    });
+    const el = prvky[i];
+    if (el) {
+      casovace.push(setTimeout(() => el.classList.add('hraje'), (NABEH + zacatek) * 1000));
+      casovace.push(setTimeout(() => el.classList.remove('hraje'), (NABEH + t) * 1000));
+    }
+    t += DOBA;   // nádech mezi díly
+  });
+  casovace.push(setTimeout(zastav, (NABEH + t) * 1000 + 100));
+  return true;
+}
+/* tlačítko: první klepnutí přehraje, další zastaví */
+function tlacitkoPrehrat(text, dily, najdiPrvky) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'prehrat'; b.textContent = text;
+  b.addEventListener('click', () => {
+    if (b.dataset.hraje) { zastav(); return; }
+    const bezi = prehraj(dily, najdiPrvky(), () => { delete b.dataset.hraje; b.textContent = text; });
+    if (bezi) { b.dataset.hraje = '1'; b.textContent = 'Zastavit'; }
+  });
+  return b;
+}
+
+/* ================================================================================
+   Generátory úloh – vrací { html, moznosti, spravnyKlic, zpravaOk, zpravaChyba, trida, hrat }
+   ================================================================================ */
+
+/* ---- 1. Urči formu ze schématu (a obráceně: vyber schéma k formě) ---- */
+function ulohaSchema() {
+  const f = Uloha.nahodne(IDS_FOREM);
+  const jine = Uloha.zamichej(IDS_FOREM.filter(x => x !== f)).slice(0, 3);
+  const nabidka = IDS_FOREM.filter(x => x === f || jine.includes(x));   // stálé pořadí forem
+  if (Math.random() < 0.3) {
+    /* obráceně: ke jménu formy vyber schéma */
+    const schemata = {};
+    nabidka.forEach(id => { schemata[id] = Uloha.nahodne(SCHEMATA[id]); });
+    return {
+      meta: { typ: 'obracene', f },
+      html: `<div class="zadani">Vyber schéma, které patří k formě: <b>${FORMY[f].n}</b>.</div>`,
+      trida: 'slova',
+      moznosti: Uloha.zamichej(nabidka).map(id => ({ klic: id, popis: zapis(schemata[id]) })),
+      spravnyKlic: f,
+      zpravaOk: `✅ ${zapis(schemata[f])} – ${FORMY[f].n}.`,
+      zpravaChyba: k => `Schéma ${zapis(schemata[k])} je ${FORMY[k].n}. ${FORMY[f].co}`,
+    };
+  }
+  const d = Uloha.nahodne(SCHEMATA[f]);
+  return {
+    meta: { typ: 'schema', f },
+    html: `<div class="zadani">Která hudební forma má toto schéma dílů?</div>
+      <div class="karta siroka">${pasy(d)}</div>`,
+    trida: 'slova',
+    moznosti: nabidka.map(id => ({ klic: id, popis: FORMY[id].n })),
+    spravnyKlic: f,
+    zpravaOk: `✅ Ano, ${FORMY[f].n}. ${FORMY[f].tady}`,
+    zpravaChyba: k => `${FORMY[k].co} ${FORMY[f].tady}`,
+    hrat: hratelne(d) ? d : null,
+  };
+}
+
+/* ---- 2. Doplň chybějící díl ---- */
+const DOPLN = [
+  { f: 'dvoudilna', nazev: 'malá dvoudílná forma', d: ['a', 'b'], proc: 'Dva různé díly za sebou.' },
+  { f: 'tridilna', nazev: 'malá třídílná forma s návratem prvního dílu', d: ['a', 'b', 'a'], proc: 'Po kontrastním dílu b se vrací díl a.' },
+  { f: 'rondo', nazev: 'rondo se dvěma různými mezidíly', d: ['a', 'b', 'a', 'c', 'a'], proc: 'Hlavní díl a se vrací, každý mezidíl je jiný.' },
+  { f: 'rondo', nazev: 'rondo se třemi různými mezidíly', d: ['a', 'b', 'a', 'c', 'a', 'd', 'a'], proc: 'Hlavní díl a se vrací, každý mezidíl je jiný.' },
+  { f: 'variace', nazev: 'téma a tři variace', d: ['a', 'a1', 'a2', 'a3'], proc: 'Téma a po něm obměny číslované po řadě.' },
+  { f: 'variace', nazev: 'téma a čtyři variace', d: ['a', 'a1', 'a2', 'a3', 'a4'], proc: 'Téma a po něm obměny číslované po řadě.' },
+  { f: 'sonatova', nazev: 'sonátová forma', d: ['expozice', 'provedení', 'repríza'], proc: 'Témata se představí, zpracují a vrátí.' },
+  { f: 'sonatova', nazev: 'sonátová forma s codou', d: ['expozice', 'provedení', 'repríza', 'coda'], proc: 'Témata se představí, zpracují a vrátí; coda je dohra.' },
+  { f: 'koncert', nazev: 'tři věty koncertu podle tempa', d: ['rychlá', 'pomalá', 'rychlá'], proc: 'Krajní věty koncertu jsou rychlé, prostřední pomalá.' },
+  { f: 'symfonie', nazev: 'čtyři věty klasické symfonie', d: ['rychlá', 'pomalá', 'menuet nebo scherzo', 'rychlé finále'], jen: [1, 2],
+    proc: 'To je obvyklé pořadí vět klasické symfonie.' },
+];
+const DOPLN_FORMY = [...new Set(DOPLN.map(x => x.f))];
+const PISMENA = ['a', 'b', 'c', 'd', 'e'];
+const VSECHNA_SCHEMATA = new Set(Object.values(SCHEMATA).flat().map(zapis));
+const DILY_SONATOVE = {
+  expozice: 'Expozice je první díl sonátové formy – témata se v ní teprve představují.',
+  provedení: 'Provedení je prostřední díl sonátové formy – skladatel v něm s tématy pracuje.',
+  repríza: 'Repríza je návrat témat z expozice – přichází až po provedení.',
+  coda: 'Coda je jen krátká dohra – může přijít až po repríze, úplně na konci.',
+  refrén: 'Refrén je vracející se díl ronda, ne díl sonátové formy.',
+  variace: 'Variace je obměna tématu – jiná forma, ne díl sonátové formy.',
+};
+const NENI_VETA = {
+  provedení: 'Provedení není věta, ale prostřední díl sonátové formy.',
+  coda: 'Coda není věta, ale krátká dohra na konci věty nebo skladby.',
+  refrén: 'Refrén není věta, ale vracející se díl ronda.',
+};
+
+/* nabídka chybných dílů pro dané místo schématu */
+function chybneDily(u, idx) {
+  const spr = u.d[idx];
+  let pole;
+  if (u.f === 'variace') {
+    const obmeny = u.d.slice(1).concat('a' + u.d.length);          // a1 … a(n+1)
+    pole = ['a', 'b', 'c', ...obmeny];
+  } else if (u.f === 'sonatova') pole = Object.keys(DILY_SONATOVE);
+  else if (u.f === 'koncert') pole = ['rychlá', 'pomalá', 'menuet', 'provedení'];
+  else if (u.f === 'symfonie') pole = ['pomalá', 'menuet nebo scherzo', 'provedení', 'coda', 'refrén'];
+  else pole = PISMENA;
+  /* chybný díl nesmí dát jiné schéma, které tahle lekce sama uvádí jako platné */
+  const platne = x => VSECHNA_SCHEMATA.has(zapis(u.d.map((y, j) => (j === idx ? x : y))));
+  return Uloha.zamichej(pole.filter(x => x !== spr && !platne(x))).slice(0, 3);
+}
+
+/* proč zvolený díl k na místo idx nepatří */
+function procNe(u, idx, k) {
+  const spr = u.d[idx];
+  if (u.f === 'sonatova') return (u.d.includes(k) ? `Díl „${k}“ ve schématu už je. ` : '') + DILY_SONATOVE[k];
+  if (u.f === 'koncert') {
+    if (k === 'rychlá') return 'Rychlé jsou krajní věty koncertu. Mezi nimi je pro kontrast pomalá věta.';
+    if (k === 'pomalá') return 'Pomalá věta je v koncertu uprostřed. Začíná se i končí rychlou větou.';
+    if (k === 'menuet') return 'Menuet bývá třetí větou klasické symfonie. Koncert má obvykle jen tři věty: rychlou, pomalou a rychlou.';
+    return NENI_VETA[k];
+  }
+  if (u.f === 'symfonie') {
+    if (k === 'pomalá') return 'Pomalá věta už ve schématu je – jako druhá. Třetí věta bývá taneční.';
+    if (k === 'menuet nebo scherzo') return 'Menuet nebo scherzo už ve schématu je – jako třetí věta. Po rychlé první větě přichází klidný kontrast.';
+    return NENI_VETA[k];
+  }
+  if (u.f === 'variace') {
+    const pocet = u.d.length - 1;
+    if (k === 'a') return `Samotné a je téma a zaznělo na začátku. Variací má být ${pocet}, na tomhle místě je proto další obměna.`;
+    if (k === 'b' || k === 'c') return `Díl ${k} by byla úplně nová hudba. Ve variacích zní pořád totéž téma, jen obměněné.`;
+    if (spr === 'a') return `Schéma variací začíná samotným tématem a. Zápis ${k} je až jeho obměna.`;
+    if (u.d.includes(k)) return `Obměna ${k} už ve schématu je. Každá variace je jiná a číslují se po řadě.`;
+    return `Variace se číslují po řadě bez přeskakování, ${k} sem nepatří.`;
+  }
+  /* písmenová schémata: dvoudílná, třídílná, rondo */
+  if (spr === 'a') {
+    if (idx === 0) {
+      return u.d.includes(k)
+        ? `Díl ${k} ve schématu už je, ale až dál. Skladba začíná dílem a.`
+        : `Písmena se přidělují po řadě od a. První díl je vždy a, písmeno ${k} by přišlo na řadu až později.`;
+    }
+    return u.f === 'tridilna'
+      ? `Třídílná forma s návratem končí stejnou hudbou, jakou začala – dílem a, ne dílem ${k}.`
+      : `V rondu se po každém mezidílu vrací hlavní díl a. Díl ${k} by byl další mezidíl.`;
+  }
+  if (k === 'a') {
+    if (u.f === 'dvoudilna') return 'Dvakrát díl a by bylo jen opakování stejné hudby. Dvoudílná forma má druhý díl jiný.';
+    if (u.f === 'tridilna') return 'Třikrát díl a by byla pořád stejná hudba. Uprostřed třídílné formy je kontrastní díl.';
+    return 'Dva díly a těsně za sebou by byly jen opakování. Mezi dva návraty hlavního dílu patří mezidíl.';
+  }
+  if (u.d.includes(k)) return `Díl ${k} je ve schématu na jiném místě. V tomto rondu je každý mezidíl jiný, proto má každý své písmeno.`;
+  return `Písmena se přidělují po řadě: nový díl dostane první volné písmeno, a to není ${k}.`;
+}
+
+function ulohaDopln() {
+  const f = Uloha.nahodne(DOPLN_FORMY);
+  const u = Uloha.nahodne(DOPLN.filter(x => x.f === f));
+  const idx = u.jen ? Uloha.nahodne(u.jen) : Uloha.nahodneCislo(0, u.d.length - 1);
+  const spr = u.d[idx];
+  const slovni = spr.length > 2;
+  return {
+    meta: { typ: 'dopln', f, idx },
+    html: `<div class="zadani">Doplň chybějící díl: <b>${u.nazev}</b>.</div>
+      <div class="karta siroka">${pasy(u.d, idx)}</div>`,
+    trida: slovni ? 'slova' : 'velke',
+    moznosti: Uloha.zamichej([spr, ...chybneDily(u, idx)]).map(x => ({ klic: x, popis: x })),
+    spravnyKlic: spr,
+    zpravaOk: `✅ ${zapis(u.d)}. ${u.proc}`,
+    zpravaChyba: k => procNe(u, idx, k),
+  };
+}
+
+/* ---- 3. Přiřaď pojem k popisu ---- */
+const POJMY = [
+  { id: 'motiv', n: 'motiv', s: 'stavba', d: 'nejmenší hudební myšlenka – několik tónů s výrazným rytmem, ze kterých skladba vyrůstá' },
+  { id: 'tema', n: 'téma', s: 'stavba', d: 'hlavní hudební myšlenka skladby – ucelená melodie, se kterou skladatel dál pracuje' },
+  { id: 'perioda', n: 'perioda', s: 'stavba', d: 'uzavřený úsek hudby složený ze dvou polovin, předvětí a závětí' },
+  { id: 'predveti', n: 'předvětí', s: 'stavba', d: 'první polovina periody – zní jako otázka a nekončí úplně uzavřeně' },
+  { id: 'zaveti', n: 'závětí', s: 'stavba', d: 'druhá polovina periody – zní jako odpověď a hudbu uzavírá' },
+  { id: 'forma', n: 'hudební forma', s: 'stavba', d: 'stavba skladby – to, z jakých dílů se skládá a jak jdou za sebou' },
+  { id: 'kontrast', n: 'kontrast', s: 'stavba', d: 'výrazná odlišnost dvou sousedních dílů – jiná melodie, tempo nebo nálada' },
+  { id: 'jednodilna', n: 'malá jednodílná forma', s: 'formy', d: 'nejjednodušší forma s jediným dílem, schéma a' },
+  { id: 'dvoudilna', n: 'malá dvoudílná forma', s: 'formy', d: 'forma se dvěma různými díly, schéma a–b' },
+  { id: 'tridilna', n: 'malá třídílná forma', s: 'formy', d: 'forma, ve které se po kontrastním prostředním dílu vrátí díl první, schéma a–b–a' },
+  { id: 'rondo', n: 'rondo', s: 'formy', d: 'forma, ve které se hlavní díl několikrát vrací a střídá se s různými mezidíly, schéma a–b–a–c–a' },
+  { id: 'refren', n: 'refrén', s: 'formy', d: 'hlavní díl ronda, který se mezi mezidíly stále vrací' },
+  { id: 'mezidil', n: 'mezidíl (epizoda)', s: 'formy', d: 'nový díl, který v rondu zazní mezi dvěma návraty refrénu' },
+  { id: 'variace', n: 'variace', s: 'formy', d: 'forma složená z tématu a jeho obměn, schéma a–a1–a2–a3' },
+  { id: 'sonatova', n: 'sonátová forma', s: 'formy', d: 'stavba jedné věty o třech dílech – expozice, provedení a repríza' },
+  { id: 'expozice', n: 'expozice', s: 'sonatova', d: 'první díl sonátové formy – představí témata, se kterými se bude dál pracovat' },
+  { id: 'provedeni', n: 'provedení', s: 'sonatova', d: 'prostřední díl sonátové formy – skladatel v něm témata rozvíjí a zpracovává' },
+  { id: 'repriza', n: 'repríza', s: 'sonatova', d: 'závěrečný díl sonátové formy, ve kterém se vracejí témata z expozice' },
+  { id: 'coda', n: 'coda', s: 'sonatova', d: 'krátká dohra na samém konci skladby nebo věty' },
+  { id: 'cyklicka', n: 'cyklická forma', s: 'cykly', d: 'společný název pro skladby o několika samostatných větách (suita, sonáta, symfonie, koncert)' },
+  { id: 'veta', n: 'věta (část skladby)', s: 'cykly', d: 'samostatná, uzavřená část cyklické skladby – symfonie mívá čtyři' },
+  { id: 'suita', n: 'suita', s: 'cykly', d: 'cyklická skladba – řada tanců nebo kratších částí volně řazených za sebou' },
+  { id: 'sonata', n: 'sonáta', s: 'cykly', d: 'cyklická skladba o třech až čtyřech větách pro jeden nebo dva nástroje' },
+  { id: 'symfonie', n: 'symfonie', s: 'cykly', d: 'cyklická skladba pro symfonický orchestr, obvykle o čtyřech větách' },
+  { id: 'koncert', n: 'koncert', s: 'cykly', d: 'cyklická skladba pro sólový nástroj s orchestrem, obvykle o třech větách' },
+];
+const POJEM = Object.fromEntries(POJMY.map(p => [p.id, p]));
+
+function ulohaPojmy() {
+  const p = Uloha.nahodne(POJMY);
+  const blizke = Uloha.zamichej(POJMY.filter(x => x !== p && x.s === p.s)).slice(0, 2);
+  const dalsi = Uloha.zamichej(POJMY.filter(x => x !== p && !blizke.includes(x))).slice(0, 3 - blizke.length);
+  return {
+    meta: { typ: 'pojmy', id: p.id },
+    html: `<div class="zadani">Kterému pojmu patří tento popis?</div>
+      <div class="karta siroka"><p class="citat">${velke(p.d)}.</p></div>`,
+    trida: 'slova',
+    moznosti: Uloha.zamichej([p, ...blizke, ...dalsi]).map(x => ({ klic: x.id, popis: x.n })),
+    spravnyKlic: p.id,
+    zpravaOk: `✅ ${velke(p.n)}: ${p.d}.`,
+    zpravaChyba: k => `${velke(POJEM[k].n)} je něco jiného: ${POJEM[k].d}.`,
+  };
+}
+
+/* ---- 4. Poznej formu podle popisu skladby ----
+   v = čeho si v popisu všimnout (bez prozrazení názvu), ne = sporné chybné možnosti */
+const DRUHY = {
+  dvoudilna: { n: 'dvoudílná forma', rod: 'dil', co: 'Dvoudílná forma má jen dva různé díly (a–b) a první se nevrací.' },
+  tridilna: { n: 'třídílná forma', rod: 'dil', co: 'Třídílná forma je a–b–a: jeden kontrastní díl uprostřed a jeden návrat začátku.' },
+  rondo: { n: 'rondo', rod: 'dil', co: 'V rondu zazní hlavní díl aspoň třikrát a střídá se s různými mezidíly (a–b–a–c–a).' },
+  variace: { n: 'variace', rod: 'dil', co: 'Variace jsou téma a jeho obměny – stále stejná melodie, pokaždé jinak upravená.' },
+  sonatova: { n: 'sonátová forma', rod: 'dil', co: 'Sonátová forma je stavba jedné věty: expozice, provedení a repríza.' },
+  suita: { n: 'suita', rod: 'cyklus', co: 'Suita je řada volně řazených částí, hlavně tanců.' },
+  sonata: { n: 'sonáta', rod: 'cyklus', co: 'Sonáta je skladba o 3–4 větách pro jeden nebo dva nástroje, bez orchestru.' },
+  symfonie: { n: 'symfonie', rod: 'cyklus', co: 'Symfonie je skladba pro celý symfonický orchestr bez sólisty, obvykle o čtyřech větách.' },
+  koncert: { n: 'koncert', rod: 'cyklus', co: 'Koncert je skladba pro sólový nástroj s orchestrem, obvykle o třech větách.' },
+};
+const IDS_DRUHU = Object.keys(DRUHY);
+const SKLADBY = [
+  { f: 'dvoudilna', t: 'Lidová píseň má dva díly: nejdřív zazní jedna melodie, po ní druhá, jiná – a tou píseň končí.', v: 'Díly jsou jen dva a první se už nevrátí.' },
+  { f: 'dvoudilna', t: 'Píseň má sloku s jednou melodií a refrén s jinou melodií. Jakou formu má jedna sloka s refrénem dohromady?', v: 'Sloka je jeden díl, refrén druhý – nic dalšího.' },
+  { f: 'dvoudilna', t: 'Krátký tanec má dva stejně dlouhé díly, každý s jinou melodií. Po druhém dílu skladba končí.', v: 'Dva různé díly bez návratu.' },
+  { f: 'tridilna', t: 'Píseň Twinkle, twinkle, little star: první díl, pak jiný prostřední díl a nakonec znovu první díl.', v: 'Jeden odlišný díl uprostřed a na konci návrat začátku.' },
+  { f: 'tridilna', t: 'Klavírní skladbička začíná veselou melodií, uprostřed zazní jiná, zasněná část a na konci se vrátí veselý začátek.', v: 'Začátek se vrátí jen jednou, po jediné odlišné části.' },
+  { f: 'tridilna', t: 'Ukolébavka: klidný první díl, vzrušenější prostřední díl a na závěr se vrátí klidný první díl.', v: 'Díly jsou tři a krajní jsou stejné.' },
+  { f: 'rondo', t: 'Beethovenova klavírní skladba Pro Elišku: známá úvodní melodie zazní třikrát a mezi tím přijdou dvě různé jiné části.', v: 'Hlavní melodie se stále vrací a mezi návraty je pokaždé jiná hudba.' },
+  { f: 'rondo', t: 'Hlavní melodie zazní ve skladbě čtyřikrát. Mezi jejími návraty je pokaždé nová, jiná hudba.', v: 'Jedna melodie se pořád vrací, ostatní části se nevracejí.' },
+  { f: 'rondo', t: 'Veselý hlavní díl se střídá s mezihrami: hlavní díl – první mezihra – hlavní díl – druhá mezihra – hlavní díl.', v: 'Hlavní díl zazní třikrát a mezihry jsou dvě různé.' },
+  { f: 'variace', t: 'Mozart vzal jednoduchou dětskou píseň (melodii známou jako Twinkle, twinkle, little star) a napsal dvanáct jejích obměn. Melodii v nich pořád poznáš.', v: 'Stále stejná melodie, pokaždé jinak upravená.' },
+  { f: 'variace', t: 'Klavírista zahraje lidovou píseň nejdřív prostě. Potom ji hraje znovu s rychlými ozdobami, pak v moll a nakonec jako pochod.', v: 'Píseň je pořád táž, mění se jen její podoba.' },
+  { f: 'variace', t: 'Kytarista hraje stále tutéž melodii, ale pokaždé ji trochu změní: jednou přidá ozdoby, podruhé změní rytmus, potřetí doprovod.', v: 'Nepřichází žádná nová melodie, jen obměny té první.' },
+  { f: 'sonatova', t: 'První věta symfonie: nejdřív zazní dvě kontrastní témata, pak s nimi skladatel různě pracuje a nakonec se obě témata vrátí.', v: 'Témata se představí, zpracují a vrátí – a jde o jedinou větu.' },
+  { f: 'sonatova', t: 'První věta Mozartovy Malé noční hudby má tři díly: expozici, provedení a reprízu.', v: 'Díly se jmenují expozice, provedení a repríza.' },
+  { f: 'sonatova', t: 'Věta má tři díly. V prvním se představí témata, ve druhém je skladatel rozvíjí a přetváří, ve třetím se vrátí v původní podobě.', v: 'Uprostřed není nová melodie, ale práce s tématy z prvního dílu.' },
+  { f: 'suita', t: 'Bachova skladba pro cembalo je řada tanců za sebou – například allemande, courante, sarabanda a gigue.', v: 'Je to volná řada tanců.' },
+  { f: 'suita', t: 'Čajkovskij vybral ze svého baletu Louskáček několik tanců a sestavil z nich skladbu pro koncertní provedení.', v: 'Jde o řadu tanců volně seřazených za sebou.' },
+  { f: 'suita', t: 'Skladba je volně seřazená řada kratších částí, většinou tanců různého tempa a nálady.', v: 'Části jsou hlavně tance a jejich počet není pevný.' },
+  { f: 'sonata', t: 'Beethovenova „Měsíční“: skladba pro samotný klavír o třech větách.', v: 'Hraje jediný nástroj a skladba má více vět.' },
+  { f: 'sonata', t: 'Skladba pro housle a klavír má čtyři věty. Její první věta je v sonátové formě.', v: 'Ptáme se na celou skladbu o čtyřech větách pro dva nástroje.' },
+  { f: 'sonata', t: 'Skladba pro sólový klavír má tři věty: rychlou, pomalou a rychlou. Orchestr v ní nehraje.', v: 'Více vět, jediný nástroj, žádný orchestr.' },
+  { f: 'symfonie', t: 'Beethovenova „Osudová“: rozsáhlá skladba pro symfonický orchestr o čtyřech větách.', v: 'Hraje celý orchestr bez sólisty a věty jsou čtyři.' },
+  { f: 'symfonie', t: 'Dvořákova „Novosvětská“: čtyři věty, hraje celý symfonický orchestr bez sólisty.', v: 'Čtyři věty pro orchestr, žádný sólista.' },
+  { f: 'symfonie', t: 'Velká skladba pro orchestr má čtyři věty: rychlou, pomalou, menuet a rychlé finále.', v: 'Čtyři věty pro orchestr v obvyklém pořadí.', ne: ['suita'] },
+  { f: 'koncert', t: 'Vivaldiho Jaro ze Čtvera ročních dob: sólové housle se střídají s orchestrem, věty jsou tři – rychlá, pomalá a rychlá.', v: 'Sólista hraje s orchestrem.' },
+  { f: 'koncert', t: 'Skladba pro sólový klavír a orchestr o třech větách. Sólista v ní předvádí své umění.', v: 'Sólový nástroj a k němu orchestr.' },
+  { f: 'koncert', t: 'Sólová trubka a orchestr se ve třech větách střídají a doplňují.', v: 'Proti sobě stojí sólista a orchestr.' },
+];
+
+function ulohaSkladby() {
+  const f = Uloha.nahodne(IDS_DRUHU);
+  const s = Uloha.nahodne(SKLADBY.filter(x => x.f === f));
+  const rod = DRUHY[f].rod;
+  let pole = IDS_DRUHU.filter(x => x !== f && DRUHY[x].rod === rod);
+  if (rod === 'cyklus') pole.push('sonatova');
+  pole = pole.filter(x => !(s.ne || []).includes(x));
+  const jine = Uloha.zamichej(pole).slice(0, 3);
+  return {
+    meta: { typ: 'skladby', f },
+    html: `<div class="zadani">O jakou hudební formu jde?</div>
+      <div class="karta siroka"><p class="citat">${s.t}</p></div>`,
+    trida: 'slova',
+    moznosti: IDS_DRUHU.filter(x => x === f || jine.includes(x)).map(id => ({ klic: id, popis: DRUHY[id].n })),
+    spravnyKlic: f,
+    zpravaOk: `✅ ${DRUHY[f].co}`,
+    zpravaChyba: k => `${DRUHY[k].co} Všimni si: ${s.v.charAt(0).toLowerCase() + s.v.slice(1)}`,
+  };
+}
+
+const GENERATORY = { schema: ulohaSchema, dopln: ulohaDopln, pojmy: ulohaPojmy, skladby: ulohaSkladby };
+
+/* ---- vykreslení úlohy ---- */
+function novaUloha() {
+  zastav();
+  const p = $('plocha');
+  const u = GENERATORY[rezim]();
+  p.innerHTML = u.html;
+  if (AudioTrida && u.hrat) {
+    const b = tlacitkoPrehrat('Přehrát schéma', u.hrat, () => [...p.querySelectorAll('.pasy .dil')]);
+    (p.querySelector('.karta') || p).appendChild(b);
+  }
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  Uloha.vyber({
+    kam: p, odezva, trida: u.trida, moznosti: u.moznosti, spravnyKlic: u.spravnyKlic,
+    zpravaOk: u.zpravaOk, zpravaChyba: u.zpravaChyba,
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => (napoprve ? 1800 : 2800),
+  });
+  p.appendChild(odezva);
+}
+
+/* poslech v ukázce: tři díly písně, při hraní se rozsvítí ten, který právě zní */
+(function () {
+  const kam = $('ukazkaHrat'), pas = $('ukazkaPasy');
+  if (!AudioTrida || !kam || !pas) return;
+  kam.appendChild(tlacitkoPrehrat('Přehrát píseň', ['tw_a', 'tw_b', 'tw_a'], () => [...pas.querySelectorAll('.dil')]));
+})();
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  const cil = e.target instanceof Element ? e.target : null;
+  if (cil && cil.closest('input, textarea, select')) return;
+  /* Enter na tlačítku nebo nadpisu výkladu patří jim, ne další úloze */
+  if (e.key === 'Enter' && cil && cil.closest('button, summary, a')) return;
+  if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); novaUloha(); }
+});
+novaUloha();
+</script>
+</body>
+</html>

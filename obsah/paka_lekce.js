@@ -57,6 +57,31 @@
     if (rodic) rodic.appendChild(e);
     return e;
   }
+  /* Na úzké obrazovce se písmo zvětšuje (--k), popisek u kraje by pak vyjel z obrázku a ořízl se.
+     Po vykreslení se takový popisek posune zpět dovnitř (popisky v otočených skupinách se nechávají). */
+  function srovnejPopisky(g, W, H, k) {
+    if (k < 1.15) return;
+    for (const e of g.querySelectorAll('text')) {
+      if (e.closest('[transform]')) continue;
+      if (e.dataset.x0 !== undefined) e.setAttribute('x', e.dataset.x0);
+      let b;
+      try { b = e.getBBox(); } catch { continue; }
+      if (!b.width || b.width > W - 16) continue;
+      const okraj = 3 + 2 * k;                 // písmo má kolem sebe obrys, i ten se musí vejít
+      const posun = b.x < okraj ? okraj - b.x : (b.x + b.width > W - okraj ? W - okraj - (b.x + b.width) : 0);
+      if (posun) {
+        if (e.dataset.x0 === undefined) e.dataset.x0 = e.getAttribute('x');
+        e.setAttribute('x', r1(+e.getAttribute('x') + posun));
+      }
+      // totéž svisle (popisek pod spodním nebo nad horním okrajem)
+      if (e.dataset.y0 !== undefined) e.setAttribute('y', e.dataset.y0);
+      const dolu = b.y < 2 ? 2 - b.y : (b.y + b.height > H - 2 ? H - 2 - (b.y + b.height) : 0);
+      if (dolu) {
+        if (e.dataset.y0 === undefined) e.dataset.y0 = e.getAttribute('y');
+        e.setAttribute('y', r1(+e.getAttribute('y') + dolu));
+      }
+    }
+  }
   function txt(g, x, y, t, cls, extra) {
     const e = sv('text', Object.assign({ x: r1(x), y: r1(y), class: cls || '' }, extra || {}), g);
     e.textContent = t;
@@ -135,6 +160,7 @@
         this._zmereno = true;
         this.k = k;
         this.svg.style.setProperty('--k', k.toFixed(4));
+        srovnejPopisky(this.staticka, this.W, this.H, k);
         this.naplanuj();
       };
       if ('ResizeObserver' in window) new ResizeObserver(zmer).observe(this.svg);
@@ -155,6 +181,7 @@
     vykresli() {
       this.vrstva.replaceChildren();
       this.kresli(this.vrstva);
+      srovnejPopisky(this.vrstva, this.W, this.H, this.k);
       for (const u of this.seznamUchopu) u.aktualizuj();
       Ukoly.kontrola();
     }
@@ -380,7 +407,7 @@
       for (const k of this.kapitoly) {
         const li = document.createElement('li');
         if (k.zvlast) li.className = 'zvlast';
-        li.innerHTML = `<a href="#${k.id}"><span class="c">${k.zvlast ? k.cislo : k.cislo}</span><span>${k.nazev}</span></a>`;
+        li.innerHTML = `<a href="#${k.id}"><span class="c" data-ik-emoji>${k.cislo}</span><span>${k.nazev}</span></a>`;
         ol.append(li);
         k.odkazOsnova = li;
         const a = document.createElement('a');
@@ -1385,7 +1412,7 @@
 
   /* ---------- 8 · Nakloněná rovina ---------- */
   function modelRovina() {
-    const m = new Model('obr-rovina', 840, 390), g = m.vrstva;
+    const m = new Model('obr-rovina', 900, 390), g = m.vrstva;     // 900: vpravo za korbou musí zbýt místo na kótu výšky
     const ZEM = 330, SK = 110, XK = 700, MU = 0.2;
     const s = { l: 2, G: 600, p: 0.2, treni: false, bylo2: false };
     MODELY.rovina = { m, s };
@@ -1396,7 +1423,7 @@
     const bodNa = p => V.add(pata(), V.mul(V.sub(vrch, pata()), p));
 
     const st = m.staticka;
-    zem(st, 20, 830, ZEM, 1);
+    zem(st, 20, 890, ZEM, 1);
     sv('rect', { x: XK, y: ZEM - SK, width: 130, height: 26, class: 'kov', rx: 2 }, st);
     sv('rect', { x: XK + 6, y: ZEM - SK + 26, width: 118, height: 50, fill: 'var(--bg-control)' }, st);
     for (const x of [XK + 30, XK + 100]) sv('circle', { cx: x, cy: ZEM - 22, r: 22, fill: 'var(--m-kov-tmavy)' }, st);
@@ -1514,43 +1541,43 @@
   const osaS = (x, y) => `<circle cx="${x}" cy="${y}" r="6" class="osa-bod"/>`;
   const PREDMETY = [
     { id: 'houpacka', nazev: 'Houpačka', druh: 'dvoj',
-      kresba: '<path d="M110 80 L92 112 H128Z" class="podpera"/><rect x="18" y="72" width="184" height="8" rx="3" class="drevo"/><circle cx="40" cy="44" r="9" class="kuze"/><path d="M31 72 L33 54 H47 L49 72Z" class="dite-a"/><circle cx="182" cy="48" r="8" class="kuze"/><path d="M174 72 L176 57 H188 L190 72Z" class="dite-b"/>',
+      kresba: '<path d="M4 112H216" stroke="#8a93a0" stroke-width="2" stroke-linecap="round"/><path d="M110 80L90 112h8l12 -20l12 20h8Z" fill="#c99a62" stroke="#8d6337" stroke-width="1.4" stroke-linejoin="round"/><rect x="18" y="72" width="184" height="9" rx="3" fill="#c99a62" stroke="#8d6337" stroke-width="1.4"/><path d="M24 76.5H196" stroke="#8d6337" stroke-width=".9" opacity=".5"/><path d="M56 72v-9h-5M56 63h5M166 72v-9h-5M166 63h5" fill="none" stroke="#566170" stroke-width="2.4" stroke-linecap="round"/><path d="M33 72q-1 -16 7 -17q8 1 7 17Z" fill="#e0564f" stroke="#00000033" stroke-width="1"/><path d="M35 72h10l3 14h-6Z" fill="#4a5a78"/><path d="M43 60q8 2 10 9" fill="none" stroke="#ecc19a" stroke-width="3.4" stroke-linecap="round"/><circle cx="40" cy="47" r="10" fill="#ecc19a" stroke="#b98660" stroke-width="1"/><path d="M30 46q0 -11 10 -11q10 0 10 11q-10 -5 -20 0Z" fill="#6b4423"/><path d="M175 72q-1 -16 7 -17q8 1 7 17Z" fill="#3f8fd8" stroke="#00000033" stroke-width="1"/><path d="M177 72h10l-3 14h-6Z" fill="#4a5a78"/><path d="M179 60q-8 2 -10 9" fill="none" stroke="#ecc19a" stroke-width="3.4" stroke-linecap="round"/><circle cx="182" cy="47" r="8.5" fill="#ecc19a" stroke="#b98660" stroke-width="1"/><path d="M173.5 46q0 -9.5 8.5 -9.5q8.5 0 8.5 9.5q-8.5 -5 -17.0 0Z" fill="#d9a441"/>',
       sily: osaS(110, 80) + sipkaS(40, 82, 40, 118, 'c-bremeno') + sipkaS(182, 82, 182, 112, 'c-sila'),
       proc: 'Osa je uprostřed, děti sedí na opačných stranách a obě tlačí dolů.' },
     { id: 'nuzky', nazev: 'Nůžky', druh: 'dvoj',
-      kresba: '<path d="M60 85 L205 48" class="cara silna c-kov" style="stroke-width:6px"/><path d="M60 39 L205 76" class="cara silna c-kov" style="stroke-width:6px"/><circle cx="46" cy="90" r="13" fill="none" stroke="var(--m-kov-tmavy)" stroke-width="5"/><circle cx="46" cy="34" r="13" fill="none" stroke="var(--m-kov-tmavy)" stroke-width="5"/><rect x="182" y="56" width="30" height="12" fill="var(--bg-panel)" stroke="var(--text-faint)"/>',
+      kresba: '<path d="M168 50h44v24h-44Z" fill="#fbfaf5" stroke="#b9b4a5" stroke-width="1.2"/><path d="M168 62h20" stroke="#b9b4a5" stroke-width="1" stroke-dasharray="3 2"/><path d="M150 62L205 45l2 5L152 66Z" fill="#e3e8ee" stroke="#566170" stroke-width="1.2" stroke-linejoin="round"/><path d="M150 62L205 79l2 -5L152 58Z" fill="#a7b1bd" stroke="#566170" stroke-width="1.2" stroke-linejoin="round"/><path d="M150 62L66 82" stroke="#d9483b" stroke-width="7" stroke-linecap="round"/><path d="M150 62L66 42" stroke="#d9483b" stroke-width="7" stroke-linecap="round"/><ellipse cx="46" cy="89" rx="20" ry="13" fill="none" stroke="#d9483b" stroke-width="7"/><ellipse cx="46" cy="35" rx="20" ry="13" fill="none" stroke="#d9483b" stroke-width="7"/><ellipse cx="46" cy="89" rx="20" ry="13" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2" transform="translate(-1 -2)"/><ellipse cx="46" cy="35" rx="20" ry="13" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2" transform="translate(-1 -2)"/><circle cx="150" cy="62" r="4.5" fill="#e3e8ee" stroke="#566170" stroke-width="1.2"/><path d="M147.5 62h5" stroke="#566170" stroke-width="1.2"/>',
       sily: osaS(150, 62) + sipkaS(46, 6, 46, 24, 'c-sila') + sipkaS(190, 70, 190, 96, 'c-bremeno'),
       proc: 'Osa (šroubek) leží mezi prsty a stříhaným papírem.' },
     { id: 'klesta', nazev: 'Kombinačky', druh: 'dvoj',
-      kresba: '<path d="M18 46 Q90 50 160 62 L204 54" class="cara silna c-kov" style="stroke-width:7px"/><path d="M18 80 Q90 76 160 62 L204 70" class="cara silna c-kov" style="stroke-width:7px"/><path d="M18 46 Q70 49 110 54 M18 80 Q70 77 110 72" class="cara" style="--c:#d9483b;stroke-width:9px"/><circle cx="196" cy="62" r="4" fill="var(--text-muted)"/>',
+      kresba: '<path d="M160 62q20 -10 44 -12l1 8l-40 8Z" fill="#a7b1bd" stroke="#566170" stroke-width="1.2" stroke-linejoin="round"/><path d="M160 62q20 10 44 12l1 -8l-40 -8Z" fill="#e3e8ee" stroke="#566170" stroke-width="1.2" stroke-linejoin="round"/><path d="M176 60.5v3M181 60v4M186 59.5v5M191 59v6M196 58.5v7" stroke="#566170" stroke-width="1"/><path d="M160 62Q134 56 112 53" stroke="#a7b1bd" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M160 62Q134 68 112 71" stroke="#a7b1bd" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M116 53.5Q70 48 20 45" stroke="#d9483b" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M116 70.5Q70 76 20 80" stroke="#d9483b" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M110 50Q70 45.5 22 42.5" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M110 67.5Q70 72.5 22 76.5" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="160" cy="62" r="6" fill="#e3e8ee" stroke="#566170" stroke-width="1.4"/><circle cx="160" cy="62" r="1.8" fill="#566170"/><path d="M198 55v14" stroke="#c48a3a" stroke-width="3.4" stroke-linecap="round"/>',
       sily: osaS(160, 62) + sipkaS(40, 18, 40, 40, 'c-sila') + sipkaS(196, 48, 196, 28, 'c-bremeno'),
       proc: 'Kloub je mezi rukojetí a čelistmi – dlouhé rukojeti, krátké čelisti.' },
     { id: 'pacidlo', nazev: 'Páčidlo pod kamenem', druh: 'dvoj',
-      kresba: '<ellipse cx="184" cy="72" rx="30" ry="22" class="teleso"/><path d="M24 30 L204 100" class="cara silna c-kov" style="stroke-width:6px"/><path d="M150 82 L136 108 H164Z" class="podpera"/><path d="M0 110 H220" class="zem-cara"/>',
+      kresba: '<path d="M4 112H216" stroke="#8a93a0" stroke-width="2" stroke-linecap="round"/><path d="M156 72q-2 -20 16 -26q22 -6 36 8q10 12 4 28q-4 14 -24 16q-26 2 -32 -26Z" fill="#9aa1a8" stroke="#5f666e" stroke-width="1.4" stroke-linejoin="round"/><path d="M170 50q16 -6 28 2l-10 14l-16 -4Z" fill="#fff" opacity=".22"/><path d="M162 80q10 8 30 6l8 -14" fill="none" stroke="#5f666e" stroke-width="1" opacity=".6"/><path d="M24 30L196 97l10 6" stroke="#566170" stroke-width="7.4" stroke-linecap="round" fill="none"/><path d="M24 30L196 97l10 6" stroke="#a7b1bd" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M26 28.6L120 65" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/><path d="M134 112q0 -20 16 -30q16 10 16 30Z" fill="#b3a892" stroke="#756b58" stroke-width="1.4" stroke-linejoin="round"/><path d="M142 104q4 -10 8 -14" stroke="#fff" stroke-opacity=".4" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
       sily: osaS(150, 82) + sipkaS(30, 8, 30, 30, 'c-sila') + sipkaS(190, 78, 190, 118, 'c-bremeno'),
       proc: 'Podložený kámen (osa) je mezi rukou a zvedaným balvanem.' },
     { id: 'vahy', nazev: 'Rovnoramenné váhy', druh: 'dvoj',
-      kresba: '<rect x="106" y="40" width="8" height="70" class="kov"/><rect x="80" y="106" width="60" height="8" class="kov"/><path d="M30 40 H190" class="cara silna c-kov"/><path d="M30 40 L16 80 M30 40 L44 80 M190 40 L176 80 M190 40 L204 80" class="cara tenka c-text"/><path d="M12 80 H48 Q30 94 12 80Z M172 80 H208 Q190 94 172 80Z" class="kov"/>',
+      kresba: '<path d="M76 114h68l-6 -8h-56Z" fill="#c99a62" stroke="#8d6337" stroke-width="1.3" stroke-linejoin="round"/><path d="M106 106q2 -30 2 -62h4q0 32 2 62Z" fill="#a7b1bd" stroke="#566170" stroke-width="1.2"/><path d="M28 39h164v3.4h-164Z" fill="#e3e8ee" stroke="#566170" stroke-width="1.1"/><path d="M110 40l-6 -9h12Z" fill="#a7b1bd" stroke="#566170" stroke-width="1.1" stroke-linejoin="round"/><path d="M110 42v20" stroke="#566170" stroke-width="1.4"/><circle cx="110" cy="40" r="3" fill="#566170"/><path d="M30 41L14 80M30 41L46 80M30 41V80M190 41L174 80M190 41L206 80M190 41V80" stroke="#566170" stroke-width="1" fill="none"/><path d="M10 80h40q-4 14 -20 14t-20 -14Z" fill="#d6b25a" stroke="#8f7430" stroke-width="1.2" stroke-linejoin="round"/><path d="M170 80h40q-4 14 -20 14t-20 -14Z" fill="#d6b25a" stroke="#8f7430" stroke-width="1.2" stroke-linejoin="round"/><path d="M14 82h32M174 82h32" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/><circle cx="30" cy="73" r="7.5" fill="#d0463a" stroke="#8f2c24" stroke-width="1"/><path d="M30 66q1 -4 4 -5" stroke="#5c7a3a" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M184 80l2 -12h8l2 12Z" fill="#a7b1bd" stroke="#566170" stroke-width="1"/><rect x="188" y="64" width="4" height="4" fill="#566170"/>',
       sily: osaS(110, 40) + sipkaS(30, 90, 30, 122, 'c-bremeno') + sipkaS(190, 90, 190, 122, 'c-sila'),
       proc: 'Osa je přesně uprostřed mezi miskami.' },
     { id: 'kolecko', nazev: 'Stavební kolečko', druh: 'jedno',
-      kresba: '<circle cx="36" cy="94" r="18" fill="var(--m-kov-tmavy)"/><path d="M36 94 L208 66" class="cara silna c-kov"/><path d="M52 50 H140 L128 80 H62Z" class="kov"/><path d="M130 82 L136 112" class="cara silna c-kov"/>',
+      kresba: '<path d="M4 112H216" stroke="#8a93a0" stroke-width="2" stroke-linecap="round"/><path d="M36 94L196 68" stroke="#566170" stroke-width="5.4" stroke-linecap="round"/><path d="M36 94L196 68" stroke="#a7b1bd" stroke-width="3" stroke-linecap="round"/><path d="M132 80l6 30" stroke="#566170" stroke-width="4.4" stroke-linecap="round"/><path d="M130 111h14" stroke="#566170" stroke-width="3" stroke-linecap="round"/><path d="M60 46q36 -24 76 0Z" fill="#c9b07a" stroke="#93804e" stroke-width="1.2" stroke-linejoin="round"/><path d="M50 46H144L130 82H64Z" fill="#4f9a6a" stroke="#2f6b47" stroke-width="1.4" stroke-linejoin="round"/><path d="M50 46H144" stroke="#8fd0a6" stroke-width="2.4" stroke-linecap="round"/><path d="M64 82l-8 -30" stroke="#2f6b47" stroke-width="1" opacity=".5"/><circle cx="36" cy="94" r="18" fill="#2f353c"/><circle cx="36" cy="94" r="11.5" fill="#c9d0d8" stroke="#6b7580" stroke-width="1"/><path d="M36 82.5v23M24.5 94h23M27.9 85.9l16.2 16.2M44.1 85.9L27.9 102.1" stroke="#6b7580" stroke-width="1.2"/><circle cx="36" cy="94" r="3" fill="#566170"/><path d="M190 69l18 -3" stroke="#22272d" stroke-width="7" stroke-linecap="round"/>',
       sily: osaS(36, 94) + sipkaS(96, 58, 96, 96, 'c-bremeno') + sipkaS(204, 96, 204, 70, 'c-sila'),
       proc: 'Osou je kolo na kraji, náklad je mezi osou a rukama.' },
     { id: 'louskacek', nazev: 'Louskáček', druh: 'jedno',
-      kresba: '<path d="M22 64 L206 40 M22 64 L206 88" class="cara silna c-kov" style="stroke-width:6px"/><circle cx="72" cy="64" r="11" fill="#a8743f" stroke="#6c4521"/>',
+      kresba: '<path d="M22 64L206 39" stroke="#566170" stroke-width="8.4" stroke-linecap="round"/><path d="M22 64L206 39" stroke="#a7b1bd" stroke-width="5.6" stroke-linecap="round"/><path d="M22 64L206 89" stroke="#566170" stroke-width="8.4" stroke-linecap="round"/><path d="M22 64L206 89" stroke="#e3e8ee" stroke-width="5.6" stroke-linecap="round"/><path d="M56 61.5l3 3l3 -3.8l3 3l3 -3.8l3 3l3 -3.8l3 3l3 -3.8M56 67l3 -3l3 3.8l3 -3l3 3.8l3 -3l3 3.8l3 -3l3 3.8" stroke="#566170" stroke-width="1" fill="none"/><path d="M120 50.8L200 39.8M120 77.2L200 88.2" stroke="#2f353c" stroke-width="9" stroke-linecap="round"/><ellipse cx="72" cy="64" rx="11.5" ry="10.5" fill="#b37a43" stroke="#6c4521" stroke-width="1.3"/><path d="M61 64q11 -6 22 0M66 56q6 8 0 16M78 56q-6 8 0 16" stroke="#6c4521" stroke-width="1" fill="none" opacity=".8"/><circle cx="22" cy="64" r="5.5" fill="#e3e8ee" stroke="#566170" stroke-width="1.4"/><circle cx="22" cy="64" r="1.6" fill="#566170"/>',
       sily: osaS(22, 64) + sipkaS(72, 52, 72, 26, 'c-bremeno') + sipkaS(186, 16, 186, 40, 'c-sila'),
       proc: 'Kloub je na konci, ořech i ruka jsou na stejné straně od něj.' },
     { id: 'otvirak', nazev: 'Otvírák na lahve', druh: 'jedno',
-      kresba: '<rect x="150" y="70" width="40" height="60" rx="6" fill="var(--m-rameno)" opacity=".35"/><rect x="146" y="62" width="48" height="10" rx="2" class="kov"/><path d="M28 50 L196 60" class="cara silna c-kov" style="stroke-width:8px"/><path d="M150 58 Q148 72 158 74" class="cara silna c-kov"/>',
+      kresba: '<path d="M152 130V96q0 -10 4 -16v-8h28v8q4 6 4 16v34Z" fill="#6aa96b" fill-opacity=".8" stroke="#3f7a44" stroke-width="1.4" stroke-linejoin="round"/><path d="M158 124V98q0 -8 3 -13" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M146 72l2 -9h44l2 9l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2Z" fill="#e9c349" stroke="#8f7430" stroke-width="1.2" stroke-linejoin="round"/><path d="M28 50L170 58q24 1 26 4l-2 6q-8 2 -16 -1l-4 -3L28 58Z" fill="#a7b1bd" stroke="#566170" stroke-width="1.3" stroke-linejoin="round"/><path d="M150 60q-2 10 8 13" fill="none" stroke="#566170" stroke-width="4" stroke-linecap="round"/><path d="M34 52.4L150 58.6" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/><path d="M28 50l56 3.2v7.6L28 58Z" fill="#2f353c"/><circle cx="40" cy="54.4" r="2.6" fill="#8f98a3"/>',
       sily: osaS(194, 60) + sipkaS(36, 72, 36, 44, 'c-sila') + sipkaS(158, 62, 158, 92, 'c-bremeno'),
       proc: 'Osou je okraj víčka na druhém konci; víčko i ruka jsou na stejné straně od něj.' },
     { id: 'pinzeta', nazev: 'Pinzeta', druh: 'jedno',
-      kresba: '<path d="M18 64 L204 48 M18 64 L204 80" class="cara silna c-kov" style="stroke-width:5px"/><circle cx="208" cy="64" r="6" fill="var(--m-bremeno)" opacity=".7"/>',
+      kresba: '<path d="M18 64Q110 42 204 61" stroke="#566170" stroke-width="6.4" stroke-linecap="round" fill="none"/><path d="M18 64Q110 42 204 61" stroke="#a7b1bd" stroke-width="3.8" stroke-linecap="round" fill="none"/><path d="M18 64Q110 86 204 67" stroke="#566170" stroke-width="6.4" stroke-linecap="round" fill="none"/><path d="M18 64Q110 86 204 67" stroke="#e3e8ee" stroke-width="3.8" stroke-linecap="round" fill="none"/><path d="M86 50.5l1 5M92 49.8l1 5M98 49.3l1 5M104 49l.6 5M110 48.9l.4 5M86 77.5l1 -5M92 78.2l1 -5M98 78.7l1 -5M104 79l.6 -5M110 79.1l.4 -5" stroke="#566170" stroke-width="1.1"/><rect x="10" y="59" width="16" height="10" rx="2.5" fill="#a7b1bd" stroke="#566170" stroke-width="1.2"/><circle cx="208" cy="64" r="5.5" fill="#4d8fe6"/><circle cx="206.4" cy="62.2" r="1.8" fill="#fff" opacity=".7"/>',
       sily: osaS(18, 64) + sipkaS(104, 32, 104, 54, 'c-sila') + sipkaS(196, 52, 196, 28, 'c-bremeno'),
       proc: 'Spojený konec je osa, prsty tisknou uprostřed a špička drží předmět – obě síly jsou na jedné straně osy.' },
     { id: 'predlokti', nazev: 'Předloktí s míčem', druh: 'jedno',
-      kresba: '<path d="M30 8 L52 8 L50 96 L28 96Z" class="kuze" opacity=".7"/><path d="M34 86 L196 88 L196 104 L34 106Z" class="kuze" opacity=".7"/><path d="M44 16 C70 40 72 70 64 88" class="cara silna" style="--c:#c0505a;stroke-width:6px"/><circle cx="196" cy="74" r="13" fill="#e58a3a"/>',
+      kresba: '<path d="M28 6h26q4 40 0 78q-2 12 -12 14q-12 -2 -14 -14q-4 -38 0 -78Z" fill="#ecc19a" stroke="#b98660" stroke-width="1.3" stroke-linejoin="round"/><path d="M34 86q60 -4 132 0q8 1 12 4h14q8 1 8 7t-8 7h-22q-70 6 -136 0q-10 -2 -10 -9t10 -9Z" fill="#ecc19a" stroke="#b98660" stroke-width="1.3" stroke-linejoin="round"/><path d="M44 14q26 20 26 46q0 18 -6 28q-4 -2 -8 -2q6 -12 2 -30q-4 -22 -18 -38Z" fill="#cf5d62" stroke="#96383d" stroke-width="1.1" stroke-linejoin="round"/><path d="M50 24q14 16 14 36" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M184 90q2 -8 12 -8t12 8" fill="none" stroke="#b98660" stroke-width="1.2"/><circle cx="196" cy="74" r="13" fill="#e8893a" stroke="#9c5418" stroke-width="1.2"/><path d="M183 74h26M196 61v26M186.6 65q9.4 9 0 18M205.4 65q-9.4 9 0 18" stroke="#9c5418" stroke-width="1" fill="none"/><circle cx="191" cy="69" r="3.4" fill="#fff" opacity=".3"/><path d="M186 96q10 -4 20 0" fill="none" stroke="#b98660" stroke-width="1.2" stroke-linecap="round"/>',
       sily: osaS(40, 96) + sipkaS(64, 90, 64, 56, 'c-sila') + sipkaS(196, 104, 196, 126, 'c-bremeno'),
       proc: 'Osou je loket. Biceps i míč působí na stejné straně od lokte.' },
   ];

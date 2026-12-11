@@ -13,40 +13,67 @@ let apparatusIndex=0, apparatusProgress=0, apparatusPaused=true, apparatusFrame=
 function stopApparatus(){if(apparatusFrame!==null)cancelAnimationFrame(apparatusFrame);apparatusFrame=null;}
 const lerp=(a,b,t)=>a+(b-a)*t;
 function diagram(id,t){
- const dot=(x,y,r=4,color='var(--warn)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
- const label=(x,y,s)=>`<text x="${x}" y="${y}" text-anchor="middle">${s}</text>`;
- const beaker=(x,y,w,h)=>`<path class="glass" d="M${x} ${y}v${h}h${w}v-${h}"/>`;
+ /* Aparatury se kreslí ze společné sady (kresby.js): sklo, kapaliny, zrnka, krystaly. t = 0–1 je průběh pokusu. */
+ const K=Kresby;
+ const label=(x,y,s,cls)=>`<text x="${x}" y="${y}" text-anchor="middle"${cls?` class="${cls}"`:''}>${s}</text>`;
+ const vodic=(x1,y1,x2,y2)=>`<path class="leader" d="M${x1} ${y1}L${x2} ${y2}"/><circle class="leader-dot" cx="${x2}" cy="${y2}" r="2.6"/>`;
+ const sul=(x,y,r=3)=>K.koule(x,y,r,'var(--kr-zluta)');
+ const nah=(i,k)=>{const x=Math.sin(i*12.9898+k*78.233)*43758.5453;return x-Math.floor(x);};   // stálé „náhodné“ číslo 0–1 pro částici i
  let s='';
  if(id==='filtrace'){
-  s=`<path class="glass" d="M165 40H375L270 174v45"/><path d="M178 52H362L270 158Z" fill="var(--bg-control)" stroke="var(--text-muted)"/><path class="liquid" d="M${lerp(181,229,t)} ${lerp(57,105,t)}H${lerp(359,311,t)}L270 147Z"/>${beaker(200,228,140,100)}<path class="liquid" d="M202 ${322-t*60}H338V326H202Z"/><path class="flow" d="M270 180V${t>0?270:182}"/>`;
-  for(let i=0;i<18;i++)s+=`<rect x="${252+i%6*6}" y="${103+Math.floor(i/6)*7}" width="6" height="5" fill="#bd9253"/>`;
-  for(let i=0;i<10;i++)s+=dot(220+i%5*24,320-Math.floor(i/5)*15*t,2.5);
-  s+=label(466,100,'písek na filtru')+`<path d="M400 106L295 118" class="glass"/>`+label(448,280,'solný roztok')+`<path d="M389 280H342" class="glass"/>`;
+  const n=K.nalevka({cx:270,y:44,w:206,h:128,stopka:44,plneni:Math.max(0,1-t*1.05)});
+  const k=K.kadinka({x:198,y:232,w:144,h:104,hladina:.08+t*.55});
+  let pisek='';
+  for(let r=0;r<4;r++){const yy=n.vnitrek.hrot-17-r*9,hw=88*(n.vnitrek.hrot-yy)/110-6,pocet=Math.max(1,Math.floor(2*hw/10));for(let j=0;j<pocet;j++)pisek+=K.zrnko(270-hw+(j+.5)*2*hw/pocet,yy+(j%2)*2,9);}
+  let soli='';for(let i=0;i<10;i++){const yy=k.vnitrek.y2-5-(i*37%100)/100*(k.vnitrek.y2-k.vnitrek.y1-10);soli+=`<g opacity="${Math.min(1,t*4)}">${sul(k.vnitrek.x1+10+i*29%(k.vnitrek.x2-k.vnitrek.x1-20),yy,2.6)}</g>`;}
+  s=K.stojan({x:110,y1:24,y2:340,w:150,posun:.18})+n.zad+pisek+n.pred+K.drzak({x:110,cx:270,y:116,r:46})+k.zad+soli
+   +(t>0&&t<1?`<path class="flow" d="M270 ${n.vnitrek.vytok-4}V${k.vnitrek.y1}"/>`:'')+k.pred
+   +vodic(408,100,296,138)+`<text x="414" y="104">písek na filtru</text>`+vodic(404,292,334,300)+`<text x="410" y="297">solný roztok</text>`;
  }else if(id==='destilace'){
-  s=`<path class="glass" d="M133 74V145a64 64 0 1 0 34 0V74Z"/><path class="liquid" d="M93 ${206+t*30}Q150 290 207 ${206+t*30}Z"/><path class="glass" d="M167 96L245 96L459 208V249"/><path class="glass" d="M251 80L455 188L444 213L239 105Z"/><path stroke="var(--accent)" fill="none" stroke-width="6" opacity=".3" d="M250 94L447 199"/><path class="flow hot-flow" d="M154 140V100H242L450 209V245"/><path class="glass" d="M258 83V55M431 214V239"/><path class="flow" d="M430 240V200L258 110V55"/>${beaker(423,257,85,71)}<path class="liquid" d="M425 ${325-t*45}H506V326H425Z"/><rect x="100" y="283" width="100" height="21" rx="5" class="heat"/>${label(150,330,'ohřev')}${label(318,49,'chladič')}${label(530,254,'destilát')}<text x="320" y="354" text-anchor="middle" class="small">chladicí voda: vstup dole → výstup nahoře</text>`;
-  for(let i=0;i<9;i++)s+=dot(125+i*17%47,215+t*24+i*7%17,2.5);
+  const b=K.banka({cx:150,cy:222,r:60,hrdloW:34,hrdloH:74,hladina:.62-t*.3});
+  const k=K.kadinka({x:420,y:264,w:88,h:74,hladina:.05+t*.62,vylevka:false,ryska:false});
+  const ux=462.5,uy=231.2;                                        // konec chladiče: trubice se láme dolů do jímací kádinky
+  let soli='';for(let i=0;i<9;i++)soli+=sul(150+(i*17%58)-29,268-(i*7%20),2.8);
+  s=K.varic({cx:150,y:285,w:150})+b.zad+soli+b.pred
+   +`<rect x="130" y="82" width="40" height="15" rx="4" fill="var(--kr-drevo)" stroke="var(--kr-drevo-tmave)" stroke-width="1.2"/>`
+   +`<g transform="translate(165 108) rotate(22.5)"><rect x="80" y="-32" width="12" height="18" rx="3" class="kr-sklo" style="fill:var(--bg-deep)"/><rect x="240" y="14" width="12" height="18" rx="3" class="kr-sklo" style="fill:var(--bg-deep)"/>`
+   +`<rect x="62" y="-17" width="210" height="34" rx="15" fill="var(--kr-chlad)" fill-opacity=".22" stroke="var(--kr-sklo)" stroke-width="2.2"/><rect class="kr-lesk" x="76" y="-12" width="180" height="4" rx="2"/></g>`
+   +K.trubice(`M166 108L${ux} ${uy}V258`,11)
+   +`<path class="flow hot-flow" d="M150 ${Math.min(196,b.vnitrek.y1-6)}V108L166 108L300 163.5"/><path class="flow" d="M300 163.5L${ux} ${uy}V${k.vnitrek.y1}"/>`
+   +k.zad+k.pred
+   +K.sipka(404,246,388,222,'var(--kr-chlad)',2.4)+K.sipka(232,96,218,70,'var(--kr-chlad)',2.4)
+   +label(150,334,'ohřev')+label(372,150,'chladič')+label(556,304,'destilát')+label(330,356,'chladicí voda: vstup dole → výstup nahoře','small');
  }else if(id==='usazovani'){
-  s=beaker(165,46,270,279)+`<path class="liquid" d="M167 76H433V323H167Z"/>`;
-  for(let i=0;i<38;i++){const x=180+i*47%238,y=lerp(90+i*31%196,303+i%4*5,t);s+=`<rect x="${x}" y="${y}" width="7" height="5" fill="#bd9253"/>`;}
-  s+=label(300,353,t<.5?'částice klesají ke dnu':'usazenina + kapalina nad ní');
+  const k=K.kadinka({x:170,y:44,w:260,h:284,hladina:.93});const v=k.vnitrek;let zrna='';
+  for(let i=0;i<38;i++)zrna+=K.zrnko(v.x1+8+i*47%(v.x2-v.x1-16),lerp(v.y1+16+i*31%196,v.y2-4-i%4*6,t),9);
+  s=k.zad+zrna+k.pred+label(300,357,t<.5?'částice klesají ke dnu':'usazenina + kapalina nad ní');
  }else if(id==='odparovani'){
-  s=`<path class="glass" d="M125 207Q300 370 475 207Z"/><path class="liquid" opacity="${1-t}" d="M140 217Q300 346 460 217Z"/><rect x="225" y="310" width="150" height="18" rx="5" class="heat"/>`;
-  for(let i=0;i<12;i++)s+=dot(215+i%6*29,280+Math.floor(i/6)*9,2+t*3);
-  for(let i=0;i<5;i++)s+=`<path class="flow" opacity="${t<1?.7:0}" d="M${210+i*42} 185q-15 -20 0 -40t0 -40"/>`;
-  s+=label(300,68,'voda odchází do okolí')+label(300,354,'v misce zůstává sůl');
+  const m=K.miska({cx:300,y:204,w:340,h:100,hladina:(1-t)*.8});let krystaly='';
+  for(let i=0;i<12;i++){const x=232+i*12.4;krystaly+=K.krystal(x,290-Math.pow((x-300)/68,2)*11-(i%2)*4,1.6+t*5,'var(--kr-papir)');}
+  s=K.varic({cx:300,y:308,w:180})+m.zad+krystaly+m.pred;
+  for(let i=0;i<5;i++)s+=`<path class="flow" opacity="${t<1?.7:0}" d="M${212+i*44} 190q-15 -20 0 -40t0 -40"/>`;
+  s+=label(300,66,'voda odchází do okolí')+label(300,357,'v misce zůstává sůl');
  }else if(id==='krystalizace'){
-  s=beaker(170,54,260,270)+`<path class="liquid" d="M172 93H428V322H172Z"/>`;
-  for(let i=0;i<30;i++)s+=dot(186+i*47%222,112+i*31%150,2,'var(--accent)');
-  for(let i=0;i<9;i++){const x=204+i%5*43,y=285+Math.floor(i/5)*21,r=t*(6+i%3*5);s+=`<path d="M${x} ${y-r}l${r} ${r}l-${r} ${r}l-${r} -${r}Z" fill="var(--accent)" stroke="var(--text-muted)"/>`;}
-  s+=label(300,354,'ochlazování → růst krystalů');
+  const k=K.kadinka({x:175,y:52,w:250,h:276,hladina:.9});const v=k.vnitrek;let obsah='';
+  for(let i=0;i<34;i++)obsah+=`<g opacity="${1-t*.8}">${K.koule(v.x1+10+nah(i,1)*(v.x2-v.x1-20),v.y1+16+nah(i,2)*(v.y2-v.y1-70),3.2,'var(--kr-voda-hladina)')}</g>`;
+  for(let i=0;i<9;i++)obsah+=K.krystal(v.x1+28+i%5*46,v.y2-22-Math.floor(i/5)*24,t*(7+i%3*5));
+  s=k.zad+obsah+k.pred+label(300,357,'ochlazování → růst krystalů');
  }else if(id==='magnet'){
-  s=`<path class="glass" d="M90 290Q310 350 530 290"/><g transform="translate(${t*70},${-t*30})"><path d="M180 74v54a40 40 0 0 0 80 0V74" stroke="var(--danger)" stroke-width="22" fill="none"/><path d="M180 74v25M260 74v25" stroke="var(--accent)" stroke-width="22"/><text x="180" y="63">N</text><text x="260" y="63">S</text></g>`;
-  for(let i=0;i<22;i++){const x=125+i*37%350;s+=dot(x,295+i%3*7,4,'#bd9253');s+=`<rect x="${lerp(x,245+i%5*12,t)}" y="${lerp(287+i%4*5,133+i%4*6,t)}" width="10" height="3" fill="var(--text-muted)"/>`;}
-  s+=label(450,100,'železo k magnetu')+label(310,354,'písek zůstává');
+  /* magnet nejdřív sjede k misce, piliny k němu přiskočí, pak je odnese nahoru a stranou */
+  const dolu=Math.min(1,t/.4), nahoru=Math.max(0,(t-.55)/.45), chyt=Math.max(0,Math.min(1,(t-.3)/.2));
+  const mx=250+nahoru*110, my=24+dolu*128-nahoru*112, yp=my+100;
+  const m=K.miska({cx:310,y:268,w:470,h:66,hladina:0});let pisek='',piliny='';
+  for(let i=0;i<22;i++){const x=170+i*37%280;pisek+=K.zrnko(x,312-Math.pow((x-310)/150,2)*10-(i%3)*5,9);
+   const cil=(i%2?mx+40:mx-40)+((i>>1)%5-2)*5, px=lerp(x+6,cil-5,chyt), py=lerp(305-(i%4)*4,yp+3+(i%4)*4,chyt);
+   piliny+=`<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="10" height="3" rx="1.5" fill="var(--kr-kov-tmavy)" transform="rotate(${(i*47%60)-30} ${(px+5).toFixed(1)} ${(py+1.5).toFixed(1)})"/>`;}
+  s=m.zad+pisek+m.pred+K.magnet({cx:mx,y:my,w:80,h:100,dolu:true})+piliny+vodic(500,112,mx+58,yp-6)+`<text x="628" y="100" text-anchor="end">železo k magnetu</text>`+label(310,357,'písek zůstává');
  }else{
-  s=`<circle cx="320" cy="165" r="119" class="glass"/><g transform="rotate(${t*1080} 320 165)"><path d="M220 165H420" class="glass"/><rect x="204" y="142" width="70" height="46" rx="12" class="liquid"/><rect x="366" y="142" width="70" height="46" rx="12" class="liquid"/>`;
-  for(let i=0;i<14;i++){s+=dot(lerp(216+i*7%44,210+i%3*4,t),150+i%5*7,2,'#bd9253');s+=dot(lerp(374+i*7%44,426+i%3*3,t),150+i%5*7,2,'#bd9253');}
-  s+=`</g>${dot(320,165,12,'var(--text-muted)')}${label(320,330,'hustší částice → od osy rotace')}`;
+  const zk=(x,ven)=>{let z=`<rect x="${x}" y="145" width="78" height="40" rx="20" fill="var(--kr-voda)" fill-opacity=".45" stroke="var(--kr-sklo)" stroke-width="2.2"/><rect class="kr-lesk" x="${x+12}" y="150" width="54" height="4" rx="2"/>`;
+   for(let i=0;i<14;i++){const od=x+12+i*7%52,k=ven>0?x+66-i%3*5:x+12+i%3*5;z+=K.zrnko(lerp(od,k,t),153+i%5*6,6);}return z;};
+  s=`<circle cx="320" cy="168" r="128" fill="var(--bg-panel)" stroke="var(--kr-kov)" stroke-width="9"/><circle cx="320" cy="168" r="121" fill="none" stroke="var(--kr-kov-tmavy)" stroke-width="1.5" opacity=".6"/>`
+   +`<g transform="rotate(${t*1080} 320 168)"><rect x="216" y="160" width="208" height="14" rx="7" fill="url(#kr-g-kov)" stroke="var(--kr-kov-tmavy)" stroke-width="1.2"/><g transform="translate(0 3)">${zk(200,-1)}${zk(362,1)}</g></g>`
+   +`<circle cx="320" cy="168" r="15" fill="var(--kr-kov-tmavy)"/><circle class="kr-koule-lesk" cx="320" cy="168" r="15"/><circle cx="320" cy="168" r="4" fill="var(--kr-kov-svetly)"/>`
+   +label(320,340,'hustší částice → od osy rotace');
  }
  const m=APPARATUS.find(x=>x.id===id);
  s=s.replace(/class="flow( hot-flow)?"/g, (_,hot)=>`class="flow${hot||''}" style="animation-delay:-${t*9}s"`);
@@ -120,9 +147,10 @@ function setupSaturation(){
  const render=()=>{
  const mass=+$('satMass').value,temp=+$('satTemp').value,limit=30+(temp-20)*.75,dissolved=Math.min(mass,limit),solid=mass-dissolved;
  $('satMassValue').textContent=mass+' g';$('satTempValue').textContent=temp+' °C';
- let particles='';for(let i=0;i<Math.round(dissolved/2);i++)particles+=`<circle class="particle" cx="${45+i*31%160}" cy="${38+i*23%100}" r="3" fill="var(--warn)"/>`;
- for(let i=0;i<Math.round(solid/2);i++)particles+=`<rect x="${42+i*17%170}" y="${159-Math.floor(i/11)*7}" width="6" height="6" fill="var(--warn)"/>`;
- $('satDrawing').innerHTML=`<svg class="lab-scene" viewBox="0 0 260 190" role="img" aria-label="${dissolved} gramů rozpuštěno, ${solid} gramů pevné látky"><path class="water" d="M30 24H230V170H30Z"/>${particles}<path class="glass" d="M30 15V170H230V15"/></svg>`;
+ const sk=Kresby.kadinka({x:30,y:16,w:200,h:158,hladina:.9,ryska:false}),sv=sk.vnitrek;
+ let particles='';for(let i=0;i<Math.round(dissolved/2);i++)particles+=Kresby.koule(sv.x1+8+i*31%(sv.x2-sv.x1-16),sv.y1+12+i*23%96,3.2,'var(--kr-zluta)','class="particle"');
+ for(let i=0;i<Math.round(solid/2);i++)particles+=Kresby.zrnko(sv.x1+8+i*17%(sv.x2-sv.x1-16),sv.y2-3-Math.floor(i/11)*7,8,'var(--kr-zluta)');
+ $('satDrawing').innerHTML=`<svg class="lab-scene" viewBox="0 0 260 190" role="img" aria-label="${dissolved} gramů rozpuštěno, ${solid} gramů pevné látky">${sk.zad}${particles}${sk.pred}</svg>`;
  $('satResult').innerHTML=`<div class="balance-grid"><div><strong>${fmt(dissolved)} g</strong><span>rozpuštěno</span></div><div><strong>${fmt(solid)} g</strong><span>pevný zbytek</span></div><div><strong>${fmt(limit)} g</strong><span>mez rozpustnosti</span></div></div><p><b>${mass===0?'Čistá voda':mass<limit?'Nenasycený roztok':solid>0?'Nasycený roztok + pevná látka':'Právě nasycený roztok'}</b></p><p>Hmotnost kapalného roztoku: 100 + ${fmt(dissolved)} = <b>${fmt(100+dissolved)} g</b>.<br>Obsah látky v roztoku: <b>${fmt(dissolved/(100+dissolved)*100)} %</b>.</p><p>Pevný zbytek ${fmt(solid)} g do hmotnosti <b>roztoku</b> nepočítáme. Celá směs váží ${mass+100} g.</p>`;
  };
  ['satMass','satTemp'].forEach(id=>$(id).addEventListener('input',render));

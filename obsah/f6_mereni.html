@@ -12,6 +12,7 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
   <link rel="stylesheet" href="../vyklad.css">
   <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
@@ -19,6 +20,7 @@
   <script src="../kostra.js" defer></script>
   <script src="../rec.js"></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <style>
     .pristroj { width: min(300px, 76vw); }
     .pristroj .telo { fill: var(--bg-control); stroke: var(--border-strong); stroke-width: 2.5; }
@@ -39,7 +41,7 @@
     .foto-mrizka { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
     .foto-karta { margin:0; overflow:hidden; border:1px solid var(--border); border-radius:14px; background:var(--bg-card); box-shadow:var(--shadow-sm); }
     .foto-karta img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
-    .foto-karta img.cele { object-fit:contain; background:#1d1c1a; }
+    .foto-karta img.cele { object-fit:contain; background:var(--bg-control); }
     .foto-karta figcaption { padding:10px 11px 12px; font-size:.9rem; line-height:1.35; }
     .foto-karta strong { display:block; margin-bottom:3px; color:var(--accent); font-size:1rem; }
     @media (max-width:820px) { .foto-mrizka { grid-template-columns:repeat(2,minmax(0,1fr)); } }
@@ -249,21 +251,10 @@ function odectiTeplomer() {
 
   if (teplomer) {
     const teplota = Uloha.nahodneCislo(-2, 10) * 5;
-    const y = 165 - (teplota + 20) / 70 * 130;
-    let rysky = '';
-    for (let t = -10; t <= 50; t += 10) {
-      const ry = 165 - (t + 20) / 70 * 130;
-      rysky += `<line class="ryska" x1="88" y1="${ry.toFixed(1)}" x2="104" y2="${ry.toFixed(1)}"/>
-                <text class="cislo" x="84" y="${(ry + 4).toFixed(1)}">${t}</text>`;
-    }
     p.innerHTML = `<div class="zadani">Jakou teplotu ukazuje teploměr?</div>
       <svg class="pristroj" viewBox="0 0 220 200">
-        <rect class="telo" x="104" y="25" width="22" height="150" rx="11"/>
-        <circle class="telo" cx="115" cy="180" r="16"/>
-        <circle class="kapalina" cx="115" cy="180" r="11"/>
-        <rect class="kapalina" x="110" y="${y.toFixed(1)}" width="10" height="${(180 - y).toFixed(1)}"/>
-        ${rysky}
-        <text class="cislo" x="160" y="40" style="text-anchor:start">°C</text>
+        ${Kresby.teplomer({ x: 96, y: 12, h: 150, min: -20, max: 50, hodnota: teplota, krok: 10, w: 16 })}
+        <text class="cislo" x="150" y="26" style="text-anchor:start">°C</text>
       </svg>`;
     const jine = new Set();
     let pokusu1 = 0;
@@ -287,19 +278,10 @@ function odectiTeplomer() {
   }
 
   const objem = Uloha.nahodneCislo(2, 9) * 10;
-  const vyska = objem / 100 * 130;
-  let rysky = '';
-  for (let o = 0; o <= 100; o += 20) {
-    const ry = 170 - o / 100 * 130;
-    rysky += `<line class="ryska" x1="72" y1="${ry}" x2="88" y2="${ry}"/>
-              <text class="cislo" x="68" y="${ry + 4}">${o}</text>`;
-  }
   p.innerHTML = `<div class="zadani">Kolik mililitrů kapaliny je v odměrném válci?</div>
     <svg class="pristroj" viewBox="0 0 220 200">
-      <rect class="voda" x="90" y="${(170 - vyska).toFixed(1)}" width="60" height="${vyska.toFixed(1)}"/>
-      <rect class="telo" x="90" y="30" width="60" height="140" rx="4"/>
-      ${rysky}
-      <text class="cislo" x="185" y="45" style="text-anchor:start">ml</text>
+      ${Kresby.odmernyValec({ x: 88, y: 18, w: 58, h: 158, hodnota: objem, max: 100, krok: 20 })}
+      <text class="cislo" x="158" y="34" style="text-anchor:start">ml</text>
     </svg>`;
   const jine = new Set();
   let pokusu2 = 0;

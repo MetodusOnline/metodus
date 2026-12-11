@@ -34,10 +34,10 @@
     .hvezdicky { display: flex; gap: 4px; font-size: 1.4rem; user-select: none; }
     /* hvězdičky jsou tlačítka, ne pasivní <span> – jdou tak ovládat i klávesnicí */
     .hvezdicky button {
-      background: none; border: none; padding: 0 2px; font-size: inherit; line-height: 1;
+      background: none; border: none; padding: 4px 3px; min-width: 32px; min-height: 32px; font-size: inherit; line-height: 1;
       color: var(--text-faint); cursor: pointer; font-family: inherit;
     }
-    .hvezdicky button.plna { color: var(--warn); }
+    .hvezdicky button.plna { color: var(--zvyraz-text, var(--warn)); }
     .hvezdicky button:focus-visible { outline: 2px solid var(--accent); border-radius: 4px; }
     .btn {
       background: var(--accent); border: 1px solid var(--accent); color: var(--na-akcentu, #fff); border-radius: 6px;
@@ -57,16 +57,19 @@
     .kniha h3 { font-size: 1rem; }
     .kniha .autor { color: var(--text-muted); font-size: 0.85rem; }
     .kniha .meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--text-faint); align-items: center; }
-    .kniha .stav-badge { border-radius: 10px; padding: 1px 9px; font-weight: 600; font-size: 0.72rem; }
+    .kniha .stav-badge { border-radius: 10px; padding: 1px 9px; font-weight: 600; font-size: var(--pismo-xs, .8125rem); }
     .stav-prectena { background: rgba(76, 175, 125, 0.18); color: var(--ok); }
     .stav-ctu { background: var(--accent-soft); color: var(--accent); }
-    .stav-chci { background: rgba(224, 166, 63, 0.15); color: var(--warn); }
-    .kniha .hodnoceni { color: var(--warn); letter-spacing: 1px; }
+    .stav-chci { background: rgba(224, 166, 63, 0.15); color: var(--zvyraz-text, var(--warn)); }
+    .kniha .hodnoceni { color: var(--zvyraz-text, var(--warn)); letter-spacing: 1px; }
     .kniha .pozn { grid-column: 1 / -1; font-size: 0.85rem; color: var(--text-muted); white-space: pre-wrap; }
     .kniha .akce { display: flex; gap: 6px; align-self: start; }
     .kniha .akce button { background: none; border: none; color: var(--text-faint); cursor: pointer; font-size: 0.95rem; padding: 2px 4px; }
     .kniha .akce button:hover { color: var(--accent); }
     .prazdne { color: var(--text-faint); font-size: 0.86rem; border: 1px dashed var(--border); border-radius: var(--radius); padding: 18px; text-align: center; }
+    /* jedna osa se záhlavím lekce: bloky stránky jsou vystředěné a nejvýš tak široké jako záhlaví */
+    body.kostra-lekce > :not(.kostra, .kostra-zapati, dialog, script, style, #autor-podpis) { margin-inline: auto; }
+    :where(body.kostra-lekce) > :where(:not(dialog, script, style, #autor-podpis)) { max-width: var(--sirka-obsahu, 1120px); }
   </style>
 </head>
 <body>
@@ -117,9 +120,9 @@
       <input id="fAutor" placeholder="např. Božena Němcová">
       <label for="fStav">Stav</label>
       <select id="fStav">
-        <option value="chci">📖 Chci číst</option>
-        <option value="ctu">👀 Právě čtu</option>
-        <option value="prectena" selected>✅ Přečtená</option>
+        <option value="chci">Chci číst</option>
+        <option value="ctu">Právě čtu</option>
+        <option value="prectena" selected>Přečtená</option>
       </select>
       <label for="fDatum">Datum dočtení</label>
       <input id="fDatum" type="date">

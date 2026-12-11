@@ -31,7 +31,7 @@ button,select{font:inherit}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
-.eyebrow{color:var(--ok-text);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:var(--ok-text);font-size:var(--pismo-xs, .8125rem);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .podtitul{font-size:1rem;max-width:780px}
 .jump,.toolbar,.chips{display:flex;flex-wrap:wrap;gap:8px}
 .jump{margin:22px 0 30px}
@@ -55,6 +55,7 @@ section{margin-bottom:36px;scroll-margin-top:20px}
 .organ{cursor:pointer;fill:transparent;stroke:transparent;stroke-width:4;stroke-linejoin:round;outline:none}
 .organ:hover,.organ:focus-visible{fill:#347fc22b;stroke:#246da5;outline:none}
 .organ.active{fill:#e5ae3038;stroke:#a66b00}
+.organ:focus-visible{stroke-width:10}
 .organ.spravne{fill:#26955244;stroke:#187840}
 .organ.spatne{fill:#c53c3444;stroke:#b12b25}
 .detail h3{font-size:1.65rem;line-height:1.25;margin:10px 0}

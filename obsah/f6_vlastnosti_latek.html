@@ -12,6 +12,7 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
   <link rel="stylesheet" href="../vyklad.css">
   <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
@@ -19,12 +20,13 @@
   <script src="../kostra.js" defer></script>
   <script src="../rec.js"></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <style>
     .nazev-l { font-size: 1.25rem; font-weight: 700; }
     .popis-l { color: var(--text-muted); max-width: 540px; line-height: 1.5; }
     .castice { width: min(300px, 76vw); }
-    .castice circle { fill: var(--accent); }
-    .castice rect { fill: none; stroke: var(--border-strong); stroke-width: 2.5; }
+    .castice .komora { fill: var(--kr-sklo-vypln); fill-opacity: .16; stroke: none; }
+    .castice .komora-sklo { fill: url(#kr-g-sklo); stroke: var(--kr-sklo); stroke-width: 2.5; }
 
     /* Archimédův zákon – živá ukázka */
     .arch { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
@@ -80,7 +82,7 @@
     .foto-mrizka { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
     .foto-karta { margin:0; overflow:hidden; border:1px solid var(--border); border-radius:14px; background:var(--bg-card); box-shadow:var(--shadow-sm); }
     .foto-karta img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
-    .foto-karta img.cele { object-fit:contain; background:#1d1c1a; }
+    .foto-karta img.cele { object-fit:contain; background:var(--bg-control); }
     .foto-karta figcaption { padding:10px 11px 12px; font-size:.9rem; line-height:1.35; }
     .foto-karta strong { display:block; margin-bottom:3px; color:var(--accent); font-size:1rem; }
     @media (max-width:820px) { .foto-mrizka { grid-template-columns:repeat(2,minmax(0,1fr)); } }
@@ -283,21 +285,26 @@ function skupenstvi() {
 function castice() {
   const p = $('plocha');
   const typ = Uloha.nahodne(['pevne', 'kapalne', 'plynne']);
-  let body = '';
+  /* částice jako kuličky s leskem (kresby.js); u kapaliny a plynu se hlídá, aby se nepřekrývaly */
+  const K = Kresby, R = 11, body = [];
   if (typ === 'pevne') {
-    for (let r = 0; r < 4; r++) for (let s = 0; s < 5; s++)
-      body += `<circle cx="${45 + s * 42}" cy="${40 + r * 34}" r="11"/>`;
+    for (let r = 0; r < 4; r++) for (let s = 0; s < 5; s++) body.push([72 + s * 31.5 + (r % 2) * 15.7, 84 + r * 27]);
   } else if (typ === 'kapalne') {
-    for (let i = 0; i < 18; i++)
-      body += `<circle cx="${40 + Math.random() * 190}" cy="${75 + Math.random() * 95}" r="11"/>`;
+    // kapalina: částice těsně u sebe u dna, ale bez pravidelné mřížky
+    const kmit = () => (Math.random() - 0.5) * 7;
+    for (let r = 0; r < 3; r++) for (let s = 0; s < 8 - (r % 2); s++) body.push([46 + s * 25.6 + (r % 2) * 12.8 + kmit(), 163 - r * 21.5 + kmit()]);
   } else {
-    for (let i = 0; i < 9; i++)
-      body += `<circle cx="${35 + Math.random() * 200}" cy="${30 + Math.random() * 145}" r="11"/>`;
+    // plyn: málo částic daleko od sebe v celé nádobě
+    for (let pokus = 0; body.length < 8 && pokus < 4000; pokus++) {
+      const x = 38 + Math.random() * 194, y = 36 + Math.random() * 130;
+      if (body.every(([a, b]) => Math.hypot(a - x, b - y) >= 2 * R + 16)) body.push([x, y]);
+    }
   }
-
   p.innerHTML = `<div class="zadani">Jaké skupenství ukazuje uspořádání částic?</div>
     <svg class="castice" viewBox="0 0 270 190">
-      <rect x="20" y="20" width="230" height="160" rx="6"/>${body}</svg>`;
+      <rect class="komora" x="20" y="20" width="230" height="160" rx="12"/>
+      ${body.map(([x, y]) => K.koule(x, y, R, 'var(--kr-modra)')).join('')}
+      <rect class="komora-sklo" x="20" y="20" width="230" height="160" rx="12"/><path class="kr-lesk" d="M32 34v96h7v-96Z"/></svg>`;
   const odezva = document.createElement('div');
   odezva.className = 'odezva';
   Uloha.vyber({

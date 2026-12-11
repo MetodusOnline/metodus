@@ -26,7 +26,7 @@ select{background:var(--bg-input);border:1px solid var(--border-strong);border-r
 .btn:hover{background:var(--accent)}.btn-sec{background:var(--border);color:var(--text)}.btn-sec:hover{background:var(--border-strong)}
 .stats{display:flex;justify-content:space-around;margin-bottom:18px;flex-wrap:wrap;gap:8px}
 .stat{text-align:center;min-width:80px}
-.stat .v{font-size:1.8rem;font-weight:700;color:var(--accent)}.stat .l{font-size:.74rem;color:var(--text-faint)}
+.stat .v{font-size:1.8rem;font-weight:700;color:var(--accent)}.stat .l{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint)}
 .stat .v.rec{color:#f1c40f}
 .textbox{background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;padding:24px;font-size:1.4rem;line-height:2;font-family:'SF Mono',Consolas,monospace;margin-bottom:14px;min-height:140px;white-space:pre-wrap;overflow-wrap:break-word;word-break:break-word}
 .textbox .char{position:relative}
@@ -43,15 +43,15 @@ select{background:var(--bg-input);border:1px solid var(--border-strong);border-r
 .done .problemy{margin-top:12px;font-size:.85rem;color:#aaa}
 .done .problemy b{color:#e74c3c;font-family:monospace;font-size:1rem;background:#3a2a2a;border-radius:4px;padding:1px 7px;margin:0 2px}
 .done canvas{margin-top:14px;background:#222;border-radius:6px}
-.done .chartlbl{font-size:.72rem;color:var(--text-faint);margin-top:4px}
+.done .chartlbl{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);margin-top:4px}
 /* virtuální klávesnice */
 .kbd{background:#222;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:14px;user-select:none}
 .krow{display:flex;justify-content:center;gap:5px;margin-bottom:5px}
 .key{min-width:42px;height:42px;background:#2f2f2f;border:1px solid var(--border);border-top:3px solid var(--f,var(--border));border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:600;color:var(--text-muted);font-family:'SF Mono',Consolas,monospace}
-.key.wide{min-width:78px;font-size:.72rem}
+.key.wide{min-width:78px;font-size:var(--pismo-xs, .8125rem)}
 .key.space{min-width:280px}
 .key.aktivni{background:var(--accent);color: var(--na-akcentu, #fff);border-color:var(--accent);box-shadow:0 0 12px rgba(106,166,253,.6)}
-.legenda{text-align:center;font-size:.7rem;color:var(--text-faint);margin-top:6px}
+.legenda{text-align:center;font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);margin-top:6px}
 .legenda span{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 10px;vertical-align:middle}
 @media(max-width:700px){.kbd{display:none}}
 
@@ -75,7 +75,7 @@ select{background:var(--bg-input);border:1px solid var(--border-strong);border-r
 <div class="container">
   <h1>Trenažér psaní všemi deseti</h1>
   <div class="controls">
-    <div><label>Režim</label><select id="level">
+    <div><label for="level">Režim</label><select id="level">
       <optgroup label="Výukové lekce">
         <option value="lekce1">Lekce 1 — základ (f d j k)</option>
         <option value="lekce2">Lekce 2 — domácí řada</option>
@@ -89,7 +89,7 @@ select{background:var(--bg-input);border:1px solid var(--border-strong);border-r
         <option value="numbers">Čísla &amp; symboly</option>
       </optgroup>
       <optgroup label="Test">
-        <option value="minute">⏱️ Minutovka (60 s)</option>
+        <option value="minute">Minutovka (60 s)</option>
       </optgroup>
     </select></div>
     <button class="btn" id="newBtn">🔄 Nový text</button>
@@ -106,9 +106,9 @@ select{background:var(--bg-input);border:1px solid var(--border-strong);border-r
   </div>
   <div class="textbox" id="textbox"></div>
   <div class="kbd" id="kbd"></div>
-  <input id="hidden" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <input id="hidden" aria-label="Psaní – zachytává stisky kláves" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
   <p class="hint">Klikni do textu a začni psát. Měření začne prvním stiskem klávesy, Esc vygeneruje nový text.</p>
-  <figure class="poloha-rukou"><img src="img/00/typing-vychozi-poloha.webp" alt="Pohled shora na správnou výchozí polohu rukou: levé prsty na A, S, D, F, pravé na J, K, L a středníku, palce nad mezerníkem." width="1152" height="768" loading="lazy"><figcaption><b>Výchozí poloha:</b> ukazováčky najdou hmatové značky na F a J, ostatní prsty leží vedle nich a zápěstí zůstávají rovná.</figcaption></figure>
+  <figure class="poloha-rukou"><img src="img/00/typing-vychozi-poloha.webp" alt="Pohled shora na správnou výchozí polohu rukou na klávesnici bez popisků: čtyři prsty levé ruky leží na klávesách A, S, D, F, čtyři prsty pravé na J, K, L a středníku, palce nad mezerníkem." width="1152" height="768" loading="lazy"><figcaption><b>Výchozí poloha:</b> ukazováčky najdou hmatové značky na F a J, ostatní prsty leží vedle nich a zápěstí zůstávají rovná.</figcaption></figure>
   <div class="done" id="doneCard">
     <div class="big" id="doneWpm"></div>
     <div class="record" id="doneRecord" style="display:none">🏆 Nový rekord!</div>

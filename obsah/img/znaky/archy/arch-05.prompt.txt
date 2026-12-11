@@ -1,0 +1,28 @@
+Vygeneruj jeden obrázek a ulož ho jako arch-05.png do aktuální složky.
+
+Asset: icon sprite sheet for the Metodus Czech educational website. Match the painting style of vzor-styl.png and arch-01.png in this folder (watercolor and gouache with fine dark ink outlines, warm ivory paper #faf6ec, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from upper left), SIMPLIFIED FOR SMALL ICONS exactly like arch-01.png: one bold, chunky object or tight group per icon, strong clear silhouette, slightly thicker ink outline, few details, flat even ivory background, readable when shrunk to 24 px.
+
+Layout (very important): square 1:1 image, an exact 4 × 4 grid of 16 equal invisible cells, 4 rows and 4 columns, read left to right, top to bottom. Each icon is centered in its own cell and fills about 70 % of the cell, with clear empty ivory space between icons; nothing may cross into a neighbouring cell. No grid lines, no frames, no borders, no text, no words, no labels, no watermark. Single letters, digits or math symbols only where the description asks for them.
+
+Icons in order:
+1. A white human tooth.
+2. A plain blue T-shirt.
+3. A brown dog standing, side view.
+4. Two brown and orange fallen autumn leaves.
+5. A green sofa.
+6. A bed with a pillow and blanket.
+7. A white bathtub.
+8. A frying pan with a fried egg.
+9. A white plate with a fork and knife.
+10. A shower head with falling water.
+11. A bowl with a spoon.
+12. A sunflower.
+13. A human tongue sticking out of a mouth.
+14. A human eye.
+15. An open human hand, palm forward.
+16. A human nose.
+
+Important: no letters, digits or symbols anywhere; each object is a simple, literal, instantly recognisable picture for children.
+
+Emoji: 🦷 👕 🐕 🍂 🛋️ 🛏️ 🛁 🍳 🍽️ 🚿 🥣 🌻 👅 👁️ ✋ 👃
+Generator: Codex CLI (vestavěný ImageGen)

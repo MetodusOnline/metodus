@@ -46,6 +46,8 @@ body { background-color: var(--bg-deep); padding: var(--m5) clamp(16px, 4vw, 40p
 @media (max-width: 620px) { body { padding: var(--m3) 12px 64px; } .i-tab th { white-space: normal; } }
 @media print { .i-nav { display: none; } .i-karta { box-shadow: none; } }
 
+.i-pata a { display: inline-block; padding: 6px 0; }
+
 /* ilustrace informačních stránek (10. 12. 2026) */
 .i-banner { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 42%;
   margin: var(--m4) 0 0; border-radius: var(--radius-karta); box-shadow: var(--stin); background: var(--papir); }

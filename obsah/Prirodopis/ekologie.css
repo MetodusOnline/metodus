@@ -8,7 +8,7 @@ button, input { font: inherit; }
 button { cursor: pointer; }
 button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible, [role=button]:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 section { margin: 0 0 44px; scroll-margin-top: 20px; }
-.eyebrow { color: var(--ok-text); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 750; }
+.eyebrow { color: var(--ok-text); font-size: var(--pismo-xs, .8125rem); letter-spacing: .12em; text-transform: uppercase; font-weight: 750; }
 .podtitul { font-size: 1.04rem; max-width: 650px; margin-bottom: 18px; }
 .hero { display: grid; grid-template-columns: .95fr 1.05fr; gap: 32px; align-items: center; padding: 24px 0 12px; }
 .hero-note { background: radial-gradient(ellipse at top right, var(--accent-soft), transparent 75%), var(--bg-panel); border: 1px solid var(--border); padding: 26px; border-radius: 18px; }

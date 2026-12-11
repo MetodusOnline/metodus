@@ -72,8 +72,27 @@
     try { localStorage.setItem(KLIC, JSON.stringify([...videne, stranka].slice(-400))); } catch { /* bez úložiště se otevře pokaždé */ }
   }
 
+  /* Široký displej: zavřený Výklad a Ukázka stojí vedle sebe v jednom řádku (ušetří řádek nad úlohou).
+     Jakmile se jeden otevře, jdou zase pod sebe a otevřený má celou šířku. Rozhoduje skutečná šířka
+     dvojice (od 760 px), ne okno – v úzkém sloupci a na telefonu zůstávají pod sebou. */
+  function vedleSebe() {
+    const v = document.querySelector('details.vyklad');
+    const u = v && v.nextElementSibling;
+    if (!v || !u || !u.matches('details.ukazka-kroky')) return;
+    const par = document.createElement('div');
+    par.className = 'vyklad-par';
+    v.before(par);
+    par.append(v, u);
+    const stav = () => par.classList.toggle('vedle', par.offsetWidth >= 760 && !v.open && !u.open);
+    v.addEventListener('toggle', stav);
+    u.addEventListener('toggle', stav);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(stav).observe(par);
+    stav();
+  }
+
   function start() {
     otevriPoprve();
+    vedleSebe();
     document.querySelectorAll('.ukazka-kroky').forEach(pripravUkazku);
     // volba fáze v kostře otevře odpovídající blok
     document.addEventListener('metodus:faze', e => {
@@ -82,6 +101,15 @@
         : id === 'ukazka' ? document.querySelector('details.ukazka-kroky') : null;
       if (blok) blok.open = true;
     });
+    // Tisk lekce: zavřený výklad a ukázka by se nevytiskly, proto se na dobu tisku otevřou
+    // (kromě tisku Taháku a pracovního listu – ten má vlastní blok, viz kostra.js).
+    let predTiskem = [];
+    window.addEventListener('beforeprint', () => {
+      if (document.body.classList.contains('kostra-tiskne')) return;
+      predTiskem = [...document.querySelectorAll('details.vyklad, details.ukazka-kroky')].filter(d => !d.open);
+      predTiskem.forEach(d => { d.open = true; });
+    });
+    window.addEventListener('afterprint', () => { predTiskem.forEach(d => { d.open = false; }); predTiskem = []; });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

@@ -547,21 +547,18 @@ function schFrame(){
 function schAnimuj(){if(SCH.animace)cancelAnimationFrame(SCH.animace);let last=null;const frame=t=>{if(!$('scenaSch')){SCH.animace=null;return;}const dt=last===null?0:Math.min(.05,(t-last)/1000);last=t;if(!SCH.paused&&!document.hidden&&SCH.vykon>0){SCH.faze+=dt*SCH.vykon/100;schFrame();}SCH.animace=requestAnimationFrame(frame);};SCH.animace=requestAnimationFrame(frame);}
 
 function svgStepeni() {
+  /* neutron zasáhne jádro U-235, to se rozštěpí na dvě lehčí jádra a uvolní další neutrony (kresby.js) */
+  const K = Kresby, N = 'var(--kr-modra)', S = 'var(--kr-obrys)';
   return `<svg class="schema" viewBox="0 0 360 180">
-    <defs><marker id="hrot2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
-      orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--text-muted)"/></marker></defs>
-    <circle class="neutron" cx="30" cy="90" r="7"/>
-    <line class="sipka" x1="42" y1="90" x2="95" y2="90"/>
-    <circle class="jadro" cx="130" cy="90" r="28"/>
-    <text class="popis" x="130" y="140">jádro U-235</text>
-    <circle class="jadro" cx="250" cy="50" r="18"/>
-    <circle class="jadro" cx="250" cy="130" r="16"/>
-    <line class="sipka" x1="160" y1="80" x2="222" y2="55"/>
-    <line class="sipka" x1="160" y1="100" x2="222" y2="126"/>
-    <circle class="neutron" cx="300" cy="30" r="6"/>
-    <circle class="neutron" cx="315" cy="90" r="6"/>
-    <circle class="neutron" cx="300" cy="150" r="6"/>
-    <text class="popis" x="300" y="172">nové neutrony</text>
+    ${K.koule(30, 90, 7, N)}${K.sipka(42, 90, 92, 90, S, 2.2)}
+    ${K.jadro(130, 90, 30, 30)}
+    <text class="popis" x="130" y="142">jádro U-235</text>
+    ${K.sipka(163, 79, 226, 56, S, 2.2)}${K.sipka(163, 101, 226, 124, S, 2.2)}
+    ${K.jadro(250, 48, 19, 14)}${K.jadro(250, 132, 17, 11)}
+    <text class="popis" x="246" y="94">lehčí jádra</text>
+    <path class="let" d="M274 40L291 30M292 90H308M272 140L291 150"/>
+    ${K.koule(300, 26, 6, N)}${K.koule(316, 90, 6, N)}${K.koule(300, 154, 6, N)}
+    <text class="popis" x="300" y="175">nové neutrony</text>
   </svg>`;
 }
 const STEPENI = [

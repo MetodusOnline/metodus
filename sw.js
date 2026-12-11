@@ -6,7 +6,7 @@
 /* Při větší aktualizaci webu zvyš číslo verze — stará cache se u návštěvníků
    smaže a vše se stáhne čerstvé (jinak SWR ukáže novou verzi až na druhé načtení). */
 const PREFIX = 'metodus-';
-const CACHE = PREFIX + 'v185';
+const CACHE = PREFIX + 'v204';
 const JADRO = [
   './',
   './index.html',
@@ -39,7 +39,10 @@ const JADRO = [
   './kostra.css',
   './vyklad.js',     // společný výklad a vedený příklad
   './vyklad.css',
-  './ik.js',          // čárové ikony ovládání
+  './ik.js',             // čárové ikony ovládání
+  './znaky.js',
+  './kresby.js',
+  './kresby.css',          // obrázky místo velkých emoji v úlohách (obsah/img/znaky/*.webp se ukládají při prvním zobrazení)
   './barvy-predmetu.js',   // pastelové barvy předmětů (Nastavení)
   './ikony.js',            // seznam vlastních ikon stránek (obsah/img/ikony/*.webp se ukládají při prvním zobrazení)
   './nazor.js',       // knihovna názorných prvků (osa, proužek, věta, časová osa)
@@ -53,6 +56,7 @@ const JADRO = [
   './data/staty.js',
   './data/horniny.js',
   './data/tisnova_cisla.js',
+  './data/obrazky-stranky.json',  // které stránky mají převzaté obrázky (malý seznam)
   './data/obrazky-zdroje.json',   // zdroje převzatých obrázků (kostra.js)
   './fonty/playwrite-cz.woff2',   // školní psací písmo (cj1_pismena)
   './manifest.webmanifest',

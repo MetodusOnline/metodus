@@ -12,16 +12,18 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
   <link rel="stylesheet" href="../vyklad.css">
   <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <style>
     .uloha-text { max-width: 620px; font-size: 1.04rem; line-height: 1.6; }
     .uloha-text b { color: var(--accent); }
-    .scena { width: min(360px, 88%); }
+    .scena { width: 360px; max-width: 100%; }
     .scena .teleso { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
     .scena .sila { stroke: var(--warn); stroke-width: 4; marker-end: url(#hrot); }
     .scena .popis { fill: var(--text-muted); font-size: 13px; text-anchor: middle; }
@@ -126,12 +128,10 @@ function vyslednice() {
   const smer = stejnySmer || F1 > F2 ? 'vpravo' : 'vlevo';
   const konec = vysledek === 0 ? 'výslednice je nulová – síly se vyruší' : `výslednice míří ${smer}`;
 
-  /* šipky vycházejí z okrajů tělesa (170–230), aby nevedly skrz něj */
-  const sipky = stejnySmer
-    ? `<line class="sila" x1="230" y1="70" x2="${230 + F1 * 1.1}" y2="70"/>
-       <line class="sila" x1="230" y1="95" x2="${230 + F2 * 1.1}" y2="95"/>`
-    : `<line class="sila" x1="230" y1="70" x2="${230 + F1 * 1.1}" y2="70"/>
-       <line class="sila" x1="170" y1="95" x2="${170 - F2 * 1.1}" y2="95"/>`;
+  /* šipky vycházejí z okrajů bedny (170–230), aby nevedly skrz ni; kreslí je společná sada */
+  const SILA = 'var(--zvyraz-text, var(--warn))';
+  const sipky = Kresby.sipka(232, 66, 232 + F1 * 1.1, 66, SILA, 4)
+    + (stejnySmer ? Kresby.sipka(232, 92, 232 + F2 * 1.1, 92, SILA, 4) : Kresby.sipka(168, 92, 168 - F2 * 1.1, 92, SILA, 4));
 
   const jine = new Set([fmt(F1 + F2) + ' N', fmt(Math.abs(F1 - F2)) + ' N',
     fmt(Math.max(F1, F2)) + ' N', fmt(F1 * F2 / 10) + ' N']);
@@ -140,11 +140,12 @@ function vyslednice() {
   p.innerHTML = `<div class="zadani uloha-text">Na těleso působí dvě síly
       <b>F₁ = ${F1} N</b> a <b>F₂ = ${F2} N</b> ${stejnySmer ? 'stejného' : 'opačného'} směru.
       Jak velká je výslednice?</div>
-    <div class="karta"><svg class="scena" viewBox="0 0 400 140">${HROT}
-      <rect class="teleso" x="170" y="55" width="60" height="50" rx="6"/>
+    <div class="karta"><svg class="scena" viewBox="0 0 400 140">
+      <path class="zeme" d="M16 108H384"/>
+      ${Kresby.bedna({ x: 170, y: 52, w: 60, h: 54 })}
       ${sipky}
-      <text class="popis" x="${230 + F1 * 0.55}" y="58">F₁ = ${F1} N</text>
-      <text class="popis" x="${stejnySmer ? 230 + F2 * 0.55 : 170 - F2 * 0.55}" y="122">F₂ = ${F2} N</text>
+      <text class="popis" x="${Math.max(262, 232 + F1 * 0.55)}" y="54">F₁ = ${F1} N</text>
+      <text class="popis" x="${stejnySmer ? Math.max(262, 232 + F2 * 0.55) : Math.min(138, 168 - F2 * 0.55)}" y="${stejnySmer ? 128 : 80}">F₂ = ${F2} N</text>
     </svg></div>`;
   const odezva = odezvaEl();
   Uloha.vyber({

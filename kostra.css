@@ -109,14 +109,15 @@ h1.kostra-nadpis {
 .kostra-hlaseni { margin-top: 8px !important; color: var(--text-muted); font-size: var(--pismo-s); }
 
 /* rodina témat */
-.kostra-rodina { margin-top: var(--m4); border-top: 1px solid var(--border); padding-top: 10px; }
+.kostra-rodina { margin-top: var(--m4); border-top: 1px solid var(--border); padding-top: 2px; }   /* souhrn má 40 px na dotyk */
 .kostra-rodina summary { cursor: pointer; color: var(--text); }
 .kostra-rodina-stitek { display: inline-flex; align-items: center; font-weight: 700; color: var(--predmet); }
 .kostra-rodina-stitek .ik.ik-pred { margin-right: 6px; }
 .kostra-rodina-poradi { color: var(--text-muted); font-size: var(--pismo-xs); }
 .kostra-rodina-popis { color: var(--text-muted); margin-top: 6px !important; }
 .kostra-cesta { margin: 8px 0 0 1.4em; padding: 0; columns: 2 260px; column-gap: 24px; }
-.kostra-cesta li { margin: 2px 0; break-inside: avoid; }
+.kostra-cesta li { margin: 0; break-inside: avoid; }
+.kostra-cesta li a { display: inline-block; padding: 7px 0; min-height: 32px; box-sizing: border-box; }
 .kostra-cesta small { color: var(--text-muted); }
 .kostra-tady { font-weight: 700; }
 .kostra-hlavni { margin-left: 6px; font-size: var(--pismo-xs); white-space: nowrap; color: var(--text-muted); }
@@ -126,7 +127,7 @@ h1.kostra-nadpis {
 .kostra .kostra-rodina details, .kostra .kostra-rodina summary {
   background: none; border: 0; box-shadow: none; padding: 0; margin: 0; border-radius: 0;
 }
-.kostra .kostra-rodina summary { display: flex; align-items: center; gap: 6px; list-style: none; font-size: inherit; font-weight: inherit; }
+.kostra .kostra-rodina summary { display: flex; align-items: center; gap: 6px; min-height: 40px; list-style: none; font-size: inherit; font-weight: inherit; }
 .kostra .kostra-rodina summary::-webkit-details-marker { display: none; }
 .kostra .kostra-rodina summary::after { content: '▾'; color: var(--text-faint); transition: transform .2s ease; }
 .kostra .kostra-rodina details:not([open]) summary::after { transform: rotate(-90deg); }
@@ -138,10 +139,10 @@ h1.kostra-nadpis {
 .kostra-zapati a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* ---- Pro učitele: jak lekci použít, zadání práce odkazem ------------------ */
-.kostra-ucitel { margin-top: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+.kostra-ucitel { margin-top: 0; border-top: 1px solid var(--border); padding-top: 2px; }
 .kostra .kostra-ucitel, .kostra .kostra-ucitel > summary { background: none; border-left: 0; border-right: 0; border-bottom: 0; box-shadow: none; border-radius: 0; }
 .kostra .kostra-ucitel > summary {
-  display: flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; padding: 0; margin: 0; border: 0;
+  display: flex; align-items: center; gap: 6px; min-height: 40px; list-style: none; cursor: pointer; padding: 0; margin: 0; border: 0;
   font-size: inherit; font-weight: inherit; color: var(--text-muted);
 }
 .kostra .kostra-ucitel > summary::-webkit-details-marker { display: none; }
@@ -206,6 +207,7 @@ h1.kostra-nadpis {
 .kostra-kompakt .kostra-faze button { min-height: 32px; padding: 3px 12px 3px 9px; font-size: inherit; }
 .kostra-kompakt .kostra-faze button[data-faze="tahak"] { margin-left: 0; }
 .kostra-kroky { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.kostra-kroky a { display: inline-flex; align-items: center; min-height: 32px; }
 
 /* ---- jedna osa běžné lekce ------------------------------------------------
    Bloky společné kostry stránky (vyuka.css, vyklad.css) leží pod sebou ve stejné
@@ -245,9 +247,11 @@ body.kostra-lekce:has(> .plocha, > #plocha, > .rezimy) > :not(dialog, script, st
 .kostra-zapati .radek > span {
   display: inline-flex; flex-direction: column; gap: 2px; flex: 1 1 220px;
   padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius);
-  background: var(--bg-elevated); font-size: var(--pismo-xs); color: var(--text-muted);
+  background: var(--bg-elevated); font-size: var(--pismo-xs); color: var(--text-muted); position: relative;
 }
-.kostra-zapati .radek a { font-size: var(--pismo-m); font-weight: 600; text-decoration: none; }
+.kostra-zapati .radek a { font-size: var(--pismo-m); font-weight: 600; text-decoration: none; padding: 5px 0; }
+.kostra-zapati .radek > span > a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }   /* klikací je celá karta */
+.kostra-zapati .radek > span:hover { border-color: var(--accent); }
 .kostra-zapati .radek a:hover { text-decoration: underline; }
 body > .kostra-zapati { margin-left: auto; margin-right: auto; width: calc(100% - 20px); }
 body.kostra-lekce > .kostra-zapati { width: auto; }
@@ -308,7 +312,7 @@ body.kostra-overuje .kostra-faze button:not([data-faze="overse"]) { opacity: .55
 /* ---- zdroje převzatých obrázků (pod obsahem stránky) ---------------------- */
 .zdroje-obrazku { max-width: var(--sirka-obsahu, 1120px); margin: var(--m5) auto 12px; padding: 0 16px; font-size: var(--pismo-xs); color: var(--text-faint, var(--text)); }
 body.kostra-lekce > .zdroje-obrazku { padding: 0; }
-.zdroje-obrazku summary { cursor: pointer; }
+.zdroje-obrazku summary { cursor: pointer; padding: 10px 0; }
 .zdroje-obrazku ol { margin: 8px 0 0; padding-left: 1.4em; line-height: 1.45; overflow-wrap: anywhere; }
 .zdroje-obrazku a { color: inherit; }
 
@@ -329,7 +333,8 @@ body.kostra-lekce > .zdroje-obrazku { padding: 0; }
   .kostra-faze .kostra-dal { display: none; }
   .kostra .kostra-faze button { min-height: 40px; padding: 6px 12px 6px 9px; }
   .kostra-faze button[data-faze="tahak"] { margin-left: 0; }
-  .kostra-rodina, .kostra-ucitel { margin-top: var(--m3); padding-top: 8px; }
+  .kostra-rodina { margin-top: var(--m3); padding-top: 2px; }
+  .kostra-ucitel { margin-top: 0; padding-top: 2px; }
   .kostra-cesta { columns: 1; }
   .kostra-zapati { padding: 14px; }
 }
@@ -339,6 +344,122 @@ body.kostra-lekce > .zdroje-obrazku { padding: 0; }
 }
 
 /* tisk: kostra na papír nepatří; tahák se tiskne sám */
+/* ---- široké záhlaví (počítač, tablet na šířku) -------------------------------
+   Na telefonu jde všechno pod sebou. Když má záhlaví aspoň 780 px (třídu .kostra-siroka mu dává kostra.js podle
+   skutečné šířky – lekce v úzkém sloupci tak zůstane u rozložení pod sebou), má dva sloupce: vlevo ikona s nadpisem,
+   vpravo cíl lekce; pod tím jeden řádek s fázemi a vpravo tlačítka Téma a Pro učitele, která otevírají své bloky
+   pod řádkem. Záhlaví tak zabere asi polovinu dřívější výšky. Tlačítka staví kostra.js (.kostra-nastroje). */
+.kostra-nastroje { display: none; }
+html:not(.v-projektoru) .kostra.kostra-siroka {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center;
+  padding: 18px 22px 12px;
+}
+html:not(.v-projektoru) .kostra.kostra-siroka > * { grid-column: 1 / -1; }
+html:not(.v-projektoru) .kostra.kostra-siroka > .kostra-top { grid-row: 1; }
+html:not(.v-projektoru) .kostra.kostra-siroka:not(.kostra-bez-cile) > .kostra-top { grid-column: 1; }
+html:not(.v-projektoru) .kostra.kostra-siroka > .kostra-cil {
+  grid-column: 2; grid-row: 1; width: clamp(300px, 34vw, 430px); box-sizing: border-box;
+  margin-top: 0 !important; display: block; font-size: var(--pismo-s);
+}
+html:not(.v-projektoru) .kostra.kostra-siroka > .kostra-cil b { white-space: normal; margin-right: 4px; }
+html:not(.v-projektoru) .kostra.kostra-siroka > .kostra-faze { grid-row: 2; margin-top: var(--m3); }
+html:not(.v-projektoru) .kostra.kostra-siroka .kostra-faze button { min-height: 40px; }
+/* fáze a tlačítka sdílejí jeden řádek: fáze nechávají vpravo místo na tlačítka, Tahák stojí hned za fázemi */
+html:not(.v-projektoru) .kostra.kostra-siroka.kostra-ma-nastroje > .kostra-faze { padding-right: 262px; }
+html:not(.v-projektoru) .kostra.kostra-siroka.kostra-ma-nastroje .kostra-faze button[data-faze="tahak"] { margin-left: 10px; }
+html:not(.v-projektoru) .kostra.kostra-siroka.kostra-ma-nastroje > .kostra-nastroje {
+  grid-row: 2; justify-self: end; align-self: start; display: flex; gap: 6px; margin-top: var(--m3);
+}
+html:not(.v-projektoru) .kostra.kostra-siroka.kostra-uzsi .kostra-faze .kostra-dal { display: none; }        /* v užším záhlaví bez šipek mezi fázemi */
+/* 780–880 px (starší lekce s užším sloupcem, tablet na šířku): tlačítka stojí pod cílem, fáze mají celý levý sloupec */
+html:not(.v-projektoru) .kostra.kostra-siroka.kostra-stredni > .kostra-cil { width: 290px; }
+html:not(.v-projektoru) .kostra.kostra-siroka.kostra-stredni.kostra-ma-nastroje > .kostra-faze { grid-column: 1; padding-right: 0; }
+html:not(.v-projektoru) .kostra.kostra-siroka.kostra-stredni.kostra-ma-nastroje > .kostra-nastroje { grid-column: 2; }
+.kostra .kostra-nastroj {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 13px 6px 10px;
+  background: transparent; color: var(--text); border: 1px solid var(--border-strong); border-radius: 999px;
+  font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.kostra .kostra-nastroj .ik { color: var(--predmet); width: 1.25em; height: 1.25em; }
+.kostra .kostra-nastroj::after { content: '▾'; color: var(--text-faint); transition: transform .2s ease; }
+.kostra .kostra-nastroj[aria-expanded="true"] { border-color: var(--predmet); background: var(--bg-hover); }
+.kostra .kostra-nastroj[aria-expanded="true"]::after { transform: rotate(180deg); }
+.kostra .kostra-nastroj:hover { border-color: var(--predmet); }
+/* bloky Téma a Pro učitele: zavřené nejsou vidět vůbec, otevřené bez svého řádku se souhrnem */
+html:not(.v-projektoru) .kostra.kostra-siroka.kostra-ma-nastroje > .kostra-rodina:not(.kostra-otevreno),
+html:not(.v-projektoru) .kostra.kostra-siroka.kostra-ma-nastroje > .kostra-ucitel:not(.kostra-otevreno):not([open]) { display: none; }
+html:not(.v-projektoru) .kostra.kostra-siroka.kostra-ma-nastroje > .kostra-rodina summary,
+html:not(.v-projektoru) .kostra.kostra-siroka.kostra-ma-nastroje > .kostra-ucitel > summary { display: none; }
+html:not(.v-projektoru) .kostra.kostra-siroka.kostra-ma-nastroje > .kostra-rodina,
+html:not(.v-projektoru) .kostra.kostra-siroka.kostra-ma-nastroje > .kostra-ucitel { margin-top: var(--m3); padding-top: var(--m2); }
+@media print { .kostra-nastroje { display: none !important; } }
+
+/* ---- režim projektor (rozcestník dá dokumentu v rámu třídu v-projektoru) ------
+   Na plátně je okno stránky po zvětšení malé (při 200 % jen 960 × 540 px), proto ze záhlaví
+   zůstane jeden řádek: ikona, nadpis a fáze. Cíl, téma a blok pro učitele se schovají. */
+html.v-projektoru .kostra { padding: 8px 14px; margin-bottom: var(--m3); }
+html.v-projektoru .kostra-top { align-items: center; gap: 10px; }
+html.v-projektoru .kostra-znak { width: 40px; height: 40px; }
+html.v-projektoru .kostra-znak img { width: 32px; height: 32px; }
+html.v-projektoru .kostra-radek,
+html.v-projektoru .kostra-titul > :not(h1),
+html.v-projektoru .kostra-cil,
+html.v-projektoru .kostra-rodina,
+html.v-projektoru .kostra-ucitel,
+html.v-projektoru .kostra-nastroje,
+html.v-projektoru .kostra-faze .kostra-dal { display: none !important; }
+html.v-projektoru .kostra .kostra-titul h1 { font-size: var(--pismo-xl) !important; margin: 0 !important; }
+html.v-projektoru .kostra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+html.v-projektoru .kostra-top { flex: 1 1 260px; margin: 0; }
+html.v-projektoru .kostra-faze { margin: 0; flex-wrap: nowrap; }
+html.v-projektoru .kostra .kostra-faze button { min-height: 36px; padding: 4px 12px 4px 9px; }
+
+/* ---- pracovní list z lekce (dialog) --------------------------------------- */
+.kostra-dialog.kostra-list { width: min(860px, 94vw); }
+.kostra-list-hlava { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 10px; margin: 0 0 var(--m4) !important; font-size: var(--pismo-s); color: var(--text-muted); }
+.kostra-list-linka { display: inline-block; min-width: 150px; height: 1.3em; border-bottom: 1px solid var(--border-strong); vertical-align: bottom; }
+.kostra-list-linka.kratka { min-width: 80px; }
+.kostra-list-linka.pismeno { min-width: 1.1em; margin-inline: 1px; }
+.kostra-list-linka.dlouha { display: block; width: 100%; margin-top: 1.5em; }
+.kostra-list-ulohy { margin: 0; padding-left: 1.6em; display: grid; gap: var(--m3); }
+.kostra-list-ulohy > li { padding-left: 4px; }
+.kostra-list-ulohy > li::marker { font-weight: 700; color: var(--predmet, var(--accent)); }
+.kostra-list-uloha { all: revert; display: block; text-align: left; font-size: var(--pismo-m); line-height: 1.5; }
+.kostra-list-uloha > * { margin: 0 0 6px !important; max-width: 100% !important; }
+/* karta s otázkou: na listu bez rámu, vlevo a bez velkých okrajů */
+.kostra-list-uloha :is(.karta, .zadani, .otazka) {
+  padding: 2px 0 !important; margin: 0 0 4px !important; min-height: 0 !important; border: 0 !important; background: none !important;
+  box-shadow: none !important; text-align: left !important; justify-content: flex-start !important; align-items: flex-start !important;
+  color: var(--text) !important; font-size: var(--pismo-l) !important; font-weight: 600;
+}
+.kostra-list-uloha img, .kostra-list-uloha svg { max-width: min(100%, 320px); height: auto; }
+.kostra-list-moznosti { list-style: lower-alpha; margin: 4px 0 0 1.4em; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 2px 28px; }
+.kostra-list-moznosti .ikona { margin-right: 4px; }
+.kostra-list-volba { display: inline-block; margin: 2px 8px 2px 0; padding: 1px 8px; border: 1px solid var(--border-strong); border-radius: 6px; }
+.kostra-list-reseni { margin-top: var(--m5); padding-top: var(--m3); border-top: 1px dashed var(--border-strong); font-size: var(--pismo-s); }
+.kostra-list-reseni h3 { font-size: var(--pismo-m); margin: 0 0 6px; }
+.kostra-list-reseni ol { margin: 0; padding-left: 1.6em; columns: 2 220px; column-gap: 28px; }
+.kostra-list.bez-reseni .kostra-list-reseni { display: none; }
+.kostra-list-volba-reseni { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: var(--pismo-s); color: var(--text-muted); }
+
+/* blok, do kterého se na dobu tisku opíše obsah dialogu (kostra.js, tiskDialogu) */
+#kostraTisk { display: none; }
+@media print {
+  body.kostra-tiskne > :not(#kostraTisk) { display: none !important; }
+  body.kostra-tiskne dialog { display: none !important; }
+  body.kostra-tiskne { background: #fff !important; padding: 0 !important; }
+  body.kostra-tiskne #kostraTisk { display: block; font-size: 11pt; color: #000; }
+  #kostraTisk * { color: #000 !important; background: none !important; box-shadow: none !important; text-shadow: none !important;
+    border-color: #888 !important; opacity: 1 !important; filter: none !important; -webkit-text-fill-color: #000 !important; }
+  #kostraTisk > h2 { font-size: 15pt; margin: 0 0 8pt; }
+  #kostraTisk .ik { display: none; }
+  #kostraTisk details > summary { list-style: none; font-weight: 700; }
+  .kostra-list-ulohy > li { break-inside: avoid; }
+  .kostra-list-ulohy { gap: 10pt; }
+  .kostra-list-reseni { break-before: page; border-top: 0; }
+  .kostra-tisk.bez-reseni .kostra-list-reseni { display: none; }
+}
+
 @media print {
   .kostra-zapati, .kostra-overeni, .kostra-vysledek:not(:has(.kostra-doklad)), .kostra.kostra-kompakt, .kostra-zadani { display: none !important; }
   .kostra-vysledek button, .kostra-zopakuj, .kostra-doklad-pozn { display: none !important; }

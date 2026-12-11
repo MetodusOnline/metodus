@@ -126,21 +126,26 @@ const CESTA = [
 ];
 
 function svgSchema(poradi, hotove) {
-  const sirkaUzlu = 96, mezera = 16;
+  const sirkaUzlu = 96, mezera = 16, radek = 78;
+  /* Na telefonu by pět uzlů vedle sebe mělo popisky kolem 5 px – skládají se po dvou pod sebe. */
+  const naRadek = window.matchMedia('(max-width: 520px)').matches ? 2 : poradi.length;
+  const misto = i => [10 + (i % naRadek) * (sirkaUzlu + mezera), 30 + Math.floor(i / naRadek) * radek];
   const uzly = poradi.map((u, i) => {
-    const x = 10 + i * (sirkaUzlu + mezera);
+    const [x, y] = misto(i);
     const trida = 'uzel' + (hotove.includes(u.klic) ? ' hotovy' : '');
     return `<g class="${trida}" data-klic="${u.klic}">
-      <rect x="${x}" y="30" width="${sirkaUzlu}" height="64"/>
-      <text class="ikona" x="${x + sirkaUzlu / 2}" y="62">${u.ikona}</text>
-      <text class="nazev" x="${x + sirkaUzlu / 2}" y="84">${u.nazev}</text>
+      <rect x="${x}" y="${y}" width="${sirkaUzlu}" height="64"/>
+      <text class="ikona" x="${x + sirkaUzlu / 2}" y="${y + 32}">${u.ikona}</text>
+      <text class="nazev" x="${x + sirkaUzlu / 2}" y="${y + 54}">${u.nazev}</text>
     </g>`;
   }).join('');
   const spoje = poradi.slice(1).map((_, i) => {
-    const x1 = 10 + i * (sirkaUzlu + mezera) + sirkaUzlu;
-    return `<line class="spoj" x1="${x1}" y1="62" x2="${x1 + mezera}" y2="62"/>`;
+    if ((i + 1) % naRadek === 0) return '';          // další uzel začíná nový řádek
+    const [x, y] = misto(i);
+    return `<line class="spoj" x1="${x + sirkaUzlu}" y1="${y + 32}" x2="${x + sirkaUzlu + mezera}" y2="${y + 32}"/>`;
   }).join('');
-  return `<svg class="schema" viewBox="0 0 ${10 + poradi.length * (sirkaUzlu + mezera)} 110">
+  const radku = Math.ceil(poradi.length / naRadek);
+  return `<svg class="schema" viewBox="0 0 ${10 + naRadek * (sirkaUzlu + mezera)} ${110 + (radku - 1) * radek}">
     ${spoje}${uzly}</svg>`;
 }
 
@@ -155,6 +160,7 @@ function cestaDat() {
   p.innerHTML = `<div class="zadani uloha-text">Klepej na prvky <b>v pořadí, jak jimi projdou data</b>
     od tvého počítače k webovému serveru.<br><small>IP adresu serveru už počítač zná – předem mu ji podle doménového jména zjistil DNS server.</small></div>`;
   const obal = document.createElement('div');
+  obal.style.cssText = 'width:100%;text-align:center';   // jinak se obal smrští na výchozích 300 px a schéma je nečitelné
   obal.innerHTML = svgSchema(poradi, hotove);
   p.appendChild(obal);
   const odezva = odezvaEl();

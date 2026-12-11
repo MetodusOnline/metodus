@@ -51,19 +51,19 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-
   font-family:inherit;font-size:.84rem;padding:8px 10px;border-radius:5px;cursor:pointer}
 .rozbal .menu button:hover{background:var(--bg-hover)}
 .rozbal .menu hr{border:none;border-top:1px solid var(--border);margin:5px 2px}
-.rozbal .menu .popis{font-size:.72rem;color:var(--text-faint);padding:4px 10px 6px}
+.rozbal .menu .popis{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);padding:4px 10px 6px}
 
 /* ---------- rozvržení ---------- */
 .app{display:grid;grid-template-columns:262px minmax(0,1fr) 340px;gap:14px;align-items:start}
 @media(max-width:1240px){.app{grid-template-columns:250px minmax(0,1fr)}.panel.upravy{grid-column:1/-1}}
 @media(max-width:780px){.app{grid-template-columns:1fr}}
 .panel{background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;padding:12px}
-.panel h3{font-size:.72rem;color:var(--text-faint);text-transform:uppercase;letter-spacing:.6px;margin-bottom:9px;
+.panel h3{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);text-transform:uppercase;letter-spacing:.6px;margin-bottom:9px;
   display:flex;align-items:center;gap:8px}
 .panel h3 .pocet{margin-left:auto;font-weight:400;letter-spacing:0}
 .field{margin-bottom:10px}
-.field label,.lbl{display:block;font-size:.74rem;color:var(--text-faint);margin-bottom:4px}
-.hint{font-size:.72rem;color:var(--text-faint);line-height:1.45;margin-top:6px}
+.field label,.lbl{display:block;font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);margin-bottom:4px}
+.hint{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);line-height:1.45;margin-top:6px}
 .radek{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .prep{display:flex;align-items:center;gap:7px;font-size:.83rem;color:var(--text-muted);cursor:pointer;margin:4px 0}
 .prep input{width:15px;height:15px;accent-color:var(--accent);flex:0 0 auto}
@@ -77,16 +77,16 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .polozka.on{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
 .polozka.tahne{opacity:.4}
 .polozka.cil{border-top:2px solid var(--accent)}
-.polozka .cislo{flex:0 0 auto;font-size:.72rem;color:var(--text-faint);font-variant-numeric:tabular-nums;min-width:1.3em;text-align:right}
+.polozka .cislo{flex:0 0 auto;font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);font-variant-numeric:tabular-nums;min-width:1.3em;text-align:right}
 .polozka .nahledik{flex:0 0 auto;width:80px;aspect-ratio:var(--pomer,16/9);position:relative;overflow:hidden;
   border-radius:3px;background:#000;border:1px solid var(--border)}
 .polozka .nahledik .slide{position:absolute;top:0;left:0;transform:scale(var(--k,.0625));transform-origin:top left}
 .polozka .txt{flex:1;min-width:0}
 .polozka .nm{font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
-.polozka .typ{font-size:.68rem;color:var(--text-faint);display:block;margin-top:2px}
+.polozka .typ{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);display:block;margin-top:2px}
 .pridat{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pridat .btn{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:36px;
-  padding:0 6px;font-size:.74rem}
+  padding:0 6px;font-size:var(--pismo-xs, .8125rem)}
 
 /* ---------- náhled slidu ---------- */
 .jeviste{position:relative;width:100%;aspect-ratio:var(--pomer,16/9);background:#000;border:1px solid var(--border);
@@ -193,7 +193,7 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .mini{position:relative;aspect-ratio:var(--pomer,16/9);border:2px solid #444;border-radius:8px;overflow:hidden;cursor:pointer;background:#000}
 .mini.on{border-color:#6aa6fd}
 .mini .slide{transform:scale(var(--k));transform-origin:top left;top:0;left:0;position:absolute}
-.mini .st{position:absolute;left:6px;bottom:4px;color:#bbb;font-size:.75rem;background:rgba(0,0,0,.6);padding:1px 6px;border-radius:4px}
+.mini .st{position:absolute;left:6px;bottom:4px;color:#bbb;font-size:var(--pismo-xs, .8125rem);background:rgba(0,0,0,.6);padding:1px 6px;border-radius:4px}
 
 /* ---------- okno pro učitele (prezentér) ---------- */
 body.prezenter>.wrap,body.prezenter #tisk{display:none}
@@ -210,7 +210,7 @@ body.prezenter #prezenter{display:grid}
 #prezenter .ram{position:relative;aspect-ratio:var(--pomer,16/9);background:#000;border:1px solid var(--border);
   border-radius:8px;overflow:hidden}
 #prezenter .ram .slide{transform:scale(var(--k));transform-origin:top left;top:0;left:0;position:absolute}
-#prezenter .ram .stitek{position:absolute;left:0;top:0;background:rgba(0,0,0,.6);color:#ddd;font-size:.72rem;
+#prezenter .ram .stitek{position:absolute;left:0;top:0;background:rgba(0,0,0,.6);color:#ddd;font-size:var(--pismo-xs, .8125rem);
   padding:2px 8px;border-bottom-right-radius:6px;z-index:2}
 #prezenter .poznamky{flex:1;min-height:120px;overflow-y:auto;background:var(--bg-panel);border:1px solid var(--border);
   border-radius:8px;padding:14px;font-size:1.05rem;line-height:1.55;white-space:pre-wrap}
@@ -231,7 +231,7 @@ dialog.velky textarea{min-height:280px;font-family:ui-monospace,monospace;font-s
   text-align:left;color:var(--text);font-family:inherit;cursor:pointer}
 .sablony button:hover{border-color:var(--accent)}
 .sablony .nm{font-weight:600;font-size:.9rem;margin-bottom:4px}
-.sablony .po{font-size:.76rem;color:var(--text-faint);line-height:1.4}
+.sablony .po{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);line-height:1.4}
 
 /* ---------- tisk podkladů ---------- */
 #tisk{display:none}

@@ -1,0 +1,28 @@
+Vygeneruj jeden obrázek a ulož ho jako arch-08.png do aktuální složky.
+
+Asset: icon sprite sheet for the Metodus Czech educational website. Match the painting style of vzor-styl.png and arch-01.png in this folder (watercolor and gouache with fine dark ink outlines, warm ivory paper #faf6ec, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from upper left), SIMPLIFIED FOR SMALL ICONS exactly like arch-01.png: one bold, chunky object or tight group per icon, strong clear silhouette, slightly thicker ink outline, few details, flat even ivory background, readable when shrunk to 24 px.
+
+Layout (very important): square 1:1 image, an exact 4 × 4 grid of 16 equal invisible cells, 4 rows and 4 columns, read left to right, top to bottom. Each icon is centered in its own cell and fills about 70 % of the cell, with clear empty ivory space between icons; nothing may cross into a neighbouring cell. No grid lines, no frames, no borders, no text, no words, no labels, no watermark. Single letters, digits or math symbols only where the description asks for them.
+
+Icons in order:
+1. A stopwatch.
+2. A child riding a bicycle with a helmet.
+3. A wooden bow with an arrow.
+4. A brown horse, side view.
+5. A city skyline with tall buildings.
+6. A stone castle with towers.
+7. A notepad with a pencil.
+8. A factory with a chimney.
+9. A glowing light bulb.
+10. An open laptop with a blank screen.
+11. A pot of steaming stew.
+12. Three soap bubbles.
+13. A smartphone with a blank screen.
+14. A test tube with green liquid.
+15. A hedgehog.
+16. A dark round hole in the ground.
+
+Important: no letters, digits or symbols anywhere; each object is a simple, literal, instantly recognisable picture for children.
+
+Emoji: ⏱️ 🚴 🏹 🐎 🏙️ 🏰 📝 🏭 💡 💻 🍲 🫧 📱 🧪 🦔 🕳️
+Generator: Codex CLI (vestavěný ImageGen)

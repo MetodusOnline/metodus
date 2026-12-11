@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Já a druzí: osobnost a komunikace</title>
+  <meta name="description" data-kat content="Já a druzí: osobnost a komunikace: Co tvoří osobnost, jak spolu mluvíme slovy i beze slov, asertivní jednání, já-výrok, řešení konfliktů a obrana proti šikaně. Interaktivní lekce – Výchova k občanství, 6.–7. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Já a druzí: osobnost a komunikace – Metodus">
+  <meta property="og:description" content="Já a druzí: osobnost a komunikace: Co tvoří osobnost, jak spolu mluvíme slovy i beze slov, asertivní jednání, já-výrok, řešení konfliktů a obrana proti šikaně. Interaktivní lekce – Výchova k občanství, 6.–7. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../rec.js"></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.45; max-width: 640px; overflow-wrap: anywhere; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: var(--m2); }
+    .reakce {
+      display: block; margin-top: var(--m3); padding: var(--m2) var(--m3); text-align: left; font-weight: 500;
+      background: var(--bg-panel); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius);
+    }
+    .moznosti button { white-space: normal; overflow-wrap: anywhere; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: 100%; max-width: 640px; }
+    .moznosti.dlouhe button { max-width: none; align-items: flex-start; text-align: left; }
+    .napoveda a { color: var(--accent); }
+    @media (max-width: 480px) { .plocha .karta { padding: var(--m4); } }
+  </style>
+</head>
+<body>
+  <h1>Já a druzí: osobnost a komunikace</h1>
+  <p class="podtitul">Co tvoří osobnost, jak spolu mluvíme slovy i beze slov, asertivní jednání, já-výrok, řešení konfliktů a obrana proti šikaně.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Kdo jsem a jak jednám s druhými</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Každý člověk je jedinečná <b>osobnost</b>. Tvoří ji <b>temperament</b> (jak rychle a silně věci prožíváš),
+            <b>vlastnosti</b> (třeba trpělivost nebo spolehlivost), <b>schopnosti</b> (co ti jde), <b>zájmy</b> (co tě baví)
+            a <b>hodnoty</b> (na čem ti záleží). Nikdo se nevejde do jedné škatulky a každý se může měnit. Kdo zná své silné
+            i slabé stránky (<b>sebepoznání</b>) a umí se spravedlivě ohodnotit (<b>sebehodnocení</b>), lépe vychází se sebou
+            i s druhými.</p>
+          <p>S lidmi můžeme jednat třemi způsoby. <b>Pasivně</b> jedná ten, kdo ustoupí a neřekne, co chce. <b>Agresivně</b>
+            ten, kdo se prosazuje na úkor druhých – křikem, urážkami, výhrůžkami. <b>Asertivně</b> ten, kdo klidně a jasně
+            řekne svůj názor a přitom respektuje druhé.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Osa tří způsobů jednání: vlevo pasivní (mlčím a ustoupím), uprostřed asertivní (klidně řeknu, co chci), vpravo agresivní (křičím a vyhrožuji)."><text x="180" y="22">Tři způsoby jednání</text><rect class="a" x="8" y="34" width="110" height="96" rx="8"/><rect class="g" x="125" y="34" width="110" height="96" rx="8"/><rect class="b" x="242" y="34" width="110" height="96" rx="8"/><text x="63" y="56">pasivní</text><text class="tm" x="63" y="78">mlčím, ustoupím</text><text class="tm" x="63" y="94">neřeknu, co chci</text><text class="tm" x="63" y="116">„To je jedno…“</text><text x="180" y="56">asertivní</text><text class="tm" x="180" y="78">řeknu, co chci,</text><text class="tm" x="180" y="94">klidně a slušně</text><text class="tm" x="180" y="116">„Vadí mi, když…“</text><text x="297" y="56">agresivní</text><text class="tm" x="297" y="78">křičím, urážím,</text><text class="tm" x="297" y="94">vyhrožuji</text><text class="tm" x="297" y="116">„Ty vždycky…!“</text><path class="c" d="M24 156H336M32 150l-8 6 8 6M328 150l8 6-8 6M63 150V162M297 150V162"/><circle class="p" cx="180" cy="156" r="5"/><text class="tm" x="63" y="182">prohrávám já</text><text x="180" y="182">vyhrát mohou oba</text><text class="tm" x="297" y="182">prohráváš ty</text><text class="tm" x="180" y="206">cíl: říct svůj názor a neublížit druhému</text></svg>
+          <figcaption>Asertivní jednání leží mezi ustupováním a útokem: hájím sebe a respektuji druhé.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Slovy i beze slov</h3><p>Sdělujeme <b>slovy</b> (mluvenými i psanými) a <b>beze slov</b>: mimikou, gesty, postojem těla, vzdáleností a tónem hlasu.</p></article>
+        <article class="vyklad-karta"><h3>Aktivní naslouchání</h3><p>Dívám se na mluvčího, neskáču mu do řeči, ptám se a vlastními slovy shrnu, co jsem slyšel.</p></article>
+        <article class="vyklad-karta"><h3>Já-výrok</h3><p><b>„Vadí mi, když…, protože…, potřebuji…“</b> Mluvím o sobě a o chování, druhého neobviňuji.</p></article>
+        <article class="vyklad-karta"><h3>Konflikt</h3><p>Řeší se <b>dohodou</b> nebo <b>kompromisem</b> (každý trochu ustoupí). Když to nejde, vyhledám pomoc dospělého.</p></article>
+      </div>
+      <p>Kamarádství stojí na důvěře a respektu. <b>Šikana</b> je úmyslné a opakované ubližování někomu, kdo se neumí
+        ubránit – posměch, vyčleňování z kolektivu, braní věcí, rány i urážky přes internet. Není to legrace a oběť
+        za ni nemůže. Řekni to dospělému, kterému věříš, nebo zavolej na <b>Linku bezpečí 116 111</b>. Říct si o pomoc
+        není žalování.</p>
+      <aside class="zapamatuj">Asertivně = klidně říct, co potřebuji, a respektovat druhé. Já-výrok: „Vadí mi, když…, protože…, potřebuji…“ Šikanu vždy řekni dospělému nebo zavolej na Linku bezpečí 116 111.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: jak sestavit já-výrok</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Kamarád Vojta si už potřetí vzal tvoje sluchátka bez zeptání. Zlobíš se. Jak mu to říct, aby to pochopil a nepohádali jste se?</p>
+      <ol class="kroky">
+        <li><b>Zastavím se a uklidním.</b> Křik a nadávky by byly jednání agresivní, mlčení jednání pasivní. Chci jednat asertivně.</li>
+        <li><b>Popíšu chování, ne člověka:</b> „Vadí mi, když si bereš moje sluchátka bez zeptání…“ (Ne: „Ty jsi hrozný, pořád mi všechno bereš.“)</li>
+        <li><b>Řeknu proč:</b> „…protože je pak hledám a bojím se, že se rozbijí.“</li>
+        <li><b>Řeknu, co potřebuji:</b> „Potřebuji, aby ses mě příště nejdřív zeptal.“</li>
+        <li><b>Vyslechnu Vojtu</b> – dívám se na něj a neskáču mu do řeči. Společně najdeme dohodu: Vojta se zeptá a já mu sluchátka půjčím, když je zrovna nepotřebuji.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ „Vadí mi, když si bereš moje sluchátka bez zeptání, protože je pak hledám. Potřebuji, aby ses mě příště zeptal.“</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="jednani" class="active">Způsob jednání</button>
+    <button data-rezim="sdeleni">Slovy, nebo beze slov?</button>
+    <button data-rezim="javyrok">Já-výrok</button>
+    <button data-rezim="situace">Co udělám?</button>
+    <button data-rezim="pojmy">Pojmy</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Osobnost</b> tvoří temperament, vlastnosti, schopnosti, zájmy a hodnoty; každý je jiný a může se měnit.
+    <b>Komunikace:</b> slovní (mluvená i psaná slova) a mimoslovní (mimika, gesta, postoj těla, vzdálenost, tón hlasu).
+    <b>Aktivní naslouchání:</b> dívám se, neskáču do řeči, ptám se, shrnu vlastními slovy.
+    <b>Jednání:</b> pasivní (ustoupím, mlčím) · asertivní (klidně řeknu, co potřebuji, a respektuji druhé) · agresivní (křik, urážky, výhrůžky).
+    <b>Já-výrok:</b> „Vadí mi, když…, protože…, potřebuji…“ – mluvím o sobě, neobviňuji.
+    <b>Konflikt:</b> dohoda, kompromis, pomoc dospělého.
+    <b>Šikana</b> je úmyslné a opakované ubližování slabšímu: neoplácej, řekni to dospělému nebo zavolej na Linku bezpečí 116 111.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_vo6_osobnost_komunikace', $('skore'));
+let rezim = 'jednani';
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+
+/* Taška: položky banky jdou v náhodném pořadí a žádná se neopakuje, dokud se nevystřídají všechny. */
+function taska(pole) {
+  let fronta = [], posledni = null;
+  return () => {
+    if (!fronta.length) {
+      fronta = Uloha.zamichej(pole);
+      if (fronta.length > 1 && fronta[fronta.length - 1] === posledni) fronta.unshift(fronta.pop());
+    }
+    posledni = fronta.pop();
+    return posledni;
+  };
+}
+
+/* ---- Poznej způsob jednání ---------------------------------------------------------- */
+const STYLY = {
+  pas: { popis: 'pasivní', kdo: 'pasivně jedná ten, kdo ustoupí a neřekne, co mu vadí a co potřebuje', tady: 'se jen ustupuje a nezazní, co komu vadí', ok: 'Kdo ustoupí a neřekne, co mu vadí, jedná pasivně – jeho potřeby zůstanou stranou.' },
+  as: { popis: 'asertivní', kdo: 'asertivně jedná ten, kdo klidně a jasně řekne, co potřebuje, a nikoho při tom neuráží', tady: 'zazní klidně a slušně, co kdo potřebuje, a nikdo není urážen', ok: 'Kdo klidně a jasně řekne, co potřebuje, a nikoho neuráží, jedná asertivně.' },
+  agr: { popis: 'agresivní', kdo: 'agresivně jedná ten, kdo se prosazuje křikem, urážkami, výhrůžkami nebo silou', tady: 'jde o útok na druhého – slovy, výhrůžkou nebo silou', ok: 'Kdo se prosazuje křikem, urážkami, výhrůžkami nebo silou, jedná agresivně.' },
+};
+const JEDNANI = [
+  { s: 'Spolužák si bez zeptání vzal z tvého penálu pravítko.',
+    pas: 'Nic neřekneš a děláš, že ti to nevadí, i když pravítko právě potřebuješ.',
+    as: 'Řekneš: „To pravítko teď potřebuji. Příště se mě prosím nejdřív zeptej.“',
+    agr: 'Vytrhneš mu ho z ruky a vykřikneš: „Nesahej mi na věci, nebo uvidíš!“' },
+  { s: 'Kamarádka přišla na sraz o půl hodiny později.',
+    pas: 'Řekneš: „To nic, vůbec to nevadí,“ i když tě to mrzí.',
+    as: 'Řekneš: „Mrzí mě, že jsem tu půl hodiny čekala. Příště mi prosím napiš, že se zdržíš.“',
+    agr: 'Řekneš: „Jsi úplně nemožná, na tebe se nedá nikdy spolehnout!“' },
+  { s: 'Ve frontě na oběd tě někdo předběhne.',
+    pas: 'Jen si povzdechneš a pustíš ho před sebe.',
+    as: 'Řekneš: „Promiň, stál jsem tu dřív. Zařaď se prosím na konec.“',
+    agr: 'Strčíš do něj a zakřičíš: „Kam se cpeš?!“' },
+  { s: 'Při práci ve skupině tě spolužáci nenechají domluvit.',
+    pas: 'Zmlkneš a už se do práce nezapojíš.',
+    as: 'Řekneš: „Nechte mě prosím domluvit, chci dopovědět svůj nápad.“',
+    agr: 'Praštíš do lavice a řekneš: „Tak si to dělejte sami, stejně tomu nerozumíte!“' },
+  { s: 'Kamarád chce opsat tvůj domácí úkol. Ty nechceš.',
+    pas: 'Podáš mu sešit, protože se bojíš, že by se zlobil.',
+    as: 'Řekneš: „Opsat ti to nedám, ale jestli chceš, vysvětlím ti to.“',
+    agr: 'Odsekneš: „Jsi líný a hloupý, starej se o sebe!“' },
+  { s: 'Sourozenec si pouští hlasitou hudbu, zatímco se učíš.',
+    pas: 'Zacpeš si uši a trápíš se dál bez jediného slova.',
+    as: 'Řekneš: „Potřebuji se půl hodiny učit. Ztlumíš to prosím, nebo si vezmeš sluchátka?“',
+    agr: 'Vtrhneš k němu do pokoje a vytrhneš reproduktor ze zásuvky.' },
+  { s: 'Prodavačka ti omylem vrátila méně peněz.',
+    pas: 'Odejdeš, protože se stydíš ozvat.',
+    as: 'Řekneš: „Promiňte, myslím, že jste mi vrátila o dvacet korun méně.“',
+    agr: 'Řekneš nahlas přes celý obchod: „Vy mě tady okrádáte!“' },
+  { s: 'Myslíš si, že ti učitel v písemce zapomněl započítat bod.',
+    pas: 'Nic neřekneš a jen si doma stěžuješ, že je to nespravedlivé.',
+    as: 'Po hodině řekneš: „Pane učiteli, podíváte se prosím ještě na třetí úlohu? Myslím, že tam mám o bod víc.“',
+    agr: 'Před celou třídou vykřikneš: „To je nespravedlivé, vy to neumíte opravit!“' },
+  { s: 'Kamarádi vyberou film, na který se ti vůbec nechce.',
+    pas: 'Řekneš: „Mně je to jedno,“ a celý večer se nudíš.',
+    as: 'Řekneš: „Na tenhle se mi moc nechce. Co kdybychom vybrali něco, co bude bavit všechny?“',
+    agr: 'Řekneš: „Na takovou hloupost se můžete dívat jen vy. Buď bude po mém, nebo jdu.“' },
+  { s: 'Spolužačka o tobě rozšířila nepravdivou pomluvu.',
+    pas: 'Děláš, že o ničem nevíš, i když tě to trápí.',
+    as: 'Řekneš jí mezi čtyřma očima: „Mrzí mě, co o mně říkáš. Není to pravda a chci, abys s tím přestala.“',
+    agr: 'Na oplátku si o ní vymyslíš ještě horší pomluvu.' },
+  { s: 'Trenér tě postaví do brány, i když jsi chtěl hrát v útoku.',
+    pas: 'Jdeš do brány, mlčíš a hra tě přestane bavit.',
+    as: 'Řekneš: „Dnes do brány půjdu. Mohl bych si příště zkusit útok?“',
+    agr: 'Hodíš rukavice na zem a zakřičíš: „V tak hloupém týmu hrát nebudu!“' },
+  { s: 'Kamarád ti nevrátil půjčenou hru, i když to slíbil.',
+    pas: 'Raději se nepřipomínáš, aby se neurazil.',
+    as: 'Řekneš: „Slíbil jsi, že mi hru vrátíš v pondělí. Přines mi ji prosím zítra.“',
+    agr: 'Napíšeš mu: „Jestli mi ji zítra nedoneseš, něco ti rozbiju.“' },
+];
+const REAKCE = JEDNANI.flatMap(x => Object.keys(STYLY).map(k => ({ s: x.s, k, t: x[k] })));
+const dalsiReakce = taska(REAKCE);
+
+function jednani() {
+  const q = dalsiReakce();
+  const chyby = {};
+  for (const k of Object.keys(STYLY)) if (k !== q.k) chyby[k] = `Ne – ${STYLY[k].kdo}. Tady ${STYLY[q.k].tady}.`;
+  return {
+    druh: 'Jaký je to způsob jednání?', text: `${q.s}<span class="reakce">${q.t}</span>`, trida: '',
+    moznosti: Object.keys(STYLY).map(k => ({ klic: k, popis: STYLY[k].popis })),
+    spravny: q.k, ok: `✅ ${velke(STYLY[q.k].popis)} jednání. ${STYLY[q.k].ok}`, chyby,
+  };
+}
+
+/* ---- Slovní, nebo mimoslovní sdělení ------------------------------------------------ */
+const DRUHY = {
+  slovni: { popis: 'slovní', dela: 'Slovní komunikace používá slova – mluvená i psaná.' },
+  mimoslovni: { popis: 'mimoslovní', dela: 'Mimoslovní komunikace se obejde beze slov: mimika, gesta, postoj těla, vzdálenost a tón hlasu.' },
+};
+const SDELENI = [
+  { k: 'slovni', t: 'Řekneš: „Děkuji za pomoc.“', p: 'Poděkování je vyslovené slovy.' },
+  { k: 'slovni', t: 'Napíšeš kamarádovi zprávu: „Přijdu v pět.“', p: 'I psaná slova jsou slovní komunikace.' },
+  { k: 'slovni', t: 'Učitelka vyloží slovy, jak se počítá obsah obdélníku.', p: 'Výklad je mluvené slovo.' },
+  { k: 'slovni', t: 'V dopise od babičky si přečteš, že přijede v sobotu.', p: 'Dopis sděluje psanými slovy.' },
+  { k: 'slovni', t: 'Zeptáš se: „Můžu si přisednout?“', p: 'Otázka je vyslovená slovy.' },
+  { k: 'slovni', t: 'Na dveřích obchodu visí cedule s nápisem „Zavřeno“.', p: 'Nápis je psané slovo.' },
+  { k: 'slovni', t: 'Do telefonu oznámíš: „Vlak má zpoždění.“', p: 'Zprávu předáváš mluvenými slovy.' },
+  { k: 'slovni', t: 'Do třídního chatu napíšeš omluvu.', p: 'Omluva je napsaná slovy.' },
+  { k: 'mimoslovni', t: 'Usměješ se na nového spolužáka.', p: 'Úsměv je mimika – výraz tváře.' },
+  { k: 'mimoslovni', t: 'Místo odpovědi jen pokrčíš rameny.', p: 'Pokrčení ramen je gesto.' },
+  { k: 'mimoslovni', t: 'Zvedneš palec nahoru.', p: 'Zvednutý palec je gesto.' },
+  { k: 'mimoslovni', t: 'Zamračíš se a odvrátíš hlavu.', p: 'Zamračení je mimika, odvrácení hlavy řeč těla.' },
+  { k: 'mimoslovni', t: 'Při rozhovoru ustoupíš o krok dozadu.', p: 'Sděluješ vzdáleností – dáváš najevo odstup.' },
+  { k: 'mimoslovni', t: 'Obejmeš kamarádku, která je smutná.', p: 'Objetí je dotek a gesto – útěchu vyjádříš beze slov.' },
+  { k: 'mimoslovni', t: 'Zíváš a díváš se z okna, když ti někdo něco vypráví.', p: 'Zívání a pohled jinam prozradí nezájem beze slov.' },
+  { k: 'mimoslovni', t: 'Zamáváš kamarádovi přes ulici.', p: 'Mávání je gesto.' },
+  { k: 'mimoslovni', t: 'Podle toho, jak hlasitě a jakým tónem mluvíš, druhý pozná, že se zlobíš.', p: 'Tón hlasu patří k mimoslovní komunikaci – nesděluje slovo, ale to, jak zní.' },
+];
+const PROSTREDKY = {
+  mimika: { popis: 'mimika', dela: 'Mimika je výraz tváře – úsměv, zamračení, zvednuté obočí.' },
+  gesta: { popis: 'gesta', dela: 'Gesta jsou pohyby rukou, ramen a hlavy, kterými něco sdělujeme.' },
+  postoj: { popis: 'postoj těla', dela: 'Postoj těla ukazuje, jak stojíme nebo sedíme – vzpřímeně, shrbeně, natočeni k druhému, nebo od něj.' },
+  vzdalenost: { popis: 'vzdálenost', dela: 'Vzdálenost říká, jak blízko k druhému si stoupneme nebo sedneme.' },
+  ton: { popis: 'tón hlasu', dela: 'Tón hlasu je to, jak slova zní – hlasitost, rychlost a zabarvení hlasu.' },
+};
+const SIGNALY = [
+  { k: 'mimika', t: 'Zamračí se a stáhne obočí.' },
+  { k: 'mimika', t: 'Široce se usměje.' },
+  { k: 'mimika', t: 'Překvapením zvedne obočí a otevře ústa.' },
+  { k: 'mimika', t: 'Znechuceně ohrne nos.' },
+  { k: 'gesta', t: 'Zvedne palec nahoru.' },
+  { k: 'gesta', t: 'Zamává na pozdrav.' },
+  { k: 'gesta', t: 'Pokrčí rameny.' },
+  { k: 'gesta', t: 'Přiloží si prst na ústa.' },
+  { k: 'gesta', t: 'Zavrtí hlavou.' },
+  { k: 'postoj', t: 'Stojí shrbeně se svěšenými rameny.' },
+  { k: 'postoj', t: 'Sedí vzpřímeně a je natočený k tomu, kdo mluví.' },
+  { k: 'postoj', t: 'Při rozhovoru stojí otočený zády.' },
+  { k: 'vzdalenost', t: 'Při rozhovoru si stoupne těsně k tobě.' },
+  { k: 'vzdalenost', t: 'Ustoupí o dva kroky dozadu.' },
+  { k: 'vzdalenost', t: 'V jídelně si sedne k nejvzdálenějšímu stolu, daleko od ostatních.' },
+  { k: 'ton', t: 'Mluví potichu a třese se mu hlas.' },
+  { k: 'ton', t: 'Zvýší hlas a mluví čím dál rychleji.' },
+  { k: 'ton', t: 'Šeptá.' },
+  { k: 'ton', t: 'Mluví pomalu, klidným a vlídným hlasem.' },
+];
+const dalsiSdeleni = taska(SDELENI);
+const dalsiSignal = taska(SIGNALY);
+
+function sdeleni() {
+  const chyby = {};
+  if (Math.random() < 0.5) {
+    const q = dalsiSdeleni();
+    const jiny = q.k === 'slovni' ? 'mimoslovni' : 'slovni';
+    chyby[jiny] = `Ne. ${DRUHY[jiny].dela} ${q.p}`;
+    return {
+      druh: 'Slovní, nebo mimoslovní sdělení?', text: q.t, trida: 'dve',
+      moznosti: Object.keys(DRUHY).map(k => ({ klic: k, popis: DRUHY[k].popis })),
+      spravny: q.k, ok: `✅ ${velke(DRUHY[q.k].popis)} sdělení. ${q.p}`, chyby,
+    };
+  }
+  const q = dalsiSignal();
+  for (const k of Object.keys(PROSTREDKY)) if (k !== q.k) chyby[k] = `Ne. ${PROSTREDKY[k].dela} To tahle věta nepopisuje.`;
+  return {
+    druh: 'Čím to sděluje beze slov?', text: q.t, trida: '',
+    moznosti: Object.keys(PROSTREDKY).map(k => ({ klic: k, popis: PROSTREDKY[k].popis })),
+    spravny: q.k, ok: `✅ ${velke(PROSTREDKY[q.k].popis)}. ${PROSTREDKY[q.k].dela}`, chyby,
+  };
+}
+
+/* ---- Já-výrok ------------------------------------------------------------------------ */
+const PROC_NE = {
+  ty: 'Ne – to je ty-výrok. Obviňuje a nálepkuje druhého („ty vždycky“, „jsi…“), takže se začne bránit, místo aby poslouchal.',
+  pas: 'Ne – to je pasivní ústup. Neřekneš, co ti vadí ani co potřebuješ, a nic se nezmění.',
+  agr: 'Ne – to je výhrůžka nebo útok. Agresivní věta spor jen vyhrotí.',
+  iron: 'Ne – to je ironie. Druhý se z ní nedozví, co ti vadí a co potřebuješ, a může se ho dotknout.',
+  fal: 'Ne – to jako já-výrok jen vypadá. Věta začíná u „já“, ale pak dává druhému nálepku a zobecňuje („nikdy“, „pořád“), místo aby popsala konkrétní chování.',
+};
+const JA_SITUACE = [
+  { s: 'Spolužák si bez dovolení půjčuje tvoje věci.',
+    ja: 'Vadí mi, když si bereš moje věci bez zeptání, protože je pak nemůžu najít. Potřebuji, aby ses mě nejdřív zeptal.',
+    fal: 'Vadí mi, že jsi tak bezohledný a pořád mi všechno bereš. Potřebuji, aby ses konečně naučil slušnosti.',
+    ty: 'Ty mi pořád všechno bereš, jsi hrozný!', pas: 'To je dobrý, klidně si to nech.', agr: 'Ještě jednou a schovám ti tašku!' },
+  { s: 'Kamarádka ti skáče do řeči.',
+    ja: 'Mrzí mě, když mi skáčeš do řeči, protože pak zapomenu, co jsem chtěla říct. Potřebuji, abys mě nechala domluvit.',
+    fal: 'Mrzí mě, že jsi tak nevychovaná a nikdy nikoho neposloucháš. Potřebuji, abys konečně zmlkla.',
+    ty: 'Ty nikdy nikoho neposloucháš!', iron: 'Jen mluv dál, já jsem tu stejně jen na ozdobu.', pas: 'Promiň, už mlčím, mluv ty.' },
+  { s: 'Bratr si odkládá oblečení na tvůj psací stůl.',
+    ja: 'Vadí mi, když necháváš oblečení na mém stole, protože se pak nemám kde učit. Potřebuji, abys ho dával do skříně.',
+    fal: 'Vadí mi, že jsi takový nepořádník a nikdy po sobě neuklidíš. Potřebuji, aby ses konečně změnil.',
+    ty: 'Jsi strašný nepořádník, s tebou se nedá bydlet!', agr: 'Jestli to neuklidíš, vyhodím ti to na chodbu!', pas: 'To nic, já si úkol napíšu na zemi.' },
+  { s: 'Spolužák se směje, když uděláš chybu při čtení.',
+    ja: 'Je mi nepříjemné, když se směješ mým chybám, protože se pak bojím číst nahlas. Potřebuji, abys toho nechal.',
+    fal: 'Je mi nepříjemné, že jsi tak zlý a každému se posmíváš. Potřebuji, abys byl konečně normální.',
+    ty: 'Ty jsi zlý a každému se jen posmíváš!', agr: 'Počkej, až budeš číst ty, to teprve uvidíš!', pas: 'Máš pravdu, čtu hrozně.' },
+  { s: 'Kamarád nepřišel na domluvenou schůzku a nedal vědět.',
+    ja: 'Mrzelo mě, když jsi nepřišel a nedal vědět, protože jsem čekal zbytečně. Potřebuji, abys mi příště napsal.',
+    fal: 'Mrzí mě, že jsi tak nespolehlivý a nikdy nepřijdeš včas. Potřebuji, aby ses nad sebou zamyslel.',
+    ty: 'Na tebe se nedá nikdy spolehnout!', iron: 'To je od tebe fakt milé, žes mě nechal hodinu čekat.', pas: 'To neřeš, já stejně neměl co dělat.' },
+  { s: 'Spolužačka se ti při písemce dívá do sešitu.',
+    ja: 'Znervózňuje mě, když se mi díváš do písemky, protože se pak nemůžu soustředit. Potřebuji, abys psala sama.',
+    fal: 'Znervózňuje mě, že jsi taková podvodnice a pořád opisuješ. Potřebuji, aby ses konečně začala učit.',
+    ty: 'Ty jen opisuješ, jsi podvodnice!', agr: 'Ještě jednou se podíváš a řeknu to před celou třídou!', pas: 'Klidně si to opiš, mně je to jedno.' },
+  { s: 'Rodiče vcházejí do tvého pokoje bez zaklepání.',
+    ja: 'Je mi nepříjemné, když ke mně vejdete bez zaklepání, protože chci mít chvíli soukromí. Potřebuji, abyste nejdřív zaklepali.',
+    fal: 'Je mi nepříjemné, že jste tak zvědaví a nikdy mi nedáte pokoj. Potřebuji, abyste mě nechali být.',
+    ty: 'Vy mi nikdy nedáte pokoj!', agr: 'Okamžitě běžte pryč z mého pokoje!', pas: 'Nic, nic, to nevadí.' },
+  { s: 'Kamarádi začali hrát a tebe nepřizvali.',
+    ja: 'Je mi líto, když hrajete beze mě, protože bych rád hrál s vámi. Potřebuji vědět, jestli se můžu přidat.',
+    fal: 'Je mi líto, že jste takoví sobci a nikdy mě nevezmete. Potřebuji, abyste se konečně chovali jako kamarádi.',
+    ty: 'Vy jste sobci, mě nikdy nevezmete!', iron: 'No jasně, beze mě je to určitě mnohem lepší.', pas: 'Já stejně hrát nechtěl.' },
+  { s: 'Soused v lavici při hodině klepe propiskou o stůl.',
+    ja: 'Ruší mě, když klepeš propiskou, protože se nemůžu soustředit. Potřebuji, abys toho při psaní nechal.',
+    fal: 'Ruší mě, že jsi tak otravný a pořád něčím klepeš. Potřebuji, abys konečně dal pokoj.',
+    ty: 'Ty jsi fakt otravný, pořád jen rušíš!', agr: 'Přestaň, nebo ti tu propisku zlomím!', pas: 'Ale nic, klepej si.' },
+  { s: 'Kamarádka prozradila tvoje tajemství.',
+    ja: 'Mrzí mě, když řekneš dál něco, co jsem ti svěřila, protože ti pak nemůžu věřit. Potřebuji, aby moje tajemství zůstalo mezi námi.',
+    fal: 'Mrzí mě, že jsi taková drbna a všechno hned vyzvoníš. Potřebuji, aby ses naučila mlčet.',
+    ty: 'Jsi drbna, tobě už nikdy nic neřeknu!', agr: 'Teď zase já všem řeknu, co vím o tobě!', pas: 'To je dobrý, ono to vlastně žádné tajemství nebylo.' },
+];
+const VYROKY = [
+  { k: 'ja', t: 'Mrzí mě, když se mi směješ.', p: 'Mluvíš o svém pocitu a o chování, ne o tom, jaký ten druhý je.' },
+  { k: 'ja', t: 'Potřebuji chvíli klidu na učení.', p: 'Říkáš, co potřebuješ ty, a nikoho neobviňuješ.' },
+  { k: 'ja', t: 'Je mi nepříjemné, když na mě křičíš.', p: 'Popisuješ svůj pocit a konkrétní chování.' },
+  { k: 'ja', t: 'Mám o tebe strach, když se dlouho neozveš.', p: 'Mluvíš o sobě – o svém strachu.' },
+  { k: 'ja', t: 'Vadí mi, když si bereš moje věci bez dovolení.', p: 'Říkáš, co vadí tobě, a popisuješ chování, ne člověka.' },
+  { k: 'ja', t: 'Byl bych rád, kdybys mě nechal domluvit.', p: 'Vyslovuješ své přání a druhého neobviňuješ.' },
+  { k: 'ja', t: 'Jsem smutná, když si na mě neuděláš čas.', p: 'Mluvíš o svém pocitu.' },
+  { k: 'ja', t: 'Cítím se odstrčený, když mě nepozvete mezi sebe.', p: 'Popisuješ, jak se cítíš ty.' },
+  { k: 'ty', t: 'Ty mě nikdy neposloucháš.', p: 'Věta obviňuje druhého a zobecňuje slovem „nikdy“.' },
+  { k: 'ty', t: 'Ty vždycky všechno zkazíš.', p: 'Věta obviňuje druhého a zobecňuje slovem „vždycky“.' },
+  { k: 'ty', t: 'Jsi nespolehlivý.', p: 'Věta dává druhému nálepku, místo aby popsala, co ti vadí.' },
+  { k: 'ty', t: 'Můžeš za to ty.', p: 'Věta hledá viníka a neříká, co potřebuješ.' },
+  { k: 'ty', t: 'S tebou se nedá vydržet.', p: 'Věta hodnotí druhého člověka, ne jeho konkrétní chování.' },
+  { k: 'ty', t: 'Zase jsi to pokazil.', p: 'Věta obviňuje druhého a neříká, co potřebuješ.' },
+  { k: 'ty', t: 'Ty myslíš jenom na sebe.', p: 'Věta dává druhému nálepku sobce.' },
+  { k: 'ty', t: 'Vy mi nikdy nic nedovolíte.', p: 'Věta obviňuje druhé a zobecňuje slovy „nikdy nic“.' },
+  { k: 'ty', t: 'Mám pocit, že jsi sobec.', p: 'Věta sice začíná u „já“, ale ve skutečnosti dává druhému nálepku – je to převlečený ty-výrok.' },
+];
+const VYROK_DRUHY = {
+  ja: { popis: 'já-výrok', dela: 'Já-výrok mluví o mně: co cítím, co mi vadí a co potřebuji.' },
+  ty: { popis: 'ty-výrok', dela: 'Ty-výrok mluví o tom druhém: hodnotí ho, obviňuje nebo mu dává nálepku.' },
+};
+const dalsiJaSituace = taska(JA_SITUACE);
+const dalsiVyrok = taska(VYROKY);
+
+function javyrok() {
+  const chyby = {};
+  if (Math.random() < 0.6) {
+    const q = dalsiJaSituace();
+    const klice = ['ja', ...Uloha.zamichej(Object.keys(q).filter(k => k !== 's' && k !== 'ja')).slice(0, 3)];
+    klice.forEach(k => { if (k !== 'ja') chyby[k] = PROC_NE[k]; });
+    return {
+      druh: 'Vyber já-výrok', text: q.s, trida: 'dlouhe',
+      moznosti: Uloha.zamichej(klice).map(k => ({ klic: k, popis: `„${q[k]}“` })),
+      spravny: 'ja', ok: '✅ To je já-výrok: říká, co ti vadí, proč a co potřebuješ – a nikoho neobviňuje.', chyby,
+    };
+  }
+  const q = dalsiVyrok();
+  const jiny = q.k === 'ja' ? 'ty' : 'ja';
+  chyby[jiny] = `Ne. ${VYROK_DRUHY[jiny].dela} Tady je to naopak: ${q.p.charAt(0).toLowerCase() + q.p.slice(1)}`;
+  return {
+    druh: 'Já-výrok, nebo ty-výrok?', text: `„${q.t}“`, trida: 'dve',
+    moznosti: Object.keys(VYROK_DRUHY).map(k => ({ klic: k, popis: VYROK_DRUHY[k].popis })),
+    spravny: q.k, ok: `✅ ${velke(VYROK_DRUHY[q.k].popis)}. ${q.p}`, chyby,
+  };
+}
+
+/* ---- Co udělám v situaci (konflikt, nátlak, šikana) -------------------------------- */
+const TYPY = { konflikt: 'Konflikt – co uděláš?', natlak: 'Nátlak – co uděláš?', sikana: 'Šikana – co uděláš?', skadleni: 'Legrace, která nebaví – co uděláš?' };
+const CO_UDELAT = [
+  { typ: 'konflikt', t: 'S bratrem se hádáte, kdo bude dnes na počítači.',
+    ok: { t: 'Navrhneš dohodu: čas si rozdělíte napůl a domluvíte se, kdo začne.', p: 'Dohoda, se kterou souhlasí oba, spor opravdu ukončí.' },
+    ne: [
+      { t: 'Sedneš si k počítači první a bratra k němu nepustíš.', p: 'Tím se jen prosadíš silou – spor se příště vrátí.' },
+      { t: 'Vzdáš to a odejdeš, i když tě to mrzí.', p: 'Když jen ustoupíš, tvoje potřeba zůstane stranou. Zkus hledat řešení pro oba.' },
+      { t: 'Schováš mu myš, aby nemohl hrát ani on.', p: 'Schválnost spor jen zhorší.' },
+    ] },
+  { typ: 'konflikt', t: 'Ve skupině na projekt chce každý dělat něco jiného a nikdo nechce ustoupit.',
+    ok: { t: 'Navrhneš, ať každý řekne svůj nápad, a společně jeden vyberete nebo nápady spojíte.', p: 'Když zazní všechny nápady, dá se najít řešení, se kterým souhlasí celá skupina.' },
+    ne: [
+      { t: 'Prohlásíš, že bude po tvém, protože máš nejlepší známky.', p: 'Prosadit se na úkor ostatních je agresivní – skupina pak nebude spolupracovat.' },
+      { t: 'Neřekneš nic a uděláš, co ti přidělí, i když s tím nesouhlasíš.', p: 'To je pasivní řešení – tvůj nápad se neztratí jen tehdy, když ho řekneš.' },
+      { t: 'Řekneš, ať si to udělají sami, a odejdeš.', p: 'Útěkem ze skupiny se spor nevyřeší a projekt zůstane nehotový.' },
+    ] },
+  { typ: 'konflikt', t: 'Kamarádka ti vrátila půjčenou knihu s natrženou stránkou.',
+    ok: { t: 'Klidně jí řekneš, že tě to mrzí, a domluvíte se, jak to napraví.', p: 'Řekneš, co ti vadí, a společně najdete řešení – třeba stránku slepí.' },
+    ne: [
+      { t: 'Před celou třídou jí vynadáš, že všechno ničí.', p: 'Ponížit ji před ostatními je agresivní a kamarádství to poškodí.' },
+      { t: 'Nic neřekneš, ale přestaneš se s ní bavit.', p: 'Kamarádka se nedozví, co se stalo, a nemůže to napravit.' },
+      { t: 'Na oplátku jí natrhneš sešit.', p: 'Oplácením vznikne další křivda, ne řešení.' },
+    ] },
+  { typ: 'konflikt', t: 'Dva spolužáci se o přestávce hádají čím dál hlasitěji a začínají do sebe strkat.',
+    ok: { t: 'Nepleteš se mezi ně a hned přivoláš učitele, který má dozor.', p: 'Když hrozí rvačka, je správné vyhledat pomoc dospělého.' },
+    ne: [
+      { t: 'Povzbuzuješ je a natáčíš to na mobil.', p: 'Povzbuzováním a natáčením hádku jen přiživíš.' },
+      { t: 'Přidáš se na stranu jednoho z nich a začneš strkat taky.', p: 'Tím se hádka rozroste a můžeš ublížit sobě i jiným.' },
+      { t: 'Odejdeš a děláš, že se tě to netýká.', p: 'Někdo se může zranit – dospělý by se to měl dozvědět.' },
+    ] },
+  { typ: 'konflikt', t: 'S kamarádem jste se pohádali a oba jste řekli věci, které vás mrzí.',
+    ok: { t: 'Až vychladnete, zajdeš za ním, omluvíš se za svůj díl a v klidu si to vyříkáte.', p: 'Omluva a klidný rozhovor jsou nejlepší cestou k usmíření.' },
+    ne: [
+      { t: 'Budeš čekat, až se omluví první, i kdyby to mělo trvat měsíce.', p: 'Čekáním se spor jen prodlužuje – první krok můžeš udělat i ty.' },
+      { t: 'Napíšeš o něm ošklivý příspěvek do třídního chatu.', p: 'Veřejné zesměšnění spor vyhrotí a ublíží.' },
+      { t: 'Řekneš ostatním, ať se s ním taky nebaví.', p: 'Navádět ostatní proti němu je nefér a spor to nevyřeší.' },
+    ] },
+  { typ: 'natlak', t: 'Parta tě přemlouvá, ať si s nimi za školou zapálíš cigaretu: „Nebuď srab.“',
+    ok: { t: 'Klidně a jasně řekneš: „Ne, nechci,“ a když naléhají dál, odejdeš.', p: 'Jasné „ne“ bez omlouvání je asertivní odmítnutí. Vysvětlovat nic nemusíš.' },
+    ne: [
+      { t: 'Zapálíš si, aby se ti nesmáli.', p: 'Ustoupit nátlaku znamená udělat něco, co nechceš a co ti škodí.' },
+      { t: 'Začneš jim nadávat, že jsou hlupáci.', p: 'Nadávky jsou agresivní a situaci zbytečně vyhrotí – stačí klidné „ne“.' },
+      { t: 'Řekneš: „Dneska ne, ale příště určitě.“', p: 'Slib „příště“ jen odkládá další přemlouvání. Řekni rovnou, že nechceš.' },
+    ] },
+  { typ: 'natlak', t: 'Spolužák chce, abys mu při písemce poslal správné odpovědi: „Jinak nejsi kamarád.“',
+    ok: { t: 'Řekneš: „Ne, to dělat nebudu. Jestli chceš, před příští písemkou ti to vysvětlím.“', p: 'Odmítneš, co je nefér, a nabídneš pomoc, která je v pořádku.' },
+    ne: [
+      { t: 'Pošleš mu je, abys o kamaráda nepřišel.', p: 'Kamarád, který tě vydírá přátelstvím, na tebe dělá nátlak – ustoupit nemusíš.' },
+      { t: 'Přede všemi na něj zavoláš, že je podvodník.', p: 'Zesměšnit ho přede všemi je agresivní – stačí klidně odmítnout.' },
+      { t: 'Neodpovíš mu a pak se mu budeš týden vyhýbat.', p: 'Vyhýbáním nic nevyřešíš; je lepší říct své „ne“ jasně.' },
+    ] },
+  { typ: 'natlak', t: 'Kamarádi tě přemlouvají, ať s nimi přelezeš plot na staveniště. Nechceš, ale bojíš se, že se ti vysmějí.',
+    ok: { t: 'Řekneš, že nejdeš, protože je to nebezpečné a zakázané, a navrhneš jiný program.', p: 'Asertivně odmítneš a nabídneš něco, co můžete dělat spolu.' },
+    ne: [
+      { t: 'Půjdeš, protože když jdou všichni, nic se nestane.', p: 'To, že něco dělají všichni, z toho bezpečnou věc neudělá.' },
+      { t: 'Půjdeš s nimi, ale budeš jen hlídat u plotu.', p: 'I tak se podílíš na zakázané a nebezpečné věci.' },
+      { t: 'Řekneš jim, že jsou úplně hloupí, a urazíš se.', p: 'Urážky jsou agresivní – odmítnout se dá klidně a bez nadávek.' },
+    ] },
+  { typ: 'natlak', t: 'Někdo, koho znáš jen z internetu, tě přemlouvá, abys mu poslal svou fotku a adresu, a chce, abys to nikomu neříkal.',
+    ok: { t: 'Nic nepošleš, přestaneš odpovídat a řekneš to rodičům nebo jinému dospělému, kterému věříš.', p: 'Kdo po tobě chce tajemství před rodiči, tomu nevěř. Dospělý ti pomůže, co dál.' },
+    ne: [
+      { t: 'Pošleš jen fotku, adresu ne.', p: 'Ani fotku neposílej – nevíš, kdo to je a co s ní udělá.' },
+      { t: 'Budeš si s ním psát dál a zkusíš zjistit, kdo to je.', p: 'Pátrat na vlastní pěst je riskantní – přestaň odpovídat a řekni to dospělému.' },
+      { t: 'Nikomu nic neřekneš a jen si potichu smažeš účet.', p: 'Zůstaneš na to sám. Dospělý ti pomůže a může zabránit tomu, aby obtěžoval i další děti.' },
+    ] },
+  { typ: 'natlak', t: 'Starší kamarád ti nabízí alkohol: „Jednou se nic nestane.“',
+    ok: { t: 'Odmítneš: „Ne, díky, nechci,“ a nenecháš se přemluvit.', p: 'Klidné a jasné odmítnutí je asertivní – nemusíš se omlouvat ani vymlouvat.' },
+    ne: [
+      { t: 'Trochu ochutnáš, aby dal pokoj.', p: 'To je ústup pod nátlakem – alkohol dětem škodí a příště by naléhal znovu.' },
+      { t: 'Řekneš: „Možná později.“', p: '„Možná později“ není odmítnutí – přemlouvání bude pokračovat.' },
+      { t: 'Začneš na něj křičet, že je nezodpovědný hlupák.', p: 'Křik a urážky jsou agresivní; stačí klidně říct „ne“.' },
+    ] },
+  { typ: 'sikana', t: 'Skupina spolužáků už několik týdnů schovává jednomu chlapci věci a posmívá se mu. Nikdo se ho nezastane.',
+    ok: { t: 'Řekneš to třídnímu učiteli nebo jinému dospělému, kterému věříš.', p: 'To není žalování, ale pomoc. Šikanu musí zastavit dospělí.' },
+    ne: [
+      { t: 'Zasměješ se s ostatními, aby sis je neznepřátelil.', p: 'Kdo se směje s ostatními, šikanu podporuje.' },
+      { t: 'Neuděláš nic, protože se tě to netýká.', p: 'Mlčení přihlížejících šikaně pomáhá – oběť sama pomoc často nenajde.' },
+      { t: 'Domluvíš se s kamarády, že jim to oplatíte stejným způsobem.', p: 'Oplácením vznikne jen další ubližování. Šikanu mají řešit dospělí.' },
+    ] },
+  { typ: 'sikana', t: 'Někdo ti opakovaně píše urážlivé zprávy a posměšně komentuje tvoje fotky.',
+    ok: { t: 'Neodpovídáš, uložíš si snímky obrazovky, zablokuješ ho a řekneš to dospělému.', p: 'Uložené zprávy jsou důkaz a dospělý ti pomůže kyberšikanu zastavit.' },
+    ne: [
+      { t: 'Odpovíš mu ještě horšími urážkami.', p: 'Odpovědí mu dáváš to, co chce – pozornost. Hádka se jen rozhoří.' },
+      { t: 'Všechno smažeš a nikomu nic neřekneš.', p: 'Smazáním zmizí důkazy a zůstaneš na to sám.' },
+      { t: 'Na oplátku zveřejníš jeho trapnou fotku.', p: 'Tím bys ubližoval ty – a problém by se jen zvětšil.' },
+    ] },
+  { typ: 'sikana', t: 'Starší žáci po tobě opakovaně chtějí, abys jim kupoval svačiny, a říkají, ať to nikomu neříkáš.',
+    ok: { t: 'Svěříš se rodičům nebo učiteli; kdyby to nešlo, zavoláš na Linku bezpečí 116 111.', p: 'Vynucování věcí a zastrašování je šikana. Sám ji nezastavíš – potřebuješ pomoc dospělých.' },
+    ne: [
+      { t: 'Budeš jim svačiny dál kupovat, aby byl klid.', p: 'Ustupováním to neskončí – většinou chtějí čím dál víc.' },
+      { t: 'Vezmeš si doma peníze bez dovolení, abys měl dost.', p: 'Tím si přiděláš další potíže a šikana bude pokračovat.' },
+      { t: 'Začneš se škole vyhýbat.', p: 'Vyhýbáním se škole šikanu nezastavíš a přijdeš o učení. Řekni to dospělému.' },
+    ] },
+  { typ: 'sikana', t: 'Spolužačka se ti svěří, že jí parta ze třídy dlouho ubližuje, a prosí tě, ať to nikomu neříkáš.',
+    ok: { t: 'Řekneš jí, že jí věříš a že za to nemůže, a přemluvíš ji, abyste spolu zašly za dospělým.', p: 'Podpoříš ji a pomůžeš jí najít pomoc – takové tajemství si nechávat nemáš.' },
+    ne: [
+      { t: 'Slíbíš, že budeš mlčet, a necháš to být.', p: 'Když to nikdo neřekne, ubližování bude pokračovat.' },
+      { t: 'Řekneš jí, že si za to asi může sama.', p: 'Oběť za šikanu nikdy nemůže – takhle bys jí ještě přitížil.' },
+      { t: 'Rozhlásíš to po celé třídě.', p: 'Zradil bys její důvěru a mohl bys jí uškodit. Patří to dospělému, ne celé třídě.' },
+    ] },
+  { typ: 'skadleni', t: 'Kamarád si z tebe dělá legraci kvůli novému účesu. Tobě to vtipné není a začíná tě to mrzet.',
+    ok: { t: 'Řekneš mu: „Mně to vtipné není. Přestaň s tím, prosím.“', p: 'Škádlení má bavit oba. Když tě nebaví, řekni to jasně – kamarád přestane.' },
+    ne: [
+      { t: 'Směješ se s ním, i když ti to vadí.', p: 'Když se směješ, kamarád nepozná, že ti to vadí, a bude pokračovat.' },
+      { t: 'Začneš se mu posmívat kvůli jeho brýlím.', p: 'Oplácet posměch posměchem ublíží vám oběma.' },
+      { t: 'Urazíš se a týden s ním nepromluvíš, aniž bys řekl proč.', p: 'Kamarád se nedozví, co udělal špatně. Řekni mu to přímo.' },
+    ] },
+];
+const dalsiCoUdelat = taska(CO_UDELAT);
+
+function situace() {
+  const q = dalsiCoUdelat();
+  const chyby = {};
+  const volby = [{ klic: 's', popis: q.ok.t }];
+  q.ne.forEach((x, i) => { const klic = 'n' + i; volby.push({ klic, popis: x.t }); chyby[klic] = `Ne. ${x.p}`; });
+  return {
+    druh: TYPY[q.typ], text: q.t, trida: 'dlouhe',
+    moznosti: Uloha.zamichej(volby), spravny: 's', ok: `✅ ${q.ok.p}`, chyby,
+  };
+}
+
+/* ---- Pojmy ---------------------------------------------------------------------------- */
+const POJMY = [
+  { k: 'temperament', n: 'temperament', d: 'vrozený základ osobnosti – to, jak rychle a silně věci prožíváš a jak na ně reaguješ' },
+  { k: 'vlastnosti', n: 'vlastnosti', d: 'poměrně stálé rysy povahy, které se projevují v chování – třeba trpělivost, spolehlivost nebo upřímnost' },
+  { k: 'schopnosti', n: 'schopnosti', d: 'předpoklady něco dobře zvládnout; rozvíjejí se učením a cvičením' },
+  { k: 'zajmy', n: 'zájmy', d: 'činnosti, kterým se věnuješ rád a dobrovolně, protože tě baví' },
+  { k: 'hodnoty', n: 'hodnoty', d: 'to, co považuješ v životě za důležité a čeho si vážíš – například rodina, zdraví nebo přátelství' },
+  { k: 'sebepoznani', n: 'sebepoznání', d: 'poznávání sebe sama – zjišťuješ, jaký jsi, co ti jde, co ti nejde a co cítíš' },
+  { k: 'sebehodnoceni', n: 'sebehodnocení', d: 'to, jak sám hodnotíš sebe a to, co dokážeš' },
+  { k: 'slovni', n: 'slovní komunikace', d: 'dorozumívání slovy – mluvenými nebo psanými', bez: ['mimoslovni'] },
+  { k: 'mimoslovni', n: 'mimoslovní komunikace', d: 'dorozumívání beze slov – výrazem tváře, gesty, postojem těla, vzdáleností a tónem hlasu', bez: ['mimika', 'gesto'] },
+  { k: 'mimika', n: 'mimika', d: 'výraz tváře, kterým dáváme najevo pocity – úsměv, zamračení, údiv', bez: ['mimoslovni'] },
+  { k: 'gesto', n: 'gesto', d: 'pohyb rukou, ramen nebo hlavy, kterým něco sdělujeme – zamávání, kývnutí, zvednutý palec', bez: ['mimoslovni'] },
+  { k: 'naslouchani', n: 'aktivní naslouchání', d: 'soustředěné poslouchání: díváš se na mluvčího, neskáčeš mu do řeči, ptáš se a shrneš, co jsi slyšel' },
+  { k: 'empatie', n: 'empatie', d: 'schopnost vcítit se do druhého a představit si, jak mu je' },
+  { k: 'asertivni', n: 'asertivní jednání', d: 'jednání, při kterém klidně a jasně řekneš svůj názor a potřeby a respektuješ přitom druhé' },
+  { k: 'agresivni', n: 'agresivní jednání', d: 'prosazování sebe na úkor druhých – křikem, urážkami, vyhrožováním nebo silou' },
+  { k: 'pasivni', n: 'pasivní jednání', d: 'ustupování – neřekneš, co chceš, a necháš rozhodnout druhé, i když ti to vadí' },
+  { k: 'javyrok', n: 'já-výrok', d: 'věta, ve které mluvíš o sobě – co ti vadí, proč a co potřebuješ – a druhého neobviňuješ' },
+  { k: 'konflikt', n: 'konflikt', d: 'střet názorů, zájmů nebo potřeb mezi lidmi' },
+  { k: 'kompromis', n: 'kompromis', d: 'řešení sporu, při kterém každá strana v něčem ustoupí' },
+  { k: 'skadleni', n: 'škádlení', d: 'legrace mezi kamarády, která baví obě strany a skončí, jakmile o to jeden požádá', bez: ['sikana', 'kybersikana'] },
+  { k: 'sikana', n: 'šikana', d: 'úmyslné a opakované ubližování někomu, kdo se neumí ubránit', bez: ['kybersikana'] },
+  { k: 'kybersikana', n: 'kyberšikana', d: 'opakované zesměšňování, urážení nebo vyhrožování přes internet a mobilní telefon', bez: ['sikana'] },
+];
+const dalsiPojem = taska(POJMY);
+
+function pojmy() {
+  const q = dalsiPojem();
+  const jine = Uloha.zamichej(POJMY.filter(x => x !== q && !(q.bez || []).includes(x.k))).slice(0, 3);
+  const chyby = {};
+  jine.forEach(x => { chyby[x.k] = `Ne – ${x.n}: ${x.d}.`; });
+  return {
+    druh: 'Který pojem věta vysvětluje?', text: velke(q.d) + '.', trida: '',
+    moznosti: Uloha.zamichej([q, ...jine]).map(x => ({ klic: x.k, popis: x.n })),
+    spravny: q.k, ok: `✅ ${velke(q.n)}: ${q.d}.`, chyby,
+  };
+}
+
+const GENERATORY = { jednani, sdeleni, javyrok, situace, pojmy };
+
+/* ---- zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span><div class="situace">${q.text}</div></div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti, spravnyKlic: q.spravny,
+    zpravaOk: q.ok, zpravaChyba: k => q.chyby[k] || 'Ještě ne – zkus jinou možnost.',
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => napoprve ? 2200 : 4000,
+  });
+  p.appendChild(odezva);
+}
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (t.closest && t.closest('details, a, input, textarea, select')) return;
+  if (e.key === 'Enter' && t.closest && t.closest('button')) return;   // Enter na tlačítku patří tomu tlačítku
+  if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); novaUloha(); }
+});
+novaUloha();
+</script>
+</body>
+</html>

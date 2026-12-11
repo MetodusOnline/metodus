@@ -43,7 +43,7 @@
     }
     .odecet .bod { color: var(--accent); font-weight: 700; }
     .odecet .nuly { color: var(--ok); font-weight: 600; }
-    .odecet .prusecik-y { color: var(--warn); font-weight: 600; }
+    .odecet .prusecik-y { color: var(--zvyraz-text, var(--warn)); font-weight: 600; }
 
     .trefa {
       margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px;
@@ -57,7 +57,7 @@
     .trefa button.hlavni { background: var(--accent); border-color: var(--accent); color: var(--na-akcentu, #fff); font-weight: 600; }
     .presnost { font-size: 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
     .presnost.dobre { color: var(--ok); }
-    .presnost.stredne { color: var(--warn); }
+    .presnost.stredne { color: var(--zvyraz-text, var(--warn)); }
     .presnost.spatne { color: var(--danger); }
     .trefa .naseptavac { font-size: 0.8rem; color: var(--text-faint); margin-top: 6px; line-height: 1.5; }
   </style>
@@ -330,7 +330,7 @@ function postavTahla() {
     const div = document.createElement('div');
     div.className = 'tahlo';
     div.innerHTML = `<label>parametr ${jmeno} <output>${vychozi}</output></label>
-      <input type="range" min="${min}" max="${max}" step="${krok}" value="${vychozi}">`;
+      <input type="range" min="${min}" max="${max}" step="${krok}" value="${vychozi}" aria-label="parametr ${jmeno}">`;
     const vstup = div.querySelector('input'), vystup = div.querySelector('output');
     vstup.oninput = () => { hodnoty[jmeno] = +vstup.value; vystup.textContent = vstup.value; kresli(); };
     $('tahla').appendChild(div);

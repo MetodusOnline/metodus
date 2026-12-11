@@ -51,9 +51,9 @@ button.primary{background:var(--accent);border-color:var(--accent);color: var(--
 .denni-krok{margin:0;background:var(--bg-elevated);border:1px solid var(--border);border-radius:9px;padding:4px;text-align:center}
 .denni-obrazek{position:relative;aspect-ratio:1;overflow:hidden;border-radius:6px;background:#f4edda}
 .denni-obrazek img{display:block;width:100%;height:100%;object-fit:cover}
-.denni-cas{position:absolute;right:3px;bottom:3px;padding:2px 5px;border-radius:999px;background:#fffdf1e8;color:#172026;font-size:.7rem;font-weight:800;box-shadow:0 1px 4px #0003}
-.denni-krok figcaption{padding:4px 0 1px;color:var(--text-faint);font-size:.66rem;line-height:1.2}
-@media(max-width:480px){.denni-pas{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.denni-krok figcaption{font-size:.72rem}}
+.denni-cas{position:absolute;right:3px;bottom:3px;padding:2px 5px;border-radius:999px;background:#fffdf1e8;color:#172026;font-size:var(--pismo-xs, .8125rem);font-weight:800;box-shadow:0 1px 4px #0003}
+.denni-krok figcaption{padding:4px 0 1px;color:var(--text-faint);font-size:var(--pismo-xs, .8125rem);line-height:1.2}
+@media(max-width:480px){.denni-pas{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.denni-krok figcaption{font-size:var(--pismo-xs, .8125rem)}}
 
 /* světlý režim: dorovnání kontrastu textu */
 :root[data-tone="light"] .serie { color: #b1611a; }
@@ -114,7 +114,7 @@ button.primary{background:var(--accent);border-color:var(--accent);color: var(--
   <div class="pane active" id="poznej">
     <div class="card">
       <div style="margin-bottom:14px">
-        <select id="obtiznost">
+        <select id="obtiznost" aria-label="Obtížnost">
           <option value="60">Celé hodiny</option>
           <option value="30">Půlhodiny</option>
           <option value="15">Čtvrthodiny</option>

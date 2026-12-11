@@ -22,7 +22,7 @@
     .soustava { font-family: 'Courier New', monospace; font-size: clamp(1.1rem, 4.2vw, 1.6rem);
       font-weight: 700; line-height: 1.7; text-align: left; display: inline-block;
       border-left: 3px solid var(--accent); padding-left: 14px; }
-    .graf { width: min(300px, 78%); }
+    .graf { width: 300px; max-width: 100%; }
     .graf .osy { stroke: var(--text-muted); stroke-width: 2; }
     .graf .mrizka { stroke: var(--border); stroke-width: 1; }
     .graf .primka1 { stroke: var(--accent); stroke-width: 3; fill: none; }
@@ -58,11 +58,11 @@
       padding: 12px 18px; max-width: 520px; font-variant-numeric: tabular-nums;
     }
     .stav-reseni .rovnice1 { color: var(--accent); font-weight: 700; }
-    .stav-reseni .rovnice2 { color: var(--warn); font-weight: 700; }
+    .stav-reseni .rovnice2 { color: var(--zvyraz-text, var(--warn)); font-weight: 700; }
     .stav-reseni .vysledek { font-size: 1.2rem; font-weight: 700; margin-top: 6px; }
     .stav-reseni.jedno .vysledek { color: var(--ok); }
     .stav-reseni.zadne .vysledek { color: var(--danger); }
-    .stav-reseni.nekonecno .vysledek { color: var(--warn); }
+    .stav-reseni.nekonecno .vysledek { color: var(--zvyraz-text, var(--warn)); }
     .vysvetlivka { color: var(--text-faint); font-size: 0.8rem; max-width: 520px; line-height: 1.5; }
     .vysvetlivka b { color: var(--text-muted); }
   </style>

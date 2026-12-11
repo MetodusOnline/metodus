@@ -1,0 +1,28 @@
+Vygeneruj jeden obrázek a ulož ho jako arch-13.png do aktuální složky.
+
+Asset: icon sprite sheet for the Metodus Czech educational website. Match the painting style of vzor-styl.png and arch-01.png in this folder (watercolor and gouache with fine dark ink outlines, warm ivory paper #faf6ec, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from upper left), SIMPLIFIED FOR SMALL ICONS exactly like arch-01.png: one bold, chunky object or tight group per icon, strong clear silhouette, slightly thicker ink outline, few details, flat even ivory background, readable when shrunk to 24 px.
+
+Layout (very important): square 1:1 image, an exact 4 × 4 grid of 16 equal invisible cells, 4 rows and 4 columns, read left to right, top to bottom. Each icon is centered in its own cell and fills about 70 % of the cell, with clear empty ivory space between icons; nothing may cross into a neighbouring cell. No grid lines, no frames, no borders, no text, no words, no labels, no watermark. Single letters, digits or math symbols only where the description asks for them.
+
+Icons in order:
+1. A brown onion.
+2. A golden bell.
+3. Colourful fireworks in a night sky.
+4. A zebra, side view.
+5. A short piano keyboard with correctly grouped black keys (two, then three).
+6. A steam locomotive, side view.
+7. A red strawberry.
+8. A jar of honey with a wooden dipper.
+9. A cup of green tea without a handle.
+10. A pretzel.
+11. A head of garlic.
+12. A croissant.
+13. An orange fruit.
+14. A yellow cleaning sponge.
+15. A drum with two drumsticks.
+16. A cut blue diamond gem.
+
+Important: no letters, digits or symbols anywhere; each object is a simple, literal, instantly recognisable picture for children.
+
+Emoji: 🧅 🔔 🎆 🦓 🎹 🚂 🍓 🍯 🍵 🥨 🧄 🥐 🍊 🧽 🥁 💎
+Generator: Codex CLI (vestavěný ImageGen)

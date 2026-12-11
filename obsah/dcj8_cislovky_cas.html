@@ -21,7 +21,7 @@
   <style>
     .cislo-velke { font-size: clamp(2.4rem, 10vw, 4rem); font-weight: 700; color: var(--accent);
       font-variant-numeric: tabular-nums; }
-    .hodiny { width: min(240px, 62%); }
+    .hodiny { width: 240px; max-width: 100%; }
     .hodiny .cifernik { fill: var(--bg-elevated); stroke: var(--border-strong); stroke-width: 3; }
     .hodiny .ryska { stroke: var(--text-muted); stroke-width: 2; }
     .hodiny .cislice { fill: var(--text-muted); font-size: 13px; text-anchor: middle; }
@@ -29,7 +29,7 @@
     .hodiny .velka { stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
     .hodiny .stred { fill: var(--accent); }
     .vlajka { font-size: 2rem; }
-    .digital { font-family: 'Courier New', monospace; font-size: 1.6rem; font-weight: 700; color: var(--warn); }
+    .digital { font-family: 'Courier New', monospace; font-size: 1.6rem; font-weight: 700; color: var(--zvyraz-text, var(--warn)); }
   </style>
 </head>
 <body>

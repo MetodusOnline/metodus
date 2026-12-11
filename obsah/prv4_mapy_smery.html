@@ -24,10 +24,11 @@
     .mapa .pozadi { fill: #2f4636; }
     .mapa .objekt { cursor: pointer; }
     .mapa .objekt text { font-size: 26px; text-anchor: middle; }
+    .mapa .objekt text.jmeno { font-size: 14px; font-weight: 600; fill: #e8efe6; }   /* jméno pod značkou; pozadí mapy je vždy tmavě zelené */
     .mapa .objekt .kruh { fill: var(--bg-panel); stroke: var(--border-strong); stroke-width: 2; }
     .mapa .objekt:hover .kruh { stroke: var(--accent); }
     .mapa .objekt.spravne .kruh { stroke: var(--ok); stroke-width: 4; }
-    .mapa .ruzice { fill: var(--text-muted); font-size: 15px; font-weight: 700; text-anchor: middle; }
+    .mapa .ruzice { fill: #cfdccb; font-size: 15px; font-weight: 700; text-anchor: middle; }   /* světlá na tmavě zeleném podkladu mapy ve všech motivech */
     .znacka-velka { font-size: clamp(2.6rem, 10vw, 4rem); }
     .meritko-text { font-size: 1.05rem; color: var(--text-muted); max-width: 520px; line-height: 1.5; }
   </style>
@@ -148,16 +149,16 @@ function smerNaMape() {
       <circle class="kruh" cx="${OKRAJ + poz.s * KROK}" cy="${OKRAJ + poz.r * KROK}" r="30"/>
       <text x="${OKRAJ + poz.s * KROK}" y="${OKRAJ + poz.r * KROK + 9}">${o.e}</text>
       <text x="${OKRAJ + poz.s * KROK}" y="${OKRAJ + poz.r * KROK + 45}"
-        font-size="12" fill="var(--text-muted)">${o.n}</text>
+        class="jmeno" fill="var(--text-muted)">${o.n}</text>
     </g>`;
 
   p.innerHTML = `<div class="zadani">Kterým směrem od objektu <b>${a.n}</b> leží <b>${b.n}</b>?</div>
-    <svg class="mapa" viewBox="0 0 340 300">
-      <rect class="pozadi" x="0" y="0" width="340" height="300" rx="10"/>
+    <svg class="mapa" viewBox="0 0 340 360">
+      <rect class="pozadi" x="0" y="0" width="340" height="360" rx="10"/>
       <text class="ruzice" x="170" y="22">S ↑</text>
-      <text class="ruzice" x="170" y="292">J ↓</text>
-      <text class="ruzice" x="18" y="155">Z</text>
-      <text class="ruzice" x="322" y="155">V</text>
+      <text class="ruzice" x="170" y="352">J ↓</text>
+      <text class="ruzice" x="16" y="175">Z</text>
+      <text class="ruzice" x="324" y="175">V</text>
       ${pozice(a, stred)}${pozice(b, cil)}
     </svg>`;
   const odezva = document.createElement('div');

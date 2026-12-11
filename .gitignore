@@ -13,6 +13,7 @@ obsah/img/kapitola-7-2.zamek
 *.bak-*
 backups/
 obsah/img/ikony/archy/*.log
+obsah/img/znaky/archy/*.log
 
 # Vývojové podklady zůstávají jen na disku – na GitHub jde jen to, co web
 # potřebuje (9. 12. 2026, přesun na účet MetodusOnline). Stránky z nich nic nenačítají.

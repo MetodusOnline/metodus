@@ -23,8 +23,8 @@
       font-family: 'Courier New', monospace; font-size: clamp(1.2rem, 5vw, 2rem);
       font-weight: 700; letter-spacing: 0.14em; word-break: break-word; max-width: 640px;
     }
-    .text-sifra.tajny { color: var(--warn); }
-    .posuvnik { display: flex; flex-direction: column; gap: 6px; align-items: center; width: min(420px, 92%); }
+    .text-sifra.tajny { color: var(--zvyraz-text, var(--warn)); }
+    .posuvnik { display: flex; flex-direction: column; gap: 6px; align-items: center; width: 420px; max-width: 100%; }
     .posuvnik input { width: 100%; }
     .posuvnik .stav { color: var(--text-faint); font-size: 0.82rem; }
     .abeceda { font-family: 'Courier New', monospace; font-size: 0.78rem; color: var(--text-faint);
@@ -208,7 +208,7 @@ function rozlusti() {
       dokud text nedává smysl.</div>
     <div class="karta"><div class="text-sifra tajny">${sifra}</div>
       <div class="posuvnik">
-        <input type="range" id="posuv" min="0" max="25" value="0">
+        <input type="range" id="posuv" min="0" max="25" value="0" aria-label="Posun abecedy">
         <div class="stav" id="stavPosuv">posun 0</div>
         <div class="text-sifra" id="nahled" style="font-size:1.1rem">${sifra}</div>
       </div></div>`;

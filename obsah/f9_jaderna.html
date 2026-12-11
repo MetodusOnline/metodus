@@ -12,17 +12,20 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <style>
-    .schema { width: min(360px, 90%); }
+    .schema { width: 360px; max-width: 100%; }
     .schema .jadro { fill: var(--danger); }
     .schema .neutron { fill: var(--accent); }
     .schema .sipka { stroke: var(--text-muted); stroke-width: 2; marker-end: url(#hrot2); }
-    .schema .popis { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
-    .graf { width: min(360px, 90%); }
+    .schema .popis { fill: var(--text); font-size: 12px; font-weight: 600; text-anchor: middle; }
+    .schema .let { fill: none; stroke: var(--kr-modra); stroke-width: 1.6; stroke-dasharray: 3 3; }
+    .graf { width: 360px; max-width: 100%; }
     .graf .osy { stroke: var(--text-muted); stroke-width: 2; }
     .graf .krivka { fill: none; stroke: var(--accent); stroke-width: 3; }
     .graf .mrizka { stroke: var(--border); stroke-width: 1; }
@@ -57,12 +60,12 @@
     }
     .stavovky .bunka { background: var(--bg-elevated); border: 1px solid var(--border);
       border-radius: 10px; padding: 8px 6px; }
-    .stavovky .nadpis { color: var(--text-faint); font-size: 0.66rem; text-transform: uppercase;
+    .stavovky .nadpis { color: var(--text-faint); font-size: var(--pismo-xs, .8125rem); text-transform: uppercase;
       letter-spacing: 0.4px; }
     .stavovky .cislo { font-size: 1.2rem; font-weight: 700; margin-top: 2px;
       font-variant-numeric: tabular-nums; }
     .stavovky .a .cislo { color: var(--accent); }
-    .stavovky .b .cislo { color: var(--warn); }
+    .stavovky .b .cislo { color: var(--zvyraz-text, var(--warn)); }
     .stavovky .c .cislo { color: var(--ok); }
     .stavovky .d .cislo { color: var(--danger); }
     @media (max-width: 560px) { .stavovky { grid-template-columns: repeat(2, 1fr); } }
@@ -77,7 +80,7 @@
     .osudy .pruhy { display: flex; gap: 3px; height: 13px; }
     .osudy .pruhy div { border-radius: 3px; min-width: 2px; }
     .osudy .stitky { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center;
-      margin-top: 6px; font-size: 0.76rem; color: var(--text-muted); }
+      margin-top: 6px; font-size: var(--pismo-xs, .8125rem); color: var(--text-muted); }
     .osudy .stitky span { display: inline-flex; align-items: center; gap: 5px; }
     .osudy .stitky i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 
@@ -95,7 +98,7 @@
     .vysvetlivka { color: var(--text-faint); font-size: 0.84rem; max-width: 580px; line-height: 1.55; }
     .vysvetlivka b { color: var(--text-muted); }
     .legenda { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
-      font-size: 0.76rem; color: var(--text-muted); }
+      font-size: var(--pismo-xs, .8125rem); color: var(--text-muted); }
     .legenda span { display: inline-flex; align-items: center; gap: 5px; }
     .legenda i { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
     body { max-width: 1160px; margin: auto; }

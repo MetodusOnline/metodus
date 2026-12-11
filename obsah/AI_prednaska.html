@@ -184,7 +184,7 @@
         .image-placeholder span { font-size: 0.9rem; }
 
         /* ── Typography ── */
-        h1 {
+        h1, .jako-h1 {
             font-size: 2.8rem;
             font-weight: 800;
             line-height: 1.15;
@@ -345,13 +345,19 @@
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 7px;
+            gap: 0;
             align-items: center;
         }
 
         .dot {
-            width: 7px;
-            height: 7px;
+            /* viditelná tečka 7 px, dotyková plocha 16 × 24 px (průhledný okraj); přednáška se listuje i šipkami a tažením */
+            width: 16px;
+            height: 24px;
+            padding: 0;
+            box-sizing: border-box;
+            border: solid transparent !important;
+            border-width: 8.5px 4.5px !important;
+            background-clip: padding-box !important;
             border-radius: 50%;
             background: rgba(255,255,255,0.2);
             cursor: pointer;
@@ -362,11 +368,13 @@
         .dot.active {
             background: var(--accent);
             transform: scale(1.2);
-            width: 18px;
-            border-radius: 4px;
+            width: 27px;
+            border-radius: 12px;
         }
 
         .dot:hover:not(.active) { background: rgba(255,255,255,0.45); }
+        /* na telefonu se tečky kryly s tlačítky Předchozí/Další – stačí číslo snímku a tlačítka */
+        @media (max-width: 640px) { .dots-container { display: none; } }
 
         /* ── Slide number ── */
         .slide-number {
@@ -448,7 +456,7 @@
         }
 
         .overview-num {
-            font-size: 0.75rem;
+            font-size: var(--pismo-xs, .8125rem);
             font-weight: 700;
             color: var(--accent);
             letter-spacing: 0.08em;
@@ -856,7 +864,7 @@
     <div class="slide full-image" data-title="Děkuji za pozornost">
         <div class="slide-content">
             <div class="text-content" style="text-align: center;">
-                <h1>AI je nástroj, ne náhrada</h1>
+                <h2 class="jako-h1">AI je nástroj, ne náhrada</h2>
                 <p style="font-size: 1.7rem; margin: 36px 0; color: var(--text-muted); line-height: 1.5;">
                     Nebojte se ji vyzkoušet.<br>
                     Kdo ji umí používat, nahradí toho, kdo to neumí.

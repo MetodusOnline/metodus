@@ -1720,8 +1720,15 @@
     function pouzijProjektor() {
       if (projektorZap) Projektor.uprav(iframe, projektorK);
       else Projektor.zrus(iframe);
+      oznacProjektor();
       zobrazUroven();
     }
+    /* Stránka v rámu se dozví, že běží na plátně: záhlaví lekce se smrskne na jeden řádek
+       (kostra.css, html.v-projektoru), aby zvětšený obsah nezabralo záhlaví. */
+    function oznacProjektor() {
+      try { iframe.contentDocument?.documentElement.classList.toggle('v-projektoru', projektorZap); } catch { /* cizí původ */ }
+    }
+    iframe.addEventListener('load', oznacProjektor);
 
     // V celé obrazovce spolkne Esc prohlížeč (ukončí jen fullscreen) a režim
     // projektor by zůstal zapnutý bez zvětšení. Odchod z celé obrazovky proto

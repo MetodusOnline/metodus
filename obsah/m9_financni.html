@@ -36,6 +36,8 @@
     .scena .jistina { fill: var(--text-faint); opacity: 0.55; }
     .scena .osa { stroke: var(--text-muted); stroke-width: 1.7; }
     .scena .popis { fill: var(--text-faint); font-size: 10px; text-anchor: middle; }
+    /* na telefonu se kresba zmenší asi na 60 % – popisky větší, aby zůstaly čitelné */
+    @media (max-width: 560px) { .scena .popis { font-size: 15px; } }
     .legenda { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
       font-size: 0.78rem; color: var(--text-muted); }
     .legenda span { display: inline-flex; align-items: center; gap: 6px; }
@@ -64,12 +66,12 @@
     }
     .souhrn .bunka { background: var(--bg-elevated); border: 1px solid var(--border);
       border-radius: 12px; padding: 10px 8px; }
-    .souhrn .nadpis { color: var(--text-faint); font-size: 0.7rem; text-transform: uppercase;
+    .souhrn .nadpis { color: var(--text-faint); font-size: var(--pismo-xs, .8125rem); text-transform: uppercase;
       letter-spacing: 0.5px; }
     .souhrn .cislo { font-size: 1.25rem; font-weight: 700; margin-top: 3px;
       font-variant-numeric: tabular-nums; }
     .souhrn .a .cislo { color: var(--accent); }
-    .souhrn .b .cislo { color: var(--warn); }
+    .souhrn .b .cislo { color: var(--zvyraz-text, var(--warn)); }
     .souhrn .c .cislo { color: var(--ok); }
     @media (max-width: 520px) {
       .souhrn { grid-template-columns: 1fr; gap: 7px; }

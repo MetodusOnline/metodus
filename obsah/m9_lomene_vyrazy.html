@@ -37,6 +37,8 @@
     .scena .asymptota { stroke: var(--danger); stroke-width: 2; stroke-dasharray: 6 4; }
     .scena .bod { fill: var(--warn); stroke: var(--bg-panel); stroke-width: 2; }
     .scena .popis { fill: var(--text-faint); font-size: 11px; text-anchor: middle; }
+    /* na telefonu se kresba zmenší asi na 60 % – popisky větší, aby zůstaly čitelné */
+    @media (max-width: 560px) { .scena .popis { font-size: 15px; } }
     .scena .popis.zakaz { fill: var(--danger); font-weight: 700; }
 
     .ovladace { display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: center; max-width: 520px; }

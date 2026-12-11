@@ -291,6 +291,7 @@ function najdi() {
   const stav = { chyboval: false, hotovo: false };
   /* Stejný člen může být ve větě víckrát (dva přívlastky) – uznáme kterýkoli. */
   const cile = Object.entries(u.veta.role).filter(([, r]) => r[0] === u.klic).map(([i]) => +i);
+  if (Uloha.reseni) Uloha.reseni(cile.map(i => veta.querySelector(`span[data-i="${i}"]`)?.textContent.trim().replace(/[.,!?…]+$/, '')).filter(Boolean).join(' / '));   // pro pracovní list
 
   veta.querySelectorAll('span').forEach(el => {
     el.classList.add('slovo-klik');
@@ -348,6 +349,7 @@ function rozbor() {
     mrizka.appendChild(b);
   });
   p.append(mrizka, odezva);
+  if (Uloha.reseni) Uloha.reseni(poradi.map(i => (veta.querySelector(`span[data-i="${i}"]`)?.textContent.trim().replace(/[.,!?…]+$/, '') || '') + ' – ' + CLENY[v.role[i][0]].n).join('; '));   // pro pracovní list
   zeptejSe();
 
   function zeptejSe() {

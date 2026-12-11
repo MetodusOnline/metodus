@@ -33,7 +33,7 @@
     .uloha-text { max-width: 640px; font-size: 1.02rem; line-height: 1.6; }
     .uloha-text b { color: var(--accent); }
     .vzorec { font-family: 'Courier New', monospace; color: var(--text-muted); font-size: 0.95rem; }
-    .vlna { width: min(360px, 90%); }
+    .vlna { width: 360px; max-width: 100%; }
     .vlna .osa { stroke: var(--text-muted); stroke-width: 2; }
     .vlna .krivka { fill: none; stroke: var(--accent); stroke-width: 3; }
     /* Foto-atlas – skutečné fotografie k tématu */
@@ -43,7 +43,7 @@
     .foto-mrizka { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
     .foto-karta { margin:0; overflow:hidden; border:1px solid var(--border); border-radius:14px; background:var(--bg-card); box-shadow:var(--shadow-sm); text-align:left; }
     .foto-karta img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
-    .foto-karta img.cele { object-fit:contain; background:#1d1c1a; }
+    .foto-karta img.cele { object-fit:contain; background:var(--bg-control); }
     .foto-karta figcaption { padding:10px 11px 12px; font-size:.9rem; line-height:1.35; color:var(--text); }
     .foto-karta strong { display:block; margin-bottom:3px; color:var(--accent); font-size:1rem; }
     @media (max-width:820px) { .foto-mrizka { grid-template-columns:repeat(2,minmax(0,1fr)); } }
@@ -141,20 +141,25 @@ const CESTA = [
   { klic: 'zasuvka', ikona: '🔌', nazev: 'zásuvka', info: 'do domácnosti přichází 230 V, 50 Hz' },
 ];
 function svgSchema(poradi, hotove) {
-  const s = 104, mezera = 12;
+  const s = 104, mezera = 12, radek = 74;
+  /* Na telefonu by pět uzlů vedle sebe mělo popisky kolem 5 px – skládají se po dvou pod sebe. */
+  const naRadek = window.matchMedia('(max-width: 520px)').matches ? 2 : poradi.length;
+  const misto = i => [8 + (i % naRadek) * (s + mezera), 24 + Math.floor(i / naRadek) * radek];
   const uzly = poradi.map((u, i) => {
-    const x = 8 + i * (s + mezera);
+    const [x, y] = misto(i);
     return `<g class="uzel${hotove.includes(u.klic) ? ' hotovy' : ''}" data-klic="${u.klic}" tabindex="0" role="button"
       aria-label="${u.nazev}${hotove.includes(u.klic) ? ' (už zařazeno)' : ''}">
-      <rect x="${x}" y="24" width="${s}" height="62"/>
-      <text class="ikona" x="${x + s / 2}" y="56">${u.ikona}</text>
-      <text class="nazev" x="${x + s / 2}" y="76">${u.nazev}</text></g>`;
+      <rect x="${x}" y="${y}" width="${s}" height="62"/>
+      <text class="ikona" x="${x + s / 2}" y="${y + 32}">${u.ikona}</text>
+      <text class="nazev" x="${x + s / 2}" y="${y + 52}">${u.nazev}</text></g>`;
   }).join('');
   const spoje = poradi.slice(1).map((_, i) => {
-    const x1 = 8 + i * (s + mezera) + s;
-    return `<line class="spoj" x1="${x1}" y1="55" x2="${x1 + mezera}" y2="55"/>`;
+    if ((i + 1) % naRadek === 0) return '';          // další uzel začíná nový řádek
+    const [x, y] = misto(i);
+    return `<line class="spoj" x1="${x + s}" y1="${y + 31}" x2="${x + s + mezera}" y2="${y + 31}"/>`;
   }).join('');
-  return `<svg class="schema" viewBox="0 0 ${8 + poradi.length * (s + mezera)} 100">${spoje}${uzly}</svg>`;
+  const radku = Math.ceil(poradi.length / naRadek);
+  return `<svg class="schema" viewBox="0 0 ${8 + naRadek * (s + mezera)} ${100 + (radku - 1) * radek}">${spoje}${uzly}</svg>`;
 }
 function cesta() {
   const p = $('plocha');
@@ -165,6 +170,7 @@ function cesta() {
   p.innerHTML = `<div class="zadani uloha-text">Klepej na prvky <b>v pořadí, kterým elektřina putuje</b>
     od výroby k zásuvce.</div>`;
   const obal = document.createElement('div');
+  obal.style.cssText = 'width:100%;text-align:center';   // jinak se obal smrští na výchozích 300 px a schéma je nečitelné
   obal.innerHTML = svgSchema(poradi, hotove);
   p.appendChild(obal);
   const odezva = odezvaEl();

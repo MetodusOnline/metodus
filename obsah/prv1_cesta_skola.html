@@ -168,7 +168,7 @@ const BEZPECNOST_OBRAZKY = {
   reflexni: { alt: 'Reflexní vesta a pásky na dítěti se za šera jasně odrážejí ve světlech auta.' },
   prilba: { alt: 'Dítě jede po cyklostezce s dobře nasazenou a zapnutou cyklistickou přilbou.' },
   mic: { alt: 'Míč leží na silnici, ale dítě zůstává na chodníku a volá dospělého.' },
-  autobus: { alt: 'Dítě čeká v bezpečné vzdálenosti, protože stojící autobus zakrývá výhled na auto.' },
+  autobus: { alt: 'Dítě čeká na chodníku v bezpečné vzdálenosti, protože stojící autobus zakrývá výhled na silnici.' },
 };
 function obrazkySituace(klice) {
   if (!klice?.length) return '';
@@ -177,16 +177,18 @@ function obrazkySituace(klice) {
 
 /* ---- Data ----------------------------------------------------------------- */
 const MISTA = [
-  { id: 'prechod', nazev: 'přechod bez semaforu', x: 36, y: 48, w: 19, h: 18 },
-  { id: 'semafor', nazev: 'přechod se semaforem', x: 77, y: 30, w: 18, h: 19 },
-  { id: 'chodnik', nazev: 'chodník', x: 18, y: 68, w: 28, h: 10 },
-  { id: 'silnice', nazev: 'silnice', x: 41, y: 76, w: 31, h: 14 },
-  { id: 'skola', nazev: 'škola', x: 65, y: 1, w: 34, h: 30 },
-  { id: 'domov', nazev: 'dům, kde bydlíš', x: 0, y: 39, w: 24, h: 48 },
-  { id: 'auto', nazev: 'jedoucí auto', x: 70, y: 50, w: 15, h: 14 },
-  { id: 'strom', nazev: 'velká lípa', x: 84, y: 0, w: 16, h: 29 },
-  { id: 'zastavka', nazev: 'autobusová zastávka', x: 52, y: 31, w: 15, h: 17 },
-  { id: 'zaparkovana', nazev: 'zaparkovaná auta', x: 27, y: 39, w: 22, h: 16 },
+  /* oblasti v procentech obrázku prv1-cesta-skola.webp (nová scéna z 11. 12. 2026: jedna průjezdná silnice,
+     chodníky po obou stranách, oba přechody z chodníku na chodník). Při výměně obrázku je přeměřit. */
+  { id: 'prechod', nazev: 'přechod bez semaforu', x: 21, y: 54, w: 14, h: 14 },
+  { id: 'semafor', nazev: 'přechod se semaforem', x: 66, y: 36, w: 17, h: 20 },
+  { id: 'chodnik', nazev: 'chodník', x: 13, y: 64.5, w: 17, h: 6.5 },
+  { id: 'silnice', nazev: 'silnice', x: 34.8, y: 51.8, w: 20.8, h: 7.1 },
+  { id: 'skola', nazev: 'škola', x: 58.5, y: 11.5, w: 20, h: 23 },
+  { id: 'domov', nazev: 'dům, kde bydlíš', x: 1, y: 69, w: 30, h: 30 },
+  { id: 'auto', nazev: 'jedoucí auto', x: 55.5, y: 48.5, w: 10.5, h: 8 },
+  { id: 'strom', nazev: 'velký strom', x: 79, y: 0, w: 21, h: 38 },
+  { id: 'zastavka', nazev: 'autobusová zastávka', x: 37.5, y: 39.5, w: 14.5, h: 12 },
+  { id: 'zaparkovana', nazev: 'zaparkovaná auta', x: 46.7, y: 57.3, w: 22.8, h: 8.3 },
 ];
 
 const KVIZ = [
@@ -375,6 +377,7 @@ function semafor() {
     : sviti === 'blika' ? 'Blikající zelená znamená: na přechod už nevstupuj. Kdo už přechází, dojde v klidu na druhou stranu.'
     : 'Červená znamená stůj a čekej na chodníku.';
   const stav = { chyboval: false, hotovo: false };
+  if (Uloha.reseni) Uloha.reseni(smiPrejit ? 'Ano, jdu' : 'Ne, počkám');   // řešení pro pracovní list (kostra.js)
   [{ t: '✅ Ano, jdu', v: true }, { t: '🛑 Ne, počkám', v: false }].forEach(volba => {
     const b = document.createElement('button');
     b.textContent = volba.t;
@@ -406,6 +409,7 @@ function kviz() {
   const odezva = document.createElement('div');
   odezva.className = 'odezva';
   const stav = { chyboval: false, hotovo: false };
+  if (Uloha.reseni) Uloha.reseni((u.v.find(x => x.ok) || {}).t);   // řešení pro pracovní list (kostra.js)
   zamichej(u.v).forEach(volba => {
     const b = document.createElement('button');
     b.innerHTML = `<span>${volba.t}</span>`;

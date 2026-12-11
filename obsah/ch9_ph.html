@@ -12,23 +12,23 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
   <link rel="stylesheet" href="../pilot07.css">
   <script src="../pilot07.js" defer></script>
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <link rel="stylesheet" href="../propojeni.css">
   <script src="../prubeh.js"></script>
   <style>
     .napoveda a { color: var(--accent); }
     .stupnice { display: flex; width: min(520px, 96%); border-radius: 8px; overflow: hidden;
       border: 1px solid var(--border-strong); }
-    .stupnice div { flex: 1; text-align: center; font-size: 0.72rem; font-weight: 700;
+    .stupnice div { flex: 1; text-align: center; font-size: var(--pismo-xs, .8125rem); font-weight: 700;
       color: #111; padding: 6px 0; }
-    .zkumavka { width: min(150px, 40%); }
-    .zkumavka .sklo { fill: none; stroke: var(--text-muted); stroke-width: 3; }
-    .zkumavka .obsah { stroke: none; }
+    .zkumavka { width: 150px; max-width: 100%; }
     .latka { font-size: 1.3rem; font-weight: 700; }
     .uloha-text { max-width: 640px; font-size: 1.02rem; line-height: 1.6; }
     .uloha-text b { color: var(--accent); }
@@ -40,7 +40,7 @@
     .foto-mrizka { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
     .foto-karta { margin:0; overflow:hidden; border:1px solid var(--border); border-radius:14px; background:var(--bg-card); box-shadow:var(--shadow-sm); }
     .foto-karta img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
-    .foto-karta img.cele { object-fit:contain; background:#1d1c1a; }
+    .foto-karta img.cele { object-fit:contain; background:var(--bg-control); }
     .foto-karta figcaption { padding:10px 11px 12px; font-size:.9rem; line-height:1.35; }
     .foto-karta strong { display:block; margin-bottom:3px; color:var(--accent); font-size:1rem; }
     .foto-karta.siroka { grid-column:1 / -1; }
@@ -138,10 +138,7 @@ function barvaPodlePh(ph) {
   return ph < 7 ? '#f08a3c' : ph > 7 ? '#3fa9c9' : '#7ec850';
 }
 function svgZkumavka(barva) {
-  return `<svg class="zkumavka" viewBox="0 0 100 180">
-    <path class="obsah" fill="${barva}" d="M32 60 L32 140 A18 18 0 0 0 68 140 L68 60 Z"/>
-    <path class="sklo" d="M32 20 L32 140 A18 18 0 0 0 68 140 L68 20"/>
-  </svg>`;
+  return `<svg class="zkumavka" viewBox="0 0 100 180">${Kresby.zkumavka({ cx: 50, y: 14, w: 42, h: 154, hladina: 0.72, barva, pruhlednost: 0.8 })}</svg>`;
 }
 
 function stupnice() {

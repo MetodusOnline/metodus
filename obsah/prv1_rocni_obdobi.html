@@ -84,7 +84,7 @@
       background: var(--accent-soft); border: 2px solid var(--accent); color: var(--text);
       border-radius: 8px; padding: 8px 12px; font-size: 0.88rem; font-weight: 600;
     }
-    .porada .cislo { color: var(--accent); font-size: 0.72rem; margin-right: 5px; }
+    .porada .cislo { color: var(--accent); font-size: var(--pismo-xs, .8125rem); margin-right: 5px; }
     .nabidka { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
     .nabidka button {
       background: var(--bg-control); border: 2px solid var(--border-strong); color: var(--text);
@@ -314,6 +314,7 @@ function tlacitkovaUloha(zadaniHtml, volby, spravnyKlic, popisSpravne) {
   const odezva = document.createElement('div');
   odezva.className = 'odezva';
   const stav = { chyboval: false, hotovo: false };
+  if (Uloha.reseni) Uloha.reseni((volby.find(v => v.klic === spravnyKlic) || {}).nazev);   // řešení pro pracovní list (kostra.js)
   volby.forEach(v => {
     const b = document.createElement('button');
     b.innerHTML = v.img

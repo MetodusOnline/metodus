@@ -34,7 +34,7 @@
 .text-ilustrace[hidden]{display:none}
 .text{line-height:1.75;font-size:1.05rem;white-space:pre-line}
 .qtitle{font-weight:600;margin:16px 0 4px;font-size:1.02rem}
-.qtyp{font-size:.76rem;color:var(--text-faint);margin-bottom:10px}
+.qtyp{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);margin-bottom:10px}
 .opt{display:block;width:100%;text-align:left;background:var(--bg-hover);border:1px solid var(--border-strong);border-radius:6px;padding:10px 14px;margin-bottom:8px;color:var(--text);cursor:pointer;font-size:.95rem;font-family:inherit}
 .opt:hover:not(:disabled){border-color:var(--accent)}
 .opt.correct{background:var(--ok);border-color:var(--ok);color: var(--na-akcentu, #fff)}
@@ -86,7 +86,7 @@
 
   <div class="card" id="setupCard">
     <div class="setup">
-      <div><label>Náročnost</label><select id="level">
+      <div><label for="level">Náročnost</label><select id="level">
         <option value="1">1. stupeň</option>
         <option value="2" selected>2. stupeň</option>
         <option value="3">Střední škola</option>

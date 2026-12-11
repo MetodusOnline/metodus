@@ -12,22 +12,24 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
   <link rel="stylesheet" href="../vyklad.css">
   <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <style>
     .uloha-text { max-width: 620px; font-size: 1.02rem; line-height: 1.6; }
     .uloha-text b { color: var(--accent); }
     .vzorec { font-family: 'Courier New', monospace; color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
-    .scena { width: min(340px, 86%); }
+    .scena { width: 340px; max-width: 100%; }
     .scena .zeme { stroke: var(--border-strong); stroke-width: 3; }
-    .scena .drah { stroke: var(--warn); stroke-width: 2.5; stroke-dasharray: 6 5; }
-    .scena .telo { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
-    .scena .popis { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
-    .scena .kulicka { fill: var(--warn); }
+    .scena .drah { fill: none; stroke: var(--kr-obrys-slaby); stroke-width: 1.8; stroke-dasharray: 6 5; }
+    .scena .drah-konec { fill: none; stroke: var(--kr-obrys-slaby); stroke-width: 1.8; stroke-linecap: round; }
+    .scena .cil { fill: none; stroke: var(--kr-obrys-slaby); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .scena .popis { fill: var(--text); font-size: 13px; font-weight: 600; text-anchor: middle; }
   </style>
 </head>
 <body>
@@ -124,12 +126,14 @@ function prace() {
 
   p.innerHTML = `<div class="zadani uloha-text">${c.ikona} Člověk ${c.co} silou <b>${F} N</b>
       po dráze <b>${s} m</b>. Jakou vykoná práci?</div>
-    <div class="karta"><svg class="scena" viewBox="0 0 320 120">
-      <line class="zeme" x1="10" y1="90" x2="310" y2="90"/>
-      <rect class="telo" x="40" y="55" width="46" height="35" rx="5"/>
-      <line class="drah" x1="90" y1="72" x2="260" y2="72"/>
-      <text class="popis" x="175" y="64">s = ${s} m</text>
-      <text class="popis" x="63" y="46">F = ${F} N</text>
+    <div class="karta"><svg class="scena" viewBox="0 0 320 124">
+      <line class="zeme" x1="10" y1="92" x2="310" y2="92"/>
+      <rect class="cil" x="234" y="50" width="50" height="40" rx="3"/>
+      ${Kresby.bedna({ x: 36, y: 50, w: 50, h: 40 })}
+      ${Kresby.sipka(88, 70, 136, 70, 'var(--zvyraz-text, var(--warn))', 3.6)}
+      <path class="drah" d="M36 106H234"/><path class="drah-konec" d="M36 100v12M234 100v12"/>
+      <text class="popis" x="135" y="121">s = ${s} m</text>
+      <text class="popis" x="118" y="58">F = ${F} N</text>
     </svg><div class="vzorec">W = F · s</div></div>`;
   const odezva = odezvaEl();
   Uloha.vyber({
@@ -191,12 +195,12 @@ function energie() {
     <div class="karta"><svg class="scena" viewBox="0 0 320 140">
       <line class="zeme" x1="10" y1="120" x2="310" y2="120"/>
       ${polohova
-        ? `<circle class="kulicka" cx="160" cy="30" r="12"/>
-           <line class="drah" x1="160" y1="42" x2="160" y2="120"/>
-           <text class="popis" x="196" y="82">h = ${h} m</text>`
-        : `<circle class="kulicka" cx="120" cy="104" r="12"/>
-           <line class="drah" x1="136" y1="104" x2="250" y2="104"/>
-           <text class="popis" x="196" y="94">v = ${v} m/s</text>`}
+        ? `<path class="drah" d="M190 30V120"/><path class="drah-konec" d="M183 30h14M183 120h14"/>
+           ${Kresby.koule(160, 30, 13, 'var(--kr-zluta)')}
+           <text class="popis" x="226" y="80">h = ${h} m</text>`
+        : `<ellipse class="kr-stin" cx="120" cy="121" rx="13" ry="3"/>${Kresby.koule(120, 106, 13, 'var(--kr-zluta)')}
+           ${Kresby.sipka(138, 106, 226, 106, 'var(--zvyraz-text, var(--warn))', 3.4)}
+           <text class="popis" x="186" y="94">v = ${v} m/s</text>`}
     </svg><div class="vzorec">${polohova ? 'Ep = m · g · h' : 'Ek = ½ · m · v²'}</div></div>`;
   const odezva = odezvaEl();
   Uloha.vyber({

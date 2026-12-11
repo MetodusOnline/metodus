@@ -40,12 +40,12 @@
     .rodina h3 { font-size: 0.95rem; margin-bottom: 3px; }
     .rodina .popis-rodiny { color: var(--text-muted); font-size: 0.8rem; margin-bottom: 6px; }
     .rodina ol { margin: 0 0 0 1.3em; padding: 0; }
-    .rodina li { margin: 2px 0; }
-    .rodina li a { color: var(--accent-hover); text-decoration: none; }
+    .rodina li { margin: 0; }
+    .rodina li a { color: var(--accent-hover); text-decoration: none; display: inline-block; padding: 7px 0; }
     .rodina li a:hover, .rodina li a:focus-visible { text-decoration: underline; }
     .rodina li a .znacka { display: none; }
     .rodina li small { color: var(--text-faint); white-space: nowrap; }
-    .rodina .hlavni { font-size: 0.72rem; color: var(--text-muted); margin-left: 4px; white-space: nowrap; }
+    .rodina .hlavni { font-size: var(--pismo-xs, .8125rem); color: var(--text-muted); margin-left: 4px; white-space: nowrap; }
 
     /* Souhrnný pruh pokrytí */
     .souhrn {
@@ -151,7 +151,7 @@
     }
     .detail li a:hover { border-color: var(--accent); background-color: var(--bg-hover); }
     .detail li a.plan { color: var(--text-muted); border-style: dashed; }
-    .detail .znacka { font-size: 0.75rem; flex-shrink: 0; }
+    .detail .znacka { font-size: var(--pismo-xs, .8125rem); flex-shrink: 0; }
     .detail .prazdne { color: var(--text-faint); font-size: 0.85rem; }
 
     .legenda {

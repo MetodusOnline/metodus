@@ -74,6 +74,7 @@
   const nactiBarvy = () => nactiSkript('barvy-predmetu.js', () => window.MetodusBarvy);
   const nactiIkony = () => nactiSkript('ikony.js', () => window.MetodusIkony);
   const nactiIk = () => nactiSkript('ik.js', () => window.MetodusIk);
+  const nactiZnaky = () => nactiSkript('znaky.js', () => window.MetodusZnaky);   // obrázky místo velkých emoji v úlohách
 
   /* ---- pomocné -------------------------------------------------------- */
   const el = (znacka, trida, text) => {
@@ -177,6 +178,22 @@
     return faze;
   }
 
+  /* Tisk obsahu dialogu (Tahák, pracovní list). Modální dialog leží v horní vrstvě a při tisku se
+     delší obsah ořezával; proto se na dobu tisku opíše do obyčejného bloku na konci stránky. */
+  function tiskDialogu(dlg) {
+    document.getElementById('kostraTisk')?.remove();
+    const blok = el('div');
+    blok.id = 'kostraTisk';
+    blok.className = dlg.className.replace('kostra-dialog', 'kostra-tisk');
+    [...dlg.children].forEach(d => { if (!d.matches('.kostra-dialog-tlacitka')) blok.appendChild(d.cloneNode(true)); });
+    blok.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    document.body.appendChild(blok);
+    document.body.classList.add('kostra-tiskne');
+    const uklid = () => { document.body.classList.remove('kostra-tiskne'); blok.remove(); window.removeEventListener('afterprint', uklid); };
+    window.addEventListener('afterprint', uklid);
+    window.print();
+  }
+
   /* ---- Tahák ---------------------------------------------------------- */
   function otevriTahak(prvky, nadpis) {
     let dlg = document.querySelector('dialog.kostra-dialog');
@@ -203,10 +220,7 @@
     const tlacitka = el('div', 'kostra-dialog-tlacitka');
     const tisk = sIkonou(el('button'), 'tisk', 'Vytisknout', '🖨️');
     tisk.type = 'button';
-    tisk.addEventListener('click', () => {
-      document.body.classList.add('kostra-tisk-tahaku');
-      window.print();
-    });
+    tisk.addEventListener('click', () => tiskDialogu(dlg));
     const zavrit = el('button', 'hlavni', 'Zavřít');
     zavrit.type = 'button';
     zavrit.addEventListener('click', () => dlg.close());
@@ -455,10 +469,158 @@
       document.body.classList.remove('kostra-overuje');
     }
 
+    /* ---- Pracovní list z lekce ------------------------------------------
+       Opíše z plochy N úloh zvoleného režimu do podoby pro papír. Správnou odpověď zná jen u úloh
+       s výběrem (Uloha.vyber ji posílá v události metodus:otazka); u psaných odpovědí řešení chybí. */
+    function opisUlohy(p) {
+      const k = p.cloneNode(true);
+      const platna = p.querySelectorAll('canvas');
+      k.querySelectorAll('canvas').forEach((c, i) => {
+        try { const im = new Image(); im.src = platna[i].toDataURL('image/png'); im.alt = ''; im.style.maxWidth = '100%'; c.replaceWith(im); }
+        catch { c.remove(); }
+      });
+      k.querySelectorAll('script, style, audio, video, .odezva, [role="status"], [hidden]').forEach(x => x.remove());
+      k.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
+      k.querySelectorAll('.moznosti').forEach(m => {
+        const ol = el('ol', 'kostra-list-moznosti');
+        m.querySelectorAll('button').forEach(b => { const li = el('li'); li.innerHTML = b.innerHTML; ol.appendChild(li); });
+        m.replaceWith(ol);
+      });
+      // pole na jedno dvě písmena (doplňování do slov) dostane krátkou linku, pole na celý text linku přes řádek
+      k.querySelectorAll('input:not([type=checkbox]):not([type=radio]), textarea, select').forEach(i =>
+        i.replaceWith(el('span', 'kostra-list-linka' + (i.tagName === 'TEXTAREA' ? ' dlouha' : i.maxLength > 0 && i.maxLength <= 2 ? ' pismeno' : ''))));
+      k.querySelectorAll('progress, .pruh').forEach(x => { if (!x.textContent.trim()) x.remove(); });   // ukazatel postupu série
+      k.querySelectorAll('button').forEach(b => {
+        const t = b.textContent.trim();
+        if (!t || /přehr|poslech|znovu|nápověd|ukázat|zkontrol|ověřit|potvrd|hotovo/i.test(t)) return b.remove();
+        const s = el('span', 'kostra-list-volba');
+        s.innerHTML = b.innerHTML;
+        b.replaceWith(s);
+      });
+      k.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+      k.querySelectorAll('[tabindex], [contenteditable]').forEach(x => { x.removeAttribute('tabindex'); x.removeAttribute('contenteditable'); });
+      k.removeAttribute('id');
+      k.hidden = false;          // otázky k modelu bývají ve skryté záložce
+      k.className = 'kostra-list-uloha ' + (p.className || '');
+      return k;
+    }
+
+    /* krátký otisk řetězce (djb2) – stačí na poznání, že dvě kresby jsou stejné */
+    function otisk(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + s.length; }
+
+    async function sadaUloh(rezim, pocet) {
+      if (beh) return null;
+      let ok = await testovatelneRezimy();
+      if (rezim && ok.includes(rezim)) ok = [rezim];
+      if (!ok.length) return null;
+      const puvodni = aktivniRezim();
+      const ulohy = [], videne = new Set();
+      let reseni = null;
+      const hlidej = e => { if (e.detail && e.detail.reseni != null) reseni = e.detail.reseni; };
+      document.addEventListener('metodus:otazka', hlidej);
+      document.addEventListener('metodus:reseni', hlidej);   // stránky s vlastními možnostmi: Uloha.reseni(…)
+      const plan = planRezimu(ok, pocet), bezUloh = new Set();
+      for (let k = 0; k < plan.length; k++) {
+        let r = plan[k];
+        if (bezUloh.has(r)) {                       // režim se ukázal jako série se spouštěním – vzít místo něj jiný
+          const jine = ok.filter(x => !bezUloh.has(x));
+          if (!jine.length) break;
+          r = jine[Math.floor(Math.random() * jine.length)];
+        }
+        for (let pokus = 0; pokus < 6; pokus++) {
+          reseni = null;
+          const b = rezimoveTlacitko(r), dalsi = document.getElementById('btnDalsi');
+          if (b && (pokus === 0 || !dalsi)) b.click(); else if (dalsi) dalsi.click();
+          else document.dispatchEvent(new CustomEvent('metodus:dalsi'));   // stránka bez režimů a bez tlačítka Další (otázky k modelu, badani.js) položí novou otázku sama
+          await snimek();
+          const p = plocha();
+          if (!p) break;
+          // úvodní obrazovka série („Spustit sérii“, „Spustit diktát“) není úloha a na papír nepatří
+          let p2 = p;
+          if ([...p.querySelectorAll('button')].some(x => /^[^\p{L}]*(Spustit|Začít|Start)(\s|$)/u.test(x.textContent.trim()))) {
+            // stránka může spouštěcí tlačítko označit data-kostra-start: pak se série spustí a na list jde její první úloha
+            const start = p.querySelector('button[data-kostra-start]');
+            if (start) { start.click(); await snimek(); p2 = plocha(); }
+            if (!start || !p2 || p2.querySelector('button[data-kostra-start]')) { bezUloh.add(r); k--; break; }
+          }
+          const kopie = opisUlohy(p2);
+          // stejné zadání s jinou nabídkou je pořád táž úloha – porovnává se text bez možností
+          const bezMoznosti = kopie.cloneNode(true);
+          bezMoznosti.querySelectorAll('.kostra-list-moznosti').forEach(x => x.remove());
+          const text = (bezMoznosti.textContent.replace(/\s+/g, ' ').trim() || kopie.textContent.replace(/\s+/g, ' ').trim());
+          // úlohy s obrázkem mívají stejný text a liší se kresbou („Jaký je to úhel?“) – do klíče patří i otisk kresby
+          const kresba = [...bezMoznosti.querySelectorAll('svg, img')].map(x => otisk(x.tagName === 'IMG' ? x.src : x.outerHTML)).join(',');
+          const klic = text + '|' + kresba;
+          if ((!text && !kresba) || videne.has(klic)) continue;      // stejná úloha se na list nedává dvakrát; když stránka jiné nemá, list je kratší
+          videne.add(klic);
+          ulohy.push({ prvek: kopie, reseni, rezim: r });
+          break;
+        }
+      }
+      document.removeEventListener('metodus:otazka', hlidej);
+      document.removeEventListener('metodus:reseni', hlidej);
+      const zpet = rezimoveTlacitko(puvodni);
+      if (zpet) zpet.click();
+      return ulohy;
+    }
+
     document.addEventListener('metodus:odpoved', e => poOdpovedi(e.detail || {}));
     document.addEventListener('metodus:otazka', poNoveOtazce);
-    return { spust, ukonci, bezi: () => !!beh };
+    return { spust, ukonci, bezi: () => !!beh, sadaUloh, popisRezimu };
   })();
+
+  /* Pracovní list v dialogu (stejný dialog jako Tahák): hlavička se jménem, úlohy, řešení na další stránce. */
+  async function otevriList(rezim, pocet, nadpis) {
+    const ulohy = await Overeni.sadaUloh(rezim, pocet);
+    if (!ulohy || !ulohy.length) { hlaseni('Z téhle stránky se pracovní list sestavit nedá – nemá úlohy s odpovědí.'); return; }
+    let dlg = document.querySelector('dialog.kostra-dialog');
+    if (!dlg) {
+      dlg = el('dialog', 'kostra-dialog');
+      document.body.appendChild(dlg);
+      dlg.addEventListener('close', () => document.body.classList.remove('kostra-tisk-tahaku'));
+    }
+    dlg.setAttribute('aria-labelledby', 'kostraListNadpis');
+    dlg.classList.add('kostra-list');
+    dlg.addEventListener('close', () => dlg.classList.remove('kostra-list'), { once: true });
+    dlg.replaceChildren();
+    const h = sIkonou(el('h2'), 'tisk', 'Pracovní list · ' + nadpis, '🖨️');
+    h.id = 'kostraListNadpis';
+    const hlava = el('p', 'kostra-list-hlava');
+    hlava.append(el('span', null, 'Jméno: '), el('span', 'kostra-list-linka'), el('span', null, 'Třída: '), el('span', 'kostra-list-linka kratka'),
+      el('span', null, 'Datum: '), el('span', 'kostra-list-linka kratka'));
+    const seznam = el('ol', 'kostra-list-ulohy');
+    ulohy.forEach(u => { const li = el('li'); li.appendChild(u.prvek); seznam.appendChild(li); });
+    const zname = ulohy.filter(u => u.reseni).length;
+    const reseni = el('section', 'kostra-list-reseni');
+    if (zname) {
+      reseni.append(el('h3', null, 'Řešení'));
+      const ol = el('ol');
+      ulohy.forEach(u => { const li = el('li'); if (u.reseni) li.innerHTML = u.reseni; else li.textContent = '— (psaná odpověď, řešení se netiskne)'; ol.appendChild(li); });
+      reseni.append(ol);
+    }
+    const tlacitka = el('div', 'kostra-dialog-tlacitka');
+    const tisk = sIkonou(el('button', 'hlavni'), 'tisk', 'Vytisknout', '🖨️');
+    tisk.type = 'button';
+    tisk.addEventListener('click', () => tiskDialogu(dlg));
+    const jine = el('button', null, 'Jiné úlohy');
+    jine.type = 'button';
+    jine.addEventListener('click', () => otevriList(rezim, pocet, nadpis));
+    const sReseni = el('label', 'kostra-list-volba-reseni');
+    const zask = el('input');
+    zask.type = 'checkbox'; zask.checked = true;
+    zask.addEventListener('change', () => dlg.classList.toggle('bez-reseni', !zask.checked));
+    sReseni.append(zask, ' tisknout i řešení');
+    const zavrit = el('button', null, 'Zavřít');
+    zavrit.type = 'button';
+    zavrit.addEventListener('click', () => dlg.close());
+    tlacitka.append(tisk, jine);
+    if (zname) tlacitka.append(sReseni);
+    tlacitka.append(zavrit);
+    dlg.append(h, hlava, seznam, reseni, tlacitka);
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+    tisk.focus();
+  }
 
   function hlaseni(text) {
     const h = document.querySelector('.kostra-hlaseni');
@@ -590,6 +752,35 @@
       if (predmet && window.MetodusIk) hlava.append(sestavUcitele(polozka, faze, rodina));
     }
 
+    // 5) široké záhlaví (kostra.css, .kostra-siroka): Téma a Pro učitele jsou tlačítka vpravo v řádku fází
+    //    a otevírají své bloky pod ním; na telefonu se tlačítka skryjí a zůstávají rozbalovací řádky.
+    const navFaze = hlava.querySelector('.kostra-faze');
+    const bloky = [['tema', 'Téma', hlava.querySelector('.kostra-rodina details'), hlava.querySelector('.kostra-rodina')],
+      ['ucitel', 'Pro učitele', hlava.querySelector('details.kostra-ucitel'), hlava.querySelector('details.kostra-ucitel')]].filter(x => x[2]);
+    if (!misto.kompakt && navFaze && bloky.length && window.MetodusIk) {
+      const nastroje = el('div', 'kostra-nastroje');
+      bloky.forEach(([id, nazev, d, obal]) => {
+        const tl = el('button', 'kostra-nastroj');
+        tl.type = 'button';
+        tl.dataset.nastroj = id;
+        tl.setAttribute('aria-expanded', String(d.open));
+        const i = el('span', 'kostra-ikona');
+        i.append(MetodusIk.prvek(id));
+        tl.append(i, document.createTextNode(nazev));
+        tl.addEventListener('click', () => {
+          const otevrit = !d.open;
+          bloky.forEach(x => { if (x[2] !== d && x[2].open) x[2].open = false; });   // otevřený je vždy nejvýš jeden blok
+          d.open = otevrit;
+        });
+        const stav = () => { tl.setAttribute('aria-expanded', String(d.open)); obal.classList.toggle('kostra-otevreno', d.open); };   // výšku záhlaví přeměří ResizeObserver níž
+        d.addEventListener('toggle', stav);
+        nastroje.append(tl);
+      });
+      navFaze.after(nastroje);
+      hlava.classList.add('kostra-ma-nastroje');
+    }
+    if (!hlava.querySelector('.kostra-cil')) hlava.classList.add('kostra-bez-cile');
+
     if (misto.kotva) misto.kotva.replaceWith(hlava);
     else if (misto.pred) {
       misto.pred.before(hlava);
@@ -604,7 +795,17 @@
     else { document.body.prepend(hlava); hlava.classList.add('kostra-nahore'); }
     // Aplikace na celou výšku okna si mohou odečíst místo kostry:
     // height: calc(100% - var(--kostra-vyska, 0px))
-    const zmer = () => document.documentElement.style.setProperty('--kostra-vyska', hlava.offsetHeight + 'px');
+    // Rozložení podle skutečné šířky záhlaví (ne okna): od 780 px dva sloupce (kostra.css, .kostra-siroka).
+    // Lekce v úzkém sloupci nebo na telefonu zůstává u rozložení pod sebou.
+    const zmer = () => {
+      const w = hlava.offsetWidth;
+      if (!misto.kompakt) {
+        hlava.classList.toggle('kostra-siroka', w >= 780);                     // dva sloupce
+        hlava.classList.toggle('kostra-stredni', w >= 780 && w < 880);        // tlačítka Téma a Pro učitele pod cílem
+        hlava.classList.toggle('kostra-uzsi', w >= 780 && w < 1060);          // bez šipek mezi fázemi
+      }
+      document.documentElement.style.setProperty('--kostra-vyska', hlava.offsetHeight + 'px');
+    };
     zmer();
     if (typeof ResizeObserver !== 'undefined') new ResizeObserver(zmer).observe(hlava);
     if (h1 && !stehovat) h1.classList.add('kostra-nadpis');
@@ -665,8 +866,8 @@
     }
     // 3) zadání odkazem – jen u lekcí, které umějí Ověř se
     if (faze.overse) {
-      obsah.append(el('h3', null, 'Zadat práci odkazem'));
-      obsah.append(el('p', null, 'Vyberte režim a počet otázek. Žák otevře odkaz, vypracuje úlohy bez nápovědy a na konci uvidí výsledek, který vám ukáže. Nic se nikam neodesílá.'));
+      obsah.append(el('h3', null, 'Zadat práci odkazem nebo na papíře'));
+      obsah.append(el('p', null, 'Vyberte režim a počet otázek. Žák otevře odkaz, vypracuje úlohy bez nápovědy a na konci uvidí výsledek, který vám ukáže. Nic se nikam neodesílá. Tlačítko Pracovní list připraví tytéž úlohy k vytištění.'));
       const radek = el('div', 'kostra-zadat');
       const vyber = el('select');
       vyber.setAttribute('aria-label', 'Režim');
@@ -708,7 +909,14 @@
         else nahradni();
       });
       qrTl.addEventListener('click', () => { qr.hidden = !qr.hidden; if (!qr.hidden) kresliQr(); });
+      // tytéž úlohy na papír: pracovní list s řešením
+      const listTl = sIkonou(el('button'), 'tisk', 'Pracovní list', '🖨️');
+      listTl.type = 'button';
+      listTl.title = 'Úlohy zvoleného režimu k vytištění, řešení na zvláštní stránce';
+      listTl.addEventListener('click', () => otevriList(vyber.value, +pocet.value, nazevBezIkony(polozka.nazev)));
       radek.append(vyber, pocet, kopie, qrTl);
+      // list jde sestavit jen z úloh s otázkou na ploše; stránky s panelem úkolů k modelu (badani.js) je nemají
+      if (typeof Uloha !== 'undefined' || document.querySelector('[data-kostra-odpovedi]')) radek.append(listTl);
       obsah.append(radek, adresa, qr);
       sloz();
     }
@@ -872,7 +1080,7 @@
       odpovedi.set(klic, true);
       document.dispatchEvent(new CustomEvent('metodus:odpoved', { detail: { spravne: !!spravne, prvniPokus, stav: klic } }));
     },
-    otazka() { document.dispatchEvent(new CustomEvent('metodus:otazka', { detail: {} })); },
+    otazka(reseni) { document.dispatchEvent(new CustomEvent('metodus:otazka', { detail: reseni != null ? { reseni: String(reseni) } : {} })); },   // reseni (HTML) je pro pracovní list
   };
 
   /* ---- zdroje převzatých obrázků ------------------------------------ */
@@ -880,7 +1088,11 @@
      Seznam ke stránce sestavuje tools/zdroje_obrazku.py. */
   function pripojZdroje() {
     if (document.querySelector('.zdroje-obrazku')) return;
-    fetch(new URL('data/obrazky-zdroje.json', KOREN)).then(r => r.ok ? r.json() : null).then(d => {
+    // Velký soubor se zdroji (140 kB) stahují jen stránky, které převzatý obrázek mají; ostatním stačí malý seznam.
+    fetch(new URL('data/obrazky-stranky.json', KOREN)).then(r => r.ok ? r.json() : null).catch(() => null).then(stranky => {
+      if (Array.isArray(stranky) && !stranky.includes(SOUBOR)) return null;
+      return fetch(new URL('data/obrazky-zdroje.json', KOREN)).then(r => r.ok ? r.json() : null);
+    }).then(d => {
       const seznam = d && d.stranky[SOUBOR];
       if (!seznam || !seznam.length) return;
       const odkaz = (url, text) => {
@@ -908,6 +1120,7 @@
   /* ---- start ---------------------------------------------------------- */
   pripojStyl();
   function start() {
+    nactiZnaky();
     Promise.all([nactiKatalog(), nactiIk()]).then(() => {
       const polozka = najdi(SOUBOR);
       if (!polozka) return;   // stránka mimo katalog (rozcestníky, testy)

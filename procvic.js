@@ -94,7 +94,9 @@ const Procvic = (function () {
       vykresli();
       poradi++;
       // společná kostra (fáze Ověř se) potřebuje vědět o nové otázce
-      if (Uloha.ohlas) Uloha.ohlas('otazka', { stav });
+      // reseni: správná odpověď pro pracovní list (úloha s vlastním vykreslením ji má, jen když vyplní pole odpoved)
+      const reseni = aktualni.odpoved != null && aktualni.odpoved !== '' ? cesky(aktualni.odpoved) : null;
+      if (Uloha.ohlas) Uloha.ohlas('otazka', reseni != null ? { stav, reseni } : { stav });
     }
 
     function vykresli() {

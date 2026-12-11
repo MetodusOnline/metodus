@@ -63,6 +63,31 @@
     if (rodic) rodic.appendChild(e);
     return e;
   }
+  /* Na úzké obrazovce se písmo zvětšuje (--k), popisek u kraje by pak vyjel z obrázku a ořízl se.
+     Po vykreslení se takový popisek posune zpět dovnitř (popisky v otočených skupinách se nechávají). */
+  function srovnejPopisky(g, W, H, k) {
+    if (k < 1.15) return;
+    for (const e of g.querySelectorAll('text')) {
+      if (e.closest('[transform]')) continue;
+      if (e.dataset.x0 !== undefined) e.setAttribute('x', e.dataset.x0);
+      let b;
+      try { b = e.getBBox(); } catch { continue; }
+      if (!b.width || b.width > W - 16) continue;
+      const okraj = 3 + 2 * k;                 // písmo má kolem sebe obrys, i ten se musí vejít
+      const posun = b.x < okraj ? okraj - b.x : (b.x + b.width > W - okraj ? W - okraj - (b.x + b.width) : 0);
+      if (posun) {
+        if (e.dataset.x0 === undefined) e.dataset.x0 = e.getAttribute('x');
+        e.setAttribute('x', r1(+e.getAttribute('x') + posun));
+      }
+      // totéž svisle (popisek pod spodním nebo nad horním okrajem)
+      if (e.dataset.y0 !== undefined) e.setAttribute('y', e.dataset.y0);
+      const dolu = b.y < 2 ? 2 - b.y : (b.y + b.height > H - 2 ? H - 2 - (b.y + b.height) : 0);
+      if (dolu) {
+        if (e.dataset.y0 === undefined) e.dataset.y0 = e.getAttribute('y');
+        e.setAttribute('y', r1(+e.getAttribute('y') + dolu));
+      }
+    }
+  }
   function txt(g, x, y, t, cls, extra) {
     const e = sv('text', Object.assign({ x: r1(x), y: r1(y), class: cls || '' }, extra || {}), g);
     e.textContent = t;
@@ -142,6 +167,7 @@
         this._zmereno = true;
         this.k = k;
         this.svg.style.setProperty('--k', k.toFixed(4));
+        srovnejPopisky(this.staticka, this.W, this.H, k);
         this.naplanuj();
       };
       if ('ResizeObserver' in window) new ResizeObserver(zmer).observe(this.svg);
@@ -162,6 +188,7 @@
     vykresli() {
       this.vrstva.replaceChildren();
       this.kresli(this.vrstva);
+      srovnejPopisky(this.vrstva, this.W, this.H, this.k);
       for (const u of this.seznamUchopu) u.aktualizuj();
       Ukoly.kontrola();
     }
@@ -389,7 +416,7 @@
       for (const k of this.kapitoly) {
         const li = document.createElement('li');
         if (k.zvlast) li.className = 'zvlast';
-        li.innerHTML = `<a href="#${k.id}"><span class="c">${k.zvlast ? k.cislo : k.cislo}</span><span>${k.nazev}</span></a>`;
+        li.innerHTML = `<a href="#${k.id}"><span class="c" data-ik-emoji>${k.cislo}</span><span>${k.nazev}</span></a>`;
         ol.append(li);
         k.odkazOsnova = li;
         const a = document.createElement('a');
@@ -561,7 +588,7 @@
     cara(g, [[x, y1], [x, y2]], 'tenka ' + cls);
     cara(g, [[x - t, y1], [x + t, y1]], 'tenka ' + cls);
     cara(g, [[x - t, y2], [x + t, y2]], 'tenka ' + cls);
-    if (text) txt(g, x + (o.vlevo ? -8 : 8) * k, (y1 + y2) / 2 + 4 * k, text, 't-maly ' + tcls + (o.vlevo ? ' t-konec' : ''));
+    if (text) txt(g, x + (o.vlevo ? -8 : 8) * k, (y1 + y2) / 2 + (4 + (o.dy || 0)) * k, text, 't-maly ' + tcls + (o.vlevo ? ' t-konec' : ''));
   }
 
   /* ---------- ikony kapitol v mapě lekce ---------- */
@@ -729,8 +756,9 @@
       for (let i = 0; i <= s.n; i++) cara(gg, [[xa + i * Ppx, AX - R - 4], [xa + i * Ppx, AX - R - (i === 0 || i === s.n ? 52 : 22)]], 'tenka c-slaby');
       kota(gg, [xa, AX - R - 18], [xa + Ppx, AX - R - 18], k, s.n > 1 ? 'P' : 'P = Pₕ', { cls: 'c-rameno', tcls: 't-rameno', strana: -1 });
       if (s.n > 1) kota(gg, [xa, AX - R - 48], [xa + Lpx, AX - R - 48], k, 'stoupání Pₕ = ' + s.n + ' · P', { cls: 'c-draha', tcls: 't-draha', strana: -1 });
-      kotaSvisla(gg, XE + 26, AX - R, AX + R, k, 'd', { cls: 'c-text', tcls: 't-silny' });
-      kotaSvisla(gg, XE + 52, AX - rIn, AX + rIn, k, 'd₁', { cls: 'c-text', tcls: 't-silny' });
+      // popisky dvou sousedních kót nad sebou, ne vedle sebe: na telefonu (větší písmo) by se jinak překryly
+      kotaSvisla(gg, XE + 26, AX - R, AX + R, k, 'd', { cls: 'c-text', tcls: 't-silny', dy: -8 });
+      kotaSvisla(gg, XE + 52, AX - rIn, AX + rIn, k, 'd₁', { cls: 'c-text', tcls: 't-silny', dy: 8 });
 
       // matice (šestihran z boku, otáčí se)
       const XN = XN0 + s.xn * SK, RN = R + 30;
@@ -1518,25 +1546,25 @@
   const UCEL = { spoj: 'spojuje a drží', sila: 'zvedá a tlačí', meri: 'přesně posouvá a měří', dopr: 'dopravuje látku' };
   const VECI = [
     { id: 'vrut', nazev: 'Vrut do dřeva', ucel: 'spoj', proc: 'Závit se zařízne do dřeva a pevně spojí dva kusy.',
-      kresba: '<rect x="20" y="78" width="180" height="40" class="drevo"/><rect x="92" y="16" width="36" height="10" rx="2" class="kov"/><path d="M104 26 h12 v66 l-6 18 l-6 -18z" class="kov"/><path d="M104 36 l12 -5 M104 46 l12 -5 M104 56 l12 -5 M104 66 l12 -5 M104 76 l12 -5 M104 86 l12 -5" class="cara tenka c-text"/>' },
+      kresba: '<rect x="20" y="78" width="180" height="40" rx="2" fill="#c99a62" stroke="#8d6337" stroke-width="1.3"/><path d="M26 92.0q54.0 -3 99.00000000000001 0t62.99999999999999 0M26 106.0q45.0 3 90.0 0t72.0 0" stroke="#8d6337" stroke-width=".9" fill="none" opacity=".5"/><path d="M100 78h20v22l-10 16l-10 -16Z" fill="#00000026"/><path d="M104 28h12v64l-6 18l-6 -18Z" fill="#e3e8ee" stroke="#566170" stroke-width="1.1" stroke-linejoin="round"/><path d="M104 40l12 -5M104 49l12 -5M104 58l12 -5M104 67l12 -5M104 76l12 -5M104 85l12 -5M105.5 94l9 -4M107.5 102l5 -3" stroke="#566170" stroke-width="1.2" fill="none"/><path d="M92 16h36l-10 12h-16Z" fill="#a7b1bd" stroke="#566170" stroke-width="1.2" stroke-linejoin="round"/><path d="M92 16h36" stroke="#e3e8ee" stroke-width="2.4" stroke-linecap="round"/><path d="M106 14.5h8" stroke="#566170" stroke-width="2"/>' },
     { id: 'matice', nazev: 'Šroub s maticí', ucel: 'spoj', proc: 'Šroub a matice stáhnou díly k sobě; dá se to zase rozebrat.',
-      kresba: '<rect x="30" y="52" width="160" height="16" class="drevo"/><rect x="30" y="70" width="160" height="16" class="drevo"/><rect x="92" y="30" width="36" height="20" rx="2" class="kov"/><rect x="103" y="50" width="14" height="64" class="kov"/><rect x="90" y="88" width="40" height="18" rx="2" class="kov-tmavy"/><path d="M103 112 l14 -4 M103 118 l14 -4" class="cara tenka c-text"/>' },
+      kresba: '<rect x="30" y="52" width="160" height="17" rx="2" fill="#c99a62" stroke="#8d6337" stroke-width="1.3"/><path d="M36 57.95q48.0 -3 88.0 0t56.0 0M36 63.9q40.0 3 80.0 0t64.0 0" stroke="#8d6337" stroke-width=".9" fill="none" opacity=".5"/><rect x="30" y="69" width="160" height="17" rx="2" fill="#c99a62" stroke="#8d6337" stroke-width="1.3"/><path d="M36 74.95q48.0 -3 88.0 0t56.0 0M36 80.9q40.0 3 80.0 0t64.0 0" stroke="#8d6337" stroke-width=".9" fill="none" opacity=".5"/><rect x="103" y="86" width="14" height="32" fill="#e3e8ee" stroke="#566170" stroke-width="1.1"/><path d="M103 91.2L117 86.8M103 96.7L117 92.3M103 102.2L117 97.8M103 107.7L117 103.3M103 113.2L117 108.8M103 118.7L117 114.3" stroke="#566170" stroke-width="1.1" fill="none"/><rect x="92" y="30" width="36" height="20" rx="2" fill="#a7b1bd" stroke="#566170" stroke-width="1.2"/><path d="M102.08 30v20M117.92 30v20" stroke="#566170" stroke-width="1" opacity=".7"/><rect x="102.08" y="30" width="15.84" height="20" fill="#fff" opacity=".22"/><rect x="88" y="49" width="44" height="3.6" rx="1.2" fill="#e3e8ee" stroke="#566170" stroke-width="1"/><rect x="88" y="86" width="44" height="3.6" rx="1.2" fill="#e3e8ee" stroke="#566170" stroke-width="1"/><rect x="90" y="90" width="40" height="17" rx="2" fill="#8f9aa7" stroke="#566170" stroke-width="1.2"/><path d="M101.2 90v17M118.8 90v17" stroke="#566170" stroke-width="1" opacity=".7"/><rect x="101.2" y="90" width="17.6" height="17" fill="#fff" opacity=".22"/>' },
     { id: 'vicko', nazev: 'Víčko PET láhve', ucel: 'spoj', proc: 'Závit drží víčko pevně na hrdle a těsní láhev.',
-      kresba: '<path d="M78 128 V76 Q78 60 96 54 H124 Q142 60 142 76 V128Z" class="sklo"/><rect x="92" y="18" width="36" height="34" rx="3" class="vicko"/><path d="M98 22 V48 M104 22 V48 M110 22 V48 M116 22 V48 M122 22 V48" class="cara tenka c-slaby"/>' },
+      kresba: '<path d="M70 130V96q0 -14 14 -22q8 -5 8 -14V50h36v10q0 9 8 14q14 8 14 22v34Z" fill="#9fd0f0" fill-opacity=".55" stroke="#4f88b4" stroke-width="1.4" stroke-linejoin="round"/><path d="M78 126V98q0 -10 10 -16" stroke="#fff" stroke-opacity=".7" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M90 54h40M90 60h40" stroke="#4f88b4" stroke-width="2.2" stroke-linecap="round"/><rect x="86" y="64" width="48" height="5" rx="2.5" fill="#cfe8f8" stroke="#4f88b4" stroke-width="1.1"/><g transform="rotate(-12 110 30)"><rect x="90" y="14" width="40" height="26" rx="4" fill="#e0564f" stroke="#9f2f25" stroke-width="1.3"/><path d="M96 17v20M101 17v20M106 17v20M111 17v20M116 17v20M121 17v20M126 17v20" stroke="#9f2f25" stroke-width="1" opacity=".7"/><rect x="92" y="15.5" width="36" height="4" rx="2" fill="#fff" opacity=".35"/></g>' },
     { id: 'zvedak', nazev: 'Zvedák auta', ucel: 'sila', proc: 'Malou silou na klice zvedne auto – za cenu mnoha otáček.',
-      kresba: '<rect x="20" y="16" width="180" height="34" rx="8" class="bremeno-vypln"/><circle cx="50" cy="50" r="12" class="kov-tmavy"/><circle cx="170" cy="50" r="12" class="kov-tmavy"/><path d="M84 124 H136 L124 92 H96Z" class="kov-tmavy"/><rect x="104" y="58" width="12" height="36" class="kov"/><path d="M104 66 l12 -4 M104 74 l12 -4 M104 82 l12 -4" class="cara tenka c-text"/><rect x="92" y="52" width="36" height="7" class="kov"/><path d="M110 76 L180 92" class="cara silna c-kov"/>' },
+      kresba: '<path d="M4 122H216" stroke="#8a93a0" stroke-width="2" stroke-linecap="round"/><path d="M14 46q0 -22 22 -24l26 -2q14 -12 34 -12h46q20 0 32 12l22 2q12 2 12 24v4H14Z" fill="#5b8fd6" stroke="#2f5fa3" stroke-width="1.4" stroke-linejoin="round"/><path d="M70 20q10 -8 26 -8h20v14H64ZM122 12h22q14 0 22 8l6 6h-50Z" fill="#cfe6f8" stroke="#2f5fa3" stroke-width="1"/><circle cx="50" cy="52" r="13" fill="#2f353c"/><circle cx="50" cy="52" r="6" fill="#c9d0d8"/><circle cx="170" cy="52" r="13" fill="#2f353c"/><circle cx="170" cy="52" r="6" fill="#c9d0d8"/><path d="M110 58L84 90L110 120L136 90Z" fill="none" stroke="#566170" stroke-width="5" stroke-linejoin="round"/><path d="M110 58L84 90L110 120L136 90Z" fill="none" stroke="#a7b1bd" stroke-width="2.4" stroke-linejoin="round"/><rect x="76" y="87" width="92" height="6" fill="#e3e8ee" stroke="#566170" stroke-width="1.1"/><path d="M76.8 87L81.2 93M81.8 87L86.2 93M86.8 87L91.2 93M91.8 87L96.2 93M96.8 87L101.2 93M101.8 87L106.2 93M106.8 87L111.2 93M111.8 87L116.2 93M116.8 87L121.2 93M121.8 87L126.2 93M126.8 87L131.2 93M131.8 87L136.2 93M136.8 87L141.2 93M141.8 87L146.2 93M146.8 87L151.2 93M151.8 87L156.2 93M156.8 87L161.2 93M161.8 87L166.2 93" stroke="#566170" stroke-width="1.1" fill="none"/><rect x="96" y="52" width="28" height="6" rx="2" fill="#a7b1bd" stroke="#566170" stroke-width="1.1"/><rect x="92" y="119" width="36" height="5" rx="2" fill="#566170"/><circle cx="84" cy="90" r="4" fill="#e3e8ee" stroke="#566170" stroke-width="1.2"/><circle cx="136" cy="90" r="4" fill="#e3e8ee" stroke="#566170" stroke-width="1.2"/><path d="M168 90h14v16h18" fill="none" stroke="#566170" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="194" y="102" width="16" height="8" rx="4" fill="#2f353c"/>' },
     { id: 'sverak', nazev: 'Svěrák', ucel: 'sila', proc: 'Šroub tlačí čelist a sevře předmět velkou silou.',
-      kresba: '<rect x="20" y="100" width="180" height="16" class="kov-tmavy"/><rect x="40" y="40" width="30" height="60" class="kov-tmavy"/><rect x="120" y="40" width="30" height="60" class="kov-tmavy"/><rect x="70" y="56" width="50" height="34" class="drevo"/><rect x="150" y="66" width="44" height="10" class="kov"/><path d="M156 66 l4 10 M164 66 l4 10 M172 66 l4 10 M180 66 l4 10" class="cara tenka c-text"/><path d="M196 46 V96" class="cara silna c-kov"/>' },
+      kresba: '<path d="M24 118h150l-8 -14H32Z" fill="#566170"/><rect x="36" y="96" width="126" height="10" fill="#6b7785" stroke="#566170" stroke-width="1.1"/><path d="M40 96V44q0 -6 6 -6h22v58Z" fill="#6b7785" stroke="#566170" stroke-width="1.3" stroke-linejoin="round"/><rect x="62" y="40" width="8" height="26" fill="#e3e8ee" stroke="#566170" stroke-width="1"/><path d="M150 96V44q0 -6 -6 -6h-22v58Z" fill="#7d8997" stroke="#566170" stroke-width="1.3" stroke-linejoin="round"/><rect x="120" y="40" width="8" height="26" fill="#e3e8ee" stroke="#566170" stroke-width="1"/><rect x="70" y="44" width="50" height="22" rx="2" fill="#c99a62" stroke="#8d6337" stroke-width="1.3"/><path d="M76 51.7q15.0 -3 27.500000000000004 0t17.5 0M76 59.4q12.5 3 25.0 0t20.0 0" stroke="#8d6337" stroke-width=".9" fill="none" opacity=".5"/><rect x="150" y="76" width="46" height="9" fill="#e3e8ee" stroke="#566170" stroke-width="1.1"/><path d="M150.8 76L155.2 85M156.3 76L160.7 85M161.8 76L166.2 85M167.3 76L171.7 85M172.8 76L177.2 85M178.3 76L182.7 85M183.8 76L188.2 85M189.3 76L193.7 85" stroke="#566170" stroke-width="1.1" fill="none"/><rect x="194" y="72" width="8" height="17" rx="2" fill="#a7b1bd" stroke="#566170" stroke-width="1.1"/><path d="M198 50v60" stroke="#566170" stroke-width="4" stroke-linecap="round"/><circle cx="198" cy="50" r="4.5" fill="#a7b1bd" stroke="#566170" stroke-width="1.1"/><circle cx="198" cy="110" r="4.5" fill="#a7b1bd" stroke="#566170" stroke-width="1.1"/>' },
     { id: 'lis', nazev: 'Lis na ovoce', ucel: 'sila', proc: 'Šroub tlačí desku na ovoce a vymačká z něj šťávu.',
-      kresba: '<rect x="62" y="70" width="96" height="50" rx="4" class="drevo"/><circle cx="90" cy="96" r="10" fill="#c0505a"/><circle cx="112" cy="102" r="10" fill="#d0a040"/><circle cx="132" cy="94" r="10" fill="#c0505a"/><rect x="66" y="58" width="88" height="10" class="kov"/><rect x="104" y="14" width="12" height="44" class="kov"/><path d="M104 22 l12 -4 M104 30 l12 -4 M104 38 l12 -4 M104 46 l12 -4" class="cara tenka c-text"/><path d="M70 16 H150" class="cara silna c-kov"/>' },
+      kresba: '<path d="M50 124h120" stroke="#8d6337" stroke-width="6" stroke-linecap="round"/><path d="M56 122V20M164 122V20" stroke="#c99a62" stroke-width="8" stroke-linecap="round"/><path d="M56 122V20M164 122V20" stroke="#8d6337" stroke-width="1" opacity=".5"/><rect x="50" y="22" width="120" height="11" rx="3" fill="#c99a62" stroke="#8d6337" stroke-width="1.3"/><circle cx="88" cy="100" r="10" fill="#cf4f58" stroke="#8f2c34" stroke-width="1"/><circle cx="110" cy="104" r="10" fill="#dcae3e" stroke="#977321" stroke-width="1"/><circle cx="132" cy="99" r="10" fill="#cf4f58" stroke="#8f2c34" stroke-width="1"/><circle cx="100" cy="88" r="9" fill="#8fbf4d" stroke="#5f8a2c" stroke-width="1"/><circle cx="122" cy="87" r="9" fill="#dcae3e" stroke="#977321" stroke-width="1"/><path d="M70 74h80l-4 46h-72Z" fill="#c99a62" fill-opacity=".55" stroke="#8d6337" stroke-width="1.3" stroke-linejoin="round"/><path d="M86 74l1.5 46M102 74l.8 46M118 74l-.8 46M134 74l-1.5 46" stroke="#8d6337" stroke-width="1" opacity=".7"/><path d="M71 86h78M73 108h74" stroke="#566170" stroke-width="2"/><rect x="74" y="66" width="72" height="8" rx="2" fill="#a7b1bd" stroke="#566170" stroke-width="1.1"/><rect x="104" y="12" width="12" height="54" fill="#e3e8ee" stroke="#566170" stroke-width="1.1"/><path d="M104 17.2L116 12.8M104 23.2L116 18.8M104 29.2L116 24.8M104 35.2L116 30.8M104 41.2L116 36.8M104 47.2L116 42.8M104 53.2L116 48.8M104 59.2L116 54.8M104 65.2L116 60.8" stroke="#566170" stroke-width="1.1" fill="none"/><path d="M72 10h76" stroke="#566170" stroke-width="4.4" stroke-linecap="round"/><circle cx="72" cy="10" r="4.5" fill="#a7b1bd" stroke="#566170" stroke-width="1.1"/><circle cx="148" cy="10" r="4.5" fill="#a7b1bd" stroke="#566170" stroke-width="1.1"/><path d="M146 116q14 2 18 8" stroke="#d98c3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>' },
     { id: 'mikrometr', nazev: 'Mikrometr', ucel: 'meri', proc: 'Otáčka bubínku posune vřeteno jen o 0,5 mm – měří se na setiny milimetru.',
-      kresba: '<path d="M20 40 H40 V90 H120 V40 H136 V110 H20Z" class="kov-tmavy"/><rect x="136" y="44" width="30" height="16" class="kov-svetly"/><rect x="160" y="36" width="44" height="32" rx="3" class="bubinek"/><path d="M40 52 H70" class="cara silna c-text"/>' },
+      kresba: '<path d="M16 44h18v10q0 40 34 40t34 -40V44h14v20q0 54 -48 54T16 64Z" fill="#6b7785" stroke="#566170" stroke-width="1.3" stroke-linejoin="round"/><rect x="34" y="46" width="14" height="10" fill="#e3e8ee" stroke="#566170" stroke-width="1"/><rect x="62" y="47" width="54" height="8" fill="#e3e8ee" stroke="#566170" stroke-width="1"/><circle cx="55" cy="51" r="6.5" fill="#d9a441" stroke="#977321" stroke-width="1"/><rect x="116" y="42" width="42" height="18" fill="#e3e8ee" stroke="#566170" stroke-width="1.2"/><path d="M120 51h36M124 51v-5M130 51v-3M136 51v-5M142 51v-3M148 51v-5M154 51v-3" stroke="#566170" stroke-width="1" fill="none"/><path d="M150 36h38v30h-38l-6 -6V42Z" fill="#a7b1bd" stroke="#566170" stroke-width="1.2" stroke-linejoin="round"/><path d="M156 37v28M161 37v28M166 37v28M171 37v28M176 37v28M181 37v28M186 37v28" stroke="#566170" stroke-width=".9" opacity=".65"/><path d="M146 46h5M146 51h7M146 56h5" stroke="#566170" stroke-width="1"/><rect x="188" y="42" width="16" height="18" rx="3" fill="#8f9aa7" stroke="#566170" stroke-width="1.2"/>' },
     { id: 'mikroskop', nazev: 'Ostření mikroskopu', ucel: 'meri', proc: 'Šroub posouvá tubus nebo stolek o zlomky milimetru, aby byl obraz ostrý.',
-      kresba: '<rect x="60" y="112" width="100" height="12" class="kov-tmavy"/><path d="M128 112 V40 Q128 30 118 30" class="cara silna c-kov" style="stroke-width:10px"/><rect x="78" y="14" width="22" height="58" rx="3" class="kov" transform="rotate(-20 89 43)"/><rect x="64" y="84" width="60" height="8" class="kov-tmavy"/><circle cx="138" cy="74" r="12" class="bubinek"/>' },
+      kresba: '<path d="M58 124h104q0 -12 -14 -12H72q-14 0 -14 12Z" fill="#566170"/><path d="M132 112V52q0 -24 -22 -30l-4 10q14 4 14 20v60Z" fill="#6b7785" stroke="#566170" stroke-width="1.3" stroke-linejoin="round"/><g transform="rotate(-20 92 44)"><rect x="82" y="8" width="20" height="54" rx="3" fill="#a7b1bd" stroke="#566170" stroke-width="1.2"/><rect x="85" y="2" width="14" height="8" rx="2" fill="#2f353c"/><rect x="86" y="62" width="12" height="12" fill="#e3e8ee" stroke="#566170" stroke-width="1"/><rect x="85.5" y="14" width="4" height="42" fill="#fff" opacity=".35"/></g><rect x="60" y="86" width="64" height="6" rx="2" fill="#2f353c"/><rect x="82" y="83" width="20" height="3" fill="#bfe3f5" stroke="#4f88b4" stroke-width=".8"/><circle cx="140" cy="76" r="13" fill="#d9a441" stroke="#977321" stroke-width="1.3"/><circle cx="140" cy="76" r="7" fill="#f0cf7a" stroke="#977321" stroke-width="1"/><path d="M140 63v5M140 84v5M127 76h5M148 76h5M130.8 66.8l3.5 3.5M145.7 81.7l3.5 3.5M149.2 66.8l-3.5 3.5M134.3 81.7l-3.5 3.5" stroke="#977321" stroke-width="1.2"/><path d="M158 62q8 14 0 28" fill="none" stroke="#d9a441" stroke-width="2.4" stroke-linecap="round"/><path d="M154 92l5 -1l-1 -6Z" fill="#d9a441"/>' },
     { id: 'archimedes', nazev: 'Archimédův šroub', ucel: 'dopr', proc: 'Otáčející se šroubovice v trubce vynáší vodu nahoru.',
-      kresba: '<rect x="10" y="100" width="90" height="26" class="voda"/><g transform="rotate(-30 110 80)"><rect x="30" y="64" width="170" height="32" rx="6" class="sklo"/><path d="M40 96 L52 64 M60 96 L72 64 M80 96 L92 64 M100 96 L112 64 M120 96 L132 64 M140 96 L152 64 M160 96 L172 64 M180 96 L192 64" class="cara c-chod1"/></g>' },
+      kresba: '<path d="M6 104h84v22H6Z" fill="#6fb0e6" fill-opacity=".6"/><path d="M6 104h84" stroke="#3f86c8" stroke-width="2"/><path d="M4 100v28h88v-28" fill="none" stroke="#7f8b99" stroke-width="2.4" stroke-linejoin="round"/><path d="M150 66h62v14h-62Z" fill="#6fb0e6" fill-opacity=".6"/><path d="M146 60v22h68V60" fill="none" stroke="#7f8b99" stroke-width="2.4" stroke-linejoin="round"/><g transform="rotate(-30 110 80)"><rect x="30" y="64" width="150" height="32" rx="6" fill="#bfe3f5" fill-opacity=".35" stroke="#5f93b8" stroke-width="1.6"/><path d="M24 80H196" stroke="#566170" stroke-width="3"/><path d="M40 96Q46 80 52 64M60 96Q66 80 72 64M80 96Q86 80 92 64M100 96Q106 80 112 64M120 96Q126 80 132 64M140 96Q146 80 152 64M160 96Q166 80 172 64" stroke="#1f9a8a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M40 94Q46 84 50 72M60 94Q66 84 70 72" stroke="#6fb0e6" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/><path d="M196 80v-14h10" fill="none" stroke="#566170" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="204" y="62" width="10" height="7" rx="3.5" fill="#2f353c"/></g><path d="M172 44q6 6 4 16" stroke="#3f86c8" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="4 3"/>' },
     { id: 'mlynek', nazev: 'Mlýnek na maso', ucel: 'dopr', proc: 'Šnek uvnitř posouvá maso k nožům a sítku.',
-      kresba: '<rect x="40" y="58" width="120" height="40" rx="10" class="kov"/><path d="M80 58 L70 22 H120 L110 58Z" class="kov"/><path d="M52 98 L62 58 M72 98 L82 58 M92 98 L102 58 M112 98 L122 58 M132 98 L142 58" class="cara c-chod1"/><rect x="160" y="62" width="10" height="32" class="kov-tmavy"/><path d="M40 78 H20 V40" class="cara silna c-kov"/>' },
+      kresba: '<path d="M74 58L62 22h66l-12 36Z" fill="#a7b1bd" stroke="#566170" stroke-width="1.3" stroke-linejoin="round"/><path d="M62 22h66" stroke="#e3e8ee" stroke-width="3" stroke-linecap="round"/><circle cx="84" cy="30" r="7" fill="#cf6a6f"/><circle cx="100" cy="28" r="8" fill="#d97a7e"/><circle cx="112" cy="32" r="6" fill="#cf6a6f"/><rect x="40" y="58" width="122" height="40" rx="12" fill="#a7b1bd" stroke="#566170" stroke-width="1.4"/><rect x="48" y="64" width="106" height="28" rx="8" fill="#2a3038" opacity=".55"/><path d="M56 92Q62 78 68 64M76 92Q82 78 88 64M96 92Q102 78 108 64M116 92Q122 78 128 64M136 92Q142 78 148 64" stroke="#1f9a8a" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M48 78h106" stroke="#e3e8ee" stroke-width="2.4"/><rect x="160" y="60" width="11" height="36" rx="2" fill="#6b7785" stroke="#566170" stroke-width="1.2"/><path d="M163 66v24M167 66v24" stroke="#566170" stroke-width=".9"/><path d="M173 68q10 2 14 12M173 78q10 2 12 14M173 88q8 2 10 12" stroke="#cf6a6f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 78H22V40" fill="none" stroke="#566170" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="28" width="12" height="16" rx="5" fill="#8d6337"/><path d="M92 98v12h-14v8h44v-8h-14V98Z" fill="#6b7785" stroke="#566170" stroke-width="1.2" stroke-linejoin="round"/>' },
   ];
 
   function tridicka() {

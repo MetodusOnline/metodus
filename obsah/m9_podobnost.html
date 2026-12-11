@@ -12,10 +12,12 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../kresby.css">
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
   <script src="../uloha.js"></script>
+  <script src="../kresby.js"></script>
   <style>
     .uloha-text { max-width: 640px; font-size: 1.02rem; line-height: 1.6; }
     .uloha-text b { color: var(--accent); }
@@ -23,7 +25,7 @@
     .vzorec b { color: var(--accent); font-weight: 600; }
 
     /* ---- společná kresba dvojice útvarů ---- */
-    .kresba { width: min(430px, 96%); }
+    .kresba { width: 430px; max-width: 100%; }
     .kresba .maly, .scena .maly { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
     .kresba .velky, .scena .velky { fill: rgba(230,170,60,0.25); stroke: var(--warn); stroke-width: 2.5; }
     .kresba .popis { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
@@ -85,12 +87,12 @@
       background: var(--bg-elevated); border: 1px solid var(--border);
       border-radius: 12px; padding: 10px 8px;
     }
-    .pomery .nadpis { color: var(--text-faint); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .pomery .nadpis { color: var(--text-faint); font-size: var(--pismo-xs, .8125rem); text-transform: uppercase; letter-spacing: 0.5px; }
     .pomery .nasobek { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 3px 0 2px; }
     .pomery .delka .nasobek { color: var(--accent); }
-    .pomery .obsah .nasobek { color: var(--warn); }
+    .pomery .obsah .nasobek { color: var(--zvyraz-text, var(--warn)); }
     .pomery .objem .nasobek { color: var(--ok); }
-    .pomery .detail { color: var(--text-muted); font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+    .pomery .detail { color: var(--text-muted); font-size: var(--pismo-xs, .8125rem); font-variant-numeric: tabular-nums; }
     @media (max-width: 520px) {
       .pomery { grid-template-columns: 1fr; gap: 7px; }
       .pomery .bunka { display: flex; align-items: baseline; gap: 9px; text-align: left; padding: 7px 12px; }
@@ -523,14 +525,14 @@ function stin() {
       <polygon class="trojuhelnik maly" id="troj1"/>
       <polygon class="trojuhelnik velky" id="troj2"/>
       <g id="slunce">
-        <circle r="16" fill="var(--warn)"/>
+        <circle class="kr-slunce" r="16"/>
         <g id="slunceParsky"></g>
       </g>
       <line class="zem" x1="14" y1="248" x2="586" y2="248"/>
       <g id="stiny"></g>
       <line class="paprsek" id="paprsek1"/>
       <line class="paprsek" id="paprsek2"/>
-      <line class="kota" id="tyc" stroke-width="6" stroke-linecap="round"/>
+      <line id="tyc" stroke="#f6f6f6" stroke-width="6" style="filter:drop-shadow(0 0 1px rgba(0,0,0,.75))"/><line id="tycPruhy" stroke="#d0392b" stroke-width="6" stroke-dasharray="9 9"/>
       <g id="objekt"></g>
       <text class="popis zvyraz" id="popisTyc"></text>
       <text class="popis" id="popisStinTyce"></text>
@@ -613,28 +615,36 @@ function prekresliStin() {
   const vT = d.vyskaTyce * MER, vS = ST.VYSKA;
   const sT = stinT * MER, sS = stinS * MER;
 
-  $('tyc').setAttribute('x1', xT); $('tyc').setAttribute('y1', ZEM);
-  $('tyc').setAttribute('x2', xT); $('tyc').setAttribute('y2', ZEM - vT);
+  for (const id of ['tyc', 'tycPruhy']) {            // výtyčka: červenobílé pruhy
+    $(id).setAttribute('x1', xT); $(id).setAttribute('y1', ZEM);
+    $(id).setAttribute('x2', xT); $(id).setAttribute('y2', ZEM - vT);
+  }
 
+  /* objekt: strom s korunou ze tří chomáčů, dům s okny a střechou, nebo stožár s lampou; výška je vždy vS */
   if (d.objekt.id === 'strom') {
+    const k = vS * 0.27;
     $('objekt').innerHTML =
-      `<line x1="${xS}" y1="${ZEM}" x2="${xS}" y2="${ZEM - vS * 0.55}" stroke="#8a5a3b" stroke-width="9"/>
-       <ellipse cx="${xS}" cy="${ZEM - vS * 0.72}" rx="${vS * 0.26}" ry="${vS * 0.28}"
-                fill="var(--ok)" opacity="0.9"/>`;
+      `<path d="M${xS - 6} ${ZEM}Q${xS - 3} ${ZEM - vS * 0.3} ${xS - 2.5} ${ZEM - vS * 0.62}H${xS + 2.5}Q${xS + 3} ${ZEM - vS * 0.3} ${xS + 6} ${ZEM}Z" fill="#8a5a3b"/>
+       <path d="M${xS} ${ZEM - vS * 0.36}l${k * 0.5} ${-k * 0.5}M${xS} ${ZEM - vS * 0.44}l${-k * 0.45} ${-k * 0.4}" stroke="#8a5a3b" stroke-width="3" stroke-linecap="round"/>
+       <circle cx="${xS - k * 0.5}" cy="${ZEM - vS * 0.62}" r="${k * 0.72}" fill="#4f9a55"/>
+       <circle cx="${xS + k * 0.5}" cy="${ZEM - vS * 0.64}" r="${k * 0.74}" fill="#57a35c"/>
+       <circle cx="${xS}" cy="${ZEM - vS * 0.78}" r="${k * 0.8}" fill="#5fae63"/>
+       <circle cx="${xS - k * 0.22}" cy="${ZEM - vS * 0.86}" r="${k * 0.36}" fill="#8fd08a" opacity=".6"/>`;
   } else if (d.objekt.id === 'budova') {
-    const s = sirka;
+    const s = sirka, x0 = xS - s / 2, y0 = ZEM - vS;
     $('objekt').innerHTML =
-      `<rect x="${xS - s / 2}" y="${ZEM - vS}" width="${s}" height="${vS}"
-             fill="var(--bg-control)" stroke="var(--border-strong)" stroke-width="2"/>` +
+      `<rect x="${x0}" y="${y0 + vS * 0.06}" width="${s}" height="${vS * 0.94}" fill="#d9cdb8" stroke="#7d7466" stroke-width="1.5"/>
+       <rect x="${x0 + s * 0.72}" y="${y0 + vS * 0.06}" width="${s * 0.28}" height="${vS * 0.94}" fill="#000" opacity=".1"/>
+       <path d="M${x0 - 3} ${y0 + vS * 0.06}H${x0 + s + 3}V${y0}H${x0 - 3}Z" fill="#8b5a44" stroke="#5f3d2e" stroke-width="1.2"/>` +
       Array.from({ length: 4 }, (_, r) => Array.from({ length: 2 }, (_, c) =>
-        `<rect x="${xS - s / 2 + s * (0.2 + c * 0.42)}" y="${ZEM - vS + vS * (0.12 + r * 0.2)}"
-               width="${s * 0.18}" height="${vS * 0.1}" fill="var(--warn)" opacity="0.55"/>`).join('')).join('');
+        `<rect x="${x0 + s * (0.17 + c * 0.42)}" y="${y0 + vS * (0.15 + r * 0.19)}" width="${s * 0.24}" height="${vS * 0.105}" fill="#9cc8ee" stroke="#5d6f80" stroke-width="1"/>`).join('')).join('') +
+      `<rect x="${xS - s * 0.11}" y="${ZEM - vS * 0.115}" width="${s * 0.22}" height="${vS * 0.115}" fill="#7a5632" stroke="#4f3820" stroke-width="1"/>`;
   } else {
     $('objekt').innerHTML =
-      `<line x1="${xS}" y1="${ZEM}" x2="${xS}" y2="${ZEM - vS}"
-             stroke="var(--text-muted)" stroke-width="5"/>
-       <line x1="${xS - vS * 0.12}" y1="${ZEM - vS * 0.9}" x2="${xS + vS * 0.12}" y2="${ZEM - vS * 0.9}"
-             stroke="var(--text-muted)" stroke-width="4"/>`;
+      `<path d="M${xS - 4} ${ZEM}L${xS - 2} ${ZEM - vS * 0.94}H${xS + 2}L${xS + 4} ${ZEM}Z" fill="var(--kr-kov)" stroke="var(--kr-kov-tmavy)" stroke-width="1"/>
+       <rect x="${xS - 8}" y="${ZEM - 5}" width="16" height="5" rx="1.5" fill="var(--kr-kov-tmavy)"/>
+       <path d="M${xS} ${ZEM - vS * 0.94}q0 ${-vS * 0.06} ${vS * 0.1} ${-vS * 0.06}" fill="none" stroke="var(--kr-kov-tmavy)" stroke-width="3" stroke-linecap="round"/>
+       <path d="M${xS + vS * 0.06} ${ZEM - vS}h${vS * 0.1}l-4 7h${-vS * 0.1 + 8}Z" fill="var(--kr-kov-tmavy)"/><ellipse cx="${xS + vS * 0.11}" cy="${ZEM - vS + 8}" rx="${vS * 0.035}" ry="2.5" fill="var(--kr-zluta)"/>`;
   }
 
   // podobné pravoúhlé trojúhelníky: výška + stín + paprsek
@@ -661,7 +671,7 @@ function prekresliStin() {
     const a = i * Math.PI / 4;
     return `<line x1="${Math.cos(a) * 20}" y1="${Math.sin(a) * 20}" ` +
            `x2="${Math.cos(a) * 26}" y2="${Math.sin(a) * 26}" ` +
-           `stroke="var(--warn)" stroke-width="2.5" stroke-linecap="round"/>`;
+           `stroke="var(--kr-zluta)" stroke-width="2.8" stroke-linecap="round"/>`;
   }).join('');
 
   const popis = (el, x, y, text) => {

@@ -29,12 +29,12 @@
     .atlas-mikro { width: min(100%, 980px); margin: 0 0 20px; }
     .atlas-mikro h2 { margin: 0 0 4px; font-size: 1.2rem; }
     .atlas-mikro > p { margin: 0 0 12px; color: var(--text-muted); }
-    .mikro-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+    .mikro-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
     .mikro-grid details { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 13px;
       background: var(--bg-panel); }
     .mikro-grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #f8f1df; }
     .mikro-grid summary { padding: 8px 9px; cursor: pointer; font-size: .82rem; font-weight: 750; }
-    .mikro-grid p { margin: 0; padding: 0 9px 10px; color: var(--text-muted); font-size: .75rem; line-height: 1.4; }
+    .mikro-grid p { margin: 0; padding: 0 9px 10px; color: var(--text-muted); font-size: var(--pismo-xs, .8125rem); line-height: 1.4; }
     @media (max-width: 760px) { .mikro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 360px) { .mikro-grid { grid-template-columns: 1fr; } }
   </style>
@@ -99,6 +99,9 @@
       <details><summary>Trepka</summary><img src="img/pr/pr6-mikro-trepka.webp" alt="Model trepky s brvami, ústní rýhou, jádry a pulzujícími vakuolami." width="768" height="768"><p>Jednobuněčný prvok; pohybuje se pomocí brv.</p></details>
       <details><summary>Měňavka</summary><img src="img/pr/pr6-mikro-menavka.webp" alt="Model měňavky s panožkami, jádrem, potravními a pulzující vakuolou." width="768" height="768"><p>Mění tvar a panožkami se pohybuje i přijímá potravu.</p></details>
       <details><summary>Kvasinka</summary><img src="img/pr/pr6-mikro-kvasinka.webp" alt="Model pučících kvasinek s buněčnou stěnou, jádrem a velkou vakuolou." width="768" height="768"><p>Jednobuněčná houba; na obrázku je vidět pučení.</p></details>
+      <details><summary>Sinice</summary><img src="img/pr/pr6-mikro-sinice.webp" alt="Model vlákna sinice: řetízek modrozelených buněk bez jádra s jednou větší světlou buňkou." width="768" height="768"><p>Bakterie schopná fotosyntézy; buňky drží ve vlákně pohromadě.</p></details>
+      <details><summary>Krásnoočko</summary><img src="img/pr/pr6-mikro-krasnoocko.webp" alt="Model krásnoočka: vřetenovitá buňka s bičíkem, červenou světločivnou skvrnou, zelenými chloroplasty a jádrem." width="768" height="768"><p>Prvok s bičíkem; na světle si díky chloroplastům vyrábí živiny.</p></details>
+      <details><summary>Plíseň</summary><img src="img/pr/pr6-mikro-plisen.webp" alt="Model plísně: síť vláken, z níž vyrůstají stopky s kulovitými výtrusnicemi plnými výtrusů." width="768" height="768"><p>Houba z tenkých vláken; ve výtrusnicích dozrávají výtrusy.</p></details>
     </div>
   </section>
 
@@ -125,10 +128,10 @@ const ORGANISMY = [
   { n: 'virus', e: '🧬', img: 'img/pr/pr6-mikro-virus.webp', alt: 'Model obalené virové částice s RNA.', popis: 'nebuněčná částice, která se množí jen uvnitř hostitelské buňky', typ: 'virus' },
   { n: 'trepka velká', e: '💧', img: 'img/pr/pr6-mikro-trepka.webp', alt: 'Model trepky s brvami, jádry a vakuolami.', popis: 'jednobuněčný prvok pohybující se pomocí brv', typ: 'prvok' },
   { n: 'měňavka', e: '🫧', img: 'img/pr/pr6-mikro-menavka.webp', alt: 'Model měňavky s panožkami, jádrem a vakuolami.', popis: 'prvok, který se pohybuje pomocí panožek', typ: 'prvok' },
-  { n: 'sinice', e: '🟢', popis: 'bakterie schopná fotosyntézy, přemnožuje se v teplé vodě', typ: 'bakterie' },
+  { n: 'sinice', e: '🟢', img: 'img/pr/pr6-mikro-sinice.webp', alt: 'Model vlákna sinice: řetízek modrozelených buněk bez jádra s jednou větší světlou buňkou.', popis: 'bakterie schopná fotosyntézy, přemnožuje se v teplé vodě', typ: 'bakterie' },
   { n: 'kvasinka', e: '🍞', img: 'img/pr/pr6-mikro-kvasinka.webp', alt: 'Model pučících kvasinek s jádrem a vakuolou.', popis: 'jednobuněčná houba, kterou využíváme při kvašení', typ: 'houba' },
-  { n: 'krásnoočko', e: '🟩', popis: 'jednobuněčný organismus s bičíkem a zelenými barvivy', typ: 'prvok' },
-  { n: 'plíseň', e: '🧫', popis: 'houba tvořící vlákna, roste na starém pečivu', typ: 'houba' },
+  { n: 'krásnoočko', e: '🟩', img: 'img/pr/pr6-mikro-krasnoocko.webp', alt: 'Model krásnoočka: vřetenovitá buňka s bičíkem, červenou světločivnou skvrnou, zelenými chloroplasty a jádrem.', popis: 'jednobuněčný organismus s bičíkem a zelenými barvivy', typ: 'prvok' },
+  { n: 'plíseň', e: '🧫', img: 'img/pr/pr6-mikro-plisen.webp', alt: 'Model plísně: síť vláken, z níž vyrůstají stopky s kulovitými výtrusnicemi.', popis: 'houba tvořící vlákna, roste na starém pečivu', typ: 'houba' },
 ];
 
 const NEMOCI = [

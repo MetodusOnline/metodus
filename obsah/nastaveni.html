@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../common.css">
   <script src="../theme.js"></script>
   <script src="../ik.js"></script>
+  <script src="../znaky.js" defer></script>
   <script src="../barvy-predmetu.js"></script>
   <script src="../ikony.js"></script>
   <script src="../podpis.js" defer></script>
@@ -96,7 +97,7 @@
     .tabulka .popis-klice { color: var(--text); }
     .tabulka td.akce-bunka { white-space: nowrap; text-align: right; }
     .tabulka td.akce-bunka button { padding: 4px 8px; font-size: 0.8rem; }
-    .hodnota { margin-top: 6px; max-height: 220px; overflow: auto; background: var(--bg-deep); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-size: 0.75rem; white-space: pre-wrap; word-break: break-all; color: var(--text-muted); }
+    .hodnota { margin-top: 6px; max-height: 220px; overflow: auto; background: var(--bg-deep); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-size: var(--pismo-xs, .8125rem); white-space: pre-wrap; word-break: break-all; color: var(--text-muted); }
     .skupina-klicu td { background: var(--bg-elevated); font-weight: 600; color: var(--text-muted); font-size: 0.8rem; }
     .prazdne { color: var(--text-faint); font-size: 0.88rem; padding: 6px 0; }
     .hlaska { min-height: 1.3em; font-size: 0.86rem; color: var(--ok); margin-top: 8px; }
@@ -114,10 +115,10 @@
     .motiv input:checked + .karta { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
     .motiv input:focus-visible + .karta { outline: 2px solid var(--accent); outline-offset: 3px; }
     .motiv .nahled { display: block; height: 64px; padding: 10px; }
-    .motiv .nahled .okno { display: block; height: 100%; border-radius: 6px; padding: 7px 8px; font-size: 0.75rem; line-height: 1.3; }
+    .motiv .nahled .okno { display: block; height: 100%; border-radius: 6px; padding: 7px 8px; font-size: var(--pismo-xs, .8125rem); line-height: 1.3; }
     .motiv .nahled .okno b { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 4px; font-weight: 600; }
     .motiv .jmeno { display: block; padding: 8px 10px; font-size: 0.88rem; border-top: 1px solid var(--border); }
-    .motiv .jmeno small { display: block; color: var(--text-faint); font-size: 0.76rem; }
+    .motiv .jmeno small { display: block; color: var(--text-faint); font-size: var(--pismo-xs, .8125rem); }
 
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     @media (max-width: 560px) {

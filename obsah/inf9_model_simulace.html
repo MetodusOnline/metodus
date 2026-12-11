@@ -12,18 +12,22 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
   <script src="../uloha.js"></script>
   <style>
-    .graf { width: min(440px, 96%); }
+    .graf { width: 440px; max-width: 100%; }
     .graf .osy { stroke: var(--text-muted); stroke-width: 2; }
     .graf .mrizka { stroke: var(--border); stroke-width: 1; }
     .graf .krivka { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
     .graf .cil { stroke: var(--ok); stroke-width: 2; stroke-dasharray: 6 5; }
     .graf .popis { fill: var(--text-faint); font-size: 11px; }
-    .ovladace-modelu { display: flex; flex-direction: column; gap: 10px; width: min(440px, 96%); }
+    /* na telefonu se kresba zmenší asi na 60 % – popisky větší, aby zůstaly čitelné */
+    @media (max-width: 560px) { .graf .popis { font-size: 15px; } }
+    .ovladace-modelu { display: flex; flex-direction: column; gap: 10px; width: 440px; max-width: 100%; }
     .ovladace-modelu label { display: flex; align-items: center; gap: 10px; font-size: 0.9rem;
       color: var(--text-muted); }
     .ovladace-modelu input[type=range] { flex: 1; }
@@ -38,6 +42,28 @@
 <body>
   <h1>Modely a simulace</h1>
   <p class="podtitul">Model populace, vliv parametrů a porovnání modelu se skutečností.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Co je model a k čemu je simulace</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p><b>Model</b> je zjednodušený obraz skutečnosti. Nechává si jen to, co je pro danou otázku důležité, a zbytek vynechá. <b>Simulace</b> pak model krok za krokem „přehrává“ v čase: z dnešního stavu spočítá zítřejší, z něj další a tak dál.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Graf: křivka modelu populace nejdřív rychle roste a pak se ustálí pod únosnou kapacitou; naměřené body leží kolem křivky."><path class="c" d="M44 20V184H332"/><path class="c ten d" d="M44 54H332"/><path class="la" d="M44 177.5L64 174.1L84 169.1L104 161.8L124 151.7L144 138.3L164 122.0L184 104.2L204 87.3L224 73.6L244 64.5L264 59.2L284 56.4L304 55.1L324 54.5"/><circle class="p" cx="64" cy="178.1" r="3.5"/><circle class="p" cx="104" cy="155.8" r="3.5"/><circle class="p" cx="144" cy="145.3" r="3.5"/><circle class="p" cx="184" cy="99.2" r="3.5"/><circle class="p" cx="224" cy="79.6" r="3.5"/><circle class="p" cx="264" cy="55.2" r="3.5"/><circle class="p" cx="304" cy="60.1" r="3.5"/><text class="l tm" x="52" y="46">únosná kapacita prostředí</text><text class="tm" x="316" y="200">čas</text><text class="l tm" x="6" y="16">počet jedinců</text><text class="l ta" x="196" y="120">model</text><text class="l" x="196" y="140">● naměřená data</text></svg>
+          <figcaption>Model (čára) zachycuje hlavní průběh. Skutečná data (body) se od něj vždy trochu liší.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Parametr</h3><p>Číslo, kterým model nastavíš. Náš model populace má dva: <b>rychlost růstu</b> a <b>únosnou kapacitu</b> prostředí.</p></article>
+        <article class="vyklad-karta"><h3>Co model předpoví</h3><p>Malá populace roste rychle, protože má dost potravy i místa. Čím víc se blíží kapacitě, tím růst slábne, až se počet ustálí.</p></article>
+        <article class="vyklad-karta"><h3>Hranice modelu</h3><p>Model neví o nemocech, suchu ani lovcích, pokud jsme je do něj nedali. Platí jen za podmínek, pro které vznikl.</p></article>
+      </div>
+      <p>Proto se výsledek simulace vždy <b>porovnává s naměřenými daty</b>. Když se od nich liší, není „špatně příroda“ – modelu něco chybí nebo má špatně nastavený parametr. Častá chyba je brát výstup modelu jako jistotu místo jako odhad.</p>
+      <aside class="zapamatuj">Model zjednodušuje, simulace počítá, co se podle modelu stane. Důvěřovat se mu dá jen tak, jak dobře souhlasí se skutečností.</aside>
+    </div>
+  </details>
 
   <div class="rezimy" id="rezimy">
     <button data-rezim="simulace" data-faze="vyuka" class="active">Zkoušej model</button>
@@ -95,8 +121,8 @@ function svgGraf(hodnoty, kapacita, cil) {
     <line class="osy" x1="34" y1="14" x2="34" y2="172"/>
     <line class="osy" x1="30" y1="172" x2="424" y2="172"/>
     <path class="krivka" d="${d}"/>
-    <text class="popis" x="370" y="192">čas (kroky)</text>
-    <text class="popis" x="4" y="12">počet jedinců</text>
+    <text class="popis" x="426" y="194" text-anchor="end">čas (kroky)</text>
+    <text class="popis" x="4" y="14">počet jedinců</text>
   </svg>`;
 }
 

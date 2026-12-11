@@ -1,0 +1,28 @@
+Vygeneruj jeden obrázek a ulož ho jako arch-02.png do aktuální složky.
+
+Asset: icon sprite sheet for the Metodus Czech educational website. Match the painting style of vzor-styl.png and arch-01.png in this folder (watercolor and gouache with fine dark ink outlines, warm ivory paper #faf6ec, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from upper left), SIMPLIFIED FOR SMALL ICONS exactly like arch-01.png: one bold, chunky object or tight group per icon, strong clear silhouette, slightly thicker ink outline, few details, flat even ivory background, readable when shrunk to 24 px.
+
+Layout (very important): square 1:1 image, an exact 4 × 4 grid of 16 equal invisible cells, 4 rows and 4 columns, read left to right, top to bottom. Each icon is centered in its own cell and fills about 70 % of the cell, with clear empty ivory space between icons; nothing may cross into a neighbouring cell. No grid lines, no frames, no borders, no text, no words, no labels, no watermark. Single letters, digits or math symbols only where the description asks for them.
+
+Icons in order:
+1. Two theatre masks, one smiling and one sad.
+2. A red toadstool mushroom with white dots.
+3. A folded paper map with green and blue areas.
+4. Two dark animal paw prints.
+5. A warm yellow sun with rays.
+6. A small red family car, side view.
+7. A tear-off wall calendar with a blank page.
+8. A grey metal gear wheel.
+9. Two crossed medieval swords.
+10. A brown teddy bear.
+11. A translucent ice cube.
+12. A modern office building with many windows.
+13. Three small family houses with red roofs.
+14. A blue sea wave with white foam.
+15. A hand mirror with a wooden frame.
+16. A swirling gust of wind drawn as light blue curls.
+
+Important: no letters, digits or symbols anywhere; each object is a simple, literal, instantly recognisable picture for children.
+
+Emoji: 🎭 🍄 🗺️ 🐾 ☀️ 🚗 🗓️ ⚙️ ⚔️ 🧸 🧊 🏢 🏘️ 🌊 🪞 💨
+Generator: Codex CLI (vestavěný ImageGen)

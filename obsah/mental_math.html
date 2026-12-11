@@ -23,7 +23,7 @@
 .operace { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .operace button {
   background: var(--bg-control); border: 2px solid var(--border-strong); color: var(--text);
-  border-radius: 10px; padding: 10px 16px; font-size: 1.3rem; cursor: pointer; font-family: inherit;
+  border-radius: 10px; padding: 6px 16px; min-width: 52px; min-height: 44px; font-size: 1.5rem; font-weight: 700; line-height: 1; cursor: pointer; font-family: inherit;
 }
 .operace button.zapnuto { background: var(--accent); border-color: var(--accent); color: var(--na-akcentu, #fff); }
 </style>
@@ -71,10 +71,10 @@
 
   <div class="rezimy" id="nastaveni">
     <div class="operace" id="operace">
-      <button data-op="+" class="zapnuto" aria-pressed="true">➕</button>
-      <button data-op="-" class="zapnuto" aria-pressed="true">➖</button>
-      <button data-op="*" aria-pressed="false">✖️</button>
-      <button data-op="/" aria-pressed="false">➗</button>
+      <button data-op="+" class="zapnuto" aria-pressed="true" aria-label="Sčítání">+</button>
+      <button data-op="-" class="zapnuto" aria-pressed="true" aria-label="Odčítání">−</button>
+      <button data-op="*" aria-pressed="false" aria-label="Násobení">×</button>
+      <button data-op="/" aria-pressed="false" aria-label="Dělení">÷</button>
     </div>
     <label>Obtížnost
       <select id="uroven">

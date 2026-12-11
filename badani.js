@@ -488,7 +488,10 @@
     function nova() {
       aktualni = { data: dalsiData(), token: {}, odpovezeno: false, chyby: 0 };
       vykresli();
-      if (window.Kostra) window.Kostra.otazka();
+      // správná možnost jde s otázkou jako řešení pro pracovní list (kostra.js)
+      const spravna = (aktualni.data.moznosti || []).find(m => m.ok);
+      const bezZnacek = s => String(s).replace(/[&<>]/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[z]));
+      if (window.Kostra) window.Kostra.otazka(spravna ? bezZnacek(spravna.t) : null);
     }
 
     function vykresli() {
@@ -582,7 +585,10 @@
     pripojStyl();
     sestavPanel();
     zalozka = prvniNehotovy();
-    if (def.otazky.length) Otazky.nova();
+    if (def.otazky.length) {
+      Otazky.nova();
+      document.addEventListener('metodus:dalsi', () => Otazky.nova());   // pracovní list si říká o další otázku
+    }
     popisSpoustece();
     vykresli();
     if (def.nad) drzNad(def.nad);
