@@ -25,8 +25,9 @@
       font-variant-numeric: tabular-nums; }
     .planPrahy { width: min(440px, 94%); }
     .planPrahy .podklad { fill: var(--bg-control); }
-    .planPrahy .reka { fill: none; stroke: #4a90d9; stroke-width: 16; stroke-linecap: round; opacity: 0.55; }
-    .planPrahy .popisReky { fill: #6aa9e0; font-size: 12px; }
+    .planPrahy .reka { fill: color-mix(in srgb, #4a90d9 45%, var(--bg-elevated)); stroke: #4a90d9; stroke-width: 1; }
+    .planPrahy .popisReky { fill: var(--text-muted); font-size: 13px; font-style: italic; }
+    .mapa-zdroj { color: var(--text-muted); font-size: var(--pismo-xs); margin: 4px 0 0; }
     .planPrahy .misto { cursor: pointer; }
     .planPrahy .misto .terc { fill: transparent; stroke: var(--accent); stroke-width: 2; }
     .planPrahy .misto .stred { fill: var(--accent); }
@@ -150,38 +151,39 @@ const skore = Uloha.skore('metodus_d7_lucemburkove', $('skore'));
 let rezim = 'stavby';
 function odezvaEl() { const d = document.createElement('div'); d.className = 'odezva'; return d; }
 
-/* Schematický plán Prahy – Vltava a významná místa (souřadnice ve výřezu SVG) */
+/* Plán Prahy: dnešní tok Vltavy s ostrovy (ZABAGED, © ČÚZK, CC BY 4.0) a skutečná poloha míst.
+   Výřez 14,3895–14,4335° v. d., horní okraj 50,0955° s. š.; x = (délka − 14,3895) · 9090,9, y = (50,0955 − šířka) · 14167. */
 const MISTA = [
-  { klic: 'hrad', nazev: 'Pražský hrad s katedrálou sv. Víta', x: 150, y: 115,
+  { klic: 'hrad', nazev: 'Pražský hrad s katedrálou sv. Víta', x: 101, y: 67,
     info: 'stavbu gotické katedrály zahájil Karel IV. roku 1344, stavitelé Matyáš z Arrasu a Petr Parléř' },
-  { klic: 'most', nazev: 'Karlův most', x: 196, y: 168,
+  { klic: 'most', nazev: 'Karlův most', x: 199, y: 127,
     info: 'základní kámen byl položen roku 1357, nahradil zbořený Juditin most' },
-  { klic: 'karolinum', nazev: 'Karolinum (univerzita)', x: 250, y: 178,
+  { klic: 'karolinum', nazev: 'Karolinum (univerzita)', x: 310, y: 130,
     info: 'univerzita byla založena roku 1348 jako první ve střední Evropě' },
-  { klic: 'noveMesto', nazev: 'Nové Město pražské', x: 262, y: 243,
+  { klic: 'noveMesto', nazev: 'Nové Město pražské', x: 277, y: 280,
     info: 'založeno roku 1348, Karlovo náměstí patřilo k největším v Evropě' },
-  { klic: 'hladova', nazev: 'Hladová zeď na Petříně', x: 112, y: 178,
+  { klic: 'hladova', nazev: 'Hladová zeď na Petříně', x: 73, y: 203,
     info: 'hradba z let 1360–1362; podle pověsti dal Karel IV. stavět, aby dal chudým práci' },
-  { klic: 'emauzy', nazev: 'klášter Na Slovanech (Emauzy)', x: 240, y: 262,
+  { klic: 'emauzy', nazev: 'klášter Na Slovanech (Emauzy)', x: 257, y: 330,
     info: 'založen roku 1347 pro mnichy sloužící ve staroslověnštině' },
-  { klic: 'vysehrad', nazev: 'Vyšehrad', x: 258, y: 305,
+  { klic: 'vysehrad', nazev: 'Vyšehrad', x: 259, y: 439,
     info: 'Karel IV. jej nechal opevnit; odtud vycházel korunovační průvod' },
-  { klic: 'stareMesto', nazev: 'Staroměstské náměstí', x: 258, y: 152,
+  { klic: 'stareMesto', nazev: 'Staroměstské náměstí', x: 286, y: 112,
     info: 'srdce Starého Města, kupecké centrum středověké Prahy' },
 ];
 
 function svgPraha(vybrane) {
   const znacky = vybrane.map(m => `<g class="misto" data-klic="${m.klic}">
-      <circle class="terc" cx="${m.x}" cy="${m.y}" r="12"/>
-      <circle class="stred" cx="${m.x}" cy="${m.y}" r="4.5"/>
+      <circle class="terc" cx="${m.x}" cy="${m.y}" r="11"/>
+      <circle class="stred" cx="${m.x}" cy="${m.y}" r="4"/>
     </g>`).join('');
-  return `<svg class="planPrahy" viewBox="0 0 400 340">
-    <rect class="podklad" x="0" y="0" width="400" height="340" rx="12"/>
-    <path class="reka" d="M250 335 C240 300 215 275 205 245 C190 210 180 195 190 165
-      C200 135 235 105 250 70 C258 50 262 35 268 12"/>
-    <text class="popisReky" x="286" y="40" transform="rotate(12 286 40)">Vltava</text>
+  return `<svg class="planPrahy" viewBox="0 0 400 460">
+    <rect class="podklad" x="0" y="0" width="400" height="460" rx="12"/>
+    <path class="reka" fill-rule="evenodd" d="M374.0 -4.0L340.6 4.3L324.2 6.0L313.2 10.2L280.2 15.1L248.9 23.8L233.3 34.5L220.2 48.1L201.8 78.7L195.4 103.1L193.2 107.2L184.7 114.2L183.0 118.2L175.7 154.6L175.6 162.0L177.2 162.5L175.4 168.7L173.7 170.0L169.6 184.1L168.9 190.9L172.9 238.3L170.6 238.5L171.0 253.5L171.2 256.0L174.3 256.1L176.1 263.0L177.4 263.5L178.2 266.3L177.0 267.3L177.3 271.8L190.6 312.6L202.5 385.6L199.9 389.0L199.4 391.6L206.3 409.8L209.8 424.1L206.9 434.2L199.0 450.3L198.6 464.0L213.3 464.0L211.2 447.8L211.3 438.2L212.9 434.8L222.3 464.0L244.1 464.0L241.6 455.6L239.7 453.4L240.6 451.8L236.8 443.7L234.3 433.2L225.3 377.3L219.9 326.4L218.2 283.4L224.0 257.6L223.1 239.0L220.6 224.4L212.7 204.3L212.9 189.7L211.2 187.2L211.6 179.4L212.7 174.4L214.4 172.7L216.0 158.5L220.6 144.0L212.4 144.6L211.1 131.7L212.0 131.1L213.5 137.8L220.7 138.1L221.5 139.5L221.9 132.1L218.3 131.2L219.4 119.8L220.5 125.6L221.9 126.1L222.1 125.2L222.4 120.2L219.9 106.5L223.1 86.2L228.5 72.8L239.3 57.1L250.5 47.0L265.3 39.1L281.8 34.2L300.6 30.9L360.8 28.3L404.0 23.8L404.0 12.1L391.5 16.4L385.2 16.9L384.3 15.8L393.5 10.8L395.9 7.6L397.5 9.2L400.0 7.8L404.0 0.6L404.0 -4.0ZM179.5 275.6L178.5 267.9L180.8 275.3ZM192.4 203.7L191.9 229.1L191.4 231.3L189.4 233.0L186.8 227.4L180.3 196.1L183.4 176.1L186.0 171.8L187.2 173.1ZM181.2 263.3L183.0 274.3L178.1 258.2L174.5 240.0L172.7 213.1L173.6 212.2L174.9 213.0L180.6 238.7ZM214.3 256.9L206.4 230.0L206.2 218.8L206.6 214.5L209.0 213.1L211.7 214.7L214.2 218.5L218.7 232.7L218.1 243.4L216.0 253.5L218.3 259.6L216.5 268.9L213.4 258.3L214.4 258.1Z"/>
+    <text class="popisReky" x="150" y="330">Vltava</text>
     ${znacky}
-  </svg>`;
+  </svg>
+  <p class="mapa-zdroj">Dnešní tok Vltavy. Podklad: ZABAGED®, © ČÚZK, CC BY 4.0, zjednodušeno.</p>`;
 }
 
 function stavby() {

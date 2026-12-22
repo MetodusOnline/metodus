@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Němčina v situacích</title>
+  <meta name="description" data-kat content="Němčina v situacích: Čtení cedulí, jízdních řádů a zpráv, rozhovory v obchodě a na cestách, 4. pád, formulář a převod informací do češtiny. Interaktivní lekce – Další cizí jazyk, 8.–9. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Němčina v situacích – Metodus">
+  <meta property="og:description" content="Němčina v situacích: Čtení cedulí, jízdních řádů a zpráv, rozhovory v obchodě a na cestách, 4. pád, formulář a převod informací do češtiny. Interaktivní lekce – Další cizí jazyk, 8.–9. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .druh { display: block; font-size: var(--pismo-s); font-weight: 600; color: var(--text-muted); }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.5; max-width: 640px; overflow-wrap: anywhere; }
+    .pozn { font-size: var(--pismo-s); color: var(--text-muted); max-width: 640px; }
+    .moznosti button { max-width: 100%; white-space: normal; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+    .vyklad .obsah p span[lang="de"], .ukazka-kroky .obsah span[lang="de"], .napoveda span[lang="de"], .odezva span[lang="de"] { font-style: italic; }
+    .listek { text-align: left; width: min(440px, 100%); padding: var(--m3) var(--m4); border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg-panel); font-size: var(--pismo-m); line-height: 1.5; }
+    .listek > b:first-child { display: block; font-size: var(--pismo-l); margin-bottom: var(--m1); }
+    .listek table { width: 100%; border-collapse: collapse; }
+    .listek th, .listek td { text-align: left; padding: 5px 8px 5px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .listek th { font-size: var(--pismo-s); color: var(--text-muted); font-weight: 600; }
+    .listek td.cena { text-align: right; white-space: nowrap; padding-right: 0; font-variant-numeric: tabular-nums; }
+    .hovor { display: grid; gap: var(--m2); text-align: left; width: min(520px, 100%); font-size: var(--pismo-m); }
+    .hovor p { margin: 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-panel); }
+    .hovor p.ty { border-color: var(--accent); background: var(--accent-soft); }
+    .hovor small { display: block; font-size: var(--pismo-xs); color: var(--text-muted); font-weight: 600; }
+    .policko { display: flex; gap: var(--m3); align-items: baseline; justify-content: center; flex-wrap: wrap; font-size: var(--pismo-l); font-weight: 700; }
+    .policko i { font-style: normal; min-width: 130px; border-bottom: 2px dashed var(--accent); color: var(--accent); text-align: center; }
+    .formular { display: grid; gap: var(--m3); width: min(440px, 100%); text-align: left; }
+    .formular label { display: grid; gap: 4px; font-size: var(--pismo-s); font-weight: 600; }
+    .formular input { width: 100%; min-height: 44px; padding: 8px 12px; border: 2px solid var(--border-strong); border-radius: var(--radius); background: var(--bg-input); color: var(--text); font: inherit; font-size: var(--pismo-m); }
+    .formular input:focus { border-color: var(--accent); outline: 3px solid var(--accent-soft); }
+    .formular input.dobre { border-color: var(--ok); }
+    .formular input.vedle { border-color: var(--danger); }
+    .formular button.spatne { background: var(--danger); border-color: var(--danger); }
+    .formular button.spravne { background: var(--ok); border-color: var(--ok); }
+    .chyby-pole { margin: 0; padding-left: 20px; text-align: left; }
+    @media (max-width: 380px) { .karta { padding: var(--m3) var(--m2); } .listek { padding: var(--m2); } .listek th, .listek td { padding-right: 5px; } }
+  </style>
+</head>
+<body>
+  <h1>Němčina v situacích</h1>
+  <p class="podtitul">Čtení cedulí, jízdních řádů a zpráv, rozhovory v obchodě a na cestách, 4. pád, formulář a převod informací do češtiny.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak se domluvit, i když neznáš každé slovo</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Ceduli, jízdní řád ani jídelní lístek nemusíš přeložit celý. Nejdřív si řekni, <b>co potřebuješ zjistit</b>
+            (čas, cenu, místo), a pak hledej jen to. Pomohou čísla, názvy dnů a slova podobná češtině nebo angličtině.
+            Dej pozor na malá slova: <span lang="de">ab 17 Uhr</span> = od pěti, <span lang="de">bis 17 Uhr</span> = do pěti, <span lang="de">nur</span> = jen, <span lang="de">geschlossen</span> = zavřeno.</p>
+          <p>Když si něco objednáváš nebo kupuješ, řekneš <span lang="de">Ich möchte …</span> a věc dáš do <b>4. pádu</b>. Mění se v něm jen
+            <b>mužský rod</b>: <span lang="de">der → den</span>, <span lang="de">ein → einen</span>.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Členy v 1. a 4. pádě: ein Apfel se mění na einen Apfel, eine Suppe a ein Eis zůstávají stejné."><text class="tm" x="66" y="26">rod mužský</text><text class="tm" x="180" y="26">rod ženský</text><text class="tm" x="294" y="26">rod střední</text><text class="tm" x="180" y="48">1. pád – kdo, co?</text><rect class="bez" x="14" y="58" width="104" height="40" rx="6"/><rect class="bez" x="128" y="58" width="104" height="40" rx="6"/><rect class="bez" x="242" y="58" width="104" height="40" rx="6"/><text lang="de" x="66" y="83">ein Apfel</text><text lang="de" x="180" y="83">eine Suppe</text><text lang="de" x="294" y="83">ein Eis</text><path class="lb" d="M66 104 V132 M59 125 L66 133 L73 125"/><path class="c" d="M180 104 V132 M173 125 L180 133 L187 125 M294 104 V132 M287 125 L294 133 L301 125"/><rect class="b" x="14" y="140" width="104" height="40" rx="6"/><rect class="bez" x="128" y="140" width="104" height="40" rx="6"/><rect class="bez" x="242" y="140" width="104" height="40" rx="6"/><text lang="de" x="66" y="165">einen Apfel</text><text lang="de" x="180" y="165">eine Suppe</text><text lang="de" x="294" y="165">ein Eis</text><text class="tm" x="180" y="204">4. pád – koho, co? (po „ich möchte“)</text></svg>
+          <figcaption>Ve 4. pádě se mění jen člen mužského rodu, ostatní zůstávají.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>V obchodě a v restauraci</h3><p><span lang="de">Ich suche einen Pullover. Wie viel kostet das? Ich möchte bitte eine Suppe. Zahlen, bitte!</span></p></article>
+        <article class="vyklad-karta"><h3>Na cestách</h3><p><span lang="de">Eine Fahrkarte nach Linz, bitte. Von welchem Gleis fährt der Zug? Wo ist der Bahnhof?</span></p></article>
+        <article class="vyklad-karta"><h3>Schůzka</h3><p><span lang="de">Hast du am Samstag Zeit? Wann und wo treffen wir uns? Gute Idee! Leider nicht.</span></p></article>
+        <article class="vyklad-karta"><h3>Formulář</h3><p><span lang="de">Vorname</span> jméno, <span lang="de">Nachname</span> příjmení, <span lang="de">Wohnort</span> bydliště, <span lang="de">Geburtsort</span> místo narození, <span lang="de">Postleitzahl</span> PSČ, <span lang="de">Alter</span> věk.</p></article>
+      </div>
+      <p>Když <b>předáváš informaci</b> někomu, kdo německy neumí, nepřekládej slovo po slově. Řekni česky to podstatné: kdo,
+        co, kdy a kde. Zkontroluj si čas – <span lang="de">halb neun</span> je půl <b>deváté</b>, stejně jako v češtině.</p>
+      <aside class="zapamatuj">Po <span lang="de">ich möchte, ich habe, ich kaufe, ich suche, ich nehme</span> je 4. pád: <span lang="de">einen Apfel, eine Suppe, ein Eis</span>.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: cedule na dveřích obchodu</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Na dveřích visí: <span lang="de">Samstag nur bis 12 Uhr geöffnet. Sonntag geschlossen.</span> Je sobota, dvě hodiny odpoledne. Můžete s babičkou nakoupit?</p>
+      <ol class="kroky">
+        <li>Co potřebuju zjistit? Jestli je otevřeno <b>v sobotu ve 14 hodin</b>.</li>
+        <li>Najdu správný den: <span lang="de">Samstag</span> = sobota. Část o neděli (<span lang="de">Sonntag</span>) mě nezajímá.</li>
+        <li>Přečtu malá slova: <span lang="de">nur bis 12 Uhr</span> = jen <b>do</b> dvanácti, <span lang="de">geöffnet</span> = otevřeno.</li>
+        <li>Porovnám časy: 14 hodin je po dvanácté, takže už je zavřeno.</li>
+        <li>Předám to babičce česky, stručně a vlastními slovy.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ „Dnes už nenakoupíme, v sobotu mají jen do dvanácti a v neděli je zavřeno.“</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="cteni" class="active">Cedule a zprávy</button>
+    <button data-rezim="rozhovory">Rozhovory</button>
+    <button data-rezim="pad">4. pád</button>
+    <button data-rezim="udaje">Údaje o osobě</button>
+    <button data-rezim="formular">Vyplň formulář</button>
+    <button data-rezim="prevod">Řekni to dál</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>4. pád:</b> <span lang="de">der → den, ein → einen</span>; <span lang="de">die/eine</span> a <span lang="de">das/ein</span> se nemění. <span lang="de">Ich möchte einen Apfel, eine Suppe und ein Eis.</span>
+    <b>Malá slova:</b> <span lang="de">ab</span> od, <span lang="de">bis</span> do, <span lang="de">nur</span> jen, <span lang="de">unter</span> pod, <span lang="de">vor</span> před, <span lang="de">ohne</span> bez.
+    <b>Cedule:</b> <span lang="de">geöffnet</span> otevřeno, <span lang="de">geschlossen</span> zavřeno, <span lang="de">verboten</span> zakázáno, <span lang="de">frei</span> volno, <span lang="de">kostenlos</span> zdarma, <span lang="de">Verspätung</span> zpoždění, <span lang="de">Gleis</span> kolej.
+    <b>Formulář:</b> <span lang="de">Vorname</span> jméno, <span lang="de">Nachname</span> příjmení, <span lang="de">Alter</span> věk, <span lang="de">Wohnort</span> bydliště, <span lang="de">Geburtsort</span> místo narození, <span lang="de">Straße</span> ulice, <span lang="de">Postleitzahl</span> PSČ, <span lang="de">Muttersprache</span> mateřština.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+/* Německý text se v datech píše do složených závorek: {Guten Tag!} → <span lang="de">Guten Tag!</span>. */
+const nem = t => t.replace(/\{([^}]*)\}/g, '<span lang="de">$1</span>');
+const holy = t => t.replace(/[{}]/g, '').replace(/<[^>]+>/g, '');
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+const vyberJine = (pole, kolik) => Uloha.zamichej(pole).slice(0, kolik);
+function odezvaEl() { const d = document.createElement('div'); d.className = 'odezva'; return d; }
+
+/* q = { druh, text, extra, s: správná možnost, ok: vysvětlení, ne: [[možnost, proč je špatně], …], nemecky: možnosti jsou německy } */
+function poloz(q) {
+  const p = $('plocha');
+  const obal = t => q.nemecky ? '{' + t + '}' : t;
+  const moznosti = Uloha.zamichej([q.s, ...q.ne.map(x => x[0])]);
+  const proc = Object.fromEntries(q.ne.map(([m, d]) => [holy(m), d]));
+  p.innerHTML = `<div class="karta"><span class="druh">${nem(q.druh)}</span>
+    ${q.text ? `<div class="situace">${nem(q.text)}</div>` : ''}${nem(q.extra || '')}</div>`;
+  const odezva = odezvaEl();
+  Uloha.vyber({
+    kam: p, odezva, trida: moznosti.some(m => holy(m).length > 26) ? 'dlouhe' : '',
+    moznosti: moznosti.map(m => ({ klic: holy(m), popis: nem(obal(m)) })), spravnyKlic: holy(q.s),
+    zpravaOk: '✅ ' + holy(q.ok),
+    zpravaChyba: k => {
+      const d = proc[k] || 'Ještě ne – zkus jinou možnost.';
+      queueMicrotask(() => { odezva.innerHTML = nem(d); });   // uloha.js píše prostý text; tady se doplní vyznačení němčiny
+      return holy(d);
+    },
+    poSpravne: napoprve => { odezva.innerHTML = '✅ ' + nem(q.ok); skore.vyhodnot(napoprve); },
+    dalsi: novaUloha, prodleva: napoprve => napoprve ? 2600 : 4200,
+  });
+  p.appendChild(odezva);
+}
+
+const skore = Uloha.skore('metodus_de9_situace', $('skore'));
+let rezim = 'cteni';
+
+/* ---- Cedule a zprávy --------------------------------------------------------------
+   Texty jsou vymyšlené pro lekci, napodobují skutečné druhy textů. */
+const TEXTY = {
+  pekarna: ['Cedule na dveřích pekárny', '<b>Bäckerei Sommer</b>Öffnungszeiten:<br>Montag bis Freitag: 6.30–18.00 Uhr<br>Samstag: 7.00–12.00 Uhr<br>Sonntag: geschlossen'],
+  bazen: ['Pravidla na koupališti', '<b>Schwimmbad – Regeln</b>Bitte vor dem Schwimmen duschen!<br>Nicht vom Rand springen!<br>Essen und Trinken verboten!<br>Kinder unter 10 Jahren nur mit Erwachsenen.'],
+  vlaky: ['Tabule odjezdů na nádraží', '<b>Abfahrt</b><table><tr><th>Zeit</th><th>Nach</th><th>Gleis</th><th></th></tr><tr><td>8.15</td><td>München</td><td>2</td><td></td></tr><tr><td>9.05</td><td>Linz</td><td>5</td><td></td></tr><tr><td>10.40</td><td>Nürnberg</td><td>3</td><td>fällt aus</td></tr></table>'],
+  menu: ['Jídelní lístek', '<b>Speisekarte</b><table><tr><td>Tagessuppe</td><td class="cena">3,50 €</td></tr><tr><td>Schnitzel mit Pommes</td><td class="cena">11,90 €</td></tr><tr><td>Käsenudeln mit Salat</td><td class="cena">9,50 €</td></tr><tr><td>Apfelkuchen</td><td class="cena">4,20 €</td></tr><tr><td>Mineralwasser</td><td class="cena">2,50 €</td></tr><tr><td>Apfelsaft</td><td class="cena">2,80 €</td></tr></table>'],
+  zprava: ['Zpráva v telefonu', 'Hallo Lukas, ich komme heute später. Der Bus hat 20 Minuten Verspätung. Warte bitte vor dem Kino, nicht an der Haltestelle. Bis gleich! Mia'],
+  kolo: ['Inzerát na nástěnce', '<b>Kinderfahrrad</b>rot, 24 Zoll, fast neu<br>Preis: 80 Euro<br>Bitte erst ab 17 Uhr anrufen.'],
+  pozvanka: ['Pozvánka', 'Liebe Emma,<br>ich werde 14! Ich feiere am Samstag um 15 Uhr bei uns im Garten. Bring bitte deinen Badeanzug mit. Kuchen ist da. Antworte mir bitte bis Donnerstag.<br>Deine Sophie'],
+  dovolena: ['Cedule ve výloze', '<b>Wir machen Urlaub!</b>Vom 3. bis 17. August ist unser Geschäft geschlossen. Ab 18. August sind wir wieder für Sie da.'],
+  pocasi: ['Předpověď počasí', '<b>Das Wetter</b>Heute: sonnig, 24 Grad<br>Morgen: Regen, 16 Grad<br>Mittwoch: Wolken und Wind, 18 Grad'],
+  vzkaz: ['Vzkaz na kuchyňském stole', 'Lieber Paul,<br>das Essen steht im Kühlschrank. Bitte putz dein Zimmer und geh um 16 Uhr mit dem Hund spazieren. Ich bin um 18 Uhr zurück.<br>Mama'],
+  knihovna: ['Pravidla v knihovně', '<b>Stadtbibliothek</b>Ausweis für Schüler: kostenlos<br>Bücher: 4 Wochen<br>Filme: 1 Woche<br>Bitte leise sein! Handys aus!'],
+};
+const CTENI = [
+  ['pekarna', 'Do kdy je v sobotu otevřeno?', 'do dvanácti', 'U soboty ({Samstag}) stojí 7.00–12.00.', [['do šesti večer', '18.00 platí od pondělí do pátku ({Montag bis Freitag}).'], ['celý den je zavřeno', '{geschlossen} (zavřeno) je napsáno u neděle ({Sonntag}).'], ['do sedmi večer', '7.00 je ráno a v sobotu se v tu dobu otevírá.']]],
+  ['pekarna', 'Stojíš před pekárnou ve čtvrt na osm ráno. Který den je zavřeno?', 'v neděli', '{Sonntag: geschlossen} = v neděli zavřeno.', [['v sobotu', 'V sobotu ({Samstag}) se otevírá v 7.00, takže v 7.15 už je otevřeno.'], ['v pondělí', '{Montag} patří do řádku {Montag bis Freitag} – otevřeno je od 6.30.'], ['v pátek', '{Freitag} je ještě v prvním řádku – otevřeno je od 6.30.']]],
+  ['bazen', 'Co máš udělat, než půjdeš do vody?', 'osprchovat se', '{vor dem Schwimmen duschen} = před plaváním se osprchovat.', [['najíst se', 'Jídlo a pití je tu zakázané: {Essen und Trinken verboten}.'], ['skočit z okraje', '{Nicht vom Rand springen!} – to je naopak zákaz.'], ['počkat deset minut', 'Číslo 10 na ceduli je věk dětí ({unter 10 Jahren}), ne minuty.']]],
+  ['bazen', 'Kdo smí na koupaliště jen s dospělým?', 'děti mladší deseti let', '{unter 10 Jahren} = pod deset let.', [['děti starší deseti let', '{unter} znamená „pod“, ne „nad“ – jde o mladší děti.'], ['všichni žáci', 'Cedule mluví jen o části dětí: {Kinder unter 10 Jahren}.'], ['kdo neumí plavat', 'O neplavcích cedule nic neříká, rozhoduje věk.']]],
+  ['vlaky', 'Ze které koleje jede vlak do Lince?', 'z páté', 'V řádku {Linz} je ve sloupci {Gleis} (kolej) číslo 5.', [['z druhé', 'Z koleje 2 jede vlak do Mnichova ({München}).'], ['z třetí', 'Kolej 3 patří k vlaku do Norimberku ({Nürnberg}).'], ['z deváté', '9.05 je čas odjezdu ({Zeit}), ne číslo koleje.']]],
+  ['vlaky', 'Co je s vlakem v 10.40?', 'dnes nejede', '{fällt aus} = je zrušený, nejede.', [['má zpoždění', 'Zpoždění by bylo {Verspätung}. Na tabuli je {fällt aus}.'], ['jede z jiné koleje', 'O změně koleje na tabuli nic není. Poznámka zní {fällt aus}.'], ['jede do Lince', 'Do Lince jede vlak v 9.05. V 10.40 je v řádku {Nürnberg}.']]],
+  ['menu', 'Kamarádka nejí maso a chce teplé hlavní jídlo. Co jí doporučíš?', '{Käsenudeln mit Salat}', 'Nudle se sýrem ({Käse} = sýr) a salátem jsou hlavní jídlo bez masa.', [['{Schnitzel mit Pommes}', '{Schnitzel} je řízek, tedy maso.'], ['{Apfelkuchen}', '{Kuchen} je koláč – sladký zákusek, ne hlavní jídlo.'], ['{Apfelsaft}', '{Saft} je džus, tedy nápoj.']]],
+  ['menu', 'Dáš si polévku a jablečný džus. Kolik zaplatíš?', '6,30 €', '{Tagessuppe} 3,50 € + {Apfelsaft} 2,80 € = 6,30 €.', [['6,00 €', 'To je polévka s minerálkou ({Mineralwasser} 2,50 €). Džus je {Apfelsaft}.'], ['7,70 €', 'To je polévka s koláčem ({Apfelkuchen} 4,20 €). Džus je {Apfelsaft}.'], ['7,00 €', 'To je koláč s džusem. Polévka je {Tagessuppe} za 3,50 €.']]],
+  ['zprava', 'Proč Mia přijde později?', 'autobus má zpoždění', '{Der Bus hat 20 Minuten Verspätung.}', [['autobus jí ujel', '{Verspätung} je zpoždění. O tom, že by autobus nestihla, nepíše.'], ['kino začíná později', '{später} píše Mia o sobě: {ich komme später}. O začátku filmu nic neříká.'], ['čeká na zastávce na Lukase', 'Čekat má Lukas, a ne na zastávce: {nicht an der Haltestelle}.']]],
+  ['zprava', 'Kde má Lukas čekat?', 'před kinem', '{vor dem Kino} = před kinem.', [['na zastávce', 'Tam právě ne: {nicht an der Haltestelle}.'], ['uvnitř v kině', '{vor} znamená „před“. „V kině“ by bylo {im Kino}.'], ['v autobuse', 'V autobuse jede Mia, Lukas čeká venku.']]],
+  ['kolo', 'Kdy můžeš kvůli kolu volat?', 'v šest večer', '{ab 17 Uhr} = od pěti odpoledne, takže v šest už ano.', [['v deset dopoledne', '{erst ab 17 Uhr} = až od pěti odpoledne. V deset dopoledne je moc brzy.'], ['v poledne', 'V poledne ještě ne – {ab 17 Uhr} je od pěti odpoledne.'], ['ve tři odpoledne', 'Ve tři ještě ne. {ab} znamená „od“, ne „do“: volat se má až od 17 hodin.']]],
+  ['kolo', 'Co se o kole dozvíš?', 'je skoro nové', '{fast neu} = skoro nové.', [['je modré', '{rot} je červená. Modrá by byla {blau}.'], ['stojí 24 eur', '24 je velikost kol v palcích ({Zoll}). Cena je {80 Euro}.'], ['jede velmi rychle', '{fast} je v němčině „skoro“. „Rychle“ znamená anglické <span lang="en">fast</span>.']]],
+  ['pozvanka', 'Co si má Emma vzít s sebou?', 'plavky', '{Bring deinen Badeanzug mit} = přines si plavky.', [['koláč', 'Koláč už tam je: {Kuchen ist da}.'], ['nářadí na zahradu', '{im Garten} jen říká, kde se slaví – na zahradě.'], ['čtrnáct svíček', '14 je věk: Sophie bude čtrnáct ({ich werde 14}).']]],
+  ['pozvanka', 'Do kdy má Emma odpovědět?', 'do čtvrtka', '{bis Donnerstag} = do čtvrtka.', [['do soboty', 'V sobotu ({am Samstag}) je oslava, odpověď má přijít dřív.'], ['do tří odpoledne', '15 hodin je začátek oslavy.'], ['do úterý', '{Donnerstag} je čtvrtek. Úterý je {Dienstag}.']]],
+  ['dovolena', 'Proč je obchod zavřený?', 'mají dovolenou', '{Urlaub} = dovolená.', [['přestavují ho', 'Přestavba by byla {Umbau}. Tady stojí {Urlaub}.'], ['stěhují se', 'O stěhování ({Umzug}) cedule nemluví, stojí tam {Urlaub}.'], ['skončili nadobro', '{Ab 18. August sind wir wieder für Sie da} – zase otevřou.']]],
+  ['dovolena', 'Který den už tu nakoupíš?', '20. srpna', '{Ab 18. August} = od 18. srpna, takže 20. už je otevřeno.', [['3. srpna', '3. srpna dovolená začíná: {vom 3. bis 17. August}.'], ['10. srpna', '10. srpen leží uprostřed dovolené ({vom 3. bis 17. August}).'], ['17. srpna', '17. srpna je ještě poslední den dovolené.']]],
+  ['pocasi', 'Kdy se ti bude hodit deštník?', 'zítra', '{Morgen: Regen} = zítra déšť.', [['dnes', '{Heute: sonnig} – dnes svítí slunce.'], ['ve středu', '{Wolken und Wind} jsou mraky a vítr, déšť se nehlásí.'], ['ani jeden den', 'Hledej slovo {Regen} (déšť) – v předpovědi je.']]],
+  ['pocasi', 'Jak bude ve středu?', 'zataženo a větrno', '{Wolken und Wind} = mraky a vítr.', [['slunečno a teplo', '{sonnig, 24 Grad} platí pro dnešek ({heute}).'], ['deštivo a chladno', '{Regen, 16 Grad} platí pro zítřek ({morgen}).'], ['mrazivo se sněhem', 'Sníh je {Schnee} – ten v předpovědi není a má být 18 stupňů.']]],
+  ['vzkaz', 'Co má Paul udělat ve čtyři odpoledne?', 'jít ven se psem', '{geh um 16 Uhr mit dem Hund spazieren} = v 16 hodin jdi se psem na procházku.', [['vyzvednout maminku', 'Maminka se vrátí sama v 18 hodin: {ich bin um 18 Uhr zurück}.'], ['uvařit večeři', 'Jídlo už je hotové: {das Essen steht im Kühlschrank}.'], ['koupit granule', '{Hund} je pes, ale o nakupování vzkaz nemluví: {spazieren} je jít na procházku.']]],
+  ['vzkaz', 'Kde najde Paul jídlo?', 'v lednici', '{im Kühlschrank} = v lednici ({kühl} = chladný).', [['v troubě', 'Trouba je {Backofen}. Ve vzkazu je {Kühlschrank}.'], ['ve svém pokoji', '{dein Zimmer} (tvůj pokoj) má Paul uklidit, jídlo tam není.'], ['u babičky', 'O babičce vzkaz nemluví. Jídlo je {im Kühlschrank}.']]],
+  ['knihovna', 'Na jak dlouho si půjčíš knihu?', 'na čtyři týdny', '{Bücher: 4 Wochen} – {Woche} je týden.', [['na jeden týden', '{1 Woche} platí pro filmy, ne pro knihy ({Bücher}).'], ['na čtyři dny', '{Woche} je týden. Den by byl {Tag}.'], ['na čtyři roky', '{Woche} je týden. Rok by byl {Jahr}.']]],
+  ['knihovna', 'Kolik zaplatí žák za průkaz?', 'nic', '{kostenlos} = zdarma.', [['čtyři eura', 'Čtyřka patří k době půjčení: {4 Wochen}.'], ['jedno euro', 'Jednička patří k době půjčení filmu: {1 Woche}.'], ['poloviční cenu', '{kostenlos} neznamená sleva, ale „bez placení“.']]],
+];
+function cteni() {
+  const [kde, q, s, ok, ne] = lizni('cteni', CTENI);
+  const [druh, html] = TEXTY[kde];
+  return { druh, extra: `<div class="listek" lang="de">${html}</div><div class="situace">${q}</div>`, s, ok, ne };
+}
+
+/* ---- Rozhovory -------------------------------------------------------------------- */
+const TY = 'Ty';
+const HOVORY = [
+  { m: 'V obchodě', r: [['Prodavačka', 'Guten Tag! Kann ich Ihnen helfen?'], [TY, null]], s: 'Ja, ich suche einen Pullover.', ok: '{Ich suche …} = hledám. Přesně to prodavačka potřebuje vědět.',
+    ne: [['Nein, ich heiße Eva.', 'Takhle se představuješ. Prodavačka se ptá, jestli ti může pomoct.'], ['Das macht zwanzig Euro.', '„Dělá to dvacet eur“ říká prodavačka u pokladny, ne zákazník.'], ['Ja, bis morgen!', '„Ano, tak zítra!“ je rozloučení, a ty teprve přicházíš.']] },
+  { m: 'V obchodě', r: [[TY, 'Wie viel kostet die Jacke?'], ['Prodavač', null]], s: 'Sie kostet 45 Euro.', ok: '{die Jacke} → {sie}. Otázka {Wie viel kostet …?} se ptá na cenu.',
+    ne: [['Er kostet 45 Euro.', '{Jacke} má člen {die}, proto {sie}, ne {er}.'], ['Sie ist sehr warm.', 'To říká, jaká bunda je. Otázka zní, kolik stojí.'], ['Ich nehme sie.', '„Vezmu si ji“ řekne zákazník, ne prodavač.']] },
+  { m: 'V obchodě', r: [['Prodavačka', 'Welche Größe brauchen Sie?'], [TY, null]], s: 'Größe M, bitte.', ok: '{Größe} je velikost oblečení.',
+    ne: [['Rot, bitte.', '{Rot} je barva. {Größe} je velikost.'], ['Zwei Kilo, bitte.', 'Na kila se kupuje třeba ovoce. {Größe} je velikost oblečení.'], ['Ich bin dreizehn.', 'To je věk. Prodavačka se ptá na velikost ({Größe}).']] },
+  { m: 'U pultu', r: [['Prodavač', 'Möchten Sie noch etwas?'], [TY, null]], s: 'Nein, danke. Das ist alles.', ok: '{Das ist alles} = to je všechno.',
+    ne: [['Bitte, gern geschehen.', 'To se odpovídá na poděkování – „rádo se stalo“.'], ['Guten Appetit!', '„Dobrou chuť“ se říká před jídlem, ne při placení.'], ['Ich bin nicht von hier.', '„Nejsem zdejší“ odpovídáš na otázku na cestu.']] },
+  { m: 'U pokladny', r: [['Pokladní', 'Das macht 12 Euro.'], [TY, null]], s: 'Hier, bitte.', ok: '{Hier, bitte} řekneš, když podáváš peníze.',
+    ne: [['Um zwölf Uhr.', 'To je čas – v poledne. Pokladní řekla cenu.'], ['Zwölf Äpfel, bitte.', 'Dvanáctka tu není počet jablek, ale cena v eurech.'], ['Es schmeckt gut.', '„Chutná to dobře“ se říká o jídle.']] },
+  { m: 'V restauraci', r: [['Číšník', 'Was möchten Sie trinken?'], [TY, null]], s: 'Ein Mineralwasser, bitte.', ok: '{trinken} = pít, takže si objednáš nápoj.',
+    ne: [['Einen Salat, bitte.', 'Salát je jídlo. {trinken} znamená pít.'], ['Die Rechnung, bitte.', '{Rechnung} je účet. O ten si řekneš až po jídle.'], ['Einen Tisch, bitte.', 'O stůl ({Tisch}) si řekneš při příchodu. Číšník se ptá na pití.']] },
+  { m: 'V restauraci – po jídle', r: [[TY, null], ['Číšník', 'Das macht 18 Euro 50.']], s: 'Zahlen, bitte!', ok: '{Zahlen, bitte!} = zaplatím. Číšník pak řekne cenu.',
+    ne: [['Die Speisekarte, bitte!', '{Speisekarte} je jídelní lístek. Na to by číšník neřekl částku.'], ['Ist dieser Platz frei?', 'Tím se ptáš, jestli je místo volné. Odpověď by byla ano, nebo ne.'], ['Guten Appetit!', '„Dobrou chuť“ se říká před jídlem a cena na to nenavazuje.']] },
+  { m: 'V restauraci', r: [['Číšnice', 'Schmeckt es Ihnen?'], [TY, null]], s: 'Ja, sehr gut, danke!', ok: '{Schmeckt es?} = chutná vám?',
+    ne: [['Ja, ich bin müde.', '{müde} je unavený. Číšnice se ptá, jestli ti jídlo chutná.'], ['Nein, ich komme aus Prag.', 'Tím říkáš, odkud jsi. Otázka je na jídlo.'], ['Ja, um sieben Uhr.', 'To je čas. {schmecken} znamená chutnat.']] },
+  { m: 'V restauraci', r: [[TY, 'Haben Sie etwas ohne Fleisch?'], ['Číšník', null]], s: 'Ja, wir haben Gemüsesuppe.', ok: '{ohne Fleisch} = bez masa, {Gemüse} = zelenina.',
+    ne: [['Ja, wir haben Schnitzel.', '{Schnitzel} je řízek, a ten je z masa. {ohne} znamená „bez“.'], ['Ja, wir haben bis 22 Uhr offen.', 'To je otevírací doba. Otázka je na jídlo.'], ['Ja, wir haben zwei Kinder.', 'Číšník by mluvil o svých dětech, a ne o jídle bez masa.']] },
+  { m: 'U pokladny na nádraží', r: [[TY, null], ['Pokladní', 'Einfach oder hin und zurück?']], s: 'Eine Fahrkarte nach Linz, bitte.', ok: 'Pokladní se ptá: jen tam, nebo tam i zpět? To navazuje na nákup jízdenky ({Fahrkarte}).',
+    ne: [['Wann fährt der Zug nach Linz?', 'Na „kdy“ by pokladní odpověděl časem, ne otázkou na zpáteční jízdenku.'], ['Wo ist die Toilette, bitte?', 'Na to by odpověděl, kudy jít.'], ['Ich fahre gern Rad.', '„Jezdím na kole a baví mě to“ k nákupu jízdenky nevede.']] },
+  { m: 'Na nádraží', r: [[TY, 'Wann fährt der nächste Zug nach Salzburg?'], ['Průvodčí', null]], s: 'Um 14.20 Uhr.', ok: '{Wann} = kdy, odpověď je čas.',
+    ne: [['Von Gleis 4.', 'To říká, ze které koleje. {Wann} se ptá kdy.'], ['Zwei Stunden.', 'To říká, jak dlouho cesta trvá, ne kdy vlak jede.'], ['19 Euro.', 'To je cena. {Wann} se ptá na čas.']] },
+  { m: 'Na nádraží', r: [[TY, 'Von welchem Gleis fährt der Zug?'], ['Průvodčí', null]], s: 'Von Gleis 7.', ok: '{Gleis} = kolej.',
+    ne: [['Um 7 Uhr.', 'To je čas. {Von welchem Gleis} se ptá na kolej.'], ['7 Euro.', 'To je cena, ne číslo koleje.'], ['In sieben Minuten.', 'To říká, za jak dlouho vlak jede, ne odkud.']] },
+  { m: 'Ve vlaku', r: [[TY, 'Entschuldigung, ist dieser Platz frei?'], ['Spolucestující', null]], s: 'Ja, bitte.', ok: '{Ist dieser Platz frei?} = je tu volno? {Ja, bitte} tě zve, ať si sedneš.',
+    ne: [['Nein, er heißt Tom.', 'To je něčí jméno. Otázka je na volné místo.'], ['Ja, sie kostet 30 Euro.', 'To je cena jízdenky. {frei} tu znamená volný.'], ['Um halb drei.', 'To je čas, a ty se ptáš na místo k sezení.']] },
+  { m: 'Na ulici', r: [[TY, 'Entschuldigung, wo ist die Post?'], ['Paní', null]], s: 'Geradeaus und dann links.', ok: '{geradeaus} = rovně, {links} = vlevo.',
+    ne: [['Von acht bis achtzehn Uhr.', 'To je otevírací doba. {Wo} se ptá kde.'], ['Sie ist gelb und groß.', 'To pošta je, ale cestu ti to neukáže.'], ['Ich schreibe eine Postkarte.', 'Pohlednice s hledáním pošty nepomůže. {Wo} se ptá kde.']] },
+  { m: 'Na ulici', r: [[TY, 'Ist es weit zum Bahnhof?'], ['Pán', null]], s: 'Nein, nur fünf Minuten zu Fuß.', ok: '{weit} = daleko, {zu Fuß} = pěšky.',
+    ne: [['Nein, der Zug kommt um fünf.', 'To je čas příjezdu vlaku. Otázka zní, jestli je to daleko.'], ['Ja, ich habe fünf Fahrkarten.', 'Počet jízdenek neříká nic o vzdálenosti.'], ['Ja, der Bahnhof ist neu.', '{neu} je nový. Ptáš se, jestli je nádraží daleko ({weit}).']] },
+  { m: 'Na ulici – cestu neznáš', r: [['Turistka', 'Wie komme ich zum Museum?'], [TY, null]], s: 'Tut mir leid, ich bin nicht von hier.', ok: 'Omluvíš se a vysvětlíš, že tu nejsi doma.',
+    ne: [['Tut mir leid, ich habe keinen Hunger.', '{Hunger} je hlad. Turistka hledá cestu do muzea.'], ['Freut mich, ich komme aus Zlín.', '„Těší mě“ se říká při seznámení. Turistka se ptá na cestu.'], ['Gute Besserung!', 'To přeješ nemocnému.']] },
+  { m: 'Schůzka – v sobotu nemůžeš', r: [['Ben', 'Hast du am Samstag Zeit?'], [TY, null]], s: 'Leider nicht, ich muss lernen.', ok: '{Leider nicht} = bohužel ne.',
+    ne: [['Ja, gern! Wann denn?', '„Ano! A kdy?“ je souhlas, ale podle zadání nemůžeš.'], ['Nein, heute ist Freitag.', 'Ben nechce vědět, co je za den, ale jestli máš v sobotu čas.'], ['Ja, es ist halb vier.', '{Hast du Zeit?} znamená „máš čas?“, ne „kolik je hodin?“.']] },
+  { m: 'Schůzka', r: [['Ben', 'Wann treffen wir uns?'], [TY, null]], s: 'Um drei.', ok: '{Wann} = kdy.',
+    ne: [['Vor dem Kino.', 'To je místo. {Wann} se ptá kdy.'], ['Mit Anna.', 'To říká, s kým. {Wann} se ptá kdy.'], ['Zu Fuß.', '„Pěšky“ odpovídá na otázku, jak se tam dostaneš.']] },
+  { m: 'Schůzka', r: [['Ben', 'Wo treffen wir uns?'], [TY, null]], s: 'Vor der Schule.', ok: '{Wo} = kde, {vor der Schule} = před školou.',
+    ne: [['Am Sonntag um zwei.', 'To je den a hodina. {Wo} se ptá kde.'], ['Mit dem Fahrrad.', '„Na kole“ říká, jak pojedeš, ne kde se sejdete.'], ['Zwei Stunden.', 'To je doba trvání. {Wo} se ptá kde.']] },
+  { m: 'Schůzka – souhlasíš', r: [['Ben', 'Gehen wir ins Kino?'], [TY, null]], s: 'Gute Idee!', ok: '{Gute Idee!} = dobrý nápad!',
+    ne: [['Keine Lust.', '„Nechce se mi“ je odmítnutí, ale ty souhlasíš.'], ['Gute Besserung!', 'To přeješ nemocnému.'], ['Schade!', '„Škoda!“ řekneš, když něco nevyjde.']] },
+];
+function rozhovory() {
+  const h = lizni('hovory', HOVORY);
+  const radky = h.r.map(([kdo, v]) => `<p class="${kdo === TY ? 'ty' : ''}"><small>${kdo}</small>${v ? `{${v}}` : '<b>?</b>'}</p>`).join('');
+  return { druh: `${h.m}: doplň repliku`, extra: `<div class="hovor">${radky}</div>`, nemecky: true, s: h.s, ok: h.ok, ne: h.ne };
+}
+
+/* ---- 4. pád ----------------------------------------------------------------------- */
+const JIDLO = [['der', 'Apfel', 'jablko'], ['der', 'Salat', 'salát'], ['der', 'Tee', 'čaj'], ['der', 'Kuchen', 'koláč'], ['der', 'Saft', 'džus'], ['der', 'Hamburger', 'hamburger'], ['die', 'Suppe', 'polévka'], ['die', 'Pizza', 'pizza'],
+  ['die', 'Banane', 'banán'], ['die', 'Cola', 'kola'], ['das', 'Brötchen', 'houska'], ['das', 'Eis', 'zmrzlina'], ['das', 'Schnitzel', 'řízek']];
+const VECI = [['der', 'Kuli', 'propiska'], ['der', 'Rucksack', 'batoh'], ['der', 'Pullover', 'svetr'], ['der', 'Stuhl', 'židle'], ['der', 'Ball', 'míč'], ['der', 'Computer', 'počítač'], ['die', 'Jacke', 'bunda'], ['die', 'Tasche', 'taška'],
+  ['die', 'Lampe', 'lampa'], ['das', 'Heft', 'sešit'], ['das', 'Buch', 'kniha'], ['das', 'T-Shirt', 'tričko']];
+const RODY = { der: 'mužského rodu', die: 'ženského rodu', das: 'středního rodu' };
+function pad() {
+  const jidlo = Math.random() < 0.5;
+  const [rod, w, cz] = jidlo ? lizni('jidlo', JIDLO) : lizni('veci', VECI);
+  const uvod = Uloha.nahodne(jidlo ? ['Ich möchte', 'Ich nehme', 'Wir möchten', 'Tom kauft'] : ['Ich brauche', 'Ich suche', 'Wir kaufen', 'Lena sucht']);
+  const urcity = Math.random() < 0.4;
+  const spr = urcity ? { der: 'den', die: 'die', das: 'das' } : { der: 'einen', die: 'eine', das: 'ein' };
+  const s = spr[rod], zad = `{${rod} ${w}} (${cz})`;
+  const zena = rod === 'die';
+  const proc = urcity ? {
+    der: rod === 'der' ? `{der ${w}} je 1. pád (kdo, co?). Po {${uvod}} je 4. pád: {der} → {den}.` : `{der} patří k mužskému rodu. ${zad} je ${RODY[rod]} a ve 4. pádě se člen nemění.`,
+    die: `{die} patří k ženskému rodu a k množnému číslu. ${zad} je ${RODY[rod]}.`,
+    das: `{das} patří ke střednímu rodu. ${zad} je ${RODY[rod]}.`,
+    den: `{den} vzniká jen z mužského {der}. ${zad} je ${RODY[rod]}, takže člen zůstává.`,
+  } : {
+    ein: rod === 'der' ? `{ein ${w}} je 1. pád (kdo, co?). Po {${uvod}} je 4. pád: {ein} → {einen}.` : `{ein} je bez koncovky {-e}, patří k mužskému a střednímu rodu. ${zad} je ${RODY[rod]}.`,
+    eine: `{eine} patří k ženskému rodu. ${zad} je ${RODY[rod]}.`,
+    einen: `{einen} je jen pro mužský rod ve 4. pádě. ${zad} je ${RODY[rod]}, takže se člen nemění.`,
+    einem: `{einem} je 3. pád (třeba {mit einem …}). Po {${uvod}} se ptáš koho, co – to je 4. pád.`,
+  };
+  return { druh: `Doplň ${urcity ? 'určitý' : 'neurčitý'} člen`, text: `{${uvod} <b>___</b> ${w}.}`, extra: `<span class="pozn">${zad.replace('(', '– ').replace(')', '')}</span>`, nemecky: true, s,
+    ok: `{${uvod} ${s} ${w}.} ${rod === 'der' ? `Mužský rod se ve 4. pádě mění: ${urcity ? '{der} → {den}' : '{ein} → {einen}'}.` : `${zena ? 'Ženský' : 'Střední'} rod se ve 4. pádě nemění.`}`,
+    ne: Object.keys(proc).filter(k => k !== s).map(k => [k, proc[k]]) };
+}
+
+/* ---- Osoby pro formuláře (vymyšlené) ----------------------------------------------- */
+const JMENA = ['Mia', 'Jonas', 'Lena', 'Felix', 'Emma', 'Paul', 'Laura', 'Tim', 'Nina', 'David'];
+const PRIJMENI = ['Koch', 'Berger', 'Huber', 'Schulz', 'Gruber', 'Lang', 'Vogel', 'Winter', 'Neumann', 'Steiner'];
+const MESTA = [['Wien', '1010'], ['Graz', '8010'], ['Linz', '4020'], ['Salzburg', '5020'], ['Innsbruck', '6020'], ['Leipzig', '04109'], ['Regensburg', '93047'], ['Passau', '94032'], ['Bern', '3011']];
+const NAROZENI = ['Prag', 'Brno', 'Dresden', 'Berlin', 'Hamburg', 'Zürich', 'Köln', 'München'];
+const ULICE = ['Gartenstraße', 'Schulstraße', 'Bahnhofstraße', 'Mozartstraße', 'Bergstraße', 'Parkstraße'];
+const KONICKY = ['Schwimmen', 'Tanzen', 'Fotografieren', 'Lesen', 'Fußball', 'Kochen', 'Musik'];
+const JAZYKY = ['Deutsch', 'Tschechisch', 'Polnisch', 'Italienisch', 'Englisch'];
+const POLE = {
+  Vorname: 'křestní jméno', Nachname: 'příjmení', Alter: 'věk', Geburtsort: 'místo narození', Wohnort: 'místo, kde člověk bydlí', 'Straße': 'ulice s číslem domu',
+  Postleitzahl: 'poštovní směrovací číslo', Muttersprache: 'mateřský jazyk', Hobby: 'koníček',
+};
+function osoba() {
+  const n = Uloha.nahodne, [mesto, psc] = n(MESTA);
+  const o = { Vorname: n(JMENA), Nachname: n(PRIJMENI), Alter: String(Uloha.nahodneCislo(12, 16)), Geburtsort: n(NAROZENI), Wohnort: mesto,
+    'Straße': `${n(ULICE)} ${Uloha.nahodneCislo(17, 89)}`, Postleitzahl: psc, Muttersprache: n(JAZYKY), Hobby: n(KONICKY) };
+  const text = `Hallo! Ich heiße ${o.Vorname} ${o.Nachname} und bin ${o.Alter} Jahre alt. Ich bin in ${o.Geburtsort} geboren, aber jetzt wohne ich in ${o.Wohnort}. `
+    + `Unsere Adresse ist ${o['Straße']}, ${o.Postleitzahl} ${o.Wohnort}. Zu Hause sprechen wir ${o.Muttersprache}, das ist meine Muttersprache. Mein Hobby ist ${o.Hobby}.`;
+  return { o, text };
+}
+// údaje, které se dají nejsnáz zaměnit – ty jdou do nabídky přednostně
+const ZAMENY = { Vorname: ['Nachname'], Nachname: ['Vorname'], Alter: ['Postleitzahl', 'Straße'], Geburtsort: ['Wohnort'], Wohnort: ['Geburtsort', 'Straße'], 'Straße': ['Wohnort', 'Postleitzahl'], Postleitzahl: ['Straße', 'Alter'], Muttersprache: ['Geburtsort', 'Hobby'], Hobby: ['Muttersprache', 'Vorname'] };
+function udaje() {
+  const { o, text } = osoba(), f = lizni('udaje', Object.keys(POLE));
+  const jine = [...ZAMENY[f], ...Uloha.zamichej(Object.keys(POLE).filter(x => x !== f && !ZAMENY[f].includes(x)))].slice(0, 3);
+  return { druh: 'Co patří do políčka formuláře?', extra: `<div class="listek" lang="de">${text}</div><div class="policko"><span lang="de">${f}:</span><i>?</i></div>`, nemecky: true, s: o[f],
+    ok: `{${f}} = ${POLE[f]}: {${o[f]}}.`, ne: jine.map(x => [o[x], `{${o[x]}} patří do políčka {${x}} (${POLE[x]}). {${f}} je ${POLE[f]}.`]) };
+}
+
+/* ---- Vyplň formulář (psaná odpověď) ------------------------------------------------ */
+const srovnej = t => t.trim().replace(/\s+/g, ' ').replace(/ß/g, 'ss');
+function formular() {
+  Uloha.zrusPosun();
+  const { o, text } = osoba(), p = $('plocha');
+  const pole = Uloha.zamichej(Object.keys(POLE)).slice(0, 4);
+  p.innerHTML = `<div class="karta"><span class="druh">Vyplň formulář za autora textu</span><div class="listek" lang="de">${text}</div></div>
+    <form class="formular" autocomplete="off" novalidate>${pole.map(f => `<label><span lang="de">${f}</span><input type="text" name="${f}" lang="de" autocapitalize="off" autocomplete="off" spellcheck="false"></label>`).join('')}
+    <button class="hlavni" type="submit">Zkontrolovat</button></form>`;
+  const form = p.querySelector('form'), tl = form.querySelector('button'), odezva = odezvaEl();
+  p.appendChild(odezva);
+  const stav = { chyboval: false, hotovo: false };
+  Uloha.ohlas('otazka', { stav, reseni: pole.map(f => `<span lang="de">${f}: ${o[f]}</span>`).join('; ') });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (stav.hotovo) return;
+    const pole_ = [...form.querySelectorAll('input')];
+    if (pole_.every(i => !i.value.trim())) { odezva.className = 'odezva'; odezva.textContent = 'Nejdřív vyplň políčka podle textu.'; pole_[0].focus(); return; }
+    const chyby = [];
+    pole_.forEach(i => {
+      const f = i.name, v = srovnej(i.value), spr = srovnej(o[f]);
+      const ok = v === spr;
+      i.classList.toggle('dobre', ok); i.classList.toggle('vedle', !ok);
+      i.setAttribute('aria-invalid', String(!ok));
+      if (ok) return;
+      const jinam = Object.keys(POLE).find(x => x !== f && srovnej(o[x]).toLowerCase() === v.toLowerCase());
+      chyby.push(!v ? `{${f}} je prázdné – hledej ${POLE[f]}.`
+        : v.toLowerCase() === spr.toLowerCase() ? `{${f}}: obsah je dobře, ale oprav velká a malá písmena.`
+          : jinam ? `{${f}}: to, co máš napsané, patří do {${jinam}} (${POLE[jinam]}). Tady má být ${POLE[f]}.`
+            : `{${f}} znamená ${POLE[f]}. Najdi údaj v textu a opiš ho přesně.`);
+    });
+    const html = '<ul class="chyby-pole">' + chyby.map(x => `<li>${nem(x)}</li>`).join('') + '</ul>';
+    Uloha.odpoved({ prvek: tl, spravne: !chyby.length, stav, odezva, zpravaOk: '✅ Formulář je vyplněný správně.', zpravaChyba: chyby.map(holy).join(' '),
+      poSpravne: n => { pole_.forEach(i => { i.readOnly = true; }); skore.vyhodnot(n); }, dalsi: novaUloha, prodleva: n => n ? 1800 : 2600 });
+    if (chyby.length) { odezva.innerHTML = html; form.querySelector('input.vedle').focus({ preventScroll: true }); }
+  });
+  return null;
+}
+
+/* ---- Řekni to dál ------------------------------------------------------------------ */
+const DAL = [
+  ['Na vrátkách visí cedulka. Co řekneš babičce?', 'Bitte klingeln! Der Hund ist lieb.', 'Máme zazvonit. Pes je hodný.', '{klingeln} = zvonit, {lieb} = hodný.',
+    [['Nemáme zvonit. Pes spí.', '{Bitte klingeln!} je prosba, ne zákaz. A o spaní cedulka nemluví.'], ['Máme zazvonit. Pes je zlý.', 'Začátek sedí, ale {lieb} znamená hodný, milý.'], ['Máme zavolat. Pes se ztratil.', '{klingeln} je zvonit u dveří. O ztraceném psovi tam nic není.']]],
+  ['Průvodčí něco hlásí. Co řekneš rodičům?', 'Der Zug endet hier. Bitte alle aussteigen!', 'Vlak tady končí, musíme vystoupit.', '{enden} = končit, {aussteigen} = vystoupit.',
+    [['Vlak má zpoždění, musíme počkat.', 'Zpoždění je {Verspätung}. Průvodčí říká, že vlak končí.'], ['Vlak už jede, máme nastoupit.', 'Nastoupit je {einsteigen}. {aussteigen} je vystoupit.'], ['Vlak zůstane stát, máme zůstat sedět.', '{alle aussteigen} = všichni ven, sedět zůstat nejde.']]],
+  ['Recepční vysvětluje snídani. Co předáš rodičům?', 'Frühstück gibt es von 7 bis 10 Uhr im Erdgeschoss.', 'Snídaně je od sedmi do deseti v přízemí.', '{von … bis} = od … do, {Erdgeschoss} = přízemí.',
+    [['Večeře je od sedmi do deseti v přízemí.', '{Frühstück} je snídaně. Večeře je {Abendessen}.'], ['Snídaně je od sedmi do deseti v prvním patře.', 'První patro je {im ersten Stock}. {Erdgeschoss} je přízemí.'], ['Snídaně je v sedm nebo v deset na pokoji.', '{von 7 bis 10} je celé rozmezí a o pokoji recepční nemluví.']]],
+  ['Lékárnice vysvětluje, jak brát léky. Co řekneš dědovi?', 'Nehmen Sie eine Tablette morgens und eine abends.', 'Jednu tabletu ráno a jednu večer.', '{morgens} = ráno, {abends} = večer.',
+    [['Jednu tabletu dnes a jednu zítra.', '{morgens} (s {-s}) je „ráno, po ránu“. Zítra je {morgen}.'], ['Dvě tablety najednou ráno.', '{eine … und eine} – jsou to dvě různé doby, ráno a večer.'], ['Jednu tabletu ráno a jednu v poledne.', 'V poledne by bylo {mittags}. {abends} je večer.']]],
+  ['U muzea visí cedule. Co řekneš třídě?', 'Das Museum ist montags geschlossen. Schüler zahlen die Hälfte.', 'V pondělí je zavřeno a žáci platí polovinu.', '{montags} = v pondělí, {die Hälfte} = polovina.',
+    [['V pondělí je zavřeno a žáci nic neplatí.', 'Zdarma je {kostenlos}. {die Hälfte} je polovina.'], ['V pondělí je otevřeno jen pro žáky.', '{geschlossen} znamená zavřeno – pro všechny.'], ['Ve středu je zavřeno a žáci platí polovinu.', 'Ve středu by bylo {mittwochs}. {montags} je v pondělí.']]],
+  ['Volá maminka německé kamarádky. Co řekneš doma?', 'Lena ist krank. Sie kann heute nicht kommen.', 'Lena je nemocná a dnes nepřijde.', '{krank} = nemocná, {nicht kommen} = nepřijít.',
+    [['Lena je unavená a přijde později.', 'Unavená je {müde} a později {später}. Tady stojí {krank} a {nicht kommen}.'], ['Lena je nemocná, ale večer přijde.', '{heute nicht} = dnes vůbec ne, tedy ani večer.'], ['Lena je pryč a přijde až zítra.', 'O zítřku nic nezaznělo a {krank} znamená nemocná.']]],
+  ['V obchodě s tričky je nápis. Co řekneš sestře?', 'Zwei T-Shirts kaufen, nur eins bezahlen!', 'Vezmeš si dvě trička a zaplatíš jen jedno.', '{bezahlen} = zaplatit, {nur eins} = jen jedno.',
+    [['Každý si smí koupit nejvýš dvě trička.', 'Nápis nic nezakazuje. {nur eins bezahlen} mluví o placení.'], ['Jedno tričko stojí dvě eura.', '{Zwei} se týká triček, cena v eurech na nápisu není.'], ['Druhé tričko je za polovinu.', 'Polovina je {die Hälfte}. Tady platíš {nur eins} – druhé je zadarmo.']]],
+  ['Na lavičce v parku je lístek. Co řekneš mladšímu bratrovi?', 'Vorsicht! Die Farbe ist noch nass.', 'Nesedej si, barva ještě nezaschla.', '{Farbe} = barva, {noch nass} = ještě mokrá.',
+    [['Nesedej si, lavička je rozbitá.', 'Rozbitá je {kaputt}. {nass} znamená mokrá.'], ['Klidně si sedni, barva už je suchá.', '{noch nass} = ještě mokrá. Suchá je {trocken}.'], ['Nesedej si, lavička je pro seniory.', 'O seniorech lístek nemluví. {Farbe} je barva.']]],
+  ['Vedoucí zájezdu oznamuje sraz. Co řekneš kamarádce?', 'Wir treffen uns morgen um halb neun am Hotel.', 'Sraz je zítra v půl deváté u hotelu.', '{morgen} = zítra, {halb neun} = půl deváté (8.30).',
+    [['Sraz je zítra v půl desáté u hotelu.', '{halb neun} je 8.30, stejně jako české „půl deváté“. Půl desáté je {halb zehn}.'], ['Sraz je dnes v půl deváté u hotelu.', '{morgen} tu znamená zítra. Dnes je {heute}.'], ['Sraz je zítra v devět u nádraží.', '{halb neun} není devět a {am Hotel} není u nádraží.']]],
+  ['V domě visí oznámení. Co řekneš babičce s kufrem?', 'Der Aufzug ist kaputt. Bitte nehmen Sie die Treppe.', 'Výtah nejede, musíme po schodech.', '{Aufzug} = výtah, {Treppe} = schody.',
+    [['Schody se opravují, pojedeme výtahem.', 'Je to obráceně: rozbitý ({kaputt}) je {Aufzug}, tedy výtah.'], ['Výtah je obsazený, chvíli počkáme.', 'Obsazený je {besetzt}. {kaputt} je rozbitý, čekání nepomůže.'], ['Výtah je jen pro zaměstnance.', 'O zaměstnancích oznámení nemluví – výtah je {kaputt}.']]],
+  ['V galerii je cedulka s foťákem. Co řekneš tatínkovi?', 'Fotografieren ist erlaubt, aber ohne Blitz.', 'Fotit se smí, ale bez blesku.', '{erlaubt} = dovoleno, {ohne Blitz} = bez blesku.',
+    [['Fotit se tu vůbec nesmí.', 'Zakázáno je {verboten}. Tady stojí {erlaubt} – dovoleno.'], ['Fotit se smí jen s bleskem.', '{ohne} znamená „bez“. „S“ by bylo {mit}.'], ['Fotit se smí, ale jen mobilem.', 'O mobilu cedulka nemluví, podmínka je {ohne Blitz}.']]],
+  ['Na zastávce je oznámení. Co řekneš rodičům?', 'Im Juli und August fährt der Bus nur am Wochenende.', 'V červenci a srpnu jezdí autobus jen o víkendu.', '{Juli} = červenec, {nur am Wochenende} = jen o víkendu.',
+    [['V červnu a červenci jezdí autobus jen o víkendu.', 'Červen je {Juni}. V oznámení jsou {Juli} a {August}.'], ['V červenci a srpnu autobus nejezdí vůbec.', '{nur am Wochenende} = jen o víkendu, takže někdy jezdí.'], ['V červenci a srpnu jezdí jen ve všední dny.', '{Wochenende} je víkend. Všední dny jsou {Wochentage}.']]],
+  ['Německá teta varuje tvého bratra u oběda. Co mu řekneš?', 'Die Suppe ist sehr heiß. Warte noch ein bisschen!', 'Polévka je horká, ještě chvíli počkej.', '{heiß} = horký, {warten} = čekat.',
+    [['Polévka je studená, ještě ji ohřejeme.', 'Studený je {kalt}. {heiß} je pravý opak.'], ['Polévka je ostrá, hodně pij.', 'Ostrý je {scharf}. {heiß} znamená horký.'], ['Polévka je horká, sněz ji rychle.', '{Warte!} znamená počkej, ne pospěš si.']]],
+  ['Teta z Vídně napsala zprávu. Co řekneš rodičům?', 'Ich warte um fünf am Bahnhof auf euch.', 'Teta na nás bude v pět čekat na nádraží.', '{warten auf} = čekat na někoho, {Bahnhof} = nádraží.',
+    [['V pět máme na nádraží čekat na tetu.', 'Podmět je {ich} – čeká teta, a ne my na ni.'], ['Teta na nás bude v pět čekat na zastávce.', 'Zastávka je {Haltestelle}. {Bahnhof} je nádraží.'], ['Tetě jede v pět vlak domů.', '{Ich warte auf euch} = čekám na vás. O odjezdu tety zpráva není.']]],
+  ['U stolu v cukrárně sedí cizí paní. Tatínek chce vědět, jestli je tam volno. Jak se zeptáš?', '', '{Ist hier noch frei?}', '{frei} = volno.',
+    [['{Wo ist der Ausgang?}', 'Tím se ptáš, kde je východ.'], ['{Haben Sie geschlossen?}', 'Tím se ptáš, jestli mají zavřeno.'], ['{Ist der Tisch neu?}', 'Tím se ptáš, jestli je stůl nový.']]],
+  ['Maminka chce, aby recepční věděla, že máte rezervaci na jméno Novák. Co řekneš?', '', '{Wir haben eine Reservierung. Der Name ist Novák.}', '{Reservierung} = rezervace.',
+    [['{Wir möchten bezahlen. Der Name ist Novák.}', '{bezahlen} je zaplatit. O rezervaci ve větě nic není.'], ['{Wir haben keine Reservierung. Der Name ist Novák.}', '{keine Reservierung} = žádnou rezervaci. Je to pravý opak.'], ['{Wir suchen Herrn Novák. Ist er hier?}', 'Tím říkáš, že pana Nováka hledáte.']]],
+  ['Babička chce vědět, kde se dá koupit jízdenka. Jak se zeptáš?', '', '{Wo kann man eine Fahrkarte kaufen?}', '{Wo} = kde, {Fahrkarte} = jízdenka.',
+    [['{Wie viel kostet eine Fahrkarte?}', 'Tím se ptáš na cenu, ne na místo.'], ['{Wo kann man eine Postkarte kaufen?}', '{Postkarte} je pohlednice. Jízdenka je {Fahrkarte}.'], ['{Wann kann man eine Fahrkarte kaufen?}', '{Wann} je kdy. Babička chce vědět kde – {wo}.']]],
+  ['Sestra má alergii na ořechy a neumí to říct německy. Co řekneš číšníkovi?', '', '{Meine Schwester darf keine Nüsse essen.}', '{darf keine … essen} = nesmí jíst žádné …, {Nüsse} = ořechy.',
+    [['{Meine Schwester möchte Nüsse essen.}', '{möchte} = chce. Číšník by jí ořechy přinesl!'], ['{Meine Schwester muss Nüsse essen.}', '{muss} = musí. To je nebezpečný opak.'], ['{Meine Schwester darf keine Nudeln essen.}', '{Nudeln} jsou nudle. Ořechy jsou {Nüsse}.']]],
+];
+function prevod() {
+  const [k, t, s, ok, ne] = lizni('dal', DAL);
+  return { druh: t ? 'Předej informaci česky' : 'Zeptej se nebo to řekni německy', text: k, extra: t ? `<div class="listek">{${t}}</div>` : '', s, ok, ne };
+}
+
+const GENERATORY = { cteni, rozhovory, pad, udaje, formular, prevod };
+
+function novaUloha() {
+  const q = GENERATORY[rezim]();
+  if (q) poloz(q);
+}
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

@@ -144,14 +144,14 @@ const MISTA = [
   { klic: 'usti', popis: 'Ústí nad Labem (1426)', lon: 14.04, lat: 50.66, info: 'vítězství husitů nad saskými vojsky' },
   { klic: 'tachov', popis: 'Tachov (1427)', lon: 12.63, lat: 49.79, info: 'útěk křižáků ještě před bitvou' },
   { klic: 'domazlice', popis: 'Domažlice (1431)', lon: 12.93, lat: 49.44, info: 'křižáci prchli, když uslyšeli husitský chorál' },
-  { klic: 'lipany', popis: 'Lipany (1434)', lon: 14.87, lat: 50.02, info: 'porážka radikálních husitů, konec husitských válek' },
+  { klic: 'lipany', popis: 'Lipany (1434)', lon: 14.95, lat: 50.01, info: 'porážka radikálních husitů, konec husitských válek' },
   { klic: 'tabor', popis: 'Tábor', lon: 14.66, lat: 49.41, info: 'hlavní město radikálních husitů – táborů' },
   { klic: 'praha', popis: 'Praha', lon: 14.44, lat: 50.08, info: 'centrum umírněných husitů, Betlémská kaple' },
 ];
 
 function bitvy() {
   const p = $('plocha');
-  const body = Uloha.zamichej([...MISTA]).slice(0, 6);
+  const body = Mapy.vyber('cesko', MISTA, 6);
   const cil = Uloha.nahodne(body);
   const stav = { chyboval: false, hotovo: false };
 

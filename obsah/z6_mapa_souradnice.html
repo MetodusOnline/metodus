@@ -19,6 +19,7 @@
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
   <script src="../rec.js"></script>
+  <script src="../mapy.js"></script>
   <script src="../uloha.js"></script>
   <script src="../kresby.js"></script>
   <style>
@@ -27,6 +28,7 @@
     .globus .rovnik { stroke: #c0392b; stroke-width: 3; fill: none; stroke-linecap: round; }
     .globus .polednik { stroke: #b8780a; stroke-width: 3; fill: none; stroke-linecap: round; }
     .globus .pozadi { fill: url(#glo-more); }
+    .globus .pevnina-globu { fill: #8fbf72; stroke: #5b8a45; stroke-width: 6; }
     .globus .obrys { fill: none; stroke: var(--kr-obrys); stroke-width: 1.8; }
     .globus .vodic { fill: none; stroke: var(--kr-obrys); stroke-width: 1.1; }
     .globus .bod { fill: var(--accent); cursor: pointer; }
@@ -192,6 +194,7 @@ function pojmy() {
       <defs><radialGradient id="glo-more" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="#cfe8fa"/><stop offset=".6" stop-color="#9cc8ee"/><stop offset="1" stop-color="#6fa4d6"/></radialGradient></defs>
       <ellipse class="kr-stin" cx="150" cy="202" rx="64.4" ry="4.5"/>
       <circle class="pozadi" cx="150" cy="104" r="92"/>
+      <path class="pevnina-globu" transform="translate(150 104) scale(.092)" d="${Mapy.globus('nulty')}"/>
       <path class="mrizka" d="M104 183.7A46 7.4 0 0 0 196 183.7M70.3 150A79.7 12.7 0 0 0 229.7 150M70.3 58A79.7 12.7 0 0 0 229.7 58M104 24.3A46 7.4 0 0 0 196 24.3"/><path class="mrizka" d="M150 12A79.7 92 0 0 0 150 196M150 12A46 92 0 0 0 150 196M150 12A46 92 0 0 1 150 196M150 12A79.7 92 0 0 1 150 196"/>
       <path class="rovnik" d="M58 104A92 14.7 0 0 0 242 104"/>
       <path class="polednik" d="M150 12V196"/>

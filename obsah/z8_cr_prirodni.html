@@ -136,8 +136,8 @@ const SADA1 = [
   {
     "klic": "krusne",
     "popis": "Krušné hory",
-    "lon": 13.3,
-    "lat": 50.5,
+    "lon": 13.22,
+    "lat": 50.47,
     "info": "hraniční pohoří na severozápadě, těžba v podhůří"
   },
   {
@@ -157,8 +157,8 @@ const SADA1 = [
   {
     "klic": "stredohori",
     "popis": "České středohoří",
-    "lon": 14.1,
-    "lat": 50.5,
+    "lon": 13.95,
+    "lat": 50.52,
     "info": "sopečného původu, kužely nad Labem"
   },
   {
@@ -174,50 +174,50 @@ const SADA2 = [
   {
     "klic": "vltava",
     "popis": "Vltava",
-    "lon": 14.4,
-    "lat": 49.3,
+    "lon": 14.26,
+    "lat": 49.38,
     "info": "nejdelší česká řeka (430 km), pramení na Šumavě"
   },
   {
     "klic": "labe",
     "popis": "Labe",
-    "lon": 15.0,
-    "lat": 50.4,
+    "lon": 15.1,
+    "lat": 50.16,
     "info": "odvádí vodu z Čech do Severního moře"
   },
   {
     "klic": "morava",
     "popis": "Morava",
-    "lon": 17.2,
-    "lat": 49.2,
+    "lon": 17.35,
+    "lat": 49.34,
     "info": "hlavní řeka Moravy, patří k úmoří Černého moře"
   },
   {
     "klic": "odra",
     "popis": "Odra",
-    "lon": 18.1,
-    "lat": 49.8,
+    "lon": 18.06,
+    "lat": 49.69,
     "info": "teče do Baltského moře"
   },
   {
     "klic": "ohre",
     "popis": "Ohře",
-    "lon": 13.4,
-    "lat": 50.3,
+    "lon": 13.52,
+    "lat": 50.35,
     "info": "pramení v Německu, ústí do Labe u Litoměřic"
   },
   {
     "klic": "sazava",
     "popis": "Sázava",
-    "lon": 15.0,
-    "lat": 49.7,
+    "lon": 15.02,
+    "lat": 49.78,
     "info": "přítok Vltavy, oblíbená vodácká řeka"
   },
   {
     "klic": "dyje",
     "popis": "Dyje",
-    "lon": 16.4,
-    "lat": 48.8,
+    "lon": 16.42,
+    "lat": 48.78,
     "info": "řeka jižní Moravy, vodní nádrže Nové Mlýny"
   },
   {
@@ -232,7 +232,7 @@ const SADA2 = [
 /* Slepá mapa: na plochu se vloží šest značek a hledá se jedna z nich. */
 function mapaUloha(sada, zadaniText) {
   const p = $('plocha');
-  const body = Uloha.zamichej([...sada]).slice(0, 6);
+  const body = Mapy.vyber('cesko', sada, 6);
   const cil = Uloha.nahodne(body);
   const stav = { chyboval: false, hotovo: false };
 

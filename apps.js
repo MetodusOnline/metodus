@@ -69,6 +69,23 @@ const KATALOG_SEKCE = [
         ]
       },
       {
+        "soubor": "obsah/cj2_dlouhe_u.html",
+        "nazev": "✍️ Dlouhé u: ú, nebo ů",
+        "tagy": [
+          "2. ročník",
+          "3. ročník",
+          "pravopis",
+          "ú a ů",
+          "dlouhé samohlásky",
+          "délka samohlásek"
+        ],
+        "predmet": "cj",
+        "rocniky": [
+          2,
+          3
+        ]
+      },
+      {
         "soubor": "obsah/doplnovacky.html",
         "nazev": "✍️ Doplňovačky i/y",
         "tagy": [
@@ -244,6 +261,41 @@ const KATALOG_SEKCE = [
         "predmet": "cj",
         "rocniky": [
           1
+        ]
+      },
+      {
+        "soubor": "obsah/cj1_prvni_slova.html",
+        "nazev": "🔤 První slova",
+        "tagy": [
+          "1. ročník",
+          "čtení",
+          "první slova",
+          "písmena",
+          "velká a malá písmena",
+          "podobná slova"
+        ],
+        "predmet": "cj",
+        "rocniky": [
+          1
+        ]
+      },
+      {
+        "soubor": "obsah/cj1_vety.html",
+        "nazev": "📝 Slovo a věta",
+        "tagy": [
+          "1. ročník",
+          "2. ročník",
+          "věta",
+          "slovo",
+          "velké písmeno",
+          "tečka a otazník",
+          "mezery mezi slovy",
+          "pořadí slov"
+        ],
+        "predmet": "cj",
+        "rocniky": [
+          1,
+          2
         ]
       },
       {
@@ -826,6 +878,26 @@ const KATALOG_SEKCE = [
         "rocniky": [
           3,
           4
+        ]
+      },
+      {
+        "soubor": "obsah/m3_velka_cisla.html",
+        "nazev": "🔢 Velká čísla do milionu",
+        "tagy": [
+          "3. ročník",
+          "4. ročník",
+          "5. ročník",
+          "řády",
+          "rozklad čísla",
+          "zaokrouhlování",
+          "porovnávání",
+          "číselná osa"
+        ],
+        "predmet": "m",
+        "rocniky": [
+          3,
+          4,
+          5
         ]
       },
       {
@@ -1714,6 +1786,83 @@ const KATALOG_SEKCE = [
           3,
           4
         ]
+      },
+      {
+        "soubor": "obsah/aj5_cteni.html",
+        "nazev": "📖 Čtení s porozuměním",
+        "tagy": [
+          "5. ročník",
+          "6. ročník",
+          "7. ročník",
+          "8. ročník",
+          "9. ročník",
+          "angličtina",
+          "čtení",
+          "porozumění textu"
+        ],
+        "predmet": "aj",
+        "rocniky": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "soubor": "obsah/aj6_rozhovory.html",
+        "nazev": "💬 Anglické rozhovory v běžných situacích",
+        "tagy": [
+          "6. ročník",
+          "angličtina",
+          "rozhovor",
+          "konverzace",
+          "zdvořilost",
+          "popis cesty"
+        ],
+        "predmet": "aj",
+        "rocniky": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "soubor": "obsah/aj6_slovni_zasoba.html",
+        "nazev": "🗂️ Anglická slovní zásoba podle témat",
+        "tagy": [
+          "6. ročník",
+          "angličtina",
+          "slovíčka",
+          "spojení slov",
+          "falešní přátelé",
+          "make a do"
+        ],
+        "predmet": "aj",
+        "rocniky": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "soubor": "obsah/aj7_email.html",
+        "nazev": "✉️ Zpráva a e-mail v angličtině",
+        "tagy": [
+          "7. ročník",
+          "angličtina",
+          "e-mail",
+          "psaní",
+          "spojky",
+          "oslovení"
+        ],
+        "predmet": "aj",
+        "rocniky": [
+          7,
+          8,
+          9
+        ]
       }
     ]
   },
@@ -1881,6 +2030,24 @@ const KATALOG_SEKCE = [
         ]
       },
       {
+        "soubor": "obsah/aj4_privlastnovani.html",
+        "nazev": "🐕 Přivlastňování a have got",
+        "tagy": [
+          "4. ročník",
+          "5. ročník",
+          "angličtina",
+          "my/your/his",
+          "have got",
+          "přivlastňovací ’s",
+          "its × it's"
+        ],
+        "predmet": "aj",
+        "rocniky": [
+          4,
+          5
+        ]
+      },
+      {
         "soubor": "obsah/aj7_pocitatelnost.html",
         "nazev": "🍎 Počitatelná a nepočitatelná podstatná jména",
         "tagy": [
@@ -1919,6 +2086,25 @@ const KATALOG_SEKCE = [
     "skupina": "anglictina",
     "polozky": [
       {
+        "soubor": "obsah/aj4_there_is.html",
+        "nazev": "🛋️ There is, there are",
+        "tagy": [
+          "4. ročník",
+          "5. ročník",
+          "angličtina",
+          "there is",
+          "there are",
+          "nábytek",
+          "místnosti",
+          "some/any"
+        ],
+        "predmet": "aj",
+        "rocniky": [
+          4,
+          5
+        ]
+      },
+      {
         "soubor": "obsah/aj5_modalni.html",
         "nazev": "🔑 Can, must – modální slovesa",
         "tagy": [
@@ -1928,6 +2114,24 @@ const KATALOG_SEKCE = [
           "must",
           "modální slovesa",
           "povolení"
+        ],
+        "predmet": "aj",
+        "rocniky": [
+          5,
+          6
+        ]
+      },
+      {
+        "soubor": "obsah/aj5_otazky.html",
+        "nazev": "❓ Otázky a tázací slova",
+        "tagy": [
+          "5. ročník",
+          "6. ročník",
+          "angličtina",
+          "otázky",
+          "who/what/where",
+          "how many/how much",
+          "do/does"
         ],
         "predmet": "aj",
         "rocniky": [
@@ -2035,6 +2239,43 @@ const KATALOG_SEKCE = [
         "rocniky": [
           8
         ]
+      },
+      {
+        "soubor": "obsah/de9_situace.html",
+        "nazev": "🗨️ Němčina v situacích",
+        "tagy": [
+          "8. ročník",
+          "9. ročník",
+          "němčina",
+          "čtení s porozuměním",
+          "rozhovory",
+          "4. pád",
+          "formulář",
+          "cestování"
+        ],
+        "predmet": "dcj",
+        "rocniky": [
+          8,
+          9
+        ]
+      },
+      {
+        "soubor": "obsah/fr9_situace.html",
+        "nazev": "🥖 Francouzština v situacích",
+        "tagy": [
+          "8. ročník",
+          "9. ročník",
+          "francouzština",
+          "rozhovory",
+          "čtení",
+          "formulář",
+          "tlumočení"
+        ],
+        "predmet": "dcj",
+        "rocniky": [
+          8,
+          9
+        ]
       }
     ]
   },
@@ -2082,6 +2323,41 @@ const KATALOG_SEKCE = [
         ]
       },
       {
+        "soubor": "obsah/de7_zaklady.html",
+        "nazev": "👋 Němčina: seznam se a představ se",
+        "tagy": [
+          "7. ročník",
+          "němčina",
+          "pozdravy",
+          "představení",
+          "sein a haben",
+          "osobní zájmena",
+          "tykání a vykání",
+          "rodina"
+        ],
+        "predmet": "dcj",
+        "rocniky": [
+          7
+        ]
+      },
+      {
+        "soubor": "obsah/fr7_zaklady.html",
+        "nazev": "👋 Francouzština: první rozhovory",
+        "tagy": [
+          "7. ročník",
+          "francouzština",
+          "pozdravy",
+          "zájmena",
+          "být a mít",
+          "národnosti",
+          "rodina"
+        ],
+        "predmet": "dcj",
+        "rocniky": [
+          7
+        ]
+      },
+      {
         "soubor": "obsah/dcj8_casovani.html",
         "nazev": "🏃 Časování pravidelných sloves",
         "tagy": [
@@ -2090,6 +2366,40 @@ const KATALOG_SEKCE = [
           "francouzština",
           "časování",
           "slovesa"
+        ],
+        "predmet": "dcj",
+        "rocniky": [
+          8
+        ]
+      },
+      {
+        "soubor": "obsah/de8_veta.html",
+        "nazev": "🧩 Stavba německé věty",
+        "tagy": [
+          "8. ročník",
+          "němčina",
+          "slovosled",
+          "otázky",
+          "nicht a kein",
+          "způsobová slovesa",
+          "können müssen möchten"
+        ],
+        "predmet": "dcj",
+        "rocniky": [
+          8
+        ]
+      },
+      {
+        "soubor": "obsah/fr8_veta.html",
+        "nazev": "🧱 Francouzština: stavba věty",
+        "tagy": [
+          "8. ročník",
+          "francouzština",
+          "zápor",
+          "otázky",
+          "budoucnost",
+          "přídavná jména",
+          "členy"
         ],
         "predmet": "dcj",
         "rocniky": [
@@ -2188,6 +2498,25 @@ const KATALOG_SEKCE = [
         "rocniky": [
           1,
           2
+        ]
+      },
+      {
+        "soubor": "obsah/prv4_penize.html",
+        "nazev": "💰 Peníze a můj rozpočet",
+        "tagy": [
+          "4. ročník",
+          "5. ročník",
+          "peníze",
+          "rozpočet",
+          "kapesné",
+          "spoření",
+          "potřeby a přání",
+          "finanční gramotnost"
+        ],
+        "predmet": "prv",
+        "rocniky": [
+          4,
+          5
         ]
       },
       {
@@ -2407,6 +2736,26 @@ const KATALOG_SEKCE = [
         "rocniky": [
           2,
           3
+        ]
+      },
+      {
+        "soubor": "obsah/prv4_bezpeci.html",
+        "nazev": "🚒 Bezpečí a mimořádné události",
+        "tagy": [
+          "4. ročník",
+          "5. ročník",
+          "bezpečí",
+          "tísňové linky",
+          "hasiči",
+          "požár",
+          "povodeň",
+          "sirény",
+          "cizí lidé"
+        ],
+        "predmet": "prv",
+        "rocniky": [
+          4,
+          5
         ]
       },
       {
@@ -4203,6 +4552,23 @@ const KATALOG_SEKCE = [
         ]
       },
       {
+        "soubor": "obsah/pr8_nemoci_prevence.html",
+        "nazev": "🛡️ Nemoci, imunita a prevence",
+        "tagy": [
+          "8. ročník",
+          "přírodopis",
+          "nemoci",
+          "imunita",
+          "očkování",
+          "prevence",
+          "závislost"
+        ],
+        "predmet": "pr",
+        "rocniky": [
+          8
+        ]
+      },
+      {
         "soubor": "obsah/punnett.html",
         "nazev": "🧬 Punnettův čtverec",
         "tagy": [
@@ -4213,6 +4579,23 @@ const KATALOG_SEKCE = [
           "křížení",
           "dědičnost",
           "alely"
+        ],
+        "predmet": "pr",
+        "rocniky": [
+          9
+        ]
+      },
+      {
+        "soubor": "obsah/pr9_dna.html",
+        "nazev": "🧬 DNA, geny a dědičnost",
+        "tagy": [
+          "9. ročník",
+          "přírodopis",
+          "DNA",
+          "gen",
+          "chromozom",
+          "mutace",
+          "genetika"
         ],
         "predmet": "pr",
         "rocniky": [
@@ -5177,6 +5560,28 @@ const KATALOG_SEKCE = [
         ]
       },
       {
+        "soubor": "obsah/vo6_predsudky_media.html",
+        "nazev": "🔍 Předsudky, média a vliv",
+        "tagy": [
+          "6. ročník",
+          "7. ročník",
+          "výchova k občanství",
+          "společenské role",
+          "předsudky",
+          "stereotypy",
+          "fakt a názor",
+          "manipulace",
+          "reklama",
+          "algoritmus",
+          "ověřování zpráv"
+        ],
+        "predmet": "vo",
+        "rocniky": [
+          6,
+          7
+        ]
+      },
+      {
         "soubor": "obsah/vo7_lidska_prava.html",
         "nazev": "🕊️ Lidská práva",
         "tagy": [
@@ -5199,6 +5604,28 @@ const KATALOG_SEKCE = [
           7,
           8,
           9
+        ]
+      },
+      {
+        "soubor": "obsah/vo7_demokracie.html",
+        "nazev": "🗳️ Demokracie a autokracie",
+        "tagy": [
+          "7. ročník",
+          "8. ročník",
+          "výchova k občanství",
+          "demokracie",
+          "autokracie",
+          "dělba moci",
+          "opozice",
+          "monarchie",
+          "republika",
+          "občanská společnost",
+          "hlasování"
+        ],
+        "predmet": "vo",
+        "rocniky": [
+          7,
+          8
         ]
       },
       {
@@ -5251,6 +5678,28 @@ const KATALOG_SEKCE = [
         ]
       },
       {
+        "soubor": "obsah/vo8_pravo_smlouvy.html",
+        "nazev": "📜 Právo, smlouvy a odpovědnost",
+        "tagy": [
+          "8. ročník",
+          "9. ročník",
+          "výchova k občanství",
+          "právo",
+          "morálka",
+          "přestupek",
+          "trestný čin",
+          "smlouva",
+          "svéprávnost",
+          "soud",
+          "OSPOD"
+        ],
+        "predmet": "vo",
+        "rocniky": [
+          8,
+          9
+        ]
+      },
+      {
         "soubor": "obsah/eu_instituce.html",
         "nazev": "🇪🇺 Instituce Evropské unie",
         "tagy": [
@@ -5265,6 +5714,26 @@ const KATALOG_SEKCE = [
         "rocniky": [
           9
         ]
+      },
+      {
+        "soubor": "obsah/vo9_trh_ekonomika.html",
+        "nazev": "📈 Trh a ekonomika",
+        "tagy": [
+          "9. ročník",
+          "výchova k občanství",
+          "trh",
+          "nabídka a poptávka",
+          "konkurence",
+          "monopol",
+          "inflace",
+          "daně",
+          "mzda",
+          "HDP"
+        ],
+        "predmet": "vo",
+        "rocniky": [
+          9
+        ]
       }
     ]
   },
@@ -5272,6 +5741,25 @@ const KATALOG_SEKCE = [
     "nazev": "🎼 Noty a hudební nauka",
     "skupina": "hudba",
     "polozky": [
+      {
+        "soubor": "obsah/hv1_nastroje.html",
+        "nazev": "🎻 Hudební nástroje",
+        "tagy": [
+          "1. ročník",
+          "2. ročník",
+          "3. ročník",
+          "hudební nástroje",
+          "orchestr",
+          "dirigent",
+          "strunné, dechové, bicí a klávesové"
+        ],
+        "predmet": "hv",
+        "rocniky": [
+          1,
+          2,
+          3
+        ]
+      },
       {
         "soubor": "obsah/hv_rytmus.html",
         "nazev": "🥁 Rytmus, délky not a takt",
@@ -5971,7 +6459,33 @@ const KATALOG_CILE = {
   "obsah/vo9_penize_spotrebitel.html": "Rozliším nutné a zbytné výdaje, poznám vyrovnaný, přebytkový a schodkový rozpočet, rozhodnu se mezi spořením, půjčkou a odkladem nákupu a vím, jak bezpečně platit a jak reklamovat zboží.",
   "obsah/ch9_soli.html": "Pojmenuji běžné soli a zapíšu jejich vzorce, určím, z které kyseliny vznikly, doplním produkt reakce, při které sůl vzniká, a přiřadím důležitým solím jejich použití.",
   "obsah/f6_magnetismus.html": "Určím, co magnet přitáhne, jak na sebe působí póly, kam se natočí střelka kompasu a čím zesílím nebo vypnu elektromagnet.",
-  "obsah/z_mistni_region.html": "Popíšu svůj místní region podle osnovy od polohy po problémy a rozvoj, vím, kde k tomu najdu údaje, a přepočítám vzdálenost podle měřítka mapy."
+  "obsah/z_mistni_region.html": "Popíšu svůj místní region podle osnovy od polohy po problémy a rozvoj, vím, kde k tomu najdu údaje, a přepočítám vzdálenost podle měřítka mapy.",
+  "obsah/aj4_there_is.html": "Popíšu anglicky, co v místnosti je a není, zeptám se na to a krátce odpovím.",
+  "obsah/aj4_privlastnovani.html": "Řeknu anglicky, čí věc je a kdo co má, a nespletu si its a it’s.",
+  "obsah/aj5_otazky.html": "Zeptám se anglicky tázacím slovem ve správném pořadí a poznám, která odpověď k otázce patří.",
+  "obsah/aj5_cteni.html": "Najdu v krátkém anglickém textu informaci, doložím ji větou z textu a odhadnu neznámé slovo z kontextu.",
+  "obsah/aj6_rozhovory.html": "Vedu krátký anglický rozhovor v obchodě, restauraci, u lékaře nebo na nádraží a zdvořile řeknu, co potřebuji.",
+  "obsah/aj6_slovni_zasoba.html": "Použiji ve větě slovíčka z osmi témat, vyberu správné sloveso do spojení a nenechám se zmást falešnými přáteli.",
+  "obsah/aj7_email.html": "Napíšu anglicky krátkou zprávu nebo e-mail kamarádovi i učiteli se správným oslovením, prosbou a závěrem.",
+  "obsah/pr8_nemoci_prevence.html": "Vysvětlím, jak se nemoci šíří a jak působí očkování, a vím, jak chránit zdraví a kde hledat pomoc při závislosti.",
+  "obsah/pr9_dna.html": "Popíšu stavbu DNA a párování bází, odliším vliv vloh a prostředí a zvážím výhody i rizika úprav DNA.",
+  "obsah/de7_zaklady.html": "Pozdravím a představím se německy, správně použiji sein a haben, rozliším du, ihr a Sie a řeknu, odkud jsem a kdo patří do mé rodiny.",
+  "obsah/fr7_zaklady.html": "Francouzsky pozdravím, představím se a řeknu, kolik mi je, odkud jsem a kdo patří do mé rodiny.",
+  "obsah/de8_veta.html": "Sestavím německou větu se slovesem na druhém místě, zeptám se, použiji nicht a kein a se způsobovým slovesem dám infinitiv na konec.",
+  "obsah/fr8_veta.html": "Sestavím francouzskou větu v záporu, otázku i větu o tom, co se chystám dělat, a správně použiji au a du.",
+  "obsah/de9_situace.html": "Najdu důležitou informaci v německé ceduli nebo zprávě, domluvím se v obchodě a na cestách, vyplním formulář a předám informaci česky.",
+  "obsah/fr9_situace.html": "Najdu ve francouzské ceduli nebo jízdním řádu, co potřebuji, zdvořile si objednám, vyplním formulář a vyřídím krátkou zprávu česky.",
+  "obsah/vo6_predsudky_media.html": "Rozliším fakt, názor a domněnku, poznám stereotyp, předsudek i trik manipulace a umím si ověřit zprávu dřív, než ji pošlu dál.",
+  "obsah/vo7_demokracie.html": "Rozliším demokracii od autokracie a monarchii od republiky, vysvětlím znaky demokracie a spočítám, jestli návrh získal potřebnou většinu.",
+  "obsah/vo8_pravo_smlouvy.html": "Rozliším právní a morální normu, přestupek a trestný čin, vím, kdo co řeší, poznám běžné smlouvy a znám hranice 15 a 18 let.",
+  "obsah/vo9_trh_ekonomika.html": "Vysvětlím, jak nabídka a poptávka určují cenu, přečtu rovnovážnou cenu z grafu, spočítám dopad inflace a rozumím pojmům mzda, daň, nezaměstnanost a HDP.",
+  "obsah/cj1_prvni_slova.html": "Přečtu krátké slovo, složím ho z písmen a najdu ho i mezi podobnými slovy.",
+  "obsah/cj1_vety.html": "Poznám větu, začnu ji velkým písmenem, oddělím slova mezerami a na konec dám tečku, nebo otazník.",
+  "obsah/cj2_dlouhe_u.html": "Podle místa ve slově poznám, kdy napsat ú a kdy ů, a vím, že délka samohlásky mění význam slova.",
+  "obsah/hv1_nastroje.html": "Poznám patnáct hudebních nástrojů, zařadím je do rodin a vím, jak se na ně hraje a co dělá dirigent.",
+  "obsah/m3_velka_cisla.html": "Přečtu, zapíšu, rozložím, porovnám a zaokrouhlím čísla do tisíce, deseti tisíc i do milionu a najdu je na číselné ose.",
+  "obsah/prv4_penize.html": "Spočítám, kolik mi mají vrátit, rozliším potřebu a přání a sestavím si jednoduchý rozpočet.",
+  "obsah/prv4_bezpeci.html": "Poznám, komu a jak zavolat o pomoc, a vím, co dělat při požáru, povodni, výstraze sirén nebo při setkání s cizím člověkem."
 };
 
 // Rodiny témat: stránky na stejné téma kolem jedné hlavní lekce.
@@ -5986,6 +6500,8 @@ const KATALOG_RODINY = [
     "cesta": [
       "obsah/cj1_pismena.html",
       "obsah/slabiky.html",
+      "obsah/cj1_prvni_slova.html",
+      "obsah/cj1_vety.html",
       "obsah/cj2_abeceda.html",
       "obsah/cteni_s_porozumenim.html"
     ]
@@ -5997,6 +6513,7 @@ const KATALOG_RODINY = [
     "hlavni": "obsah/vyjmenovana_slova.html",
     "cesta": [
       "obsah/cj2_tvrde_mekke.html",
+      "obsah/cj2_dlouhe_u.html",
       "obsah/vyjmenovana_slova.html",
       "obsah/doplnovacky.html",
       "obsah/cj3_parove.html",
@@ -6083,6 +6600,7 @@ const KATALOG_RODINY = [
       "obsah/pocitani.html",
       "obsah/multiplication.html",
       "obsah/m3_deleni_zbytkem.html",
+      "obsah/m3_velka_cisla.html",
       "obsah/m4_pisemne_operace.html",
       "obsah/m4_pisemne_deleni.html",
       "obsah/mental_math.html",
@@ -6100,12 +6618,14 @@ const KATALOG_RODINY = [
     "hlavni": "obsah/m4_zlomky_uvod.html",
     "cesta": [
       "obsah/m4_zlomky_uvod.html",
+      "obsah/prv4_penize.html",
       "obsah/m7_zlomky_operace.html",
       "obsah/fraction_calc.html",
       "obsah/desetinna_cisla.html",
       "obsah/m7_pomer.html",
       "obsah/procenta.html",
-      "obsah/m9_financni.html"
+      "obsah/m9_financni.html",
+      "obsah/vo9_trh_ekonomika.html"
     ]
   },
   {
@@ -6191,9 +6711,16 @@ const KATALOG_RODINY = [
       "obsah/aj_slovicka.html",
       "obsah/aj4_mnozne_cislo.html",
       "obsah/aj4_predlozky.html",
+      "obsah/aj4_there_is.html",
+      "obsah/aj4_privlastnovani.html",
+      "obsah/aj5_otazky.html",
       "obsah/aj5_modalni.html",
+      "obsah/aj5_cteni.html",
       "obsah/aj6_stupnovani.html",
-      "obsah/aj7_pocitatelnost.html"
+      "obsah/aj6_rozhovory.html",
+      "obsah/aj6_slovni_zasoba.html",
+      "obsah/aj7_pocitatelnost.html",
+      "obsah/aj7_email.html"
     ]
   },
   {
@@ -6223,10 +6750,16 @@ const KATALOG_RODINY = [
       "obsah/dcj7_vyslovnost.html",
       "obsah/dcj7_cleny.html",
       "obsah/de_slovicka.html",
+      "obsah/de7_zaklady.html",
       "obsah/fr_slovicka.html",
+      "obsah/fr7_zaklady.html",
       "obsah/dcj8_casovani.html",
       "obsah/dcj8_cislovky_cas.html",
-      "obsah/dcj9_minuly.html"
+      "obsah/de8_veta.html",
+      "obsah/fr8_veta.html",
+      "obsah/dcj9_minuly.html",
+      "obsah/de9_situace.html",
+      "obsah/fr9_situace.html"
     ]
   },
   {
@@ -6240,7 +6773,10 @@ const KATALOG_RODINY = [
       "obsah/prv3_obec.html",
       "obsah/prv5_statni_symboly.html",
       "obsah/vo6_obec_kraj_stat.html",
+      "obsah/vo6_predsudky_media.html",
+      "obsah/vo7_demokracie.html",
       "obsah/vo8_ustava_volby.html",
+      "obsah/vo8_pravo_smlouvy.html",
       "obsah/eu_instituce.html"
     ]
   },
@@ -6270,7 +6806,8 @@ const KATALOG_RODINY = [
       "obsah/pr6_clenovci.html",
       "obsah/pr7_rostliny.html",
       "obsah/pr7_obratlovci_studenokrevni.html",
-      "obsah/pr7_ptaci_savci.html"
+      "obsah/pr7_ptaci_savci.html",
+      "obsah/pr9_dna.html"
     ]
   },
   {
@@ -6281,9 +6818,11 @@ const KATALOG_RODINY = [
     "cesta": [
       "obsah/prv1_smysly.html",
       "obsah/prv2_zdravi.html",
+      "obsah/prv4_bezpeci.html",
       "obsah/prv5_zdravy_styl.html",
       "obsah/anatomie.html",
       "obsah/pr8_rozmnozovani.html",
+      "obsah/pr8_nemoci_prevence.html",
       "obsah/punnett.html",
       "obsah/pr8_prvni_pomoc.html"
     ]
@@ -6584,6 +7123,7 @@ const KATALOG_RODINY = [
     "popis": "Čtení not a hudební nauka.",
     "hlavni": "obsah/notes_reading.html",
     "cesta": [
+      "obsah/hv1_nastroje.html",
       "obsah/notes_reading.html",
       "obsah/hv_rytmus.html",
       "obsah/hv_intervaly.html",

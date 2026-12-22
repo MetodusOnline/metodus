@@ -6,7 +6,7 @@
 /* Při větší aktualizaci webu zvyš číslo verze — stará cache se u návštěvníků
    smaže a vše se stáhne čerstvé (jinak SWR ukáže novou verzi až na druhé načtení). */
 const PREFIX = 'metodus-';
-const CACHE = PREFIX + 'v204';
+const CACHE = PREFIX + 'v205';
 const JADRO = [
   './',
   './index.html',
@@ -54,6 +54,7 @@ const JADRO = [
   './slovicka.css',
   './data/udalosti.js',      // společná data rodin témat
   './data/staty.js',
+  './data/rvp.json',         // výstupy RVP ZV u lekcí (Pro učitele, Osnova)
   './data/horniny.js',
   './data/tisnova_cisla.js',
   './data/obrazky-stranky.json',  // které stránky mají převzaté obrázky (malý seznam)

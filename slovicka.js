@@ -39,7 +39,9 @@ const Slovicka = (function () {
     let rezim = 'prehled', kat = o.vychoziKat || '', zvuk = true, posledni = null;
 
     const vKategorii = () => o.slova.filter(s => !kat || s.kat === kat);
-    const rekni = text => { if (zvuk && window.Rec) Rec.mluv(text, { lang: o.lang, rychlost: 0.85 }); };
+    // tlačítka pro čtení nahlas jen tehdy, když je čtení zapnuté (hlavní vypínač v rec.js)
+    const cteni = typeof Rec !== 'undefined' && Rec.zapnuto();
+    const rekni = text => { if (cteni && zvuk) Rec.mluv(text, { lang: o.lang, rychlost: 0.85 }); };
 
     /* ---- témata ---- */
     const chipy = [{ klic: '', nazev: 'Vše' }, ...o.kategorie];
@@ -65,7 +67,7 @@ const Slovicka = (function () {
       const sloupcu = 3 + (sVyslovnosti ? 1 : 0);
       $('prehledTabulka').querySelector('tbody').innerHTML = radky.map((s, i) =>
         `<tr><td class="emoji-bunka">${motivHtml(s)}</td>`
-        + `<td class="cizi"><button type="button" class="cist" data-i="${o.slova.indexOf(s)}" title="Přečíst nahlas">${plneHtml(s)}</button></td>`
+        + `<td class="cizi">${cteni ? `<button type="button" class="cist" data-i="${o.slova.indexOf(s)}" title="Přečíst nahlas">${plneHtml(s)}</button>` : `<b>${plneHtml(s)}</b>`}</td>`
         + (sVyslovnosti ? `<td class="vyslov">[${esc(s.vyslov || '')}]</td>` : '')
         + `<td class="cesky">${esc(s.cz)}</td></tr>`).join('')
         || `<tr><td colspan="${sloupcu}" class="nic">Nic nenalezeno.</td></tr>`;
@@ -192,7 +194,7 @@ const Slovicka = (function () {
     const zvukBtn = $('btnZvuk');
     if (zvukBtn) {
       zvukBtn.onclick = () => { zvuk = !zvuk; zvukBtn.textContent = '🔊 Číst nahlas: ' + (zvuk ? 'zap' : 'vyp'); };
-      if (window.Rec) Rec.hlidejTlacitko(zvukBtn, { lang: o.lang });
+      if (typeof Rec !== 'undefined') Rec.hlidejTlacitko(zvukBtn, { lang: o.lang });
       else zvukBtn.hidden = true;
     }
 

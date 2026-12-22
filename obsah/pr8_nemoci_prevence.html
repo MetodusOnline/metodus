@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nemoci, imunita a prevence</title>
+  <meta name="description" data-kat content="Nemoci, imunita a prevence: Infekční a neinfekční nemoci, cesty přenosu, imunita a očkování, civilizační choroby a rizika návykových látek. Interaktivní lekce – Přírodopis, 8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Nemoci, imunita a prevence – Metodus">
+  <meta property="og:description" content="Nemoci, imunita a prevence: Infekční a neinfekční nemoci, cesty přenosu, imunita a očkování, civilizační choroby a rizika návykových látek. Interaktivní lekce – Přírodopis, 8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.5; max-width: 640px; overflow-wrap: anywhere; }
+    .situace.kratka { font-size: var(--pismo-xl); }
+    .moznosti button { max-width: 100%; white-space: normal; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+    .odezva { font-size: var(--pismo-m); line-height: 1.5; }
+    :is(.vyklad, .ukazka-kroky, .napoveda) :not(svg *)[lang="en"] { font-style: italic; }
+  </style>
+</head>
+<body>
+  <h1>Nemoci, imunita a prevence</h1>
+  <p class="podtitul">Infekční a neinfekční nemoci, cesty přenosu, imunita a očkování, civilizační choroby a rizika návykových látek.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Proč onemocníme a jak se bránit</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p><b>Infekční</b> nemoci způsobují původci: viry, bakterie, prvoci nebo houby. K nákaze je potřeba celý řetěz:
+            <b>zdroj</b> (nemocný člověk, zvíře), <b>cesta přenosu</b> a <b>vnímavý člověk</b>. Stačí přerušit jeden článek
+            a nemoc se nešíří. <b>Neinfekční</b> nemoci (cukrovka, infarkt, alergie) od nikoho nechytíš – vznikají souhrou vloh,
+            způsobu života a prostředí.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Řetěz nákazy: zdroj, cesta přenosu, vnímavý člověk. Pod každým článkem je způsob, jak ho přerušit: zůstat doma, mýt si ruce a větrat, očkovat se."><path class="c" d="M112 62H126M121 57L126 62L121 67M234 62H248M243 57L248 62L243 67"/><rect class="b" x="10" y="36" width="100" height="52" rx="8"/><rect class="bez" x="130" y="36" width="100" height="52" rx="8"/><rect class="a" x="250" y="36" width="100" height="52" rx="8"/><text x="60" y="67">zdroj</text><text x="180" y="59">cesta</text><text x="180" y="76">přenosu</text><text x="300" y="59">vnímavý</text><text x="300" y="76">člověk</text><path class="la d" d="M60 92V126M180 92V126M300 92V126"/><rect class="g" x="10" y="130" width="100" height="56" rx="8"/><rect class="g" x="130" y="130" width="100" height="56" rx="8"/><rect class="g" x="250" y="130" width="100" height="56" rx="8"/><text x="60" y="154">s nemocí</text><text x="60" y="172">doma</text><text x="180" y="154">mytí rukou,</text><text x="180" y="172">větrání</text><text x="300" y="154">očkování,</text><text x="300" y="172">spánek</text><text class="tm" x="180" y="22">řetěz nákazy</text><text class="tm" x="180" y="208">čím ho přerušíš</text></svg>
+          <figcaption>Nákaza potřebuje všechny tři články. Každý z nich se dá přerušit.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Cesty přenosu</h3><p><b>Kapénkami</b> (chřipka), <b>jídlem a vodou</b> (salmonelóza), <b>krví a nechráněným pohlavním stykem</b> (HIV),
+          <b>přes zvíře</b> (klíště – borelióza), <b>dotykem kůže</b> (svrab).</p></article>
+        <article class="vyklad-karta"><h3>Imunita</h3><p>První bariérou je kůže a sliznice. Dovnitř těla nastupují <b>bílé krvinky</b>: některé původce pohlcují, jiné tvoří <b>protilátky</b>.
+          Paměťové buňky si ho zapamatují.</p></article>
+        <article class="vyklad-karta"><h3>Očkování</h3><p>Tělu bezpečně ukáže oslabeného či usmrceného původce, jeho část, nebo návod na ni. Při skutečném setkání je pak obrana rychlejší. Na viry <b>antibiotika nepůsobí</b>.</p></article>
+        <article class="vyklad-karta"><h3>Civilizační choroby</h3><p>Nemoci srdce a cév, cukrovka 2. typu, obezita, část nádorů. Riziko snižuje pohyb, pestré jídlo, spánek a život bez kouření a alkoholu.</p></article>
+      </div>
+      <p><b>Návykové látky</b> (nikotin, alkohol, drogy) mění činnost mozku, který v dospívání ještě dozrává. <b>Závislost</b> je nemoc:
+        člověk nedokáže přestat, i když mu látka škodí. Dá se léčit a říct si o pomoc není ostuda. Zdarma a ve dne i v noci
+        poradí <b>Linka bezpečí 116&nbsp;111</b>.</p>
+      <aside class="zapamatuj">Infekční nemoc má původce a přenáší se, neinfekční ne. Očkování učí imunitu předem, antibiotika ničí jen bakterie.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: spolužák má chřipku</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Spolužák v lavici kašle a má horečku, lékař zjistil chřipku. Jak se nákaza šíří a co můžete udělat?</p>
+      <ol class="kroky">
+        <li>Určím původce: chřipku způsobuje <b>virus</b>. Jde tedy o infekční nemoc.</li>
+        <li>Najdu cestu přenosu: hlavně <b>kapénky</b> při kašli, kýchání a mluvení zblízka.</li>
+        <li>Přeruším první článek: nemocný <b>zůstane doma</b>, dokud mu není dobře.</li>
+        <li>Přeruším druhý článek: ve třídě <b>větráme</b>, myjeme si ruce a kašleme do rukávu.</li>
+        <li>Posílím třetí článek: proti chřipce existuje <b>očkování</b>. Antibiotika by nepomohla, protože nejde o bakterii.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Chřipka je virová nemoc šířená kapénkami. Pomáhá zůstat doma, větrat, mýt si ruce a očkovat se.</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="druh" class="active">Infekční, nebo ne?</button>
+    <button data-rezim="prenos">Cesty přenosu</button>
+    <button data-rezim="imunita">Imunita a očkování</button>
+    <button data-rezim="prevence">Prevence a civilizační choroby</button>
+    <button data-rezim="latky">Návykové látky</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Infekční</b> = má původce (virus, bakterie, prvok, houba) a může se šířit. <b>Neinfekční</b> = nedá se jí nakazit.
+    <b>Řetěz nákazy:</b> zdroj → cesta přenosu → vnímavý člověk. <b>Antibiotika</b> působí na bakterie, ne na viry.
+    <b>Očkování</b> chrání předem, nemoc neléčí. <b>Prevence:</b> pohyb, spánek, pestré jídlo, prohlídky, nekouřit.
+    <b>Odmítnutí:</b> stačí klidné „Ne, nechci“ a odejít. <b>Pomoc:</b> rodiče, učitel, lékař, Linka bezpečí 116&nbsp;111, při ohrožení života 155.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_pr8_nemoci_prevence', $('skore'));
+let rezim = 'druh';
+
+/* V textech znamená {…} cizojazyčný úsek (obalí se lang="en"), číslo a jednotka se nesmějí rozdělit. */
+const html = t => t.replace(/\{([^{}]*)\}/g, '<span lang="en">$1</span>').replace(/(\d) (?=\d{3}(?!\d)|%|let|cm|m )/g, '$1\u00a0');
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    // nový balíček nesmí začít položkou, kterou ten minulý skončil
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* Položka banky: [zadání, správná odpověď, vysvětlení správné, [chybná, proč], [chybná, proč], …] */
+function zPolozky([text, spravna, ok, ...spatne], druh, navic = {}) {
+  const chyby = {};
+  spatne.forEach(([, proc], i) => { chyby['x' + i] = proc; });
+  return {
+    druh, text, trida: 'dlouhe', spravny: 's', ok, chyby,
+    moznosti: Uloha.zamichej([{ klic: 's', popis: spravna }, ...spatne.map(([t], i) => ({ klic: 'x' + i, popis: t }))]),
+    ...navic,
+  };
+}
+
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+
+/* ---- Infekční, nebo neinfekční: [nemoc, infekční?, proč] ---- */
+const NEMOCI = [
+  ['chřipka', 1, 'Způsobuje ji virus a šíří se kapénkami.'],
+  ['angína', 1, 'Způsobují ji hlavně bakterie (streptokoky), někdy viry, a přenáší se kapénkami.'],
+  ['spalničky', 1, 'Způsobuje je virus. Patří k nejnakažlivějším nemocem vůbec.'],
+  ['plané neštovice', 1, 'Způsobuje je virus; pro ty, kdo je neprodělali, jsou velmi nakažlivé.'],
+  ['covid-19', 1, 'Způsobuje ho koronavirus a šíří se vzduchem.'],
+  ['tuberkulóza', 1, 'Způsobuje ji bakterie, která nejčastěji napadá plíce.'],
+  ['salmonelóza', 1, 'Způsobují ji bakterie salmonely z nedostatečně tepelně upraveného jídla.'],
+  ['lymeská borelióza', 1, 'Způsobují ji bakterie borelie, které přenáší klíště.'],
+  ['malárie', 1, 'Způsobuje ji prvok, kterého přenáší komár.'],
+  ['žloutenka typu A', 1, 'Způsobuje ji virus, který se šíří znečištěnou vodou, jídlem a neumytýma rukama.'],
+  ['AIDS', 1, 'Rozvine se po nákaze virem HIV, který napadá bílé krvinky.'],
+  ['plíseň nohou', 1, 'Způsobuje ji houba. Chytit se dá třeba naboso v šatně u bazénu.'],
+  ['cukrovka 1. typu', 0, 'Vlastní imunita zničí buňky slinivky, které tvoří inzulin. Od nikoho se nechytí.'],
+  ['cukrovka 2. typu', 0, 'Souvisí s vlohami, nadváhou a nedostatkem pohybu.'],
+  ['infarkt', 0, 'Vznikne, když se ucpe tepna zásobující srdeční sval.'],
+  ['cévní mozková příhoda (mrtvice)', 0, 'Vznikne ucpáním nebo prasknutím cévy v mozku.'],
+  ['alergie na pyl', 0, 'Imunita přehnaně reaguje na neškodný pyl. Pyl není původce nemoci, který by se v těle množil.'],
+  ['astma', 0, 'Jde o dlouhodobý zánět a zúžení průdušek, ne o nákazu.'],
+  ['vysoký krevní tlak', 0, 'Souvisí s vlohami, věkem, solí, nadváhou a stresem.'],
+  ['osteoporóza (řídnutí kostí)', 0, 'Kostem ubývá hmota, hlavně ve vyšším věku.'],
+  ['kurděje', 0, 'Vznikají dlouhodobým nedostatkem vitaminu C.'],
+  ['celiakie', 0, 'Imunita reaguje na lepek z obilí a poškozuje tím střevo.'],
+  ['hemofilie', 0, 'Jde o dědičnou poruchu srážení krve.'],
+  ['obezita', 0, 'Souvisí s příjmem a výdejem energie, s vlohami i s prostředím. Žádný původce ji nepřenáší.'],
+];
+function druh() {
+  const [n, inf, proc] = lizni('druh', NEMOCI);
+  return { druh: 'Je tato nemoc infekční?', text: velke(n), kratka: true, trida: 'dve', spravny: inf ? 'ano' : 'ne',
+    ok: `${inf ? 'Infekční' : 'Neinfekční'} nemoc. ${proc}`,
+    chyby: { [inf ? 'ne' : 'ano']: inf ? `Tahle nemoc původce má, je tedy infekční. ${proc}` : `Touto nemocí se nedá nakazit. ${proc}` },
+    moznosti: [{ klic: 'ano', popis: 'infekční' }, { klic: 'ne', popis: 'neinfekční' }] };
+}
+
+/* ---- Cesty přenosu: [nemoc, cesta, vysvětlení, napověda k nemoci] ---- */
+const CESTY = {
+  vzduch: ['kapénkami ve vzduchu', 'Kapénkami při kašli a kýchání se šíří například chřipka.'],
+  jidlo: ['znečištěným jídlem nebo vodou', 'Jídlem a vodou se šíří původci, kteří napadají hlavně trávicí soustavu, třeba salmonely.'],
+  krev: ['krví a nechráněným pohlavním stykem', 'Touto cestou se šíří třeba virus HIV.'],
+  zvire: ['kousnutím nebo bodnutím zvířete', 'Přes zvíře se přenáší třeba malárie (komár).'],
+  dotyk: ['dotykem nemocné kůže', 'Dotykem se šíří hlavně nemoci, které na kůži samy sídlí, třeba svrab.'],
+};
+const PRENOS = [
+  ['chřipka', 'vzduch', 'Nemocný ji rozšiřuje hlavně kašlem, kýcháním a mluvením zblízka.', 'virus napadá dýchací cesty'],
+  ['spalničky', 'vzduch', 'Virus spalniček se šíří vzduchem velmi snadno.', 'začínají kašlem a rýmou'],
+  ['covid-19', 'vzduch', 'Šíří se vzduchem, nejvíc ve špatně větraných místnostech.', 'proto pomáhá větrání a respirátor'],
+  ['tuberkulóza', 'vzduch', 'Nemocný s otevřenou tuberkulózou bakterie vykašlává.', 'nejčastěji postihuje plíce'],
+  ['černý kašel', 'vzduch', 'Bakterie se šíří kapénkami při záchvatech kašle.', 'cestu napovídá sám název'],
+  ['streptokoková angína', 'vzduch', 'Bakterie z krku se dostávají do okolí kapénkami.', 'původce sídlí v krku'],
+  ['příušnice', 'vzduch', 'Virus je ve slinách a šíří se kapénkami.', 'virus napadá slinné žlázy'],
+  ['salmonelóza', 'jidlo', 'Hrozí z vajec, drůbeže a zákusků, které nejsou dobře tepelně upravené nebo uložené v chladu.', 'projeví se průjmem a horečkou po jídle'],
+  ['žloutenka typu A', 'jidlo', 'Říká se jí nemoc špinavých rukou: virus se dostane do úst vodou, jídlem nebo z neumytých rukou.', 'nejlepší prevencí je mytí rukou před jídlem'],
+  ['cholera', 'jidlo', 'Šíří se hlavně vodou znečištěnou výkaly.', 'objevuje se tam, kde chybí čistá voda'],
+  ['bacilární úplavice', 'jidlo', 'Bakterie se dostanou do úst znečištěným jídlem, vodou nebo z neumytých rukou.', 'jde o střevní nákazu'],
+  ['nákaza virem HIV', 'krev', 'HIV se přenáší krví, nechráněným pohlavním stykem a z matky na dítě. Podáním ruky, objetím ani nádobím ne.', 'virus je v krvi a pohlavních tekutinách'],
+  ['žloutenka typu B', 'krev', 'Virus je v krvi a dalších tělních tekutinách. Existuje proti němu očkování.', 'chrání před ní třeba sterilní jehly'],
+  ['žloutenka typu C', 'krev', 'Přenáší se především krví, například nesterilní jehlou při tetování.', 'riziko je nesterilní tetování'],
+  ['lymeská borelióza', 'zvire', 'Bakterie přenáší klíště při sání krve.', 'po pobytu v trávě si prohlédni kůži'],
+  ['klíšťová encefalitida', 'zvire', 'Virus přenáší klíště. Existuje proti ní očkování.', 'přenašeče napovídá název'],
+  ['malárie', 'zvire', 'Prvoka přenáší samička komára anofela, hlavně v tropech.', 'v tropech před ní chrání moskytiéra'],
+  ['vzteklina', 'zvire', 'Virus je ve slinách nakaženého zvířete. Po pokousání je nutné hned k lékaři.', 'proto se očkují psi'],
+  ['svrab', 'dotyk', 'Způsobuje ho drobný roztoč žijící v kůži, šíří se delším dotykem a společným prádlem.', 'původce žije v kůži'],
+  ['plíseň nohou', 'dotyk', 'Houba se přenáší dotykem kůže, ručníkem nebo mokrou podlahou ve sprchách.', 'u bazénu proto nos přezůvky'],
+  ['opar na rtu', 'dotyk', 'Virus je v tekutině z puchýřků, šíří se líbáním a dotykem.', 'nedotýkej se puchýřků'],
+];
+const NEPOUZIT = { tuberkulóza: ['jidlo'], 'klíšťová encefalitida': ['jidlo'], svrab: ['krev'], 'opar na rtu': ['krev'], 'žloutenka typu A': ['krev'], 'bacilární úplavice': ['krev'] };
+function prenos() {
+  const [n, cesta, ok, tip] = lizni('prenos', PRENOS);
+  const jine = Uloha.zamichej(Object.keys(CESTY).filter(k => k !== cesta && !(NEPOUZIT[n] || []).includes(k))).slice(0, 3);
+  const chyby = {};
+  jine.forEach(k => { chyby[k] = `${CESTY[k][1]} Tady je to jinak – nápověda: ${tip}.`; });
+  return { druh: 'Jak se nejčastěji přenáší?', text: velke(n), kratka: true, trida: '', spravny: cesta, chyby, ok,
+    moznosti: Uloha.zamichej([cesta, ...jine]).map(k => ({ klic: k, popis: CESTY[k][0] })) };
+}
+
+/* ---- Imunita a očkování ---- */
+const IMUNITA = [
+  ['Co je imunita?', 'schopnost těla bránit se původcům nemocí', 'Podílí se na ní kůže, sliznice, bílé krvinky i protilátky.',
+    ['stav, kdy člověk nemůže nikdy onemocnět', 'Ani silná imunita nezaručí, že nikdy neonemocníš. Zmenšuje riziko a průběh.'],
+    ['lék, který v těle ničí viry a bakterie', 'Imunita není lék zvenčí, je to vlastní obrana těla.'],
+    ['množství červených krvinek v krvi', 'Červené krvinky přenášejí kyslík, obranu zajišťují bílé.']],
+  ['Které částice v krvi se starají o obranu proti nákaze?', 'bílé krvinky', 'Některé původce pohlcují, jiné tvoří protilátky.',
+    ['červené krvinky', 'Ty přenášejí kyslík pomocí hemoglobinu.'],
+    ['krevní destičky', 'Ty pomáhají srážení krve při poranění.'],
+    ['molekuly cukru', 'Krevní cukr (glukóza) je zdroj energie pro buňky.']],
+  ['Co jsou protilátky?', 'bílkoviny, které rozpoznají určitého původce', 'Navážou se na něj a pomohou ho zneškodnit. Tvoří je bílé krvinky.',
+    ['léky, které lékař předepisuje proti bakteriím', 'To jsou antibiotika. Protilátky si tělo vyrábí samo.'],
+    ['oslabení původci, kteří se podávají v očkování', 'Ti tvorbu protilátek teprve vyvolají.'],
+    ['krvinky, které roznášejí po těle kyslík', 'To jsou červené krvinky. Protilátky vůbec nejsou buňky.']],
+  ['Co může obsahovat očkovací látka?', 'oslabeného či usmrceného původce nebo jeho část', 'Některé vakcíny obsahují jen návod, podle kterého si tělo část původce samo vyrobí.',
+    ['silná antibiotika, která zničí všechny bakterie i viry', 'Antibiotika jsou léky a na viry nepůsobí vůbec.'],
+    ['plně účinného původce, aby nemoc propukla', 'Cílem je naučit imunitu obraně bez toho, aby nemoc propukla.'],
+    ['směs vitaminů, která tělo celkově posílí', 'Vitaminy imunitu nenaučí poznat určitého původce.']],
+  ['K čemu slouží očkování?', 'připraví imunitu na původce dřív, než ho potkáš', 'Tělo si vytvoří protilátky a paměťové buňky předem.',
+    ['vyléčí nemoc, která už naplno propukla', 'Očkování je hlavně prevence. Nemoc, která už probíhá, se obvykle léčí jinak.'],
+    ['zničí v těle všechny bakterie i ty užitečné', 'Očkování nic nehubí, jen „učí“ imunitu.'],
+    ['nahradí bílé krvinky, které v těle chybějí', 'Naopak potřebuje, aby bílé krvinky na očkování zareagovaly.']],
+  ['K čemu jsou paměťové buňky imunity?', 'při dalším setkání s původcem urychlí obranu', 'Pamatují si, s kým už se tělo setkalo – po nemoci i po očkování.',
+    ['ukládají v mozku vzpomínky na nemoc', 'Vzpomínky ukládají nervové buňky. Tyhle paměťové buňky jsou druh bílých krvinek.'],
+    ['rozvádějí po těle kyslík a živiny do nemocných míst', 'To dělají červené krvinky.'],
+    ['srážejí krev, když se poraníš', 'To zajišťují krevní destičky a bílkoviny v krvi.']],
+  ['Proč většina lidí prodělá plané neštovice jen jednou?', 'imunita si virus zapamatuje a příště ho rychle zastaví', 'Virus ale v těle zůstává skrytý a později může vyvolat pásový opar.',
+    ['virus se po první nákaze v přírodě vždycky zničí', 'Virus mezi lidmi dál koluje, změnila se obrana tvého těla.'],
+    ['dospělí mají mnohem silnější kůži, kterou virus nepronikne', 'Virus se šíří hlavně dýchacími cestami a dospělí bez imunity onemocnět mohou.'],
+    ['antibiotika z první léčby působí po celý život', 'Neštovice způsobuje virus, antibiotika na něj nepůsobí a v těle nezůstávají.']],
+  ['Kdy vzniká imunita získaná přirozeně?', 'po prodělané nemoci', 'Tělo se s původcem setkalo samo a vytvořilo si obranu.',
+    ['po očkování', 'To je také získaná imunita, ale vyvolaná uměle.'],
+    ['po dobrání antibiotik', 'Antibiotika bakterie ničí, imunitu nevytvářejí.'],
+    ['po pobytu na slunci', 'Slunce pomáhá kůži tvořit vitamin D, ale obranu proti určitému původci nevytvoří.']],
+  ['Co je první překážkou, na kterou původce nemoci narazí?', 'kůže a sliznice', 'Neporušenou kůží většina původců nepronikne, proto se rány čistí a kryjí.',
+    ['protilátky v krvi', 'Ty přicházejí na řadu, až když původce do těla pronikne.'],
+    ['paměťové buňky', 'Ty zasahují uvnitř těla a jen u původce, kterého už znají.'],
+    ['kosti a svaly', 'Leží hluboko pod povrchem a tělo před nákazou nechrání.']],
+  ['Proč očkování většiny lidí chrání i ty, kdo se očkovat nemohou?', 'nemoc se nemá přes koho šířit', 'Říká se tomu kolektivní imunita. Chrání třeba malá miminka.',
+    ['očkovaní vydechují protilátky do vzduchu', 'Protilátky zůstávají v těle, vzduchem se nepředávají.'],
+    ['vakcína se předá podáním ruky', 'Vakcína se podává jen tomu, kdo se očkuje.'],
+    ['neočkovaní časem získají imunitu sami od sebe', 'Bez nákazy a bez očkování se imunita proti určité nemoci nevytvoří.']],
+  ['Proč se proti chřipce očkuje každý rok znovu?', 'viry chřipky se neustále mění', 'Vakcína se proto každou sezonu upravuje podle očekávaných typů viru.',
+    ['chřipku způsobují odolné bakterie', 'Chřipku způsobuje virus, ne bakterie.'],
+    ['vakcína v těle vydrží jen týden', 'Ochrana trvá měsíce, časem ale slábne a viry se mění.'],
+    ['imunita si viry pamatovat neumí', 'Umí, ale pozměněný virus už hůř poznává.']],
+  ['Na co působí antibiotika?', 'na bakterie', 'Nasazuje je lékař, například u streptokokové angíny.',
+    ['na viry', 'Viry nemají vlastní látkovou výměnu, na kterou by antibiotika působila. Na chřipku nebo rýmu proto nejsou.'],
+    ['na alergie', 'Alergie není nákaza; mírní se jinými léky a vyhýbáním se tomu, co ji spouští.'],
+    ['na bolest', 'Bolest tlumí léky proti bolesti (analgetika), antibiotika ne.']],
+  ['Proč se antibiotika nemají brát zbytečně?', 'bakterie si proti nim mohou vytvořit odolnost', 'Pak by nemusela zabrat, až budou opravdu potřeba. Bereme je jen podle lékaře.',
+    ['viry by si z nich vyrobily potravu', 'Viry se neživí. Antibiotika na ně prostě nepůsobí.'],
+    ['tělo by z nich tvořilo příliš mnoho protilátek', 'Antibiotika tvorbu protilátek nespouštějí.'],
+    ['červené krvinky by přestaly přenášet kyslík', 'S tím antibiotika nesouvisejí. Mohou ale poškodit užitečné bakterie ve střevech.']],
+  ['Co znamená zvýšená teplota při nákaze?', 'tělo se brání původci nemoci', 'Vyšší teplota obraně pomáhá. Vysokou nebo dlouho trvající horečku ale má posoudit lékař.',
+    ['imunita přestala úplně pracovat', 'Naopak: teplota ukazuje, že imunita pracuje.'],
+    ['tělo zapomnělo, jak se chladit', 'Teplotu zvyšuje tělo řízeně, jako součást obrany.'],
+    ['nemoc už je definitivně pryč', 'Teplota bývá naopak při probíhající nemoci.']],
+  ['Co je po očkování běžné a rychle to odezní?', 'bolest v místě vpichu nebo mírná teplota', 'Ukazuje, že imunita reaguje. Závažné reakce jsou vzácné, proto se po očkování chvíli čeká v ordinaci.',
+    ['trvalá ztráta obranyschopnosti', 'Očkování obranu naopak připravuje.'],
+    ['plný průběh nemoci, proti které se očkuje', 'Vakcína je připravená tak, aby plnou nemoc nevyvolala.'],
+    ['zčernání kůže na celé paži', 'To běžná reakce není; s takovým příznakem je nutné hned k lékaři.']],
+  ['Co je alergie?', 'přehnaná reakce imunity na neškodnou látku', 'Spouštěčem může být pyl, srst, jídlo nebo bodnutí hmyzem.',
+    ['nákaza, kterou přenáší pyl ze stromů', 'Pyl není původce nemoci, od alergika nic nechytíš.'],
+    ['úplná nečinnost bílých krvinek', 'U alergie jsou naopak aktivní až moc.'],
+    ['otrava z příliš velkého množství těžkého jídla', 'Alergii může spustit i nepatrné množství látky a nejde o otravu.']],
+  ['Co je inkubační doba?', 'doba od nákazy do prvních příznaků', 'U chřipky bývá jen několik dnů. Člověk o nákaze ještě neví.',
+    ['doba, po kterou trvá horečka', 'Horečka už je příznak – inkubační doba skončila.'],
+    ['doba od prvních příznaků do uzdravení', 'To je průběh nemoci, inkubační doba je před ním.'],
+    ['doba, po kterou chrání očkování', 'Té se říká doba ochrany, s nákazou nezačíná.']],
+];
+const imunita = () => zPolozky(lizni('imunita', IMUNITA), 'Imunita a očkování');
+
+/* ---- Prevence a civilizační choroby ---- */
+const PREVENCE = [
+  ['Co jsou civilizační choroby?', 'neinfekční nemoci, které souvisejí se způsobem života', 'Patří k nim nemoci srdce a cév, cukrovka 2. typu nebo obezita.',
+    ['nakažlivé nemoci, které se šíří jen ve velkých městech', 'Civilizační choroby nejsou nakažlivé a vyskytují se i na venkově.'],
+    ['nemoci, které vymizely s rozvojem lékařství', 'Naopak: s pohodlnějším životem jich přibylo.'],
+    ['nemoci, které mohou dostat jen velmi staří lidé', 'S věkem riziko roste, ale obezita nebo cukrovka 2. typu postihují i mladší.']],
+  ['Co nejvíc zvyšuje riziko cukrovky 2. typu?', 'nadváha a málo pohybu', 'Roli hrají i vlohy – pohyb a jídlo ale ovlivnit můžeš.',
+    ['sezení vedle spolužáka s cukrovkou', 'Cukrovka není nakažlivá.'],
+    ['častá rýma a kašel v zimě', 'Nachlazení cukrovku 2. typu nezpůsobuje.'],
+    ['jeden zákusek na narozeninách', 'Rozhodují dlouhodobé návyky, ne jeden dort.']],
+  ['Co se stane při infarktu?', 'ucpe se tepna, která vyživuje srdeční sval', 'Část srdce nedostává kyslík. Varuje tlaková bolest na hrudi – volej 155.',
+    ['praskne nebo se ucpe céva v mozku', 'To je cévní mozková příhoda (mrtvice).'],
+    ['srdeční sval napadnou bakterie z nemytého ovoce', 'Infarkt není nákaza, příčinou je ucpaná tepna.'],
+    ['srdce se na chvíli zrychlí po běhu', 'To je normální reakce zdravého srdce na námahu.']],
+  ['Co může být příznakem mrtvice?', 'náhle pokleslý koutek úst a nesrozumitelná řeč', 'Přidat se může slabá paže. Rozhoduje čas: hned volej 155.',
+    ['svědivá vyrážka, která se pomalu šíří několik týdnů', 'To je spíš kožní potíž. Mrtvice přichází náhle.'],
+    ['ucpaný nos, kýchání a slzící oči na jaře', 'To ukazuje na alergii nebo rýmu.'],
+    ['bolest kolena po dlouhém pochodu', 'To je přetížení kloubu, s mozkem nesouvisí.']],
+  ['Co pomáhá předcházet vysokému krevnímu tlaku?', 'méně soli, pravidelný pohyb a nekouření', 'Vysoký tlak dlouho nebolí, proto se měří při prohlídkách.',
+    ['každý den energetický nápoj před školou', 'Kofein tlak přechodně spíš zvyšuje.'],
+    ['co nejvíc slaných brambůrek a uzenin', 'Nadbytek soli tlak u mnoha lidí zvyšuje.'],
+    ['úplně se vyhnout chůzi a sportu', 'Nedostatek pohybu srdci a cévám škodí.']],
+  ['Kolik pohybu denně se doporučuje dětem a dospívajícím?', 'v průměru aspoň 60 minut', 'Počítá se i svižná chůze nebo kolo. Tolik doporučuje Světová zdravotnická organizace.',
+    ['stačí 10 minut', 'To je pro dospívající tělo málo, doporučuje se přibližně hodina.'],
+    ['nejméně 6 hodin', 'Tolik zvládají jen vrcholoví sportovci a bez odpočinku hrozí zranění.'],
+    ['žádný, stačí tělocvik', 'Tělocvik je jen několik hodin týdně, pohyb je potřeba každý den.']],
+  ['Kolik spánku potřebuje většina lidí ve 14 letech?', '8 až 10 hodin', 'Ve spánku se obnovuje tělo a ukládají se informace, které ses naučil(a).',
+    ['4 až 5 hodin', 'To je výrazně málo; trpí pozornost, nálada i imunita.'],
+    ['13 až 15 hodin', 'Tolik spí malé děti.'],
+    ['5 hodin, zbytek dospíš o víkendu', 'Spánek se o víkendu úplně dohnat nedá.']],
+  ['Jak snížíš riziko rakoviny kůže?', 'v poledne do stínu a krém na kůži', 'Každé spálení kůže riziko do budoucna zvyšuje.',
+    ['před létem chodit do solária', 'Solárium vyzařuje UV záření, a to riziko zvyšuje.'],
+    ['opalovat se jen kolem poledne', 'V poledne je UV záření nejsilnější.'],
+    ['mazat se krémem jen na dovolené u moře', 'Spálit se můžeš i na kole, na zahradě nebo na horách.']],
+  ['Proč chodit na preventivní prohlídky, i když tě nic nebolí?', 'odhalí potíže dřív, než se samy projeví', 'Některé nemoci dlouho nebolí a včas zachycené se léčí snáz.',
+    ['lékař při nich vyléčí každou nemoc', 'Prohlídka potíže hledá, léčba přichází až potom.'],
+    ['po prohlídce už celý rok nemůžeš onemocnět', 'Prohlídka není ochranný štít, jen kontrola.'],
+    ['chodí se na ně jen kvůli omluvence', 'Omluvenka smysl prohlídky není.']],
+  ['Co je nejlepší pít během dne?', 'vodu', 'Doplní tekutiny bez cukru a kofeinu.',
+    ['energetický nápoj', 'Obsahuje hodně kofeinu a často i cukru; pro děti se nehodí.'],
+    ['slazenou limonádu', 'V půllitru bývá i několik lžic cukru.'],
+    ['ovocný džus bez omezení', 'I stoprocentní džus obsahuje hodně cukru, stačí sklenička.']],
+  ['Kdy člověk obvykle přibírá na váze?', 'když dlouhodobě přijímá víc energie, než vydá', 'Vliv mají i vlohy, spánek, léky a prostředí – nikdo si nezaslouží posměch.',
+    ['když sní jednu večeři po osmé hodině', 'Rozhoduje celkový příjem za delší dobu, ne jedno jídlo.'],
+    ['když se nakazí od někoho, kdo má velkou nadváhu', 'Nadváha není infekční.'],
+    ['když vypije víc čisté vody', 'Voda žádnou energii neobsahuje.']],
+  ['Které nemoci způsobuje kouření?', 'nádory, nemoci plic, srdce a cév', 'Škodí i lidem v okolí, kteří kouř jen vdechují.',
+    ['pouze zubní kaz', 'Kouření zubům škodí, ale mnohem vážnější jsou nemoci plic, srdce a nádory.'],
+    ['nemoci plic, srdce ale chrání', 'Srdci naopak škodí: nikotin a oxid uhelnatý zatěžují cévy.'],
+    ['žádné, dokud je kuřák mladý', 'Plíce a cévy se poškozují od začátku, i když se nemoc ukáže později.']],
+  ['Máš před písemkami velký stres. Co ti opravdu pomůže?', 'rozdělit si učení a dobře se vyspat', 'Dlouhodobý stres škodí srdci i imunitě, proto se vyplatí ho řešit.',
+    ['probdít noc s energetickými nápoji', 'Bez spánku si toho zapamatuješ méně a stres vzroste.'],
+    ['mlčet o tom a doufat, že to přejde', 'Potlačovaný stres se spíš hromadí.'],
+    ['uklidnit se alkoholem', 'Alkohol potíž neřeší a u dospívajících poškozuje vyvíjející se mozek.']],
+  ['Je ti špatně, kašleš a máš horečku. Co uděláš?', 'zůstaneš doma a budeš kašlat do kapesníku', 'Odpočíváš a zároveň přerušíš řetěz nákazy.',
+    ['půjdeš do školy a budeš kašlat do dlaně', 'Virus pak rukou přeneseš na kliky i spolužáky.'],
+    ['vezmeš si zbylá antibiotika po sestře', 'Cizí léky se neberou a na virovou nemoc antibiotika nepůsobí.'],
+    ['půjdeš na trénink, ať se z toho vypotíš', 'Námaha s horečkou může poškodit srdce.']],
+  ['Našel(a) jsi na noze přisáté klíště. Co s ním?', 'co nejdřív ho vytáhnu a místo dezinfikuji', 'Pak několik týdnů sleduj kůži. Zvětšující se červenou skvrnu nebo horečku ukaž lékaři.',
+    ['potřu ho olejem a počkám, až se samo pustí', 'Podrážděné klíště může do rány vypustit víc původců a ztrácíš čas.'],
+    ['nechám ho, až nasaje a samo odpadne', 'Čím déle saje, tím větší je riziko přenosu borelií.'],
+    ['rozmáčknu ho prsty přímo na kůži', 'Obsah klíštěte se tak dostane do rány i na ruce.']],
+  ['Jak předejdeš salmonelóze při vaření kuřete?', 'maso důkladně propeču a prkénko hned umyju', 'Teplo salmonely zničí; mytím se nedostanou do jiného jídla.',
+    ['na stejném prkénku pak rovnou nakrájím salát', 'Bakterie z masa přejdou na salát, který už se nevaří.'],
+    ['syrové maso nechám odpoledne na lince', 'V teple se bakterie rychle množí.'],
+    ['maso uvnitř nechám trochu růžové', 'Nepropečená drůbež je častým zdrojem nákazy.']],
+];
+const prevence = () => zPolozky(lizni('prevence', PREVENCE), 'Prevence');
+
+/* ---- Návykové látky a pomoc ---- */
+const LATKY = [
+  ['Co je závislost?', 'nemoc, při které člověk neumí přestat', 'Mění se činnost mozku. Závislost se dá léčit.',
+    ['obyčejný zvyk, kterého se každý kdykoli snadno zbaví', 'U závislosti přestat snadno nejde, i když člověk chce.'],
+    ['nakažlivá nemoc, která se šíří kapénkami ve vzduchu', 'Závislost nemá původce a nedá se chytit.'],
+    ['důkaz, že je někdo špatný člověk bez pevné vůle', 'Závislost může potkat kohokoli; je to nemoc, ne povaha.']],
+  ['Proč jsou návykové látky pro dospívající zvlášť rizikové?', 'mozek ještě dozrává', 'Dozrává zhruba do 25 let. Látky mohou narušit paměť a soustředění a závislost vzniká snáz.',
+    ['tělo se jich zbaví rychleji', 'I kdyby, nebyl by to důvod k většímu riziku. Podstatné je zrání mozku.'],
+    ['účinkují jen do osmnácti let', 'Účinkují v každém věku a škodí i dospělým.'],
+    ['mladí lidé nemají žádnou imunitu', 'Imunitu mají. Návykové látky působí hlavně na mozek.']],
+  ['Co je nikotin?', 'silně návyková látka z tabáku', 'Bývá v cigaretách, nikotinových sáčcích i ve většině náplní do e-cigaret.',
+    ['neškodná vůně cigaret', 'Není to vůně, ale látka, která působí na mozek a vyvolává závislost.'],
+    ['vitamin z listů tabáku', 'Tělo nikotin k ničemu nepotřebuje.'],
+    ['lepkavá černá usazenina v plicích', 'Tou je dehet. Vzniká hořením a obsahuje látky způsobující nádory.']],
+  ['Kamarád říká, že e-cigarety jsou neškodné. Co je pravda?', 'většinou obsahují nikotin a plicím neprospívají', 'Chybí v nich kouř z hoření, neškodné ale nejsou a závislost vyvolat mohou.',
+    ['je to jen ochucená vodní pára, takže vůbec nevadí', 'Není to čistá pára: aerosol obsahuje další látky a obvykle nikotin.'],
+    ['ovocná příchuť dodává tělu vitaminy', 'Příchuť je aroma, vitaminy z ní nezískáš.'],
+    ['závislost hrozí jen u cigaret z papíru', 'Závislost způsobuje nikotin bez ohledu na to, z čeho se vdechuje.']],
+  ['Co dělá alkohol s tělem hned po vypití?', 'zpomalí reakce a zhorší úsudek', 'Proto po něm přibývá úrazů a nehod.',
+    ['doopravdy zahřeje celé tělo', 'Rozšíří cévy v kůži, takže tělo teplo ve skutečnosti ztrácí.'],
+    ['zlepší soustředění a paměť', 'Obojí naopak zhoršuje.'],
+    ['vůbec nic, dokud je člověk veselý', 'Reakce se zpomalují už od malého množství.']],
+  ['Co znamená, že u člověka roste tolerance k látce?', 'ke stejnému účinku potřebuje stále víc', 'Je to jedna ze známek vznikající závislosti.',
+    ['začíná být vůči ní lhostejný a přestane', 'Tolerance tu neznamená lhostejnost, ale to, že si tělo na látku zvyká.'],
+    ['látka mu od té chvíle přestane škodit', 'Poškození naopak roste, protože roste množství.'],
+    ['smí ji podle zákona užívat i mladší', 'S věkem a zákonem tolerance k látce nesouvisí.']],
+  ['Co jsou abstinenční příznaky?', 'potíže, když závislý látku vynechá', 'Bývá to nervozita, nespavost, třes. S odvykáním proto pomáhají odborníci.',
+    ['příjemné pocity hned po užití látky', 'Abstinence znamená, že člověk látku neužívá.'],
+    ['alergická vyrážka na cigaretový kouř', 'S alergií to nesouvisí, jde o zvyk mozku a těla na látku.'],
+    ['známky, že člověk nikdy závislý nebyl', 'Naopak: objevují se právě u závislosti.']],
+  ['Spolužák ti nabízí cigaretu a ty nechceš. Co je nejlepší odpověď?', '„Ne, díky, nechci.“', 'Krátké a jasné odmítnutí stačí. Nemusíš nic vysvětlovat.',
+    ['„Dneska ne, možná zítra.“', 'Tím zveš k další nabídce.'],
+    ['„Tak dobře, ale jen jednu.“', 'To není odmítnutí, uděláš něco, co nechceš.'],
+    ['„Jsi hloupý, že kouříš!“', 'Urážka vyvolá hádku. Stačí mluvit za sebe.']],
+  ['Po odmítnutí slyšíš: „Neblbni, jsi srab?“ Co uděláš?', 'v klidu zopakuji ne a odejdu', 'Kdo tě má rád, tvoje ne přijme. Nátlak není přátelství.',
+    ['zkusím to, abych dokázal(a) odvahu', 'Odvahu má ten, kdo si za svým stojí.'],
+    ['začnu se s nimi prát', 'Násilí situaci zhorší a můžeš se zranit.'],
+    ['zůstanu a budu poslouchat posměch', 'Nemusíš nic snášet. Odejít je v pořádku.']],
+  ['Kamarád se opil, nejde ho probudit. Co uděláš?', 'zavolám 155 a nenechám ho samotného', 'Hrozí otrava, vdechnutí zvratků i podchlazení. Jde o život, ne o to, že bude mít průšvih.',
+    ['nechám ho v klidu vyspat a odejdu domů', 'Sám by se mohl udusit zvratky nebo podchladit.'],
+    ['naleju mu do úst silnou kávu', 'Bezvědomému se nikdy nic do úst nedává, mohl by se udusit.'],
+    ['dám ho pod studenou sprchu', 'Hrozí podchlazení a pád; alkoholu se tělo rychleji nezbaví.']],
+  ['Máš strach, že kamarádka bere drogy. Co je nejlepší?', 'mluvit s ní a svěřit se dospělému', 'Není to žalování, ale pomoc. Poradit se můžeš i na Lince bezpečí 116 111.',
+    ['slíbit, že to nikomu nikdy neřeknu', 'Tajemství, které ohrožuje zdraví, se tajit nemá.'],
+    ['napsat o ní ostatním do třídního chatu', 'To ji zostudí, a ne ochrání.'],
+    ['přidat se, abych nad ní měl(a) dohled', 'Ohrozíš sebe a jí nepomůžeš.']],
+  ['Co platí o Lince bezpečí 116 111?', 'děti a dospívající na ni volají zdarma, i v noci', 'Hovor může být anonymní. Volat můžeš i kvůli starostem doma nebo ve škole.',
+    ['volat smějí jen rodiče nebo učitelé', 'Je určená právě dětem a dospívajícím.'],
+    ['patří k ní policie, která každý hovor vyšetřuje', 'Není to policie (158). Na lince naslouchají vyškolení lidé.'],
+    ['volá se na ni místo záchranky při bezvědomí', 'Při ohrožení života volej 155. Linka bezpečí pomáhá s trápením.']],
+  ['Může vzniknout závislost i bez látky?', 'ano, třeba na hazardu nebo hrách', 'Varovné je, když kvůli tomu někdo zanedbává spánek, školu a kamarády a neumí přestat.',
+    ['ne, vždy je potřeba nikotin nebo alkohol', 'Mozek si umí návyk vytvořit i na činnosti, například na hazard.'],
+    ['ano, na každé činnosti hned napoprvé', 'Nevzniká hned ani u všeho; rozhoduje ztráta kontroly.'],
+    ['ne, jde jen o výmluvu líných lidí', 'Závislost na hazardu je uznaná nemoc a léčí se.']],
+  ['Proč se energetické nápoje nehodí pro děti?', 'obsahují hodně kofeinu', 'Může způsobit bušení srdce, neklid a špatný spánek.',
+    ['obsahují alkohol', 'Běžné energetické nápoje alkohol nemají; vadí kofein a cukr.'],
+    ['mají málo cukru', 'Cukru v nich naopak bývá hodně.'],
+    ['jsou příliš studené', 'O teplotu nejde, problém je v tom, co obsahují.']],
+  ['Co platí pro člověka, který už závislý je?', 'pomohou mu odborníci a dá se z toho dostat', 'Existují poradny, adiktologové a léčebny. Čím dřív, tím snáz.',
+    ['musí to zvládnout sám, jinak se to nepočítá', 'Odborná pomoc zvyšuje šanci a není ostuda.'],
+    ['pomoc už nemá smysl, závislost je konečná', 'Mnoho lidí závislost zvládne a žije bez látky.'],
+    ['stačí mu pořádně vynadat', 'Výčitky závislost neléčí, spíš vedou k tajení.']],
+  ['Někdo na oslavě rozdává neznámé tablety. Proč je nevzít?', 'nikdo neví, co obsahují a co s tělem udělají', 'Riziko otravy je i napoprvé. Je-li někomu špatně, volej 155 a řekni, co si vzal.',
+    ['mohly by být prošlé a méně chutné', 'O chuť nejde, nebezpečný je neznámý obsah.'],
+    ['napoprvé se nic stát nemůže, ale podruhé ano', 'Otrávit se dá i napoprvé.'],
+    ['nebezpečné jsou jen tablety bez obalu', 'Ani obal nezaručí obsah. Cizí léky se neberou vůbec.']],
+  ['Kamarádka užívá léky na předpis a nabízí ti je na lepší soustředění.', 'odmítnu, předepsané léky jsou jen pro ni', 'Lék volí lékař podle nemoci, věku a dalších léků. Cizí může vážně uškodit.',
+    ['vezmu si, když je předepsal lékař', 'Předepsal je jí, ne tobě.'],
+    ['vezmu si jen polovinu, ta je určitě bezpečná', 'Ani menší množství cizího léku není bezpečné.'],
+    ['vezmu si, jestli po nich nespím', 'Příznaky jsou až následek – lék bez lékaře neber vůbec.']],
+  ['Co platí o konopí (marihuaně) u dospívajících?', 'zhoršuje paměť i soustředění', 'Může také spustit vážné duševní potíže a při častém užívání hrozí závislost.',
+    ['je to bylinka, takže je neškodné', 'Rostlinný původ bezpečnost nezaručuje, jedovaté byliny také existují.'],
+    ['závislost na něm vzniknout nemůže', 'Může, zvlášť když někdo začne brzy a užívá často.'],
+    ['zlepšuje známky a pozornost', 'Pozornost a učení naopak zhoršuje.']],
+];
+const latky = () => zPolozky(lizni('latky', LATKY), 'Návykové látky a kde hledat pomoc');
+
+const GENERATORY = { druh, prenos, imunita, prevence, latky };
+
+/* ---- zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  if (q.vlastni) return q.vlastni();
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span>${q.obraz || ''}
+    ${q.text ? `<div class="situace${q.kratka ? ' kratka' : ''}">${html(q.text)}</div>` : ''}</div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  const zprava = k => k === q.spravny ? '✅ ' + q.ok : q.chyby[k];
+  const cisty = t => t.replace(/[{}]/g, '');
+  const { prvek } = Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti.map(m => ({ ...m, popis: html(m.popis) })), spravnyKlic: q.spravny,
+    zpravaOk: cisty(zprava(q.spravny)), zpravaChyba: k => cisty(zprava(k)),
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => Math.min(9000, 1600 + q.ok.length * (napoprve ? 26 : 40)),
+  });
+  // uloha.js píše zpětnou vazbu jako prostý text; po ní se doplní označení cizího jazyka
+  prvek.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b && odezva.textContent === cisty(zprava(b.dataset.klic))) odezva.innerHTML = html(zprava(b.dataset.klic));
+  });
+  p.appendChild(odezva);
+}
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

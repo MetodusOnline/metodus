@@ -47,6 +47,22 @@
     .rodina li small { color: var(--text-faint); white-space: nowrap; }
     .rodina .hlavni { font-size: var(--pismo-xs, .8125rem); color: var(--text-muted); margin-left: 4px; white-space: nowrap; }
 
+    /* Výstupy RVP */
+    .rvp { margin-bottom: 30px; }
+    .rvp h2 { font-size: 1.05rem; margin-bottom: 6px; }
+    .rvp-volby { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 10px; font-size: var(--pismo-s); }
+    .rvp-volby label { display: inline-flex; align-items: center; gap: 8px; }
+    .rvp-volby select { min-height: 40px; padding: 6px 10px; background: var(--bg-input); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--radius); font: inherit; max-width: 72vw; }
+    .rvp-jen { min-height: 40px; cursor: pointer; }
+    .rvp-seznam { list-style: none; padding: 0; display: grid; gap: 8px; }
+    .rvp-seznam li { background: var(--bg-panel); border: 1px solid var(--border); border-left: 4px solid var(--ok); border-radius: var(--radius); padding: 10px 14px; font-size: var(--pismo-s); }
+    .rvp-seznam li.bez { border-left-color: var(--border-strong); }
+    .rvp-seznam code { font-size: var(--pismo-xs); color: var(--text-muted); }
+    .rvp-seznam .rvp-lekce { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 4px; }
+    .rvp-seznam .rvp-lekce a { color: var(--accent-hover); padding: 5px 0; text-decoration: none; }
+    .rvp-seznam .rvp-lekce a:hover, .rvp-seznam .rvp-lekce a:focus-visible { text-decoration: underline; }
+    .rvp-seznam .rvp-zadna { color: var(--text-muted); }
+
     /* Souhrnný pruh pokrytí */
     .souhrn {
       display: flex;
@@ -228,6 +244,19 @@
     <div class="rodiny-mrizka" id="rodinyMrizka"></div>
   </section>
 
+  <section class="rvp" id="rvp" aria-labelledby="rvpNadpis">
+    <h2 id="rvpNadpis">📋 Výstupy RVP ZV</h2>
+    <p class="rodiny-uvod">Očekávané výsledky učení z Rámcového vzdělávacího programu (2025) a lekce, které je rozvíjejí.
+      Část výstupů se na webu procvičit nedá – jde o vlastní pokusy, tvorbu, pohyb nebo rozhovor ve třídě.</p>
+    <div class="rvp-volby">
+      <label>Obor <select id="rvpObor"></select></label>
+      <label>Stupeň <select id="rvpStupen"><option value="">oba</option><option value="5">1. stupeň (do 5. ročníku)</option><option value="9">2. stupeň (do 9. ročníku)</option></select></label>
+      <label class="rvp-jen"><input type="checkbox" id="rvpBez"> jen bez lekce</label>
+    </div>
+    <p id="rvpSouhrn" class="rodiny-uvod" aria-live="polite"></p>
+    <ol class="rvp-seznam" id="rvpSeznam"></ol>
+  </section>
+
   <section class="nastroje">
     <h2>🧰 Nástroje napříč ročníky</h2>
     <div class="dlazdice" id="nastroje"></div>
@@ -263,7 +292,7 @@
     document.getElementById('souhrn').innerHTML =
       `<div><div class="cislo">${hotovo} / ${celkem}</div><div class="popis">položek katalogu má aplikaci</div></div>` +
       `<div><div class="cislo">${Object.keys(KATALOG_VYUKA).length}</div><div class="popis">pilotních lekcí s popsaným cílem</div></div>` +
-      `<p>Dostupnost aplikace neznamená úplné pokrytí očekávaného výstupu ani jeho zvládnutí žákem. Mapování na výstupy zde zatím není posouzené.</p>`;
+      `<p>Které výstupy RVP ZV lekce rozvíjejí, ukazuje <a href="#rvp">přehled níže</a>. Lekce výstup rozvíjí, sama ho celý nepokrývá.</p>`;
 
     /* ---- mřížka ---- */
     const thead = document.querySelector('#mrizka thead');
@@ -361,7 +390,7 @@
         // cíl lekce z katalogu (KATALOG_CILE); u pilotů má přednost cíl z KATALOG_VYUKA
         const cil = p.vyuka ? p.vyuka.cil : (typeof KATALOG_CILE !== 'undefined' && KATALOG_CILE[p.soubor]) || p.cil || '';
         popis.textContent = cil
-          ? '🎯 ' + cil + (p.vyuka ? ' · Pilotní rozsah; pokrytí výstupu neposouzeno.' : '')
+          ? '🎯 ' + cil
           : 'Cíl lekce zatím není v katalogu.';
         li.appendChild(popis);
         ul.appendChild(li);
@@ -390,6 +419,33 @@
       });
       nastrojeEl.appendChild(a);
     });
+
+    /* ---- výstupy RVP ZV (data/rvp.json) ---- */
+    fetch('../data/rvp.json').then(r => r.json()).then(d => {
+      const $ = id => document.getElementById(id);
+      const lekceKVystupu = {};
+      Object.entries(d.lekce).forEach(([f, kody]) => kody.forEach(k => (lekceKVystupu[k] ||= []).push(f)));
+      Object.entries(d.obory).forEach(([k, [, nazev]]) => $('rvpObor').add(new Option(nazev, k)));
+      const cislo = k => +k.split('-')[1];
+      const vypis = () => {
+        const vse = Object.keys(d.vystupy).filter(k => k[0] === $('rvpObor').value && (!$('rvpStupen').value || k[1] === $('rvpStupen').value))
+          .sort((a, b) => a[1] - b[1] || cislo(a) - cislo(b));
+        const s = vse.filter(k => lekceKVystupu[k]).length;
+        $('rvpSouhrn').textContent = `Lekci má ${s} z ${vse.length} výstupů. Zdroj: ${d.zdroj}, stav ${d.stav.split('-').reverse().map(Number).join('. ')}.`;
+        $('rvpSeznam').replaceChildren(...vse.filter(k => !$('rvpBez').checked || !lekceKVystupu[k]).map(k => {
+          const li = document.createElement('li'), kod = document.createElement('code'), box = document.createElement('div');
+          kod.textContent = d.vystupy[k][0];
+          li.append(kod, document.createElement('br'), d.vystupy[k][1], box);
+          if (lekceKVystupu[k]) {
+            box.className = 'rvp-lekce';
+            lekceKVystupu[k].forEach(f => { const p = polozky.find(x => x.soubor === f); if (p) { const a = odkazNaTema(p); a.querySelector('.znacka').remove(); box.append(a); } });
+          } else { li.className = 'bez'; box.className = 'rvp-zadna'; box.textContent = 'Zatím bez lekce.'; }
+          return li;
+        }));
+      };
+      ['rvpObor', 'rvpStupen', 'rvpBez'].forEach(id => $(id).addEventListener('change', vypis));
+      vypis();
+    }).catch(() => { document.getElementById('rvp').hidden = true; });
 
     /* ---- rodiny témat (KATALOG_RODINY v apps.js) ---- */
     (function () {

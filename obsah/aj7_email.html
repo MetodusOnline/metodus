@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zpráva a e-mail v angličtině</title>
+  <meta name="description" data-kat content="Zpráva a e-mail v angličtině: Neformální a polooficiální e-mail: oslovení, úvod, prosba, spojky, závěr a podpis. Interaktivní lekce – Anglický jazyk, 7.–9. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Zpráva a e-mail v angličtině – Metodus">
+  <meta property="og:description" content="Zpráva a e-mail v angličtině: Neformální a polooficiální e-mail: oslovení, úvod, prosba, spojky, závěr a podpis. Interaktivní lekce – Anglický jazyk, 7.–9. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.5; max-width: 640px; overflow-wrap: anywhere; }
+    .situace.kratka { font-size: var(--pismo-xl); }
+    .moznosti button { max-width: 100%; white-space: normal; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+    .odezva { font-size: var(--pismo-m); line-height: 1.5; }
+    :is(.vyklad, .ukazka-kroky, .napoveda) :not(svg *)[lang="en"] { font-style: italic; }
+    .sestaveno { list-style: none; margin: 0; padding: 0; width: min(640px, 100%); display: grid; gap: var(--m1); text-align: left; }
+    .sestaveno li { padding: 8px 14px; border-radius: var(--radius); background: var(--accent-soft); border: 1px solid var(--accent); line-height: 1.45; }
+    .sestaveno:empty { display: none; }
+    .moznosti.razeni button { align-items: flex-start; text-align: left; padding: 10px 14px; }
+    .kdo { font-weight: 700; color: var(--text-muted); margin-right: 6px; }
+    .moznosti.dopis { flex-direction: column; align-items: stretch; width: min(640px, 100%); gap: var(--m1); }
+    .moznosti.dopis button { max-width: none; align-items: flex-start; text-align: left; padding: 10px 14px; min-height: 44px; }
+    .skladacka { display: grid; gap: var(--m3); width: min(680px, 100%); text-align: left; }
+    .skladacka fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px 12px; margin: 0; min-width: 0; }
+    .skladacka legend { font-weight: 700; font-size: var(--pismo-s); padding: 0 6px; color: var(--text-muted); }
+    .veta-volby { display: grid; gap: var(--m1); }
+    .veta-volby button { border-radius: var(--radius); text-align: left; min-height: 44px; font-weight: 500; font-size: var(--pismo-m); line-height: 1.4; }
+    .body-zadani { margin: 0; padding-left: 1.2em; text-align: left; }
+    .kontrola { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--m1); font-size: var(--pismo-s); }
+    .kontrola li { padding: 8px 12px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-elevated); line-height: 1.45; }
+    .kontrola li.dobre { border-color: var(--ok); }
+    .kontrola li.oprav { border-color: var(--danger); }
+    .hotovy-dopis { padding: 14px 18px; border: 1px solid var(--ok); border-radius: var(--radius); background: var(--bg-elevated); line-height: 1.6; }
+    .hotovy-dopis p { margin: 0 0 6px; }
+  </style>
+</head>
+<body>
+  <h1>Zpráva a e-mail v angličtině</h1>
+  <p class="podtitul">Neformální a polooficiální e-mail: oslovení, úvod, prosba, spojky, závěr a podpis.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak napsat zprávu a e-mail anglicky</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Než začneš psát, ujasni si dvě věci: <b>komu</b> píšeš a <b>co od něj potřebuješ</b>. Kamarádce napíšeš
+            <b>neformálně</b> (<span lang="en">Hi Lucy, … See you,</span>), učitelce, hotelu nebo škole <b>polooficiálně</b>
+            (<span lang="en">Dear Mrs Brown, … Yours sincerely,</span>). Stavba je pokaždé stejná, mění se jen tón.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Schéma e-mailu: oslovení, úvod, prosba nebo sdělení, závěr, rozloučení a podpis."><rect class="bez" x="12" y="12" width="212" height="196" rx="8"/><g lang="en"><text class="l" x="26" y="38">Dear Mrs Brown,</text><text class="l" x="26" y="72">I am writing to ask about…</text><text class="l" x="26" y="106">Could you…, please?</text><text class="l" x="26" y="140">I look forward to your reply.</text><text class="l" x="26" y="172">Yours sincerely,</text><text class="l" x="26" y="194">Eva Malá</text></g><path class="c ten" d="M20 50H216M20 84H216M20 118H216M20 152H216"/><text class="tm l" x="236" y="38">oslovení</text><text class="tm l" x="236" y="72">úvod, proč píšu</text><text class="tm l" x="236" y="106">prosba, podrobnosti</text><text class="tm l" x="236" y="140">závěrečná věta</text><text class="tm l" x="236" y="172">rozloučení</text><text class="tm l" x="236" y="194">podpis</text></svg>
+          <figcaption>Části e-mailu, vždy v tomto pořadí.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Kamarádům</h3><p><span lang="en">Hi Tom,</span> – <span lang="en">How are you?</span> – <span lang="en">Can you…?</span> – <span lang="en">Write back soon!</span> – <span lang="en">See you, / Love,</span>
+          Stažené tvary (<span lang="en">I'm, can't</span>) jsou v pořádku.</p></article>
+        <article class="vyklad-karta"><h3>Polooficiálně</h3><p><span lang="en">Dear Mr Hill,</span> (příjmení!) – <span lang="en">I am writing to ask…</span> – <span lang="en">Could you…, please?</span> –
+          <span lang="en">I look forward to your reply.</span> – <span lang="en">Yours sincerely,</span></p></article>
+        <article class="vyklad-karta"><h3>Neznáš jméno?</h3><p>Začni <span lang="en">Dear Sir or Madam,</span> a v britské angličtině skonči <span lang="en">Yours faithfully,</span></p></article>
+        <article class="vyklad-karta"><h3>Spojky</h3><p><span lang="en">and</span> (a), <span lang="en">but</span> (ale), <span lang="en">because</span> (protože), <span lang="en">so</span> (takže), <span lang="en">also</span> (také),
+          <span lang="en">however</span> (avšak), <span lang="en">when</span> (až, když), <span lang="en">if</span> (jestli).</p></article>
+      </div>
+      <p><b>Interpunkce:</b> po oslovení piš čárku, ne vykřičník. Na rozdíl od češtiny začíná další řádek <b>velkým písmenem</b>:
+        <span lang="en">Dear Tom, / Thanks for…</span> Velké písmeno mají i <span lang="en">I</span>, dny a měsíce (<span lang="en">Monday, July</span>). Čárka je také po rozloučení, před podpisem.</p>
+      <aside class="zapamatuj">Oslovení – proč píšu – prosba – závěr – rozloučení a podpis. Po <span lang="en">Mr / Mrs / Ms</span> patří příjmení, ne křestní jméno.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: e-mail učitelce</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Napiš paní učitelce Brownové, že ve čtvrtek nepřijdeš, a popros ji o domácí úkol.</p>
+      <ol class="kroky">
+        <li>Adresátka je učitelka → polooficiální tón. Oslovení s příjmením a čárkou: <span lang="en">Dear Mrs Brown,</span></li>
+        <li>Hned napíšu, o co jde (velké písmeno na začátku): <span lang="en">I am sorry, but I cannot come on Thursday.</span></li>
+        <li>Přidám důvod se spojkou: <span lang="en">I cannot come <b>because</b> I have to go to the doctor's.</span></li>
+        <li>Poprosím zdvořile: <span lang="en"><b>Could you</b> send me the homework, please?</span></li>
+        <li>Poděkuji, rozloučím se a podepíšu: <span lang="en">Thank you. / Yours sincerely, / Eva Malá</span></li>
+      </ol>
+      <p class="vysledek-ukazky">✅ <span lang="en">Dear Mrs Brown, / I am sorry, but I cannot come on Thursday because I have to go to the doctor's. Could you send me the homework, please? Thank you. / Yours sincerely, / Eva Malá</span></p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="adresat" class="active">Věta podle adresáta</button>
+    <button data-rezim="spojky">Spojky a interpunkce</button>
+    <button data-rezim="chyba">Najdi chybu</button>
+    <button data-rezim="serad">Seřaď e-mail</button>
+    <button data-rezim="sestav">Sestav e-mail</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Neformálně:</b> <span lang="en">Hi Tom, – How are you? – Can you…? – Write back soon! – See you, / Love,</span>
+    <b>Polooficiálně:</b> <span lang="en">Dear Mr Hill, – I am writing to ask… – Could you…, please? – I look forward to your reply. – Yours sincerely,</span>
+    <b>Neznámý adresát:</b> <span lang="en">Dear Sir or Madam, … Yours faithfully,</span>
+    <b>Po oslovení</b> čárka a na dalším řádku velké písmeno. <b>Než odešleš:</b> Je tam oslovení? Je jasné, co chceš? Jsou tam všechny body? Podpis?
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_aj7_email', $('skore'));
+let rezim = 'adresat';
+
+/* V textech znamená {…} cizojazyčný úsek (obalí se lang="en"), číslo a jednotka se nesmějí rozdělit. */
+const html = t => t.replace(/\{([^{}]*)\}/g, '<span lang="en">$1</span>').replace(/(\d) (?=\d{3}(?!\d)|%|let|cm|m )/g, '$1\u00a0');
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    // nový balíček nesmí začít položkou, kterou ten minulý skončil
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* Položka banky: [zadání, správná odpověď, vysvětlení správné, [chybná, proč], [chybná, proč], …] */
+function zPolozky([text, spravna, ok, ...spatne], druh, navic = {}) {
+  const chyby = {};
+  spatne.forEach(([, proc], i) => { chyby['x' + i] = proc; });
+  return {
+    druh, text, trida: 'dlouhe', spravny: 's', ok, chyby,
+    moznosti: Uloha.zamichej([{ klic: 's', popis: spravna }, ...spatne.map(([t], i) => ({ klic: 'x' + i, popis: t }))]),
+    ...navic,
+  };
+}
+
+/* Řazení: řádky se klepnutím skládají od prvního k poslednímu. Radek = { kdo, t, p } – p říká, na co řádek navazuje. */
+function polozRazeni(q) {
+  Uloha.zrusPosun();
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span><div class="situace">${html(q.text)}</div></div>
+    <ol class="sestaveno" aria-label="Už seřazené řádky"></ol><div class="moznosti dlouhe razeni"></div><div class="odezva"></div>`;
+  const [hotove, nabidka, odezva] = ['.sestaveno', '.moznosti', '.odezva'].map(s => p.querySelector(s));
+  const radek = r => (r.kdo ? `<span class="kdo">${r.kdo}:</span>` : '') + html(r.t);
+  const stav = { chyboval: false, hotovo: false };
+  let dalsiRadek = 0;
+  Uloha.ohlas('otazka', { stav, reseni: q.radky.map(radek).join(' / ') });
+  Uloha.zamichej(q.radky.map((r, i) => i)).forEach(i => {
+    const r = q.radky[i], b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.klic = String(i);
+    b.innerHTML = `<span>${radek(r)}</span>`;
+    b.addEventListener('click', () => {
+      if (stav.hotovo) return;
+      if (i !== dalsiRadek) {
+        Uloha.odpoved({ prvek: b, spravne: false, stav, odezva, zpravaChyba: '…' });
+        odezva.innerHTML = 'Ještě ne. ' + html(r.p);
+        return;
+      }
+      dalsiRadek++;
+      const li = document.createElement('li');
+      li.innerHTML = radek(r);
+      hotove.appendChild(li);
+      odezva.className = 'odezva';
+      odezva.textContent = '';
+      if (dalsiRadek < q.radky.length) {
+        b.remove();
+        nabidka.querySelector('button').focus({ preventScroll: true });
+        return;
+      }
+      Uloha.odpoved({ prvek: b, spravne: true, stav, odezva, zpravaOk: '✅', poSpravne: skore.vyhodnot, dalsi: novaUloha,
+        prodleva: 5000 });
+      odezva.innerHTML = '✅ ' + html(q.ok);
+      b.disabled = true;
+      b.hidden = true;
+    });
+    nabidka.appendChild(b);
+  });
+}
+
+/* ---- Věta podle adresáta ---- */
+const ADRESAT = [
+  ['Píšeš kamarádovi Tomovi. Jak ho oslovíš?', '{Hi Tom,}', 'Kamarádovi stačí {Hi} a křestní jméno.',
+    ['{Dear Sir or Madam,}', 'Tak se píše neznámému člověku nebo úřadu. Toma přece znáš.'],
+    ['{Dear Mr Tom,}', 'Po {Mr} patří příjmení, ne křestní jméno – a kamarádovi se {Mr} nepíše.'],
+    ['{Dear friend Tom,}', 'Doslovný překlad z češtiny; anglicky se takhle neoslovuje.']],
+  ['Píšeš učitelce Jane Brownové. Jak ji oslovíš?', '{Dear Mrs Brown,}', '{Dear} + {Mrs} + příjmení a čárka.',
+    ['{Dear Mrs Jane,}', 'Po {Mrs} patří příjmení {Brown}, ne křestní jméno.'],
+    ['{Hey Mrs Brown!}', '{Hey} je moc kamarádské.'],
+    ['{Dear teacher Brown,}', 'Povolání se v anglickém oslovení takto nepoužívá, píše se {Mrs}.']],
+  ['Píšeš do jazykové školy a nevíš, kdo e-mail dostane. Jak začneš?', '{Dear Sir or Madam,}', '„Vážená paní, vážený pane“ pro neznámého adresáta.',
+    ['{Dear language school,}', 'Oslovuje se člověk, ne budova nebo firma.'],
+    ['{Hi everybody there,}', 'Takhle se zdraví parta kamarádů.'],
+    ['{Dear Mr or Mrs,}', 'Po {Mr / Mrs} musí být příjmení. Když ho neznáš, píše se {Sir or Madam}.']],
+  ['Kamarádka ti poslala vtipnou zprávu. Jak začneš odpověď?', '{Thanks for your funny message!}', 'Poděkování krátce a neformálně.',
+    ['{I am writing in reply to your message.}', 'Tak odpovídá firma nebo úřad. Pro kamarádku je to moc strohé.'],
+    ['{I look forward to your funny message.}', '{I look forward to} = těším se na. Zpráva už ale přišla.'],
+    ['{Yours sincerely, your best friend}', '{Yours sincerely} je rozloučení a patří na konec polooficiálního dopisu.']],
+  ['Píšeš do kempu, protože chceš vědět, jestli mají volno. Jak uvedeš, proč píšeš?', '{I am writing to ask about places in August.}', '{I am writing to ask about…} hned řekne, o co jde.',
+    ['{What\'s up? I need some places in August.}', '{What\'s up?} je hovorový pozdrav mezi kamarády.'],
+    ['{How are you and your family? I like August.}', 'Na rodinu se neznámých lidí neptáš a důvod e-mailu chybí.'],
+    ['{You must give me some places in August.}', '{You must} je příkaz; navíc nevíš, jestli mají volno.']],
+  ['Chceš od kamaráda fotky z výletu. Jak o ně požádáš?', '{Can you send me the photos, please?}', '{Can you…, please?} je pro kamaráda milé a přirozené.',
+    ['{I would be grateful if you could forward the photos.}', 'Správně, ale velmi úředně – kamarád by se divil.'],
+    ['{Send me all the photos immediately.}', 'To je rozkaz, ne prosba.'],
+    ['{Do you usually send me the photos?}', 'Ptáš se na zvyk („posíláš mi obvykle?“), neprosíš.']],
+  ['Prosíš učitele, jestli můžeš projekt odevzdat až v pondělí.', '{Could I hand in my project on Monday, please?}', '{Could I…, please?} je zdvořilá žádost o dovolení.',
+    ['{I\'ll give you my project on Monday, OK?}', 'Učiteli to jen oznamuješ, neptáš se na dovolení.'],
+    ['{I want to hand in my project on Monday, please.}', '{I want} zní i s {please} jako požadavek.'],
+    ['{Could you hand in my project on Monday, please?}', 'Tím prosíš učitele, aby projekt odevzdal on.']],
+  ['Píšeš do informačního centra. Kterou větou zprávu uzavřeš?', '{I look forward to your reply.}', '„Těším se na Vaši odpověď“ – obvyklý polooficiální závěr.',
+    ['{See you tomorrow at school!}', 'S pracovníkem centra se ve škole neuvidíš, je to pro spolužáky.'],
+    ['{Write back soon, OK? Bye!}', 'Závěr pro kamaráda; k neznámému člověku se nehodí.'],
+    ['{I want your reply tomorrow.}', '{I want} zní jako rozkaz.']],
+  ['Loučíš se v e-mailu s kamarádkou.', '{See you soon,}', '„Brzy na viděnou“ je přátelské rozloučení.',
+    ['{Yours faithfully,}', 'Patří do dopisu, který začíná {Dear Sir or Madam}.'],
+    ['{Good morning,}', 'To je pozdrav na začátku, ne rozloučení.'],
+    ['{Yours sincerely,}', 'Polooficiální závěr, například pro učitele nebo firmu.']],
+  ['E-mail začíná {Dear Mr Hill,} – jak ho zakončíš?', '{Yours sincerely,}', 'K oslovení příjmením patří {Yours sincerely,}',
+    ['{Lots of love,}', '„Se spoustou lásky“ se píše rodině a blízkým.'],
+    ['{Cheers, mate,}', 'Hovorové „čau, kámo“.'],
+    ['{Dear Mr Hill,}', 'To je oslovení. Na konci dopisu už se neopakuje.']],
+  ['Píšeš jazykové škole. Který předmět zprávy je nejlepší?', '{English course in July – price}', 'Krátce a přesně říká, čeho se e-mail týká.',
+    ['{Hi, please read this message!!!}', 'Neříká, o co jde, a s třemi vykřičníky vypadá jako reklama.'],
+    ['{Question}', 'Moc obecné: škola dostává otázky každý den.'],
+    ['{I would like to ask you how much I would pay for a course}', 'To je celá věta. Patří do textu, ne do předmětu.']],
+  ['Děkuješ učiteli za pomoc.', '{Thank you for your help.}', 'Celá věta bez zkratek.',
+    ['{Thx 4 ur help!}', 'Zkratky z chatu do e-mailu učiteli nepatří.'],
+    ['{Thanks a million, mate!}', '{Mate} = kámo. Tak se učitel neoslovuje.'],
+    ['{Please for your help.}', '{Please} je „prosím“, ne „děkuji“.']],
+  ['Omlouváš se učitelce, že jsi v úterý chyběl(a).', "{I'm sorry I missed your lesson on Tuesday.}", '{Miss a lesson} = zameškat hodinu.',
+    ['{I\'m sorry you missed my lesson on Tuesday.}', 'Osoby jsou prohozené: chyběl(a) jsi ty, ne učitelka.'],
+    ['{Oops, no lesson for me on Tuesday, lol!}', '{Oops} a {lol} patří do chatu a omluva chybí.'],
+    ['{Your lesson on Tuesday wasn\'t important.}', 'Není to omluva, ale urážka.']],
+  ['Zveš kamaráda na sobotní oslavu.', '{Do you want to come to my party on Saturday?}', 'Přirozené pozvání mezi kamarády.',
+    ['{You are kindly invited to attend my party on Saturday.}', 'Tón slavnostní pozvánky, ne zprávy kamarádovi.'],
+    ['{I am writing to inform you about my party on Saturday.}', 'Úřední oznámení – a chybí, že je pozvaný.'],
+    ['{Did you want to come to my party last Saturday?}', 'Mluvíš o oslavě, která už byla.']],
+  ['Ptáš se hotelu na cenu dvoulůžkového pokoje.', '{Could you tell me how much a double room costs?}', 'Zdvořilá nepřímá otázka má slovosled oznamovací věty: {how much a room costs}.',
+    ['{Could you tell me how much does a double room cost?}', 'V nepřímé otázce už {does} nepatří: {how much a room costs}.'],
+    ['{Tell me the price of a double room right now.}', 'Rozkaz s {right now} je nezdvořilý.'],
+    ['{Hey, what do you want for a double room?}', '{Hey} a „co za to chcete“ zní jako smlouvání na tržišti.']],
+  ['Neznámému člověku ve firmě se představuješ.', '{My name is Eva Malá and I am a student from Brno.}', 'Celé jméno a kdo jsi – to adresát potřebuje.',
+    ['{It\'s me, Eva! You remember me, don\'t you?}', 'Adresát tě nezná, nemůže si tě pamatovat.'],
+    ['{I call myself Eva Malá and I am student from Brno.}', 'Doslovný překlad „jmenuji se“; před {student} chybí {a}.'],
+    ['{Hi, I\'m Eva. Who are you and what do you do?}', 'Vyptáváš se neznámého člověka příliš přímo.']],
+];
+const adresat = () => zPolozky(lizni('adresat', ADRESAT), 'Vyber větu, která se k adresátovi hodí');
+
+/* ---- Spojky a interpunkce ---- */
+const mezera = v => v.replace('___', '<span class="kdo" role="img" aria-label="chybějící slovo">_____</span>');
+const SPOJKY = [
+  ["{I can't come on Friday ___ I've got a dentist's appointment.}", '{because}', 'Druhá část říká důvod: protože.',
+    ['{so}', '{So} (takže) uvádí důsledek. Tady ale následuje důvod.'], ['{but}', '{But} (ale) staví dvě věci proti sobě, zubař je tu důvodem.'], ['{or}', '{Or} (nebo) nabízí výběr, nic si tu nevybíráš.']],
+  ["{I've got a dentist's appointment, ___ I can't come on Friday.}", '{so}', 'Druhá část je důsledek: takže.',
+    ['{because}', '{Because} by říkalo, že k zubaři jdeš proto, že nemůžeš přijít.'], ['{or}', '{Or} (nebo) by znamenalo výběr ze dvou možností.'], ['{if}', '{If} (jestli) uvádí podmínku. Tady je jistý důsledek.']],
+  ["{I'd love to come to your party, ___ I'm busy on Sunday.}", '{but}', 'Chceš přijít, ale nemůžeš – protiklad.',
+    ['{so}', '{So} by znamenalo, že nemáš čas kvůli tomu, že chceš přijít.'], ['{because}', '{Because} by z nedostatku času dělalo důvod, proč chceš přijít.'], ['{or}', '{Or} nabízí výběr; tady jde o protiklad.']],
+  ['{Please tell me the price ___ the dates of the course.}', '{and}', 'Chceš znát dvě věci: cenu a termíny.',
+    ['{but}', '{But} dává do protikladu; cena a termíny ale protiklad nejsou.'], ['{so}', '{So} musí uvádět větu s důsledkem.'], ['{because}', 'Po {because} by musela být celá věta s důvodem.']],
+  ['{Would you like to meet on Saturday ___ on Sunday? You can choose.}', '{or}', '{You can choose} – vybíráš jednu ze dvou možností.',
+    ['{but}', '{But} (ale) by tvořilo protiklad, tady je výběr.'], ['{because}', 'Neděle není důvod, proč se sejít v sobotu.'], ['{so}', 'Neděle není důsledek soboty.']],
+  ["{I'll phone you ___ I get home.}", '{when}', '{When} = až. Po něm je v angličtině přítomný čas.',
+    ['{but}', 'Věty nestojí proti sobě, jde o čas, kdy zavoláš.'], ['{or}', '„Zavolám ti, nebo přijdu domů“ nedává smysl.'], ['{that}', '{That} (že) by muselo následovat třeba po {I think}.']],
+  ['{___ you have any questions, please write to me.}', '{If}', '{If} = jestliže, pokud. Uvádí podmínku.',
+    ['{But}', '{But} by potřebovalo předchozí větu, které odporuje.'], ['{So}', '{So} uvádí důsledek něčeho předchozího.'], ['{Although}', '{Although} (ačkoli) by říkalo, že má napsat navzdory otázkám.']],
+  ['{___ it was raining, we had a great time.}', '{Although}', '{Although} = ačkoli. Déšť mohl zážitek pokazit, ale nepokazil.',
+    ['{Because}', '{Because} by tvrdilo, že jste se bavili právě kvůli dešti.'], ['{So}', '{So} (takže) nemůže začínat první část souvětí s touto stavbou.'], ['{But}', '{But} patří mezi obě věty: {It was raining, but we had…}']],
+  ['{The course looks interesting. ___, it is too expensive for me.}', '{However}', '{However} = avšak. Stojí na začátku věty a odděluje se čárkou.',
+    ['{Because}', '{Because} nestojí samo s čárkou a cena není důvodem, že kurz je zajímavý.'], ['{For example}', 'Vysoká cena není příklad toho, že je kurz zajímavý.'], ['{And}', 'Chybí protiklad; po {And} se navíc čárka nepíše.']],
+  ["{I'd like to know the price. I'd ___ like to ask about accommodation.}", '{also}', '{Also} = také. Stojí před významovým slovesem.',
+    ['{too}', 'Význam je stejný, ale {too} patří až na konec věty.'], ['{because}', '{Because} nemůže stát uprostřed mezi {I\'d} a {like}.'], ['{but}', '{But} spojuje dvě věty, nestojí uvnitř jedné.']],
+  ['{There is a lot to see here, ___ the castle and the zoo.}', '{for example}', 'Hrad a zoo jsou příklady toho, co je k vidění.',
+    ['{however}', '{However} (avšak) uvádí protiklad, ne příklady.'], ['{because}', 'Po {because} by musela být celá věta s důvodem.'], ['{although}', 'Po {although} (ačkoli) musí být celá věta a protiklad.']],
+  ['{Please write back ___ Friday. I must buy the tickets on Saturday morning.}', '{before}', 'Odpověď potřebuješ dřív, než přijde pátek.',
+    ['{until}', '{Until} říká, jak dlouho něco trvá. „Odpovídat až do pátku“ nechceš.'], ['{since}', '{Since} (od) se pojí s dějem, který začal v minulosti.'], ['{during}', '{During Friday} by neřeklo, že nejpozději do pátku.']],
+  ["{First we'll go to the museum and ___ we'll have lunch.}", '{then}', '{First… then…} = nejdřív… potom…',
+    ['{than}', '{Than} je „než“ ve srovnání: {bigger than}. Liší se jediným písmenem.'], ['{because}', 'Po {and} by {because} potřebovalo ještě další větu; oběd není důvod.'], ['{but}', '{And but} vedle sebe nestojí.']],
+  ["{I'm saving money ___ buy a new bike.}", '{to}', '{To} + sloveso vyjadřuje účel: abych si koupil(a).',
+    ['{for}', '{For} stojí před podstatným jménem: {for a new bike}. Před slovesem {buy} musí být {to}.'], ['{because}', 'Po {because} by musel být podmět: {because I want to buy}.'], ['{that}', '{That} účel nevyjadřuje a chyběl by podmět.']],
+  ['{I missed the bus, and ___ I was late for school.}', '{that\'s why}', '{That\'s why} = proto, kvůli tomu.',
+    ['{because}', '{And because} by uvádělo další důvod, pozdní příchod je ale důsledek.'], ['{although}', '{Although} (ačkoli) by čekalo pokračování s protikladem.'], ['{for example}', 'Pozdní příchod není příklad zmeškaného autobusu.']],
+  ['Který začátek e-mailu je napsaný správně?', '{Dear Mrs Green,<br>Thank you for your e-mail.}', 'Po oslovení čárka, další řádek velkým písmenem.',
+    ['{Dear Mrs Green!<br>Thank you for your e-mail.}', 'Vykřičník po oslovení se v polooficiálním e-mailu anglicky nepíše; patří tam čárka.'],
+    ['{Dear Mrs Green,<br>thank you for your e-mail.}', 'Malé písmeno po čárce je české pravidlo. Anglicky začíná řádek velkým.'],
+    ['{Dear mrs green,<br>Thank you for your e-mail.}', '{Mrs} i příjmení {Green} se píšou s velkým písmenem.']],
+  ['Který konec e-mailu je napsaný správně?', '{Best wishes,<br>Adam}', 'Rozloučení, čárka a na novém řádku podpis.',
+    ['{Best wishes.<br>Adam}', 'Po rozloučení se nepíše tečka, ale čárka.'], ['{Best Wishes,<br>adam}', 'Jméno musí mít velké písmeno, {wishes} naopak malé.'], ['{Adam,<br>Best wishes}', 'Pořadí je obrácené: nejdřív rozloučení, potom podpis.']],
+  ['Ve které větě jsou správně velká písmena?', '{My friend and I are coming on Monday.}', '{I} (já) i dny v týdnu se píšou vždy velkým písmenem.',
+    ['{My friend and i are coming on Monday.}', '{I} ve významu „já“ má vždy velké písmeno.'], ['{My friend and I are coming on monday.}', 'Dny v týdnu mají v angličtině velké písmeno: {Monday}.'], ['{My Friend and I are coming on Monday.}', '{Friend} je obecné slovo, uvnitř věty má malé písmeno.']],
+];
+function spojky() {
+  const [text, ...zbytek] = lizni('spojky', SPOJKY);
+  return zPolozky([mezera(text), ...zbytek], text.includes('___') ? 'Doplň slovo, které věty správně spojí' : 'Interpunkce a velká písmena', text.includes('___') ? { trida: '' } : {});
+}
+
+/* ---- E-maily: [název, řádky [text, k čemu slouží], podstrčené chyby [řádek, chybný text, vysvětlení]] ---- */
+const EMAILY = [
+  ['Kamarádovi: pozvánka na oslavu', [
+    ['Hi Tom,', 'Tohle je neformální oslovení, začíná jím e-mail.'],
+    ['How are you?', 'Krátký dotaz, jak se má, patří hned po oslovení.'],
+    ["I'm having a birthday party on Saturday.", 'Tahle věta říká, proč píšeš – ještě před podrobnostmi.'],
+    ['It starts at four with pizza in the garden.', '{It} zastupuje oslavu, o které už musela být řeč.'],
+    ["After the pizza we'll dance, so please bring some music.", 'Pizza musí být zmíněná dřív, než přijde {after the pizza}.'],
+    ['See you soon,', 'Přátelské rozloučení patří před podpis.'],
+    ['Adam', 'Podpis je úplně poslední.']], [
+    [1, 'How you are?', 'V otázce stojí sloveso před podmětem: {How are you?}'],
+    [2, 'I having a birthday party on Saturday.', 'Chybí {am}: {I\'m having a party.}'],
+    [2, "I'm having a birthday party on saturday.", 'Dny v týdnu mají velké písmeno: {Saturday}.'],
+    [3, 'It starts in four with pizza in the garden.', 'S hodinou se pojí předložka {at}: {at four}.']]],
+  ['Učitelce: omluva z hodiny', [
+    ['Dear Mrs Brown,', 'Oslovení s příjmením začíná e-mail.'],
+    ['I am sorry, but I cannot come to your lesson on Thursday.', 'Omluva hned po oslovení řekne, proč píšeš.'],
+    ["I have to go to the doctor's at that time.", '{At that time} odkazuje na čas hodiny, která už musí být zmíněná.'],
+    ['Could you send me the homework, please?', 'Prosba přichází, až když je jasné, proč na hodině nebudeš.'],
+    ['I will do it at the weekend and bring it on Monday.', '{It} je domácí úkol z předchozí prosby.'],
+    ['Yours sincerely,', 'Polooficiální rozloučení patří před podpis.'],
+    ['Eva Malá', 'Celé jméno jako podpis je poslední.']], [
+    [0, 'Dear Mrs Jane,', '{Jane} je křestní jméno. Po {Mrs} patří příjmení: {Dear Mrs Brown,}'],
+    [1, 'I am sorry, but I cannot to come to your lesson on Thursday.', 'Po {cannot} je sloveso bez {to}: {cannot come}.'],
+    [3, 'Could you to send me the homework, please?', 'Po {could you} je sloveso bez {to}: {Could you send…}'],
+    [5, 'Love and kisses,', '„S láskou a polibky“ se učitelce nepíše; správně {Yours sincerely,}']]],
+  ['Jazykové škole: dotaz na kurz', [
+    ['Dear Sir or Madam,', 'Oslovení pro neznámého adresáta otevírá e-mail.'],
+    ['I am writing to ask about your English course in July.', 'Tahle věta vysvětluje, proč píšeš.'],
+    ['I am fourteen and I have studied English for five years.', 'Krátce se představíš, až je jasné, že jde o kurz, a ještě před otázkami.'],
+    ['Firstly, how many students are there in a class?', '{Firstly} = za prvé, uvádí první otázku.'],
+    ['Secondly, how much does the course cost?', '{Secondly} = za druhé, následuje po první otázce.'],
+    ['I look forward to your reply.', 'Tahle věta e-mail uzavírá, až jsou položené všechny otázky.'],
+    ['Yours faithfully,', 'Rozloučení k oslovení {Dear Sir or Madam} patří před podpis.'],
+    ['Petr Novák', 'Podpis je poslední.']], [
+    [1, 'I am write to ask about your English course in July.', 'Průběhový čas má {-ing}: {I am writing}.'],
+    [2, 'I have fourteen years and I have studied English for five years.', 'Věk se anglicky říká s {be}: {I am fourteen}.'],
+    [4, 'Secondly, how much the course costs?', 'V přímé otázce je potřeba {does}: {how much does the course cost?}'],
+    [5, 'I look forward to hear from you.', 'Po {look forward to} je tvar s {-ing}: {to hearing from you}.']]],
+  ['Kamarádce: poděkování za dárek', [
+    ['Dear Kate,', 'Oslovení začíná e-mail; {Dear} s křestním jménem se hodí i pro kamarády.'],
+    ['Thank you for the lovely book.', 'Poděkování říká, proč píšeš.'],
+    ["It arrived yesterday and I've already read fifty pages.", '{It} je kniha z předchozí věty.'],
+    ['The main character is very funny – she reminds me of you!', 'O hlavní postavě píšeš, až když je jasné, že čteš.'],
+    ['What are you reading at the moment?', 'Otázkou na druhého se hovor obrací, až dopovíš o své knize.'],
+    ['Lots of love,', 'Srdečné rozloučení patří před podpis.'],
+    ['Klára', 'Podpis je poslední.']], [
+    [1, 'Thank you for the lovely book what you sent me.', 'Místo {what} patří {that / which}: {the book that you sent me}.'],
+    [2, "It arrived yesterday and I've already readed fifty pages.", '{Read} je nepravidelné: {read – read – read}.'],
+    [3, 'The main character is very funny – she remembers me of you!', '{Remember} = pamatovat si. „Připomíná“ je {reminds}.'],
+    [4, 'What you are reading at the moment?', 'V otázce stojí {are} před podmětem: {What are you reading?}']]],
+  ['Hotelu: ztracená bunda', [
+    ['Dear Sir or Madam,', 'Oslovení pro neznámého adresáta otevírá e-mail.'],
+    ['I stayed in your hotel last weekend, in room 12.', 'Nejdřív řekneš, kdo jsi a kdy jsi v hotelu byl(a).'],
+    ['When I got home, I could not find my blue jacket.', 'Návrat domů přichází po pobytu a vysvětluje problém.'],
+    ['I think I left it in the wardrobe.', '{It} je bunda, která už musí být zmíněná.'],
+    ['Could you look for it there, please?', '{There} odkazuje na skříň z předchozí věty.'],
+    ['Yours faithfully,', 'Rozloučení patří před podpis.'],
+    ['Jana Králová', 'Podpis je poslední.']], [
+    [1, 'I have stayed in your hotel last weekend, in room 12.', 'S určeným časem {last weekend} je minulý čas prostý: {I stayed}.'],
+    [2, 'When I got home, I could not to find my blue jacket.', 'Po {could not} je sloveso bez {to}: {could not find}.'],
+    [3, 'I think I leaved it in the wardrobe.', '{Leave} je nepravidelné: {left}.'],
+    [4, 'Look for it there right now!', 'Rozkaz se do polooficiálního e-mailu nehodí: {Could you look for it, please?}']]],
+  ['Kamarádce: výlet do hor', [
+    ['Hi Lucy,', 'Neformální oslovení začíná e-mail.'],
+    ["Guess what! We're going to the mountains on Friday.", 'Nejdřív sdělíš novinku.'],
+    ["We'll stay there for three days in a small hut.", '{There} odkazuje na hory, ty už musí být zmíněné.'],
+    ['Would you like to come with us?', 'Pozveš ji, až když ví, kam a na jak dlouho jedete.'],
+    ['If yes, ask your parents and tell me by Wednesday.', '{If yes} navazuje na otázku, jestli chce jet.'],
+    ['See you,', 'Přátelské rozloučení patří před podpis.'],
+    ['Bára', 'Podpis je poslední.']], [
+    [1, 'Guess what! We going to the mountains on Friday.', 'Chybí {are}: {We\'re going}.'],
+    [2, "We'll stay there for three day in a small hut.", 'Po {three} je množné číslo: {three days}.'],
+    [3, 'Do you like to come with us?', 'Pozvání je {Would you like to come…?} {Do you like} se ptá na zálibu.'],
+    [4, 'If yes, ask your parents and say me by Wednesday.', 'Kdo komu: {tell me}, ne {say me}.']]],
+  ['Novému kamarádovi: první e-mail', [
+    ['Dear Marco,', 'Oslovení začíná e-mail.'],
+    ["My name is Filip and I'm your new e-mail friend.", 'Nejdřív se představíš jménem.'],
+    ["I'm thirteen and I live in Olomouc with my parents and my sister.", 'Další údaje o sobě následují po představení.'],
+    ['My sister is ten and we both play table tennis.', 'O sestře píšeš víc, až když ji zmíníš.'],
+    ['What about you? Have you got any brothers or sisters?', 'Na Marca se ptáš, až dopovíš o své rodině.'],
+    ['Best wishes,', 'Rozloučení patří před podpis.'],
+    ['Filip', 'Podpis je poslední.']], [
+    [2, 'I have thirteen and I live in Olomouc with my parents and my sister.', 'Věk je s {be}: {I\'m thirteen}.'],
+    [2, "I'm thirteen and I live in Olomouc with my parents and mine sister.", 'Před podstatným jménem je {my}: {my sister}.'],
+    [3, 'My sister is ten and we both plays table tennis.', 'Koncovka {-s} patří jen k {he, she, it}: {we play}.'],
+    [4, 'What about you? Do you have got any brothers or sisters?', 'Mícháš dva tvary: buď {Have you got}, nebo {Do you have}.']]],
+  ['E-shopu: reklamace sluchátek', [
+    ['Dear Sir or Madam,', 'Oslovení pro neznámého adresáta otevírá e-mail.'],
+    ['I bought a pair of headphones from your online shop last week.', 'Nejdřív uvedeš, co a kdy jsi koupil(a).'],
+    ['They arrived this morning, but they do not work.', '{They} jsou sluchátka z předchozí věty; tady popisuješ problém.'],
+    ['I have tried two different phones, but there is no sound.', 'Podrobnosti následují po větě, že sluchátka nefungují.'],
+    ['Could you send me a new pair, please?', 'O řešení požádáš, až je problém popsaný.'],
+    ['I look forward to hearing from you.', 'Závěrečná věta následuje po prosbě.'],
+    ['Yours faithfully,', 'Rozloučení patří před podpis.'],
+    ['David Horák', 'Podpis je poslední.']], [
+    [1, 'I buyed a pair of headphones from your online shop last week.', '{Buy} je nepravidelné: {bought}.'],
+    [2, 'They arrived this morning, but they does not work.', 'K {they} patří {do not}, {does not} jen k {he, she, it}.'],
+    [4, 'Could you send me a new pairs, please?', 'Po {a} je jednotné číslo: {a new pair}.'],
+    [5, 'I look forward to hear from you.', 'Po {look forward to} je {-ing}: {to hearing from you}.']]],
+  ['Trenérovi: zranění', [
+    ['Dear Mr Wilson,', 'Oslovení s příjmením začíná e-mail.'],
+    ['I am afraid I cannot come to training this week.', 'Hned po oslovení řekneš, o co jde.'],
+    ['I hurt my knee at school yesterday.', 'Důvod vysvětluje, proč na trénink nepřijdeš.'],
+    ['The doctor says I must rest until Sunday.', 'O lékaři píšeš, až když je zmíněné zranění.'],
+    ['So I hope to be back on Monday.', '{So} = takže; navazuje na klid do neděle.'],
+    ['Best regards,', 'Zdvořilé rozloučení patří před podpis.'],
+    ['Matěj Dvořák', 'Podpis je poslední.']], [
+    [1, 'I am afraid I cannot come to training this weak.', '{Weak} = slabý. Týden je {week}.'],
+    [2, 'I hurted my knee at school yesterday.', '{Hurt} je nepravidelné, minulý čas je také {hurt}.'],
+    [3, 'The doctor says I must to rest until Sunday.', 'Po {must} je sloveso bez {to}: {must rest}.'],
+    [3, 'The doctor say I must rest until Sunday.', 'Ve 3. osobě patří {-s}: {the doctor says}.']]],
+  ['Kamarádovi: domluva kina', [
+    ['Hi Sam,', 'Neformální oslovení začíná e-mail.'],
+    ['Thanks for your message about the film.', 'Nejdřív reaguješ na jeho zprávu.'],
+    ["I'd love to see it, but I'm busy tomorrow.", '{It} je film, který už musí být zmíněný.'],
+    ['What about Sunday afternoon instead?', '{Instead} (místo toho) nabízí jiný den, až když zítra nemůžeš.'],
+    ["If that's OK, let's meet at three in front of the cinema.", '{That} odkazuje na navrženou neděli.'],
+    ['Bye for now,', 'Rozloučení patří před podpis.'],
+    ['Nela', 'Podpis je poslední.']], [
+    [1, 'Thanks for you message about the film.', 'Přivlastnění je {your}: {your message}.'],
+    [2, "I'd love see it, but I'm busy tomorrow.", 'Po {I\'d love} patří {to}: {I\'d love to see}.'],
+    [3, 'What about sunday afternoon instead?', 'Dny v týdnu mají velké písmeno: {Sunday}.'],
+    [4, "If that's OK, let's to meet at three in front of the cinema.", 'Po {let\'s} je sloveso bez {to}: {let\'s meet}.']]],
+  ['Informačnímu centru: půjčení kol', [
+    ['Dear Sir or Madam,', 'Oslovení pro neznámého adresáta otevírá e-mail.'],
+    ['My family is planning to visit your town in August.', 'Nejdřív vysvětlíš, kdo a kdy přijede.'],
+    ['We would like to hire four bikes there.', '{There} odkazuje na město z předchozí věty.'],
+    ['Could you tell me how much this costs?', '{This} je půjčení kol, které už musí být zmíněné.'],
+    ['Could you also recommend an easy route for children?', '{Also} = také; uvádí druhou prosbu.'],
+    ['Thank you for your help.', 'Poděkování následuje po všech prosbách.'],
+    ['Yours faithfully,', 'Rozloučení patří před podpis.'],
+    ['Tereza Malá', 'Podpis je poslední.']], [
+    [2, 'We would like hire four bikes there.', 'Po {would like} patří {to}: {would like to hire}.'],
+    [3, 'Could you tell me how much does this cost?', 'V nepřímé otázce {does} není: {how much this costs}.'],
+    [4, 'Could you also recommend a easy route for children?', 'Před samohláskou je {an}: {an easy route}.'],
+    [5, 'Thx 4 your help.', 'Zkratky z chatu do polooficiálního e-mailu nepatří: {Thank you for your help.}']]],
+  ['Babičce: zpráva z dovolené', [
+    ['Hi Grandma,', 'Neformální oslovení začíná zprávu.'],
+    ["I'm writing to you from our holiday in Croatia.", 'Nejdřív řekneš, odkud píšeš.'],
+    ['We arrived here on Monday after a long journey.', '{Here} je Chorvatsko z předchozí věty; příjezd byl první.'],
+    ['Yesterday we swam in the sea and ate fresh fish.', 'Včerejšek následuje po příjezdu, v časovém pořadí.'],
+    ["Tomorrow we're going to visit an old castle.", 'Zítřek následuje po včerejšku.'],
+    ["I'll show you all the photos when we get home.", 'Návrat domů je až po všem, co na dovolené zažijete.'],
+    ['Lots of love,', 'Srdečné rozloučení patří před podpis.'],
+    ['Ondra', 'Podpis je poslední.']], [
+    [1, "I'm writing to you from our holiday in croatia.", 'Názvy států mají velké písmeno: {Croatia}.'],
+    [3, 'Yesterday we swimmed in the sea and ate fresh fish.', '{Swim} je nepravidelné: {swam}.'],
+    [4, "Tomorrow we're going visit an old castle.", 'Chybí {to}: {going to visit}.'],
+    [5, "I'll show you all the photos when we will get home.", 'Po {when} (až) je přítomný čas: {when we get home}.']]],
+  ['Spolužačce: školní projekt', [
+    ['Hi Emma,', 'Neformální oslovení začíná e-mail.'],
+    ["I've got an idea for our project about animals.", 'Nejdřív řekneš, čeho se e-mail týká.'],
+    ['We could write about wolves in the Czech Republic.', 'Tohle je ten nápad – musí být nejdřív ohlášený.'],
+    ["I'll find some information about them in the library.", '{Them} jsou vlci z předchozí věty.'],
+    ["And you could draw a wolf for us, because you're great at art.", '{And you…} – její část práce následuje po tvé.'],
+    ['Let me know if you agree.', 'Na souhlas se ptáš, až když zná celý plán.'],
+    ['See you at school,', 'Rozloučení patří před podpis.'],
+    ['Vojta', 'Podpis je poslední.']], [
+    [1, "I've got a idea for our project about animals.", 'Před samohláskou je {an}: {an idea}.'],
+    [2, 'We could to write about wolves in the Czech Republic.', 'Po {could} je sloveso bez {to}: {could write}.'],
+    [3, "I'll find some informations about them in the library.", '{Information} je nepočitatelné, množné číslo nemá.'],
+    [5, 'Let me to know if you agree.', 'Po {let me} je sloveso bez {to}: {let me know}.']]],
+  ['Muzeu: poděkování za prohlídku', [
+    ['Dear Ms Clark,', 'Oslovení s příjmením začíná e-mail.'],
+    ['I am writing to thank you for showing our class around the museum.', 'Věta hned říká, proč píšeš.'],
+    ['We especially enjoyed the room with the dinosaurs.', 'Co se líbilo, píšeš, až když je zmíněná prohlídka.'],
+    ['The biggest one was amazing, and we took lots of photos of it.', '{One} zastupuje dinosaura z předchozí věty.'],
+    ['We have put the best photos on our school website.', 'O nejlepších fotkách píšeš, až když je zmíněné focení.'],
+    ['Yours sincerely,', 'Rozloučení patří před podpis.'],
+    ['Anna Veselá, class 8.B', 'Podpis je poslední.']], [
+    [1, 'I am writing to thank you for show our class around the museum.', 'Po předložce {for} je tvar s {-ing}: {for showing}.'],
+    [2, 'We especially enjoy the room with the dinosaurs last week.', 'O minulém týdnu patří minulý čas: {enjoyed}.'],
+    [3, 'The most big one was amazing, and we took lots of photos of it.', 'Krátké přídavné jméno má {-est}: {the biggest}.'],
+    [4, 'We have put the best photos on ours school website.', 'Před podstatným jménem je {our}: {our school website}.']]],
+];
+const CHYBY = EMAILY.flatMap(([nazev, radky, chyby]) => chyby.map(ch => ({ nazev, radky, ch })));
+function chyba() {
+  const { nazev, radky, ch: [kde, text, proc] } = lizni('chyba', CHYBY);
+  const chyby = {};
+  radky.forEach(([, p], i) => { if (i !== kde) chyby['r' + i] = `Tady chyba není. ${p}`; });
+  return { druh: 'V jednom řádku je chyba. Klepni na něj.', text: nazev, trida: 'dopis', spravny: 'r' + kde, chyby,
+    ok: `Chyba je tady. ${proc} Oprava: {${radky[kde][0]}}`,
+    moznosti: radky.map(([t], i) => ({ klic: 'r' + i, popis: `{${i === kde ? text : t}}` })) };
+}
+function serad() {
+  const [nazev, radky] = lizni('serad', EMAILY);
+  return { vlastni: () => polozRazeni({ druh: 'Klepej na řádky od prvního k poslednímu', text: nazev,
+    ok: 'E-mail drží pohromadě: oslovení, důvod, podrobnosti, závěr a podpis.', radky: radky.map(([t, p]) => ({ t: `{${t}}`, p })) }) };
+}
+
+/* ---- Sestav e-mail z nabídky ----
+   typ: n = neformální, p = příjmením, x = neznámý adresát; cast = [popis části, správně, [chybně, proč], [chybně, proč]] */
+const OBECNE = {
+  n: a => [
+    ['Oslovení', `Hi ${a.jmeno},`, ['Dear Sir or Madam,', 'to je oslovení pro neznámého člověka, ty ale píšeš kamarádovi nebo kamarádce'], [`Dear Mr or Mrs ${a.jmeno},`, 'po {Mr / Mrs} patří příjmení a mezi kamarády se nepoužívá']],
+    ['Závěr a rozloučení', 'Write back soon! / See you,', ['I look forward to your reply. / Yours faithfully,', 'tenhle závěr je moc úřední'], ['Answer me immediately! / Bye,', '{Answer me immediately!} je rozkaz']]],
+  p: a => [
+    ['Oslovení', `Dear ${a.titul} ${a.prijmeni},`, [`Dear ${a.titul} ${a.jmeno},`, `po {${a.titul}} patří příjmení, ne křestní jméno {${a.jmeno}}`], [`Hey ${a.jmeno}!`, '{Hey} s křestním jménem je pro učitele nebo trenéra moc kamarádské']],
+    ['Závěr a rozloučení', 'Thank you for your help. / Yours sincerely,', ['Thanks, you are cool! / Love,', '{Love} a {you are cool} patří do zprávy kamarádovi'], ['You must help me. / Yours sincerely,', '{You must} je příkaz, chybí poděkování']]],
+  x: () => [
+    ['Oslovení', 'Dear Sir or Madam,', ['Hi guys,', 'tak se oslovují kamarádi'], ['Dear Mr or Mrs,', 'po {Mr / Mrs} musí být příjmení; když ho neznáš, piš {Dear Sir or Madam,}']],
+    ['Závěr a rozloučení', 'I look forward to your reply. / Yours faithfully,', ['Write back soon, OK? / Lots of love,', 'takhle se loučíš s kamarády a rodinou'], ['I want your answer today. / Yours faithfully,', '{I want} zní jako rozkaz']]],
+};
+const ZADANI = [
+  { komu: 'kamarádovi Tomovi', typ: 'n', jmeno: 'Tom', casti: [
+    ['pozvi ho v sobotu do kina', 'Would you like to go to the cinema on Saturday?', ['Did you like the cinema on Saturday?', 'ptáš se, jak se mu líbilo v minulosti'], ["I don't like the cinema on Saturday.", 'to není pozvání, ale názor']],
+    ['zeptej se, který film chce vidět', 'Which film do you want to see?', ['Which film did you see last week?', 'ptáš se na film, který už viděl'], ['Where do you want to see the film?', '{where} se ptá na místo, ne na film']]] },
+  { komu: 'kamarádce Lucy', typ: 'n', jmeno: 'Lucy', casti: [
+    ['poděkuj za dárek k narozeninám', 'Thanks a lot for the birthday present!', ['Thanks a lot for the birthday party!', '{party} je oslava, děkuješ ale za dárek ({present})'], ['Here is your birthday present!', 'to říkáš, když dárek dáváš ty']],
+    ['napiš, proč se ti líbí', "It's great because I love drawing.", ["It's great, but I love drawing.", '{but} neuvádí důvod; „proč“ vyjádří {because}'], ["It's great when I love drawing.", '{when} (když) neuvádí důvod']]] },
+  { komu: 'kamarádovi Benovi', typ: 'n', jmeno: 'Ben', casti: [
+    ['omluv se, že zítra nemůžeš na trénink', "Sorry, I can't come to training tomorrow.", ["Sorry, I couldn't come to training yesterday.", 'mluvíš o včerejšku, ne o zítřku'], ["Sorry, you can't come to training tomorrow.", 'tím zakazuješ trénink Benovi']],
+    ['navrhni jiný den', 'How about Thursday?', ['How was Thursday?', 'ptáš se, jaký čtvrtek byl'], ['Who is Thursday?', '{who} = kdo; na den se takhle neptáš']]] },
+  { komu: 'kamarádce Emmě', typ: 'n', jmeno: 'Emma', casti: [
+    ['popros ji o fotky z výletu', 'Can you send me the photos from our trip, please?', ['Can I send you the photos from our trip, please?', 'nabízíš, že fotky pošleš ty jí'], ['Did you send me the photos from our trip?', 'jen se ptáš, jestli je už poslala; neprosíš']],
+    ['řekni, na co je potřebuješ', 'I need them for our school magazine.', ['I need it for our school magazine.', '{photos} jsou množné číslo, proto {them}'], ['I need them from our school magazine.', '{from} = z; účel vyjádří {for} (pro)']]] },
+  { komu: 'kamarádovi Samovi', typ: 'n', jmeno: 'Sam', casti: [
+    ['pozvi ho na oslavu narozenin v pátek', "I'm having a birthday party on Friday. Can you come?", ['I had a birthday party on Friday. It was great.', 'to je zpráva o oslavě, která už byla'], ["I'm having a birthday party in Friday. Can you come?", 'se dny se pojí {on}: {on Friday}']],
+    ['napiš, kdy začíná', 'It starts at five.', ['It takes five hours.', 'to říká, jak dlouho oslava trvá'], ['It starts on five.', 's hodinou se pojí {at}: {at five}']]] },
+  { komu: 'učitelce Jane Brownové', typ: 'p', titul: 'Mrs', jmeno: 'Jane', prijmeni: 'Brown', casti: [
+    ['omluv se, že ve středu nepřijdeš', "I am sorry, but I cannot come on Wednesday.", ["I don't want to come on Wednesday.", '„nechci“ není omluva'], ['I am sorry, but I could not come on Wednesday.', '{could not} mluví o minulé středě; o budoucí patří {cannot}']],
+    ['popros o domácí úkol', 'Could you send me the homework, please?', ['Send me the homework.', 'to je rozkaz'], ['Could I send you the homework, please?', 'nabízíš, že úkol pošleš ty']]] },
+  { komu: 'učiteli Paulu Hillovi', typ: 'p', titul: 'Mr', jmeno: 'Paul', prijmeni: 'Hill', casti: [
+    ['popros o víc času na projekt', 'Could I hand in my project on Monday, please?', ['Could you hand in my project on Monday, please?', 'prosíš učitele, aby projekt odevzdal za tebe'], ['I will hand in my project when I want.', 'to je vzdor, ne prosba']],
+    ['vysvětli důvod', 'I was ill last week, so I could not finish it.', ['I was ill last week, but I could not finish it.', 'nemoc je příčina, důsledek uvádí {so}, ne {but}'], ['I am ill last week, so I could not finish it.', 's {last week} patří minulý čas {was}']]] },
+  { komu: 'trenérce Anne Wilsonové', typ: 'p', titul: 'Ms', jmeno: 'Anne', prijmeni: 'Wilson', casti: [
+    ['napiš, že se chceš přidat k týmu', 'I would like to join your volleyball team.', ['I like your volleyball team very much.', 'říkáš jen, že se ti tým líbí'], ['I would like to leave your volleyball team.', '{leave} = odejít, tedy pravý opak']],
+    ['zeptej se, kdy jsou tréninky', 'Could you tell me when the training is, please?', ['Could you tell me when is the training, please?', 'v nepřímé otázce je slovosled jako v oznamovací větě: {when the training is}'], ['Could you tell me where the training is, please?', '{where} se ptá na místo, ne na čas']]] },
+  { komu: 'knihovnici Mary Greenové', typ: 'p', titul: 'Mrs', jmeno: 'Mary', prijmeni: 'Green', casti: [
+    ['napiš, že nemůžeš najít půjčenou knihu', 'I am afraid I cannot find the book I borrowed.', ['I am afraid of the book I borrowed.', '{afraid of} = bát se; říkáš, že se knihy bojíš'], ['I am afraid I cannot find the book I lent.', '{lend} = půjčit někomu; ty sis půjčil(a) od knihovny, tedy {borrowed}']],
+    ['zeptej se, co máš dělat', 'What should I do now?', ['What do I usually do?', 'ptáš se na svůj zvyk'], ['What should you do now?', 'ptáš se, co má dělat ona']]] },
+  { komu: 'řediteli tábora Johnu Clarkovi', typ: 'p', titul: 'Mr', jmeno: 'John', prijmeni: 'Clark', casti: [
+    ['poděkuj za krásný týden', 'Thank you for a wonderful week at your camp.', ['Thank you for a wonderful weak at your camp.', '{weak} = slabý; týden je {week}'], ['I look forward to a wonderful week at your camp.', 'na tábor se teprve těšíš, neděkuješ']],
+    ['zeptej se na ztracenou čepici', 'I left my cap there. Have you found it?', ['I left my cap there. Have you lost it?', '{lost} = ztratil; ptáš se, jestli ji našel ({found})'], ['I live my cap there. Have you found it?', '{live} = bydlet; „nechal(a) jsem“ je {left}']]] },
+  { komu: 'jazykové škole', typ: 'x', casti: [
+    ['zeptej se na kurz v červenci', 'I am writing to ask about your course in July.', ['I am writing to ask about your course in June.', '{June} je červen, červenec je {July}'], ['I am writing to tell you about my course in July.', 'neptáš se, ale vyprávíš o svém kurzu']],
+    ['zeptej se na cenu', 'Could you tell me how much it costs, please?', ['Could you tell me how long it takes, please?', '{how long} se ptá na délku'], ['Could you tell me how much does it cost, please?', 'v nepřímé otázce {does} není: {how much it costs}']]] },
+  { komu: 'hotelu na horách', typ: 'x', casti: [
+    ['požádej o pokoj pro čtyři na jednu noc', 'I would like to book a room for four people for one night.', ['I would like to book four rooms for one person for one night.', 'počty jsou prohozené: čtyři pokoje pro jednoho'], ['I would like to read a book for one night.', '{read a book} = číst knihu; tady je {book} sloveso „rezervovat“']],
+    ['zeptej se, jestli je v ceně snídaně', 'Is breakfast included in the price?', ['Is breakfast expensive in the hotel?', 'ptáš se, jestli je snídaně drahá'], ['What time is breakfast in the hotel?', 'ptáš se na čas snídaně, ne na cenu']]] },
+  { komu: 'internetovému obchodu', typ: 'x', casti: [
+    ['napiš, že nová lampa nefunguje', 'I bought a lamp from your shop, but it does not work.', ['I bought a lamp from your shop, and it works well.', 'to je pochvala, ne reklamace'], ['I sold a lamp to your shop, but it does not work.', '{sold} = prodal(a); ty jsi lampu koupil(a)']],
+    ['požádej o vrácení peněz', 'Could I have my money back, please?', ['Could I have a new lamp, please?', 'žádáš o výměnu, ne o peníze'], ['Could you have your money back, please?', 'osoby jsou prohozené: peníze chceš zpátky ty']]] },
+  { komu: 'zoologické zahradě', typ: 'x', casti: [
+    ['napiš, že chce přijet třída s 25 žáky', 'Our class of 25 students would like to visit your zoo.', ['Our class of 25 students visited your zoo.', 'minulý čas říká, že už jste tam byli'], ['Our class of 25 students would like to buy your zoo.', '{buy} = koupit; návštěva je {visit}']],
+    ['zeptej se na slevu pro skupiny', 'Is there a discount for groups?', ['Is there a restaurant for groups?', '{restaurant} není sleva; sleva je {discount}'], ['Is there a discount for adults?', '{adults} = dospělí; ptát se máš na skupiny ({groups})']]] },
+];
+const radkyDopisu = t => t.split(' / ');
+const doRadku = t => `{${t}}`.replace(/ \/ /g, '<br>');
+function polozSestav(z) {
+  Uloha.zrusPosun();
+  const [osloveni, zaver] = OBECNE[z.typ](z);
+  const casti = [osloveni, ...z.casti.map(([n, ...r]) => ['Bod: ' + n, ...r]), zaver];
+  const stav = { chyboval: false, hotovo: false };
+  const volba = casti.map(() => null);
+  const p = $('plocha');
+  const nabidky = casti.map(([, ok, a, b]) => Uloha.zamichej([[ok, ''], a, b]));
+  p.innerHTML = `<div class="karta"><span class="druh">Sestav e-mail z nabídky</span><div class="situace">Píšeš ${z.komu}.</div>
+      <ul class="body-zadani">${z.casti.map(c => `<li>${c[0]}</li>`).join('')}</ul></div>
+    <div class="skladacka">${casti.map(([n], i) => `<fieldset><legend>${n}</legend><div class="veta-volby">${nabidky[i].map(([t], j) =>
+    `<button type="button" data-cast="${i}" data-volba="${j}" aria-pressed="false">${html(doRadku(t))}</button>`).join('')}</div></fieldset>`).join('')}
+      <button type="button" class="hlavni" id="btnKontrola">Zkontrolovat e-mail</button>
+      <ul class="kontrola" aria-label="Kontrolní seznam"></ul></div><div class="odezva"></div>`;
+  const odezva = p.querySelector('.odezva'), seznam = p.querySelector('.kontrola'), skladacka = p.querySelector('.skladacka');
+  Uloha.ohlas('otazka', { stav, reseni: html(casti.map(c => doRadku(c[1])).join('<br>')) });
+  skladacka.addEventListener('click', e => {
+    const b = e.target.closest('[data-cast]');
+    if (!b || stav.hotovo) return;
+    volba[+b.dataset.cast] = +b.dataset.volba;
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    seznam.innerHTML = '';
+    odezva.className = 'odezva';
+    odezva.textContent = '';
+  });
+  $('btnKontrola').addEventListener('click', e => {
+    if (stav.hotovo) return;
+    const chybi = casti.filter((c, i) => volba[i] === null).map(c => c[0].replace('Bod: ', '').toLowerCase());
+    if (chybi.length) {
+      odezva.className = 'odezva';
+      odezva.textContent = 'Ještě vyber: ' + chybi.join('; ') + '.';
+      return;
+    }
+    const proc = casti.map((c, i) => nabidky[i][volba[i]][1]);
+    seznam.innerHTML = casti.map(([n], i) => `<li class="${proc[i] ? 'oprav' : 'dobre'}"><b>${proc[i] ? '✗ Oprav' : '✓ V pořádku'}</b> – ${n.replace('Bod: ', '')}${proc[i] ? ': ' + html(proc[i]) : ''}</li>`).join('');
+    const spatne = proc.filter(Boolean).length;
+    if (spatne) {
+      Uloha.odpoved({ prvek: e.currentTarget, spravne: false, stav, odezva,
+        zpravaChyba: `Ještě to není ono – oprav ${Uloha.tvar(spatne, 'část', 'části', 'částí')} podle kontrolního seznamu.` });
+      return;
+    }
+    skladacka.querySelectorAll('fieldset').forEach(f => f.remove());
+    seznam.insertAdjacentHTML('beforebegin', `<div class="hotovy-dopis" lang="en">${casti.flatMap(c => radkyDopisu(c[1])).map(r => `<p>${r}</p>`).join('')}<p><span lang="cs">(tvoje jméno)</span></p></div>`);
+    Uloha.odpoved({ prvek: e.currentTarget, spravne: true, stav, odezva, zpravaOk: '✅ E-mail můžeš odeslat. Zkus ho teď napsat na papír vlastními slovy.',
+      poSpravne: skore.vyhodnot, dalsi: novaUloha, prodleva: 9000 });
+    e.currentTarget.hidden = true;
+  });
+}
+const sestav = () => { const z = lizni('sestav', ZADANI); return { vlastni: () => polozSestav(z) }; };
+
+const GENERATORY = { adresat, spojky, chyba, serad, sestav };
+
+/* ---- zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  if (q.vlastni) return q.vlastni();
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span>${q.obraz || ''}
+    ${q.text ? `<div class="situace${q.kratka ? ' kratka' : ''}">${html(q.text)}</div>` : ''}</div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  const zprava = k => k === q.spravny ? '✅ ' + q.ok : q.chyby[k];
+  const cisty = t => t.replace(/[{}]/g, '');
+  const { prvek } = Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti.map(m => ({ ...m, popis: html(m.popis) })), spravnyKlic: q.spravny,
+    zpravaOk: cisty(zprava(q.spravny)), zpravaChyba: k => cisty(zprava(k)),
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => Math.min(9000, 1600 + q.ok.length * (napoprve ? 26 : 40)),
+  });
+  // uloha.js píše zpětnou vazbu jako prostý text; po ní se doplní označení cizího jazyka
+  prvek.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b && odezva.textContent === cisty(zprava(b.dataset.klic))) odezva.innerHTML = html(zprava(b.dataset.klic));
+  });
+  p.appendChild(odezva);
+}
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

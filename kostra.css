@@ -420,6 +420,8 @@ html.v-projektoru .kostra .kostra-faze button { min-height: 36px; padding: 4px 1
 .kostra-list-linka { display: inline-block; min-width: 150px; height: 1.3em; border-bottom: 1px solid var(--border-strong); vertical-align: bottom; }
 .kostra-list-linka.kratka { min-width: 80px; }
 .kostra-list-linka.pismeno { min-width: 1.1em; margin-inline: 1px; }
+.kostra-list-ulohy :has(> .kostra-list-odkaz) { display: block; }   /* text se tiskl u dřívější úlohy – druhý sloupec by zel prázdnotou */
+.kostra-list-odkaz { margin: 0 0 var(--m2); color: var(--text-muted); font-style: italic; }
 .kostra-list-linka.dlouha { display: block; width: 100%; margin-top: 1.5em; }
 .kostra-list-ulohy { margin: 0; padding-left: 1.6em; display: grid; gap: var(--m3); }
 .kostra-list-ulohy > li { padding-left: 4px; }
@@ -447,6 +449,7 @@ html.v-projektoru .kostra .kostra-faze button { min-height: 36px; padding: 4px 1
 @media print {
   body.kostra-tiskne > :not(#kostraTisk) { display: none !important; }
   body.kostra-tiskne dialog { display: none !important; }
+  html:has(body.kostra-tiskne) { background: #fff !important; }
   body.kostra-tiskne { background: #fff !important; padding: 0 !important; }
   body.kostra-tiskne #kostraTisk { display: block; font-size: 11pt; color: #000; }
   #kostraTisk * { color: #000 !important; background: none !important; box-shadow: none !important; text-shadow: none !important;
@@ -456,6 +459,7 @@ html.v-projektoru .kostra .kostra-faze button { min-height: 36px; padding: 4px 1
   #kostraTisk details > summary { list-style: none; font-weight: 700; }
   .kostra-list-ulohy > li { break-inside: avoid; }
   .kostra-list-ulohy { gap: 10pt; }
+  #kostraTisk .kostra-list-moznosti { margin-top: 5pt !important; }
   .kostra-list-reseni { break-before: page; border-top: 0; }
   .kostra-tisk.bez-reseni .kostra-list-reseni { display: none; }
 }

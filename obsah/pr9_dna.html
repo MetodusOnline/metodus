@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNA, geny a dědičnost</title>
+  <meta name="description" data-kat content="DNA, geny a dědičnost: Stavba DNA a párování bází, gen a chromozom, mutace, vliv prostředí, dva způsoby rozmnožování a využití genetiky. Interaktivní lekce – Přírodopis, 9. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="DNA, geny a dědičnost – Metodus">
+  <meta property="og:description" content="DNA, geny a dědičnost: Stavba DNA a párování bází, gen a chromozom, mutace, vliv prostředí, dva způsoby rozmnožování a využití genetiky. Interaktivní lekce – Přírodopis, 9. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.5; max-width: 640px; overflow-wrap: anywhere; }
+    .situace.kratka { font-size: var(--pismo-xl); }
+    .moznosti button { max-width: 100%; white-space: normal; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+    .odezva { font-size: var(--pismo-m); line-height: 1.5; }
+    :is(.vyklad, .ukazka-kroky, .napoveda) :not(svg *)[lang="en"] { font-style: italic; }
+    .kresba { width: 420px; max-width: 100%; height: auto; }
+    .kresba .osa { stroke: var(--text-muted); stroke-width: 5; stroke-linecap: round; }
+    .kresba .vazba { stroke: var(--text-faint); stroke-width: 2; stroke-dasharray: 3 3; }
+    .kresba rect { fill: var(--bg-panel); stroke: var(--border-strong); stroke-width: 2; }
+    .kresba .bA { fill: var(--accent-soft); stroke: var(--accent); }
+    .kresba .bT { fill: color-mix(in srgb, var(--warn) 24%, var(--bg-panel)); stroke: var(--zvyraz-text); }
+    .kresba .bG { fill: color-mix(in srgb, var(--ok) 22%, var(--bg-panel)); stroke: var(--ok-text); }
+    .kresba .bC { fill: var(--bg-control); stroke: var(--text-muted); }
+    .kresba text { font: 700 18px var(--font); fill: var(--text); text-anchor: middle; }
+    .kresba .cislo { font-size: 14px; font-weight: 500; fill: var(--text-muted); }
+    .retezec button { font-size: var(--pismo-l); font-weight: 700; letter-spacing: .14em; }
+    @media (max-width: 520px) { .plocha { padding-inline: var(--m3); } .plocha .karta { padding-inline: var(--m3); } }
+    :is(.vyklad, .napoveda) a { color: var(--accent-hover); }
+  </style>
+</head>
+<body>
+  <h1>DNA, geny a dědičnost</h1>
+  <p class="podtitul">Stavba DNA a párování bází, gen a chromozom, mutace, vliv prostředí, dva způsoby rozmnožování a využití genetiky.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Návod uložený v buňce</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>V jádře tvých buněk je <b>DNA</b> – molekula, která nese návod na stavbu a činnost těla. Vypadá jako stočený žebřík.
+            Příčky tvoří čtyři <b>báze</b>: adenin (A), thymin (T), cytosin (C) a guanin (G). Párují se vždy stejně:
+            <b>A s T</b> a <b>C s G</b>. Podle jednoho řetězce proto vždy sestavíš druhý – toho buňka využívá, když DNA před dělením kopíruje.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Úsek DNA jako žebřík: dva řetězce spojené pěti páry bází A–T, G–C, T–A, C–G a A–T."><path class="la" d="M40 34H262M40 158H262"/><path class="c d" d="M62 90V102M106 90V102M150 90V102M194 90V102M238 90V102"/><path class="c" d="M62 34V54M106 34V54M150 34V54M194 34V54M238 34V54M62 138V158M106 138V158M150 138V158M194 138V158M238 138V158"/><rect class="a" x="46" y="54" width="32" height="36"/><rect class="g" x="90" y="54" width="32" height="36"/><rect class="b" x="134" y="54" width="32" height="36"/><rect class="bez" x="178" y="54" width="32" height="36"/><rect class="a" x="222" y="54" width="32" height="36"/><rect class="b" x="46" y="102" width="32" height="36"/><rect class="bez" x="90" y="102" width="32" height="36"/><rect class="a" x="134" y="102" width="32" height="36"/><rect class="g" x="178" y="102" width="32" height="36"/><rect class="b" x="222" y="102" width="32" height="36"/><text x="62" y="77">A</text><text x="106" y="77">G</text><text x="150" y="77">T</text><text x="194" y="77">C</text><text x="238" y="77">A</text><text x="62" y="125">T</text><text x="106" y="125">C</text><text x="150" y="125">A</text><text x="194" y="125">G</text><text x="238" y="125">T</text><text class="tm l" x="272" y="38">1. řetězec</text><text class="tm l" x="272" y="100">páry bází</text><text class="tm l" x="272" y="162">2. řetězec</text><text x="180" y="196">A patří k T, C patří ke G</text></svg>
+          <figcaption>Úsek DNA rozložený do roviny. Ve skutečnosti je žebřík stočený do dvoušroubovice.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Gen a chromozom</h3><p><b>Gen</b> je úsek DNA s návodem, nejčastěji na určitou bílkovinu. <b>Chromozom</b> je dlouhá molekula DNA sbalená s bílkovinami.
+          Člověk má v běžné tělní buňce <b>46 chromozomů</b>, 23 od každého rodiče.</p></article>
+        <article class="vyklad-karta"><h3>Vlohy a prostředí</h3><p>Krevní skupinu určují geny. Výška závisí na genech i na výživě. Jazyk, kterým mluvíš, na prostředí.</p></article>
+        <article class="vyklad-karta"><h3>Mutace</h3><p>Změna v DNA. Může škodit, nemusí se projevit a vzácně je výhodná. Riziko zvyšuje UV záření, radioaktivní záření a tabákový kouř.</p></article>
+        <article class="vyklad-karta"><h3>Dvojí rozmnožování</h3><p><b>Pohlavní</b>: splynou dvě pohlavní buňky, potomci se liší. <b>Nepohlavní</b>: stačí jeden jedinec, potomci jsou geneticky (téměř) stejní.</p></article>
+      </div>
+      <p>Znalost DNA slouží <b>šlechtění</b>, určování příbuznosti, kriminalistice i lékařství. <b>Genetické úpravy</b> přinášejí užitek
+        (bakterie vyrábějící inzulin), ale i otázky: co udělá upravená rostlina v přírodě a kdo smí znát tvoje geny?
+        Jak se vlohy kombinují u potomků, ukazuje <a href="punnett.html" data-lekce>Punnettův čtverec</a>.</p>
+      <aside class="zapamatuj">A–T, C–G. DNA → geny → chromozomy. Vlastnosti vznikají souhrou vloh a prostředí.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: doplnění druhého řetězce</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Jeden řetězec DNA má pořadí bází A&nbsp;G&nbsp;C&nbsp;T&nbsp;T. Jak vypadá doplňkový řetězec? Kolik procent thyminu je v DNA, kde je 30&nbsp;% adeninu?</p>
+      <ol class="kroky">
+        <li>Zopakuji si pravidlo: <b>A–T</b> a <b>C–G</b>.</li>
+        <li>Jdu po jednom písmenu: k A patří <b>T</b>, ke G patří <b>C</b>, k C patří <b>G</b>.</li>
+        <li>K oběma T patří <b>A</b>. Doplňkový řetězec je <b>T&nbsp;C&nbsp;G&nbsp;A&nbsp;A</b>.</li>
+        <li>Každé A má v páru T, takže je jich stejně: thyminu je také <b>30&nbsp;%</b>.</li>
+        <li>Na C a G zbývá 100&nbsp;− 60 = 40&nbsp;%, tedy <b>20&nbsp;% C a 20&nbsp;% G</b>.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Doplňkový řetězec je T C G A A, thyminu je 30&nbsp;%.</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="pary" class="active">Párování bází</button>
+    <button data-rezim="pojmy">DNA, gen, chromozom</button>
+    <button data-rezim="vlivy">Vlohy, nebo prostředí?</button>
+    <button data-rezim="rozmnozovani">Pohlavní a nepohlavní</button>
+    <button data-rezim="vyuziti">Mutace a využití</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Párování:</b> A–T, C–G; proto je v DNA stejně A jako T a stejně C jako G.
+    <b>Gen</b> = úsek DNA s návodem. <b>Chromozom</b> = sbalená DNA; člověk jich má 46, v pohlavní buňce 23.
+    <b>Mutace</b> = změna v DNA, na potomky přejde jen z pohlavních buněk.
+    <b>Pohlavní</b> rozmnožování = rozmanitost, <b>nepohlavní</b> = rychlost a stejní potomci.
+    <b>Křížení a pravděpodobnost znaků:</b> <a href="punnett.html" data-lekce>Punnettův čtverec</a>.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_pr9_dna', $('skore'));
+let rezim = 'pary';
+
+/* V textech znamená {…} cizojazyčný úsek (obalí se lang="en"), číslo a jednotka se nesmějí rozdělit. */
+const html = t => t.replace(/\{([^{}]*)\}/g, '<span lang="en">$1</span>').replace(/(\d) (?=\d{3}(?!\d)|%|let|cm|m )/g, '$1\u00a0');
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    // nový balíček nesmí začít položkou, kterou ten minulý skončil
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* Položka banky: [zadání, správná odpověď, vysvětlení správné, [chybná, proč], [chybná, proč], …] */
+function zPolozky([text, spravna, ok, ...spatne], druh, navic = {}) {
+  const chyby = {};
+  spatne.forEach(([, proc], i) => { chyby['x' + i] = proc; });
+  return {
+    druh, text, trida: 'dlouhe', spravny: 's', ok, chyby,
+    moznosti: Uloha.zamichej([{ klic: 's', popis: spravna }, ...spatne.map(([t], i) => ({ klic: 'x' + i, popis: t }))]),
+    ...navic,
+  };
+}
+
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+
+/* ---- Párování bází (generátor) ---- */
+const PAR = { A: 'T', T: 'A', C: 'G', G: 'C' };
+const JMENO = { A: 'adenin', T: 'thymin', C: 'cytosin', G: 'guanin' };
+const BAZE = Object.keys(PAR);
+function retezec(n) {
+  let r;
+  // aspoň tři různé báze, ať úloha není jednotvárná
+  do r = Array.from({ length: n }, () => Uloha.nahodne(BAZE)); while (new Set(r).size < 3);
+  return r;
+}
+function kresbaDna(horni, dolni, cisla) {
+  const n = horni.length, W = n * 46 + 14;
+  const baze = (b, x, y) => `<rect class="b${b === '?' ? 'X' : b}" x="${x - 17}" y="${y}" width="34" height="34" rx="5"/><text x="${x}" y="${y + 23}">${b}</text>`;
+  const popis = dolni ? horni.map((b, i) => `${i + 1}. pár ${b}–${dolni[i]}`).join(', ') : horni.join(' ') + ', druhý řetězec chybí';
+  return `<svg class="kresba" viewBox="0 0 ${W} ${cisla ? 156 : 136}" role="img" aria-label="Úsek DNA: ${popis}.">
+    <path class="osa" d="M8 14H${W - 8}M8 122H${W - 8}" fill="none"/>${horni.map((b, i) => {
+    const x = 30 + i * 46;
+    return `<path class="osa" style="stroke-width:3" d="M${x} 14V26M${x} 110V122"/><path class="vazba" d="M${x} 60V76"/>${baze(b, x, 26)}${baze(dolni ? dolni[i] : '?', x, 76)}${cisla ? `<text class="cislo" x="${x}" y="148">${i + 1}.</text>` : ''}`;
+  }).join('')}</svg>`;
+}
+function doplnRetezec() {
+  const r = retezec(6), ok = r.map(b => PAR[b]);
+  const kde = Uloha.nahodneCislo(1, 4);
+  const jedna = ok.map((b, i) => i === kde ? Uloha.nahodne(BAZE.filter(x => x !== b)) : b);
+  const zamena = { A: 'C', C: 'A', G: 'T', T: 'G' };
+  const jine = [
+    [r, 'To je kopie původního řetězce. Naproti A nestojí A, ale T.'],
+    [jedna, `Skoro. Zkontroluj ${kde + 1}. místo: naproti ${r[kde]} nepatří ${jedna[kde]}.`],
+    [r.map(b => zamena[b]), 'Tady jsou spárované A s C a G s T. Správné dvojice jsou A–T a C–G.'],
+  ];
+  const chyby = {};
+  jine.forEach(([, p], i) => { chyby['x' + i] = p; });
+  return { druh: 'Který řetězec patří na místo otazníků?', obraz: kresbaDna(r), text: '', trida: 'retezec', spravny: 's', chyby,
+    ok: `${r.map((b, i) => `${b}–${ok[i]}`).join(', ')}.`,
+    moznosti: Uloha.zamichej([{ klic: 's', popis: ok.join('') }, ...jine.map(([x], i) => ({ klic: 'x' + i, popis: x.join('') }))]) };
+}
+function najdiChybu() {
+  const r = retezec(6), d = r.map(b => PAR[b]);
+  const kde = Uloha.nahodneCislo(0, 5);
+  d[kde] = Uloha.nahodne(BAZE.filter(x => x !== PAR[r[kde]]));
+  const chyby = {};
+  r.forEach((b, i) => { if (i !== kde) chyby['p' + i] = `${i + 1}. pár je ${b}–${d[i]} (${JMENO[b]} a ${JMENO[d[i]]}), a to je správná dvojice.`; });
+  return { druh: 'Při kopírování vznikla chyba. Který pár je špatně?', obraz: kresbaDna(r, d, true), text: '', trida: '', spravny: 'p' + kde, chyby,
+    ok: `${kde + 1}. pár ${r[kde]}–${d[kde]} k sobě nepatří. Naproti ${r[kde]} má být ${PAR[r[kde]]}. Taková nezachycená chyba je mutace.`,
+    moznosti: r.map((b, i) => ({ klic: 'p' + i, popis: `${i + 1}. pár` })) };
+}
+function procenta() {
+  let x;
+  do x = Uloha.nahodneCislo(14, 38); while (x === 25);
+  const b = Uloha.nahodne(BAZE), stejna = Math.random() < .5;
+  const druha = PAR[b], jina = Uloha.nahodne(BAZE.filter(y => y !== b && y !== druha));
+  const hledana = stejna ? druha : jina, ok = stejna ? x : 50 - x;
+  const moznosti = [
+    stejna ? [50 - x, `To je podíl báze ${jina} nebo ${PAR[jina]}. ${b} a ${druha} tvoří pár, je jich stejně.`]
+      : [x, `Tolik je báze ${druha}, která tvoří pár s ${b}. Báze ${jina} patří do druhé dvojice.`],
+    [100 - 2 * x, `To je podíl bází ${jina} a ${PAR[jina]} dohromady.` + (stejna ? ` Ptáme se jen na ${druha}.` : ' Ještě vyděl dvěma.')],
+    [100 - x, `To je podíl všech ostatních tří bází dohromady, ne jen ${hledana}.`],
+  ];
+  const chyby = {};
+  moznosti.forEach(([, p], i) => { chyby['x' + i] = p; });
+  return { druh: 'Výpočet podle párování', text: `V DNA jednoho organismu je ${x} % báze ${b} (${JMENO[b]}). Kolik procent je báze ${hledana} (${JMENO[hledana]})?`, trida: '', spravny: 's', chyby,
+    ok: stejna ? `${b} a ${druha} tvoří pár, proto je jich stejně: ${x} %.`
+      : `${b} + ${druha} = ${2 * x} %. Zbývá ${100 - 2 * x} % a to se dělí napůl mezi ${jina} a ${PAR[jina]}: ${50 - x} %.`,
+    moznosti: Uloha.zamichej([{ klic: 's', popis: `${ok} %` }, ...moznosti.map(([v], i) => ({ klic: 'x' + i, popis: `${v} %` }))]) };
+}
+const pary = () => Uloha.nahodne([doplnRetezec, doplnRetezec, najdiChybu, procenta])();
+
+/* ---- Pojmy ---- */
+const POJMY = [
+  ['K čemu slouží DNA?', 'nese dědičnou informaci', 'Je v ní zapsaný návod na stavbu a činnost organismu a předává se potomkům.',
+    ['rozvádí po těle kyslík', 'To dělá hemoglobin v červených krvinkách.'], ['tráví potravu v žaludku', 'To dělají trávicí enzymy a kyselina v žaludku.'], ['chrání tělo před úrazem', 'Mechanickou ochranu dává třeba kůže a kostra.']],
+  ['Kde je v lidské buňce uložená většina DNA?', 'v jádře', 'Malé množství DNA mají ještě mitochondrie.',
+    ['v buněčné membráně', 'Membrána buňku ohraničuje a řídí, co projde dovnitř a ven.'], ['v cytoplazmě', 'To je hmota, ve které jsou uložené části buňky; hlavní DNA je oddělená v jádře.'], ['mimo buňku', 'DNA je součástí buňky. Mimo ni ji najdeš jen ve stopách, třeba ve slinách.']],
+  ['Co je gen?', 'úsek DNA s určitým návodem', 'Nejčastěji nese návod na stavbu jedné bílkoviny.',
+    ['celé jádro buňky se vším, co obsahuje', 'Jádro obsahuje veškerou DNA, tedy tisíce genů.'], ['vlastnost, kterou vidíš', 'Viditelná vlastnost je znak, například barva květu. Gen je návod k němu.'], ['druh krvinky', 'Krvinka je celá buňka. Gen je jen část molekuly DNA.']],
+  ['Co je chromozom?', 'molekula DNA sbalená s bílkovinami', 'Nejlépe je vidět mikroskopem při dělení buňky.',
+    ['jedna báze v DNA', 'Báze je jediná „příčka“; chromozom jich má miliony.'], ['pohlavní buňka muže', 'To je spermie. Ta obsahuje 23 chromozomů.'], ['tekutina, která vyplňuje celou buňku', 'Buňku vyplňuje cytoplazma.']],
+  ['Kolik chromozomů má běžná tělní buňka člověka?', '46', 'Je to 23 párů: v každém páru je jeden od matky a jeden od otce.',
+    ['23', 'Tolik jich má pohlavní buňka – vajíčko nebo spermie.'], ['4', 'Čtyři jsou druhy bází: A, T, C a G.'], ['92', 'To je dvojnásobek správného počtu.']],
+  ['Proč má pohlavní buňka jen 23 chromozomů?', 'po oplození jich tak bude opět 46', '23 z vajíčka + 23 ze spermie = 46.',
+    ['polovina chromozomů se ztratí stářím buňky', 'Počet se snižuje řízeně při zvláštním dělení, ne stářím.'], ['pohlavní buňky žádné geny nepotřebují', 'Geny nesou, právě přes ně se vlohy předávají.'], ['druhou polovinu si doplní z potravy', 'Chromozomy se z potravy nepřebírají.']],
+  ['Která dvojice bází v DNA k sobě patří?', 'adenin a thymin', 'A–T. Druhou dvojicí je C–G.',
+    ['adenin a guanin', 'Guanin se páruje s cytosinem.'], ['cytosin a thymin', 'Cytosin patří ke guaninu, thymin k adeninu.'], ['guanin a guanin', 'Dvě stejné báze pár netvoří.']],
+  ['Jaký tvar má molekula DNA?', 'dvoušroubovice', 'Dva řetězce spojené páry bází jsou stočené jako točité schodiště.',
+    ['dutá koule', 'Kulovitý tvar mívá jádro, ne molekula DNA.'], ['rovná tyčka s jedním řetězcem', 'Řetězce jsou dva a jsou stočené.'], ['šesticípá hvězda', 'Tak vypadá sněhová vločka.']],
+  ['Seřaď od nejmenšího po největší:', 'báze – gen – chromozom – jádro', 'Gen tvoří mnoho bází, chromozom nese mnoho genů a jádro obsahuje všechny chromozomy.',
+    ['gen – báze – jádro – chromozom', 'Báze je menší než gen a chromozomy jsou uvnitř jádra.'], ['chromozom – gen – báze – jádro', 'Chromozom gen obsahuje, nemůže být menší.'], ['jádro – chromozom – gen – báze', 'To je pořadí od největšího po nejmenší.']],
+  ['Co rozhoduje o tom, jaká informace je v genu zapsaná?', 'pořadí bází', 'Podobně jako pořadí písmen rozhoduje o významu slova.',
+    ['barva jádra', 'Jádro se barví jen kvůli pozorování pod mikroskopem.'], ['velikost buňky', 'Velikost buňky na zápis v genu nemá vliv.'], ['teplota těla', 'Teplota pořadí bází nepřepisuje.']],
+  ['Co je dědičnost?', 'předávání vloh z rodičů na potomky', 'Vlohy se předávají prostřednictvím genů v pohlavních buňkách.',
+    ['předávání majetku podle závěti', 'To je dědictví v právu, ne v přírodopise.'], ['učení se zvykům od rodičů', 'Zvyky se předávají výchovou, ne geny.'], ['nakažení dítěte infekcí', 'To je přenos původce nemoci, ne vloh.']],
+  ['Jaké pohlavní chromozomy má obvykle žena a jaké muž?', 'žena XX, muž XY', 'Pohlaví dítěte závisí na tom, jestli spermie nese X, nebo Y.',
+    ['žena XY, muž XX', 'Je to obráceně: chromozom Y mívají muži.'], ['žena YY, muž XX', 'Kombinace YY nevzniká, vajíčko nese vždy X.'], ['oba mají XX', 'Chromozom Y by pak nikdo neměl.']],
+  ['Proč mají buňky kůže i svalu téhož člověka stejnou DNA, ale vypadají jinak?', 'používají jiné geny', 'V každém druhu buněk jsou „zapnuté“ jen některé geny.',
+    ['každá má jiný počet bází A', 'Zápis v DNA je v obou buňkách v podstatě stejný.'], ['svalové buňky žádné jádro nemají', 'Svalová vlákna jádra mají, dokonce jich mívají víc.'], ['kožní buňky DNA nepotřebují', 'Potřebují ji – kůže se neustále obnovuje.']],
+  ['Co se stane s DNA, než se buňka rozdělí?', 'zkopíruje se', 'Řetězce se oddělí a ke každému se podle párování doplní nový.',
+    ['zmizí a vznikne náhodně nová', 'Informace se nesmí ztratit, proto se kopíruje.'], ['rozdělí se bez kopírování', 'Každá nová buňka by pak měla jen polovinu návodu.'], ['změní se na bílkovinu', 'Podle DNA se bílkoviny tvoří, sama se na ně nemění.']],
+  ['Jaký je rozdíl mezi genem a znakem?', 'gen je návod, znak je výsledek', 'Gen je třeba úsek DNA pro barvu květu, znakem je fialový květ.',
+    ['žádný, jsou to dvě slova pro totéž', 'Gen je úsek DNA, znak je to, co se u organismu projeví.'], ['gen je vidět okem, znak ne', 'Obráceně: vidět nebo změřit můžeš znak.'], ['gen mají zvířata, znak rostliny', 'Geny i znaky mají všechny organismy.']],
+  ['Čím se liší DNA dvou lidí?', 'malou částí pořadí bází', 'Lidé mají přibližně 99,9 % pořadí bází shodných. I malý rozdíl ale stačí k jejich rozlišení.',
+    ['tím, že má jeden jiné druhy bází', 'Všichni mají tytéž čtyři báze: A, T, C, G.'], ['vůbec ničím, je úplně shodná', 'Téměř shodnou DNA mají jen jednovaječná dvojčata.'], ['skoro celou, shoduje se jen pár genů', 'Naopak: většina je shodná, liší se jen malá část.']],
+];
+const pojmy = () => zPolozky(lizni('pojmy', POJMY), 'DNA, gen, chromozom');
+
+/* ---- Vlohy, nebo prostředí: [znak, v/p/o, proč] ---- */
+const VLIVY = [
+  ['krevní skupina', 'v', 'Určují ji geny od rodičů a během života se běžně nemění.'],
+  ['přirozená barva očí', 'v', 'Určuje ji několik genů, které řídí množství barviva v duhovce.'],
+  ['hemofilie', 'v', 'Porucha srážení krve vzniká změnou genu na chromozomu X.'],
+  ['vrozená porucha rozlišování červené a zelené', 'v', 'Vloha leží na chromozomu X, proto je porucha častější u mužů.'],
+  ['albinismus (chybějící barvivo v kůži a vlasech)', 'v', 'Změněný gen způsobí, že tělo barvivo netvoří.'],
+  ['cystická fibróza', 'v', 'Dědičná nemoc: dítě zdědí změněný gen od obou rodičů.'],
+  ['jazyk, kterým mluvíš', 'p', 'Jazyk se učíš od lidí kolem sebe; vrozená je jen schopnost naučit se mluvit.'],
+  ['jizva po pádu z kola', 'p', 'Vznikla úrazem a na potomky nepřejde.'],
+  ['obarvené vlasy', 'p', 'Barva z kadeřnictví geny nezmění, vlasy dorostou v původní barvě.'],
+  ['propíchnuté uši', 'p', 'Zásah do těla se do DNA nezapíše.'],
+  ['strom na hřebeni ohnutý stálým větrem', 'p', 'Semenáček ze stejného stromu by v závětří rostl rovně.'],
+  ['znalost násobilky', 'p', 'Konkrétní znalosti získáš učením, v genech zapsané nejsou.'],
+  ['tělesná výška', 'o', 'Vlohy dávají možnosti, výživa a nemoci v dětství ovlivní, co se uplatní.'],
+  ['tělesná hmotnost', 'o', 'Vlohy ovlivňují chuť k jídlu a hospodaření s energií, prostředí jídelníček a pohyb.'],
+  ['odstín kůže na konci léta', 'o', 'Základní odstín je daný geny, opálení přidá slunce.'],
+  ['výkon ve sprintu', 'o', 'Vlohy ovlivní typ svalových vláken, rozhodující je ale i trénink.'],
+  ['riziko cukrovky 2. typu', 'o', 'Sklon se dědí, pohyb a strava riziko mění.'],
+  ['úroda pšenice na poli', 'o', 'Záleží na odrůdě (vlohách) i na půdě, vodě a hnojení.'],
+  ['hra na housle na koncertní úrovni', 'o', 'Nadání má dědičnou složku, bez let cvičení se ale neprojeví.'],
+  ['barva květů hortenzie', 'o', 'Vlohy určí odrůdu, u mnoha z nich ale barvu mění i kyselost půdy.'],
+];
+const VLIV = { v: 'hlavně vlohy (geny)', p: 'hlavně prostředí', o: 'vlohy i prostředí výrazně' };
+const VLIV_CHYBA = {
+  v: { p: 'Nerozhodují geny.', o: 'Samotné vlohy nestačí.' },
+  p: { v: 'Prostředí tohle změnit neumí.', o: 'Samotné prostředí nestačí.' },
+  o: { v: 'Prostředí tu téměř nic nezmění.', p: 'Vlohy tu nejsou podstatné.' },
+};
+function vlivy() {
+  const [n, sp, proc] = lizni('vlivy', VLIVY);
+  const chyby = {};
+  Object.keys(VLIV).forEach(k => { if (k !== sp) chyby[k] = `${VLIV_CHYBA[k][sp]} ${proc}`; });
+  return { druh: 'Co o tom rozhoduje?', text: velke(n), kratka: n.length < 30, trida: '', spravny: sp, chyby, ok: `Rozhodují ${sp === 'v' ? 'hlavně vlohy' : sp === 'p' ? 'hlavně podmínky a zkušenosti' : 'vlohy i prostředí'}. ${proc}`,
+    moznosti: Object.keys(VLIV).map(k => ({ klic: k, popis: VLIV[k] })) };
+}
+
+/* ---- Pohlavní a nepohlavní rozmnožování ---- */
+const PRIKLADY = [
+  ['Jahodník vytvoří šlahoun a na něm vyroste nová rostlinka.', 0, 'Nová rostlina vyrostla z těla jediné rostliny, bez splynutí pohlavních buněk.'],
+  ['Z hlízy bramboru vyroste nová rostlina.', 0, 'Hlíza je část stonku mateřské rostliny.'],
+  ['Na těle nezmara vyroste pupen, který se oddělí.', 0, 'Říká se tomu pučení a stačí k němu jeden jedinec.'],
+  ['Kvasinka v těstě pučí a oddělí novou buňku.', 0, 'Pučení je nepohlavní způsob; kvasinka je jediná buňka.'],
+  ['Bakterie se rozdělí na dvě.', 0, 'Ze dvou polovin jsou dvě buňky s téměř stejnou DNA.'],
+  ['Zahradník uřízne větvičku vrby, zapíchne ji do země a ta zakoření.', 0, 'Řízkování: z části rostliny vznikne nová se stejnými vlastnostmi.'],
+  ['Zahradník zasadí stroužek česneku a vyroste nová rostlina.', 0, 'Stroužek je část mateřské rostliny, k opylení nedošlo.'],
+  ['Trepka se příčně rozdělí na dvě nové trepky.', 0, 'Rozdělením jednoho jedince vzniknou dva téměř shodní.'],
+  ['Kapří samice naklade jikry a samec je oplodní mlíčím.', 1, 'Splynulo vajíčko a spermie dvou jedinců.'],
+  ['Včela přenese pyl na květ jabloně a ze semínka vyroste stromek.', 1, 'Po opylení splynula pohlavní buňka z pylu s vajíčkem. Semenáček se od jabloně liší.'],
+  ['Z oplozeného slepičího vejce se vylíhne kuře.', 1, 'Zárodek vznikl splynutím vajíčka slepice a spermie kohouta.'],
+  ['Feně se narodí štěňata různých barev.', 1, 'Různé barvy ukazují, že každé štěně dostalo jinou kombinaci vloh obou rodičů.'],
+  ['Vítr zanese pyl borovice na samičí šištice a vzniknou semena.', 1, 'I u jehličnanů splývají pohlavní buňky, jen pyl místo hmyzu přenáší vítr.'],
+  ['Skokani se na jaře sejdou v rybníce a z oplozených vajíček se líhnou pulci.', 1, 'Vajíčka oplodnily spermie samce.'],
+];
+const ROZMNOZOVANI = [
+  ['Co je hlavní výhoda pohlavního rozmnožování?', 'potomci jsou rozmanití', 'Když se změní podmínky, některým se může dařit i nadále.',
+    ['stačí k němu jediný rodič', 'To je výhoda nepohlavního rozmnožování.'], ['potomci jsou přesnou kopií rodiče', 'Kopie vznikají při nepohlavním rozmnožování.'], ['je vždy rychlejší', 'Naopak bývá pomalejší: je potřeba najít partnera a vytvořit pohlavní buňky.']],
+  ['Co je hlavní výhoda nepohlavního rozmnožování?', 'stačí jeden jedinec a jde to rychle', 'Ve stálých příznivých podmínkách tak organismus rychle osídlí okolí.',
+    ['potomci jsou velmi rozmanití', 'Rozmanitost přináší pohlavní rozmnožování.'], ['potomci získají vlohy dvou rodičů', 'Rodič je jen jeden, vlohy dvou rodičů se spojují u pohlavního.'], ['potomci jsou odolní vůči všem nemocem', 'Naopak: jsou si podobní, takže je může zasáhnout stejná nemoc.']],
+  ['Pole banánovníků vzniklo z odnoží jedné rostliny. Jaké riziko hrozí?', 'stejná choroba může zničit všechny', 'Rostliny jsou geneticky téměř shodné, takže mají i stejné slabiny.',
+    ['každý strom ponese jiné plody', 'Shodné rostliny mají naopak plody velmi podobné.'], ['rostliny se začnou samy křížit s jabloněmi', 'Banánovník a jabloň jsou nepříbuzné druhy, křížit se nemohou.'], ['odnože nebudou mít žádnou DNA', 'DNA mají, a to stejnou jako mateřská rostlina.']],
+  ['Jaká je nevýhoda pohlavního rozmnožování?', 'je potřeba najít partnera a stojí víc energie', 'Živočichové proto třeba zpívají, tokají nebo bojují.',
+    ['všichni potomci jsou úplně stejní', 'To platí pro nepohlavní rozmnožování. Tady se potomci liší.'], ['potomci nedostanou žádné vlohy od otce', 'Polovinu chromozomů dostanou od otce.'], ['mohou se tak množit jen bakterie', 'Bakterie se množí hlavně dělením, tedy nepohlavně.']],
+  ['Proč zahradník množí oblíbenou odrůdu jahod šlahouny, a ne semeny?', 'nové rostliny si zachovají stejné vlastnosti', 'Ze semen by vyrostly rostliny s různou kombinací vloh.',
+    ['jahodník žádná semena netvoří', 'Tvoří. Jsou v drobných nažkách na povrchu jahody.'], ['ze šlahounů vyrostou rozmanitější rostliny', 'Naopak, rostliny ze šlahounů jsou téměř shodné.'], ['šlahouny vznikají jen po opylení', 'K tvorbě šlahounů opylení potřeba není.']],
+  ['Proč se sourozenci od sebe liší, i když mají stejné rodiče?', 'každý dostal jinou kombinaci vloh', 'Do každé pohlavní buňky se dostane jiná polovina chromozomů rodiče.',
+    ['každý má jiný počet chromozomů', 'Počet mají obvykle stejný, 46. Liší se, které vlohy zdědili.'], ['starší dítě dostane všechny vlohy matky', 'Každé dítě má polovinu chromozomů od matky a polovinu od otce.'], ['liší se jen výchovou, DNA mají stejnou', 'Stejnou DNA mají jen jednovaječná dvojčata.']],
+  ['Co platí o jednovaječných dvojčatech?', 'vznikla z jednoho oplozeného vajíčka', 'Proto mají téměř shodnou DNA a stejné pohlaví.',
+    ['vznikla ze dvou vajíček a dvou spermií', 'Tak vznikají dvojčata dvouvaječná – podobná jako běžní sourozenci.'], ['jejich otisky prstů jsou úplně shodné', 'Otisky ovlivňuje i vývoj v děloze, proto se liší.'], ['vznikla nepohlavně, bez oplození', 'Vajíčko oplozené bylo, teprve potom se zárodek rozdělil.']],
+  ['Jak se říká skupině jedinců se stejnou DNA?', 'klon', 'Klonem jsou třeba jahodníky ze šlahounů jedné rostliny.',
+    ['populace', 'Populace jsou jedinci téhož druhu na jednom místě a jejich DNA se liší.'], ['mutant', 'Mutant je naopak jedinec, který má DNA změněnou.'], ['kříženec', 'Kříženec má dva odlišné rodiče a jejich vlohy spojuje.']],
+];
+function rozmnozovani() {
+  if (Math.random() < .5) return zPolozky(lizni('rozmnozovani', ROZMNOZOVANI), 'Pohlavní a nepohlavní rozmnožování');
+  const [t, poh, proc] = lizni('priklady', PRIKLADY);
+  return { druh: 'Jaké je to rozmnožování?', text: t, trida: 'dve', spravny: poh ? 'p' : 'n', ok: `${poh ? 'Pohlavní' : 'Nepohlavní'} rozmnožování. ${proc}`,
+    chyby: { [poh ? 'n' : 'p']: poh ? `Pohlavní buňky tu splynuly, jde tedy o pohlavní rozmnožování. ${proc}` : `Žádné pohlavní buňky tu nesplynuly. ${proc}` },
+    moznosti: [{ klic: 'p', popis: 'pohlavní' }, { klic: 'n', popis: 'nepohlavní' }] };
+}
+
+/* ---- Mutace a využití genetiky ---- */
+const VYUZITI = [
+  ['Co je mutace?', 'změna v DNA', 'Může se změnit jediná báze i celý kus chromozomu.',
+    ['nová nemoc', 'Mutace může nemoc způsobit, ale mnoho mutací žádnou nevyvolá.'], ['každý rozdíl ve výchově', 'Výchova pořadí bází nemění.'], ['splynutí vajíčka a spermie', 'To je oplození.']],
+  ['Škodí mutace vždycky?', 'ne, může být i bez účinku nebo výhodná', 'Výhodné mutace jsou vzácné, ale právě díky nim se druhy mohou vyvíjet.',
+    ['ano, každá mutace organismus zabije', 'Většina mutací se vůbec neprojeví.'], ['ano, každá způsobí viditelnou vadu', 'Mnoho mutací nijak nepoznáš.'], ['ne, všechny mutace jsou pro tělo prospěšné', 'Některé škodí a mohou způsobit vážnou nemoc.']],
+  ['Co zvyšuje riziko škodlivých mutací?', 'UV záření a tabákový kouř', 'Proto se chraň před spálením kůže a nekuř. Patří sem i radioaktivní záření.',
+    ['pobyt ve stínu a pití vody', 'Stín naopak kůži před UV zářením chrání.'], ['poslech hlasité hudby', 'Hluk poškozuje sluch, ne pořadí bází.'], ['sníst geneticky upravenou rostlinu', 'DNA z jídla se při trávení rozloží a tvoji nepřepíše.']],
+  ['Která mutace může přejít na potomky?', 'ta, která vznikne v pohlavní buňce', 'Z vajíčka nebo spermie se dostane do všech buněk dítěte.',
+    ['ta, která vznikne kdykoli v buňce kůže', 'Zůstane v kůži toho člověka, do pohlavních buněk se nedostane.'], ['každá, i ta v plicích kuřáka', 'Změna v plicní buňce se do vajíčka ani spermie nedostane.'], ['žádná, mutace se nikdy nedědí', 'Dědit se může, když je v pohlavní buňce.']],
+  ['Co je šlechtění?', 'výběr a křížení rodičů s výhodnými vlastnostmi', 'Tak vznikly odrůdy pšenice i plemena psů. Trvá to mnoho generací.',
+    ['vložení genu bakterie do rostliny v laboratoři', 'To je genetická úprava (genetické inženýrství).'], ['pěstování jen s větším množstvím hnojiva', 'Hnojivo zlepší podmínky, vlohy ale nezmění.'], ['přirozený výběr nejlepších jedinců v přírodě', 'V přírodě vybírají podmínky. Při šlechtění vybírá člověk.']],
+  ['Čím se genetická úprava liší od běžného šlechtění?', 'mění cíleně určitý gen v laboratoři', 'Šlechtění míchá vlohy rodičů křížením, úprava zasahuje do vybraného místa DNA.',
+    ['týká se pouze zvířat, nikdy ne rostlin', 'Upravují se i rostliny, bakterie a houby.'], ['nemění DNA, jen vzhled organismu', 'Právě DNA se mění; vzhled se změnit může, ale nemusí.'], ['je mnohem starší než pěstování obilí', 'Obilí lidé šlechtí tisíce let, cílené úpravy DNA jen několik desetiletí.']],
+  ['Jak se dnes nejčastěji vyrábí inzulin pro lidi s cukrovkou?', 'mikroorganismy s vloženým lidským genem', 'Bakterie nebo kvasinky vyrábějí lidský inzulin podle návodu v genu.',
+    ['lisuje se z ovoce s malým obsahem cukru', 'Inzulin je bílkovina, kterou ovoce neobsahuje.'], ['odebírá se od zdravých lidí spolu s krví', 'Od dárců se nezískává, nestačilo by to.'], ['těží se jako nerost a pak se čistí', 'Inzulin není nerost, ale bílkovina z živých buněk.']],
+  ['Jak se zjišťuje, jestli je muž otcem dítěte?', 'porovnají se vybraná místa jejich DNA', 'Dítě má polovinu vloh od otce, proto se určité úseky musí shodovat.',
+    ['porovná se barva jejich očí a vlasů', 'Podoba nestačí. I nepříbuzní lidé mohou mít stejnou barvu očí.'], ['porovnají se jejich otisky prstů', 'Otisky se od rodičů nekopírují a příbuznost neprokážou.'], ['změří se jejich tělesná výška a hmotnost', 'Výšku i hmotnost ovlivňuje mnoho genů a také výživa.']],
+  ['Proč je DNA užitečná v kriminalistice?', 'stopa se dá přiřadit konkrétnímu člověku', 'Stačí třeba kapka krve nebo vlas s kořínkem. Pomáhá i očistit nevinné.',
+    ['z DNA se vyčte, co si pachatel myslel', 'Myšlenky v DNA zapsané nejsou.'], ['DNA ukáže, v kolik hodin se čin stal', 'Profil DNA čas činu neurčí.'], ['každé místo činu má svou vlastní DNA', 'DNA pochází z organismů, které tam zanechaly stopu.']],
+  ['Který argument mluví ve prospěch geneticky upravených plodin?', 'odolná plodina může potřebovat méně postřiků', 'Příkladem je kukuřice, která se sama brání určitému škůdci.',
+    ['vložené geny se mohou rozšířit do planých rostlin', 'To je naopak důvod k opatrnosti.'], ['zemědělec může být závislý na jedné firmě s osivem', 'To je argument kritiků, ne výhoda.'], ['pole osetá jedinou odrůdou snižují pestrost přírody', 'Snížení pestrosti je nevýhoda.']],
+  ['Který argument vede k opatrnosti u geneticky upravených plodin?', 'jejich geny se mohou rozšířit do planých rostlin', 'Proto se před povolením posuzuje vliv na zdraví i na přírodu.',
+    ['některé snesou sucho lépe než běžné odrůdy', 'Odolnost vůči suchu je výhoda.'], ['mohou obsahovat víc vitaminů než běžné odrůdy', 'To je možný přínos, příkladem je takzvaná zlatá rýže.'], ['jejich jedením se člověku přepíše vlastní DNA', 'To není pravda: DNA z potravy se tráví, proto to není platný argument.']],
+  ['K čemu může být dobré genetické vyšetření?', 'odhalí vyšší riziko některé nemoci', 'Lékař pak může doporučit častější kontroly nebo prevenci.',
+    ['přesně určí den, kdy člověk onemocní', 'Test ukazuje pravděpodobnost, ne datum.'], ['vyléčí dědičnou nemoc hned při odběru', 'Vyšetření informaci jen zjistí, neléčí.'], ['změní geny tak, aby byl člověk chytřejší', 'Vyšetření DNA čte, nemění ji.']],
+  ['Jaké riziko je spojené s genetickými testy?', 'údaje o genech může někdo zneužít', 'Jsou to citlivé osobní údaje; navíc hodně prozradí i o příbuzných.',
+    ['odběr slin člověku ubere část genů', 'Pár buněk ze slin nic nezmění, stejnou DNA mají i ostatní buňky.'], ['po testu se geny začnou samy měnit', 'Čtení DNA na ni nemá vliv.'], ['výsledek je nakažlivý pro celou rodinu', 'Informace nakažlivá není, jen se může týkat i příbuzných.']],
+  ['Test ukázal vyšší riziko nemoci srdce. Co to znamená?', 'nemoc může, ale nemusí přijít', 'Hodně záleží i na pohybu, jídle, kouření a včasných prohlídkách.',
+    ['nemoc zcela určitě brzy přijde', 'Vyšší riziko není jistota.'], ['nemoc už v těle je', 'Test ukazuje sklon, ne současnou nemoc.'], ['na životosprávě nezáleží', 'Naopak: u nemocí srdce hraje způsob života velkou roli.']],
+  ['Proč vyvolávají úpravy DNA lidských zárodků tak velké spory?', 'změna by se předávala dalším generacím', 'Případná chyba by se dědila a budoucí lidé o ní rozhodovat nemohou. V mnoha zemích je to zakázané.',
+    ['zárodek žádnou DNA ještě neobsahuje', 'DNA má už oplozené vajíčko.'], ['úprava by zmizela hned po narození', 'Naopak, změna v zárodku je ve všech buňkách po celý život.'], ['DNA zárodku je totožná s DNA rostlin', 'Lidská a rostlinná DNA se liší, i když mají stejné báze.']],
+  ['Co je genová terapie?', 'léčba, která dodá nebo opraví gen v buňkách', 'Používá se u některých vážných dědičných nemocí a dál se zkoumá.',
+    ['cvičení, při kterém si tělo samo vybere lepší geny', 'Cvičením se pořadí bází nemění.'], ['strava s vysokým obsahem DNA z čerstvé zeleniny', 'DNA z jídla se stráví, vlastní geny neopraví.'], ['výběr partnera podle krevní skupiny rodičů', 'S léčbou genů to nesouvisí.']],
+  ['Obsahuje běžné rajče ze zahrady geny?', 'ano, geny má každý organismus', 'DNA jíš v každém ovoci, zelenině i mase a při trávení se rozloží.',
+    ['ne, geny mají jen upravené plodiny', 'Častý omyl. Geny má každá rostlina, upravené mají jen některý z nich změněný.'], ['ne, geny mají jen zvířata a lidé', 'DNA mají i rostliny, houby a bakterie.'], ['ano, ale jen v semenech uvnitř plodu', 'DNA je v buňkách celého rajčete.']],
+  ['Jak pomáhá rozbor DNA zoologickým zahradám?', 'najdou vhodný, nepříbuzný pár', 'Křížení příbuzných zvyšuje riziko, že se u mláďat projeví dědičné vady.',
+    ['zvířata po něm méně jedí', 'Rozbor DNA chuť k jídlu neovlivní.'], ['předpoví, kdy zvíře uteče z výběhu', 'Chování v určitý den se z DNA nevyčte.'], ['změní ohrožený druh v běžný', 'Rozbor druh nemění, pomáhá jen s jeho záchranou.']],
+];
+const vyuziti = () => zPolozky(lizni('vyuziti', VYUZITI), 'Mutace a využití genetiky');
+
+const GENERATORY = { pary, pojmy, vlivy, rozmnozovani, vyuziti };
+
+/* ---- zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  if (q.vlastni) return q.vlastni();
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span>${q.obraz || ''}
+    ${q.text ? `<div class="situace${q.kratka ? ' kratka' : ''}">${html(q.text)}</div>` : ''}</div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  const zprava = k => k === q.spravny ? '✅ ' + q.ok : q.chyby[k];
+  const cisty = t => t.replace(/[{}]/g, '');
+  const { prvek } = Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti.map(m => ({ ...m, popis: html(m.popis) })), spravnyKlic: q.spravny,
+    zpravaOk: cisty(zprava(q.spravny)), zpravaChyba: k => cisty(zprava(k)),
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => Math.min(9000, 1600 + q.ok.length * (napoprve ? 26 : 40)),
+  });
+  // uloha.js píše zpětnou vazbu jako prostý text; po ní se doplní označení cizího jazyka
+  prvek.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b && odezva.textContent === cisty(zprava(b.dataset.klic))) odezva.innerHTML = html(zprava(b.dataset.klic));
+  });
+  p.appendChild(odezva);
+}
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

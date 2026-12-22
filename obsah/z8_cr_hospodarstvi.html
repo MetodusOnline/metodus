@@ -230,11 +230,11 @@ const SADA2 = [
 /* Slepá mapa: na plochu se vloží šest značek a hledá se jedna z nich. */
 function mapaUloha(sada, zadaniText) {
   const p = $('plocha');
-  const body = Uloha.zamichej([...sada]).slice(0, 6);
+  const body = Mapy.vyber('cesko', sada, 6);
   const cil = Uloha.nahodne(body);
   const stav = { chyboval: false, hotovo: false };
 
-  p.innerHTML = `<div class="zadani">${zadaniText} <b>${cil.popis}</b></div>` + Mapy.svg('cesko', body);
+  p.innerHTML = `<div class="zadani">${zadaniText} <b>${cil.popis}</b></div>` + Mapy.svg('cesko', body, { kraje: true });
   const odezva = odezvaEl();
   p.querySelectorAll('.znacka').forEach(g => g.addEventListener('click', () => {
     const trefa = sada.find(x => x.klic === g.dataset.klic);

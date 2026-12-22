@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anglická slovní zásoba podle témat</title>
+  <meta name="description" data-kat content="Anglická slovní zásoba podle témat: Osm témat pro 2. stupeň, slovíčka ve větách, spojení se slovesy make, do, have, take a falešní přátelé. Interaktivní lekce – Anglický jazyk, 6.–9. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Anglická slovní zásoba podle témat – Metodus">
+  <meta property="og:description" content="Anglická slovní zásoba podle témat: Osm témat pro 2. stupeň, slovíčka ve větách, spojení se slovesy make, do, have, take a falešní přátelé. Interaktivní lekce – Anglický jazyk, 6.–9. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.5; max-width: 640px; overflow-wrap: anywhere; }
+    .situace.kratka { font-size: var(--pismo-xl); }
+    .moznosti button { max-width: 100%; white-space: normal; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+    .odezva { font-size: var(--pismo-m); line-height: 1.5; }
+    :is(.vyklad, .ukazka-kroky, .napoveda) :not(svg *)[lang="en"] { font-style: italic; }
+    .temata-volby { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--m3); max-width: var(--sirka-obsahu, 1120px); }
+    .temata-volby[hidden] { display: none; }
+    .temata-volby button { min-height: 40px; }
+    .mezera { display: inline-block; min-width: 4em; border-bottom: 2px dashed var(--accent); }
+    .prehled { max-width: var(--sirka-obsahu, 1120px); margin-top: var(--m4); background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-karta); }
+    .prehled summary { cursor: pointer; padding: 12px 18px; min-height: 44px; font-weight: 600; }
+    .prehled ul { list-style: none; margin: 0; padding: 0 18px 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 4px var(--m4); font-size: var(--pismo-s); }
+    .prehled h3 { font-size: var(--pismo-m); margin: 0; padding: 4px 18px 6px; }
+  </style>
+</head>
+<body>
+  <h1>Anglická slovní zásoba podle témat</h1>
+  <p class="podtitul">Osm témat pro 2. stupeň, slovíčka ve větách, spojení se slovesy <span lang="en">make, do, have, take</span> a falešní přátelé.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak si slovíčka opravdu zapamatovat</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Osamocené slovíčko z hlavy rychle vypadne. Lépe drží, když ho uložíš do <b>skupiny</b> (téma cestování),
+            do <b>spojení</b> (<span lang="en">miss the train</span>) a do <b>věty</b> (<span lang="en">If we don't hurry, we'll miss the train.</span>).
+            Proto se tady každé slovo objeví jako význam i ve větě, kde rozhodují ostatní slova kolem něj.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Slovo suitcase uprostřed, kolem něj čtyři souvislosti: význam kufr, spojení pack a suitcase, skupina luggage a flight, věta My suitcase is too heavy."><path class="c ten" d="M144 90L112 70M216 90L248 70M144 130L112 150M216 130L248 150"/><rect class="b" x="118" y="90" width="124" height="40" rx="10"/><rect class="a" x="12" y="20" width="148" height="50" rx="8"/><rect class="a" x="200" y="20" width="148" height="50" rx="8"/><rect class="a" x="12" y="150" width="148" height="50" rx="8"/><rect class="a" x="200" y="150" width="148" height="50" rx="8"/><text x="180" y="115" lang="en">suitcase</text><text class="tm" x="86" y="39">význam</text><text x="86" y="58">kufr</text><text class="tm" x="274" y="39">spojení</text><text x="274" y="58" lang="en">pack a suitcase</text><text class="tm" x="86" y="169">skupina</text><text x="86" y="188" lang="en">luggage, flight</text><text class="tm" x="274" y="169">věta</text><text x="274" y="188" lang="en">It's too heavy.</text></svg>
+          <figcaption>Čím víc souvislostí slovo má, tím snáz si ho vybavíš.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3><span lang="en">make</span></h3><p>Něco vznikne nebo to způsobíš: <span lang="en">make a mistake</span> (udělat chybu), <span lang="en">make friends</span> (spřátelit se), <span lang="en">make a noise</span> (dělat hluk).</p></article>
+        <article class="vyklad-karta"><h3><span lang="en">do</span></h3><p>Práce, úkoly a činnosti: <span lang="en">do homework, do the shopping, do your best</span> (snažit se, jak nejlíp umíš).</p></article>
+        <article class="vyklad-karta"><h3><span lang="en">have</span></h3><p>Zážitky a potíže: <span lang="en">have fun</span> (bavit se), <span lang="en">have a cold</span> (mít rýmu), <span lang="en">have an argument</span> (hádat se).</p></article>
+        <article class="vyklad-karta"><h3><span lang="en">take</span></h3><p><span lang="en">take a photo</span> (vyfotit), <span lang="en">take a bus</span> (jet autobusem), <span lang="en">take care of</span> (starat se o), <span lang="en">take part in</span> (účastnit se).</p></article>
+      </div>
+      <p><b>Falešní přátelé</b> vypadají jako česká slova, ale znamenají něco jiného: <span lang="en">actual</span> není „aktuální“, ale „skutečný“,
+        <span lang="en">chef</span> není „šéf“, ale „šéfkuchař“. Podezřele známé slovo si proto vždycky ověř ve větě nebo ve slovníku.</p>
+      <aside class="zapamatuj">Uč se celá spojení, ne samotná slova. Česky „udělat“ bývá anglicky někdy <span lang="en">make</span>, jindy <span lang="en">do</span> nebo <span lang="en">take</span>.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: které slovo patří do věty</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Doplň <span lang="en">platform</span>, <span lang="en">delay</span>, nebo <span lang="en">luggage</span>: <span lang="en">There is a ___ of thirty minutes because of the snow.</span></p>
+      <ol class="kroky">
+        <li>Přečtu celou větu: „Kvůli sněhu je … třicet minut.“ Hledám podstatné jméno, které se měří v minutách.</li>
+        <li><span lang="en">Luggage</span> = zavazadla. V minutách se neměří a je nepočitatelné, takže ani <span lang="en">a luggage</span> nejde.</li>
+        <li><span lang="en">Platform</span> = nástupiště. To může mít číslo, ne délku třicet minut.</li>
+        <li><span lang="en">Delay</span> = zpoždění. Třicet minut kvůli sněhu – sedí význam i člen <span lang="en">a</span>.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ <span lang="en">There is a <b>delay</b> of thirty minutes because of the snow.</span></p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="vyznam" class="active">Význam</button>
+    <button data-rezim="veta">Slovo do věty</button>
+    <button data-rezim="vetrelec">Najdi vetřelce</button>
+    <button data-rezim="spojeni"><span lang="en">Make, do, have, take</span></button>
+    <button data-rezim="falesni">Falešní přátelé</button>
+  </div>
+
+  <div class="temata-volby" id="temata" role="group" aria-label="Téma slovíček"></div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <details class="prehled" id="prehled"><summary>Slovníček zvoleného tématu</summary><div id="slovnicek"></div></details>
+
+  <p class="napoveda">
+    <b><span lang="en">make</span>:</b> <span lang="en">a mistake, friends, a noise, a promise, progress, the bed</span>
+    <b><span lang="en">do</span>:</b> <span lang="en">homework, the shopping, the washing-up, the housework, your best, a favour</span>
+    <b><span lang="en">have</span>:</b> <span lang="en">fun, a cold, a temperature, an argument, a dream</span>
+    <b><span lang="en">take</span>:</b> <span lang="en">a photo, a bus, medicine, care of, part in, turns</span>
+    <b>Falešní přátelé:</b> <span lang="en">actual</span> = skutečný, <span lang="en">sympathetic</span> = soucitný, <span lang="en">chef</span> = šéfkuchař, <span lang="en">eventually</span> = nakonec, <span lang="en">gymnasium</span> = tělocvična.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_aj6_slovni_zasoba', $('skore'));
+let rezim = 'vyznam';
+
+/* V textech znamená {…} cizojazyčný úsek (obalí se lang="en"), číslo a jednotka se nesmějí rozdělit. */
+const html = t => t.replace(/\{([^{}]*)\}/g, '<span lang="en">$1</span>').replace(/(\d) (?=\d{3}(?!\d)|%|let|cm|m )/g, '$1\u00a0');
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    // nový balíček nesmí začít položkou, kterou ten minulý skončil
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* Položka banky: [zadání, správná odpověď, vysvětlení správné, [chybná, proč], [chybná, proč], …] */
+function zPolozky([text, spravna, ok, ...spatne], druh, navic = {}) {
+  const chyby = {};
+  spatne.forEach(([, proc], i) => { chyby['x' + i] = proc; });
+  return {
+    druh, text, trida: 'dlouhe', spravny: 's', ok, chyby,
+    moznosti: Uloha.zamichej([{ klic: 's', popis: spravna }, ...spatne.map(([t], i) => ({ klic: 'x' + i, popis: t }))]),
+    ...navic,
+  };
+}
+
+/* ---- Témata: [slovo, význam, věta s mezerou, překlad věty, tři slova z tématu, která do věty nepatří] ---- */
+const TEMATA = {
+  cestovani: { nazev: 'Cestování', slova: [
+    ['luggage', 'zavazadla', 'How much ___ have you got? – Two suitcases and a bag.', 'Kolik máš zavazadel?', 'passport, platform, flight'],
+    ['passport', 'cestovní pas', 'You need a valid ___ to fly to the USA.', 'K letu do USA potřebuješ platný pas.', 'luggage, delay, platform'],
+    ['flight', 'let', 'Our ___ from Prague to London takes two hours.', 'Náš let z Prahy do Londýna trvá dvě hodiny.', 'platform, luggage, suitcase'],
+    ['delay', 'zpoždění', 'There is a ___ of thirty minutes because of the snow.', 'Kvůli sněhu je třicetiminutové zpoždění.', 'platform, passport, luggage'],
+    ['platform', 'nástupiště', 'The train to Oxford leaves from ___ three.', 'Vlak do Oxfordu odjíždí z nástupiště tři.', 'passport, delay, journey'],
+    ['journey', 'cesta (jízda)', 'The ___ by bus was long and tiring.', 'Cesta autobusem byla dlouhá a únavná.', 'luggage, passport, platform'],
+    ['abroad', 'do zahraničí, v zahraničí', 'We usually go ___ for our summer holiday, last year to Greece.', 'V létě jezdíme obvykle do zahraničí.', 'crowded, luggage, local'],
+    ['customs', 'celní kontrola', 'At ___ they asked us to open our suitcases.', 'Na celní kontrole nás požádali o otevření kufrů.', 'abroad, delay, journey'],
+    ['accommodation', 'ubytování', 'We found cheap ___ near the beach: a small family hotel.', 'Našli jsme levné ubytování u pláže.', 'customs, passport, delay'],
+    ['sightseeing', 'prohlížení památek', 'On the first day we went ___ in Rome and saw the Colosseum.', 'První den jsme si prohlíželi památky v Římě.', 'luggage, customs, delay'],
+    ['guide', 'průvodce', 'Our ___ showed us the castle and told us its history.', 'Náš průvodce nám ukázal hrad a vyprávěl jeho historii.', 'passport, platform, suitcase'],
+    ['return ticket', 'zpáteční jízdenka', "I need a ___ because I'm coming back tomorrow.", 'Potřebuji zpáteční jízdenku, zítra se vracím.', 'delay, guide, platform'],
+    ['boarding pass', 'palubní lístek', 'Show your ___ and passport at the gate.', 'U východu ukažte palubní lístek a pas.', 'platform, delay, journey'],
+    ['suitcase', 'kufr', 'My ___ is too heavy, I must take some clothes out.', 'Můj kufr je moc těžký, musím vyndat nějaké oblečení.', 'flight, platform, delay'],
+    ['crowded', 'přeplněný', "The beach was so ___ that we couldn't find a place to sit.", 'Pláž byla tak přeplněná, že jsme si neměli kam sednout.', 'abroad, foreign, sightseeing'],
+    ['local', 'místní', 'We tasted ___ food that they only cook in this village.', 'Ochutnali jsme místní jídlo, které vaří jen v této vesnici.', 'abroad, crowded, sightseeing'],
+    ['foreign', 'cizí (z jiné země)', 'She speaks three ___ languages: English, German and Spanish.', 'Mluví třemi cizími jazyky.', 'crowded, abroad, sightseeing'],
+    ['arrive', 'přijet, dorazit', "We'll ___ in Paris at six in the morning.", 'Do Paříže dorazíme v šest ráno.', 'miss, book, pack'],
+    ['leave', 'odjet', 'Hurry up! The bus will ___ in two minutes.', 'Pospěš si! Autobus za dvě minuty odjede.', 'pack, book, miss'],
+    ['miss', 'zmeškat', "If we don't hurry, we'll ___ the train.", 'Když si nepospíšíme, zmeškáme vlak.', 'arrive, pack, book'],
+    ['book', 'rezervovat', 'You should ___ a room early, the hotels are full in August.', 'Pokoj si rezervuj včas, v srpnu jsou hotely plné.', 'arrive, miss, pack'],
+    ['pack', 'sbalit', "Don't forget to ___ your swimsuit and towel.", 'Nezapomeň si sbalit plavky a ručník.', 'arrive, miss, book'],
+  ] },
+  zdravi: { nazev: 'Zdraví', slova: [
+    ['headache', 'bolest hlavy', "I've got a terrible ___. I need a dark, quiet room.", 'Strašně mě bolí hlava. Potřebuji tmavou, tichou místnost.', 'plaster, prescription, bandage'],
+    ['sore throat', 'bolest v krku', "I've got a ___, so I can't swallow.", 'Bolí mě v krku, nemůžu polykat.', 'bandage, tablet, prescription'],
+    ['cough', 'kašel', 'He has a terrible ___. We can hear it all night.', 'Má strašný kašel. Slyšíme ho celou noc.', 'plaster, prescription, bandage'],
+    ['temperature', 'teplota, horečka', "She's got a ___ of 39 degrees.", 'Má teplotu 39 stupňů.', 'cough, tablet, headache'],
+    ['flu', 'chřipka', 'I stayed in bed for a week with ___ and a high temperature.', 'Týden jsem ležel(a) v posteli s chřipkou a vysokou teplotou.', 'ankle, bandage, appointment'],
+    ['medicine', 'lék', 'Take this ___ twice a day after meals.', 'Tento lék užívej dvakrát denně po jídle.', 'injury, ankle, appointment'],
+    ['prescription', 'recept (na lék)', "The doctor gave me a ___, so I can get the medicine at the chemist's.", 'Lékař mi dal recept, takže si lék můžu vyzvednout v lékárně.', 'cough, temperature, stomach'],
+    ['injury', 'zranění', "The footballer can't play because of a knee ___.", 'Fotbalista nemůže hrát kvůli zranění kolena.', 'medicine, plaster, cough'],
+    ['bandage', 'obvaz', 'The nurse put a long white ___ around my arm.', 'Sestra mi ovázala paži dlouhým bílým obvazem.', 'tablet, cough, ankle'],
+    ['plaster', 'náplast', 'I cut my finger. Have you got a small ___ to put on it?', 'Řízl(a) jsem se do prstu. Máš malou náplast?', 'tablet, cough, prescription'],
+    ['tablet', 'tableta', 'Take one ___ and drink a glass of water with it.', 'Vezmi si jednu tabletu a zapij ji sklenicí vody.', 'plaster, bandage, prescription'],
+    ['ankle', 'kotník', "I fell and twisted my ___. Now I can't walk.", 'Spadl(a) jsem a vymkl(a) si kotník.', 'stomach, cough, plaster'],
+    ['stomach', 'žaludek, břicho', 'I ate too many sweets and now my ___ hurts.', 'Snědl(a) jsem moc sladkostí a teď mě bolí břicho.', 'ankle, knee, plaster'],
+    ['knee', 'koleno', 'Your ___ is in the middle of your leg.', 'Koleno je uprostřed nohy.', 'ankle, stomach, cough'],
+    ['healthy', 'zdravý', 'Fruit and vegetables are part of a ___ diet.', 'Ovoce a zelenina patří ke zdravému jídelníčku.', 'ill, tired, allergic'],
+    ['ill', 'nemocný', "He can't come to school today. He's ___ and he's in bed.", 'Dnes nemůže přijít do školy. Je nemocný a leží.', 'healthy, sneeze, medicine'],
+    ['allergic', 'alergický', "I can't eat nuts because I'm ___ to them.", 'Nemůžu jíst ořechy, jsem na ně alergický/alergická.', 'ill, healthy, tired'],
+    ['tired', 'unavený', "I went to bed at two, so I'm really ___ today.", 'Šel/šla jsem spát ve dvě, takže jsem dnes unavený/unavená.', 'healthy, allergic, sneeze'],
+    ['hurt', 'bolet', 'My legs ___ after the long run.', 'Po dlouhém běhu mě bolí nohy.', 'sneeze, ankle, tired'],
+    ['recover', 'uzdravit se', 'It took her three weeks to ___ from the operation.', 'Trvalo jí tři týdny, než se po operaci uzdravila.', 'sneeze, hurt, cough'],
+    ['sneeze', 'kýchat', 'Flowers make me ___ every spring. Atishoo!', 'Z květin každé jaro kýchám. Hepčí!', 'recover, hurt, rest'],
+    ['rest', 'odpočívat', 'You look exhausted. Sit down and ___ for a while.', 'Vypadáš vyčerpaně. Sedni si a chvíli odpočívej.', 'sneeze, hurt, allergic'],
+    ['appointment', 'objednaný termín', "I've got an ___ with the dentist at four.", 'Ve čtyři jsem objednaný/objednaná k zubaři.', 'injury, ambulance, ankle'],
+    ['ambulance', 'sanitka', "There's been a car accident. Call an ___!", 'Stala se dopravní nehoda. Zavolej sanitku!', 'appointment, ankle, injury'],
+  ] },
+  jidlo: { nazev: 'Jídlo a vaření', slova: [
+    ['boil', 'vařit ve vodě', 'First ___ some water, then put the pasta in.', 'Nejdřív uvař vodu, pak do ní dej těstoviny.', 'peel, fry, cut'],
+    ['fry', 'smažit', 'You need some hot oil in the pan to ___ an egg.', 'Na smažení vejce potřebuješ na pánvi horký olej.', 'peel, boil, add'],
+    ['bake', 'péct (těsto)', 'My gran is going to ___ a cake in the oven.', 'Babička bude v troubě péct dort.', 'boil, fry, peel'],
+    ['peel', 'loupat', 'You must ___ a banana before you eat it.', 'Než banán sníš, musíš ho oloupat.', 'fry, boil, bake'],
+    ['cut', 'krájet', 'Use a sharp knife to ___ the bread.', 'Na krájení chleba vezmi ostrý nůž.', 'boil, bake, fry'],
+    ['add', 'přidat', "The soup has no taste. Please ___ a little salt.", 'Polévka nemá chuť. Přidej prosím trochu soli.', 'peel, fry, cut'],
+    ['mix', 'míchat', 'Take a spoon and ___ the eggs with the sugar.', 'Vezmi lžíci a smíchej vejce s cukrem.', 'peel, cut, bake'],
+    ['recipe', 'recept (na jídlo)', 'This ___ tells you how to make apple pie step by step.', 'Tenhle recept ti krok za krokem poradí, jak na jablečný koláč.', 'bowl, flour, oven'],
+    ['ingredients', 'přísady, suroviny', 'Flour, eggs, milk and sugar are the main ___ of pancakes.', 'Mouka, vejce, mléko a cukr jsou hlavní suroviny na palačinky.', 'vegetables, bowl, recipe'],
+    ['flour', 'mouka', 'You make bread from ___, water, yeast and salt.', 'Chléb se dělá z mouky, vody, droždí a soli.', 'beef, onion, pork'],
+    ['onion', 'cibule', 'When I cut an ___, my eyes water.', 'Když krájím cibuli, slzí mi oči.', 'oven, butter, knife'],
+    ['beef', 'hovězí maso', 'We get ___ from cows.', 'Hovězí maso je z krav.', 'pork, onion, flour'],
+    ['pork', 'vepřové maso', "Some people don't eat ___, the meat from pigs.", 'Někteří lidé nejedí vepřové, tedy maso z prasat.', 'beef, butter, flour'],
+    ['vegetables', 'zelenina', 'Carrots, peas and cabbage are ___.', 'Mrkev, hrášek a zelí jsou zelenina.', 'pork, butter, beef'],
+    ['butter', 'máslo', 'I spread some ___ on my bread and put jam on it.', 'Namazal(a) jsem si chleba máslem a dal(a) na něj džem.', 'beef, onion, vegetables'],
+    ['spicy', 'pálivý, ostrý', 'Indian food is often very ___ because it has a lot of chilli in it.', 'Indické jídlo bývá hodně pálivé, protože je v něm chilli.', 'sour, salty, raw'],
+    ['sour', 'kyselý', 'Add some sugar, this lemon juice is too ___.', 'Přidej cukr, ta citronová šťáva je moc kyselá.', 'spicy, salty, delicious'],
+    ['salty', 'slaný', "You can't drink sea water because it's too ___.", 'Mořskou vodu nemůžeš pít, je moc slaná.', 'sour, spicy, delicious'],
+    ['raw', 'syrový', "Sushi is often made with ___ fish, so the fish isn't cooked.", 'Suši se často dělá ze syrové ryby.', 'spicy, sour, salty'],
+    ['delicious', 'vynikající', 'This cake is ___! Can I have another piece?', 'Ten dort je vynikající! Můžu ještě kousek?', 'raw, sour, salty'],
+    ['knife', 'nůž', 'You cut meat with a sharp ___.', 'Maso se krájí ostrým nožem.', 'bowl, oven, recipe'],
+    ['oven', 'trouba', 'Put the pizza in the ___ for fifteen minutes.', 'Dej pizzu na patnáct minut do trouby.', 'knife, recipe, onion'],
+    ['bowl', 'mísa', 'Break the eggs into a large ___ and mix them.', 'Rozklepni vejce do velké mísy a promíchej je.', 'knife, recipe, onion'],
+    ['dessert', 'zákusek', 'For ___ we had ice cream with strawberries.', 'Jako zákusek jsme měli zmrzlinu s jahodami.', 'flour, beef, oven'],
+  ] },
+  skola: { nazev: 'Škola a práce', slova: [
+    ['subject', 'předmět (ve škole)', 'My favourite ___ is history.', 'Můj oblíbený předmět je dějepis.', 'mark, salary, timetable'],
+    ['mark', 'známka', 'I got a very good ___ in my maths test.', 'Z testu z matematiky mám moc dobrou známku.', 'subject, timetable, break'],
+    ['exam', 'zkouška', 'Paul is studying hard because he has an important ___ tomorrow.', 'Pavel se pilně učí, protože má zítra důležitou zkoušku.', 'mark, timetable, skill'],
+    ['timetable', 'rozvrh', 'Look at the ___: we have maths on Monday at nine.', 'Podívej se na rozvrh: matematiku máme v pondělí v devět.', 'mark, salary, skill'],
+    ['break', 'přestávka', 'We can eat our snacks during the ___ between lessons.', 'Svačinu můžeme sníst o přestávce mezi hodinami.', 'mark, subject, skill'],
+    ['revise', 'opakovat si učivo', "I must ___ for tomorrow's test.", 'Musím si opakovat na zítřejší test.', 'earn, fail, mark'],
+    ['pass', 'zkoušku udělat', 'She studied hard, so she hopes to ___ the exam.', 'Pilně se učila, a tak doufá, že zkoušku udělá.', 'fail, earn, interview'],
+    ['fail', 'zkoušku neudělat', "If you don't study at all, you'll probably ___ the exam.", 'Když se vůbec nebudeš učit, zkoušku nejspíš neuděláš.', 'pass, earn, skill'],
+    ['absent', 'nepřítomný', 'Tom is ___ today because he is ill.', 'Tom dnes chybí, protože je nemocný.', 'hard-working, unemployed, strict'],
+    ['strict', 'přísný', 'Our teacher is very ___: nobody can talk or use a phone.', 'Naše učitelka je velmi přísná: nikdo nesmí mluvit ani používat telefon.', 'absent, unemployed, hard-working'],
+    ['hard-working', 'pracovitý', 'Eva is very ___. She often studies until late in the evening.', 'Eva je velmi pracovitá. Často se učí dlouho do večera.', 'absent, unemployed, strict'],
+    ['unemployed', 'nezaměstnaný', "He lost his job last month, so he's ___ now.", 'Minulý měsíc přišel o práci, takže je teď nezaměstnaný.', 'absent, strict, hard-working'],
+    ['salary', 'plat', 'Her ___ is about two thousand pounds a month.', 'Její plat je asi dva tisíce liber měsíčně.', 'colleague, experience, timetable'],
+    ['boss', 'šéf', 'My ___ tells us what to do and can give us a day off.', 'Můj šéf nám říká, co máme dělat, a může nám dát volno.', 'timetable, salary, skill'],
+    ['colleague', 'kolega, kolegyně', 'Anna is my ___. We work in the same office.', 'Anna je moje kolegyně. Pracujeme ve stejné kanceláři.', 'salary, exam, interview'],
+    ['employee', 'zaměstnanec', "She's an ___ of a big company that makes cars.", 'Je zaměstnankyní velké firmy, která vyrábí auta.', 'exam, interview, experience'],
+    ['experience', 'zkušenosti, praxe', 'She has ten years of ___ as a teacher.', 'Má desetiletou praxi jako učitelka.', 'interview, timetable, mark'],
+    ['earn', 'vydělávat', 'How much money do you ___ a month?', 'Kolik peněz měsíčně vyděláváš?', 'pass, revise, fail'],
+    ['interview', 'pohovor', "I've got a job ___ tomorrow. They'll ask me lots of questions.", 'Zítra mám pracovní pohovor. Budou se mě hodně vyptávat.', 'mark, colleague, break'],
+    ['skill', 'dovednost', 'Speaking a foreign language is a useful ___ at work.', 'Mluvit cizím jazykem je v práci užitečná dovednost.', 'salary, colleague, timetable'],
+    ['hairdresser', 'kadeřník, kadeřnice', 'My hair is too long. I must go to the ___.', 'Mám moc dlouhé vlasy. Musím ke kadeřníkovi.', 'accountant, engineer, boss'],
+    ['engineer', 'inženýr, inženýrka', 'My aunt is an ___. She designs bridges and machines.', 'Moje teta je inženýrka. Navrhuje mosty a stroje.', 'accountant, hairdresser, interview'],
+    ['accountant', 'účetní', "An ___ checks a company's money and taxes.", 'Účetní kontroluje peníze a daně firmy.', 'engineer, hairdresser, exam'],
+  ] },
+  technologie: { nazev: 'Technologie', slova: [
+    ['screen', 'obrazovka', 'My eyes hurt when I look at the ___ for hours.', 'Když se hodiny dívám na obrazovku, bolí mě oči.', 'charger, password, battery'],
+    ['keyboard', 'klávesnice', 'I can type very fast on this ___.', 'Na téhle klávesnici píšu velmi rychle.', 'printer, charger, battery'],
+    ['password', 'heslo', 'Never tell anybody your ___. Keep it secret.', 'Nikomu neříkej své heslo. Nech si ho pro sebe.', 'battery, keyboard, screen'],
+    ['charge', 'nabít', 'My phone is dead, I need to ___ it.', 'Mám vybitý telefon, musím ho nabít.', 'upload, download, delete'],
+    ['download', 'stáhnout', 'You can ___ the app to your phone for free.', 'Aplikaci si můžeš do telefonu zdarma stáhnout.', 'switch off, charge, print'],
+    ['upload', 'nahrát (na internet)', 'She made a video and wants to ___ it to her website.', 'Natočila video a chce ho nahrát na svůj web.', 'charge, download, switch on'],
+    ['save', 'uložit', "Don't forget to ___ your work before you close the program.", 'Než program zavřeš, nezapomeň si práci uložit.', 'charge, switch off, switch on'],
+    ['delete', 'smazat', "I haven't got enough space, so I'll ___ some old photos.", 'Nemám dost místa, tak smažu nějaké staré fotky.', 'charge, switch on, download'],
+    ['print', 'vytisknout', "I'll ___ the letter so that we have it on paper.", 'Ten dopis vytisknu, ať ho máme na papíře.', 'charge, delete, switch off'],
+    ['switch on', 'zapnout', "It's dark here. Can you ___ the light, please?", 'Je tu tma. Můžeš prosím rozsvítit?', 'switch off, download, delete'],
+    ['switch off', 'vypnout', 'Please ___ your phones before the film starts.', 'Než film začne, vypněte si prosím telefony.', 'switch on, download, upload'],
+    ['device', 'zařízení', 'A tablet is a small electronic ___.', 'Tablet je malé elektronické zařízení.', 'password, account, link'],
+    ['charger', 'nabíječka', 'My battery is low. Can I borrow your ___?', 'Mám skoro vybitou baterii. Půjčíš mi nabíječku?', 'password, link, account'],
+    ['headphones', 'sluchátka', "Put your ___ on, please. I don't want to hear your music.", 'Dej si prosím sluchátka. Nechci poslouchat tvoji hudbu.', 'charger, keyboard, link'],
+    ['battery', 'baterie', 'The ___ in my phone only lasts four hours.', 'Baterie v mém telefonu vydrží jen čtyři hodiny.', 'password, keyboard, link'],
+    ['website', 'webové stránky', "You can find the opening times on the museum's ___.", 'Otevírací dobu najdeš na webu muzea.', 'charger, battery, keyboard'],
+    ['link', 'odkaz', 'Click on this ___ to open the page.', 'Kliknutím na tento odkaz stránku otevřeš.', 'battery, headphones, charger'],
+    ['printer', 'tiskárna', 'The ___ has run out of paper.', 'V tiskárně došel papír.', 'screen, battery, password'],
+    ['file', 'soubor', "I can't open this ___. Which program do I need?", 'Nemůžu otevřít ten soubor. Jaký program potřebuji?', 'charger, battery, headphones'],
+    ['account', 'účet (uživatelský)', 'To use the app, you have to create an ___ with your name and e-mail.', 'Aplikaci můžeš používat, až si založíš účet se jménem a e-mailem.', 'attachment, keyboard, battery'],
+    ['attachment', 'příloha', "I'm sending the photos as an ___ to this e-mail.", 'Fotky posílám jako přílohu tohoto e-mailu.', 'account, keyboard, printer'],
+    ['wireless', 'bezdrátový', "This mouse is ___, so it doesn't need a cable.", 'Tahle myš je bezdrátová, nepotřebuje kabel.', 'broken, useful, print'],
+    ['broken', 'rozbitý', 'I dropped my phone and now the screen is ___.', 'Upustil(a) jsem telefon a teď je displej rozbitý.', 'wireless, useful, save'],
+    ['useful', 'užitečný', 'This app is very ___. It helps me plan my day.', 'Tahle aplikace je moc užitečná. Pomáhá mi plánovat den.', 'broken, wireless, charge'],
+  ] },
+  prostredi: { nazev: 'Životní prostředí', slova: [
+    ['pollution', 'znečištění', 'Air ___ from cars is a big problem in large cities.', 'Znečištění vzduchu z aut je ve velkých městech velký problém.', 'species, drought, bin'],
+    ['rubbish', 'odpadky', 'The park was full of ___ after the concert: bottles, paper and cans.', 'Park byl po koncertu plný odpadků.', 'species, fuel, drought'],
+    ['bin', 'odpadkový koš', 'Throw the paper into the blue ___.', 'Vyhoď papír do modrého koše.', 'flood, factory, fuel'],
+    ['recycle', 'recyklovat', 'We ___ paper, glass and plastic, so they can be made into new things.', 'Recyklujeme papír, sklo a plast, aby z nich mohly být nové věci.', 'waste, plant, cut down'],
+    ['waste', 'plýtvat', "Don't ___ water. Turn off the tap!", 'Neplýtvej vodou. Zavři kohoutek!', 'protect, recycle, plant'],
+    ['protect', 'chránit', 'We must ___ animals that are in danger.', 'Musíme chránit zvířata, která jsou v ohrožení.', 'waste, recycle, cut down'],
+    ['endangered', 'ohrožený', 'The black rhino is an ___ animal. There are only a few thousand left.', 'Nosorožec dvourohý je ohrožené zvíře. Zbývá jich jen několik tisíc.', 'renewable, poisonous, environment'],
+    ['rainforest', 'deštný prales', 'The Amazon ___ is home to millions of plants and animals.', 'Amazonský deštný prales je domovem milionů rostlin a živočichů.', 'drought, factory, fuel'],
+    ['drought', 'sucho', "It hasn't rained for months. The ___ is killing the plants.", 'Několik měsíců nepršelo. Sucho ničí rostliny.', 'flood, species, rainforest'],
+    ['flood', 'povodeň', 'After a week of heavy rain there was a ___ and water got into the houses.', 'Po týdnu silných dešťů přišla povodeň a voda se dostala do domů.', 'drought, species, factory'],
+    ['environment', 'životní prostředí', 'Driving less is good for the ___.', 'Jezdit méně autem prospívá životnímu prostředí.', 'drought, flood, rubbish'],
+    ['solar energy', 'sluneční energie', 'The panels on our roof make electricity from ___.', 'Panely na naší střeše vyrábějí elektřinu ze sluneční energie.', 'public transport, drought, flood'],
+    ['species', 'druh (živočichů, rostlin)', 'Scientists have found a new ___ of frog.', 'Vědci našli nový druh žáby.', 'rubbish, fuel, flood'],
+    ['cut down', 'kácet', 'People ___ too many trees, so the forests are disappearing.', 'Lidé kácejí příliš mnoho stromů, proto lesy mizí.', 'plant, recycle, reuse'],
+    ['plant', 'zasadit', "We're going to ___ fifty young trees so that there is more shade.", 'Zasadíme padesát mladých stromů, aby bylo víc stínu.', 'cut down, recycle, waste'],
+    ['reuse', 'použít znovu', "Don't throw the bottle away. You can wash it and ___ it.", 'Láhev nevyhazuj. Můžeš ji umýt a použít znovu.', 'waste, plant, cut down'],
+    ['reduce', 'omezit, snížit', 'We should ___ the amount of rubbish we make.', 'Měli bychom omezit množství odpadu, který vytváříme.', 'plant, protect, reuse'],
+    ['factory', 'továrna', 'The ___ makes cars, and smoke comes out of its chimneys.', 'Továrna vyrábí auta a z komínů jí jde kouř.', 'rainforest, species, fuel'],
+    ['renewable', 'obnovitelný', 'Wind and sun are ___ sources of energy; they never run out.', 'Vítr a slunce jsou obnovitelné zdroje energie; nikdy nedojdou.', 'endangered, poisonous, species'],
+    ['poisonous', 'jedovatý', "Don't eat these mushrooms, they're ___!", 'Tyhle houby nejez, jsou jedovaté!', 'renewable, drought, species'],
+    ['public transport', 'veřejná doprava', 'Leave your car at home and use ___: a bus or a tram.', 'Nech auto doma a jeď veřejnou dopravou.', 'climate change, fuel, rainforest'],
+    ['climate change', 'změna klimatu', 'Because of ___, the ice in the Arctic is melting.', 'Kvůli změně klimatu taje led v Arktidě.', 'public transport, species, rainforest'],
+    ['fuel', 'palivo', 'The plane must land because it needs more ___.', 'Letadlo musí přistát, protože potřebuje doplnit palivo.', 'species, rubbish, drought'],
+  ] },
+  pocity: { nazev: 'Pocity a povaha', slova: [
+    ['proud', 'hrdý', "My sister won the race. We're all very ___ of her.", 'Sestra vyhrála závod. Všichni jsme na ni moc hrdí.', 'lonely, bored, rude'],
+    ['angry', 'rozzlobený', 'Mum was ___ with me because I broke her favourite cup.', 'Máma se na mě zlobila, protože jsem rozbil(a) její oblíbený hrnek.', 'bored, proud, shy'],
+    ['bored', 'znuděný', "There's nothing to do here. I'm so ___!", 'Není tu co dělat. Hrozně se nudím!', 'excited, proud, surprised'],
+    ['excited', 'natěšený, nadšený', "We're flying to New York tomorrow. I'm so ___ that I can't sleep!", 'Zítra letíme do New Yorku. Jsem tak natěšený/natěšená, že nemůžu spát!', 'bored, lazy, honest'],
+    ['worried', 'ustaraný, znepokojený', "It's late and he isn't answering his phone. I'm ___ about him.", 'Je pozdě a nebere telefon. Mám o něj starost.', 'bored, generous, stubborn'],
+    ['scared', 'vystrašený', 'My little brother is ___ of spiders. He runs away from them.', 'Můj bráška se bojí pavouků. Utíká před nimi.', 'selfish, generous, polite'],
+    ['jealous', 'žárlivý', 'He gets ___ when his girlfriend talks to other boys.', 'Žárlí, když se jeho dívka baví s jinými kluky.', 'brave, clever, polite'],
+    ['lonely', 'osamělý', 'When we moved, I had no friends there and felt ___.', 'Když jsme se přestěhovali, neměl(a) jsem tam kamarády a cítil(a) se osaměle.', 'proud, excited, generous'],
+    ['disappointed', 'zklamaný', "We lost the final match. Everybody was ___.", 'Prohráli jsme finále. Všichni byli zklamaní.', 'cheerful, excited, reliable'],
+    ['surprised', 'překvapený', "I didn't know about the party, so I was really ___!", 'O té oslavě jsem nevěděl(a), takže mě opravdu překvapila!', 'reliable, honest, patient'],
+    ['generous', 'štědrý', 'Grandpa is very ___. He always gives us presents and pays for everything.', 'Děda je moc štědrý. Pořád nám něco dává a všechno platí.', 'selfish, shy, lazy'],
+    ['selfish', 'sobecký', "Don't be so ___. Share the sweets with your brother!", 'Nebuď tak sobecký/sobecká. Rozděl se s bráchou o bonbony!', 'generous, polite, honest'],
+    ['honest', 'poctivý, upřímný', "She's very ___. She never tells lies.", 'Je velmi upřímná. Nikdy nelže.', 'rude, shy, lazy'],
+    ['shy', 'stydlivý', "He's very ___. He goes red when he has to speak to new people.", 'Je hodně stydlivý. Když má mluvit s novými lidmi, zčervená.', 'rude, brave, lazy'],
+    ['lazy', 'líný', 'My brother is really ___. He never helps at home and lies in bed all day.', 'Můj bratr je opravdu líný. Nikdy doma nepomáhá a celý den leží.', 'brave, polite, reliable'],
+    ['brave', 'statečný', 'The ___ firefighter ran into the burning house to save the child.', 'Statečný hasič vběhl do hořícího domu zachránit dítě.', 'lazy, shy, selfish'],
+    ['clever', 'chytrý', 'Sam is very ___. He can solve any maths problem in a minute.', 'Sam je velmi chytrý. Vyřeší každou úlohu z matematiky za minutu.', 'rude, jealous, lonely'],
+    ['polite', 'zdvořilý', "It's ___ to say 'please' and 'thank you'.", 'Je zdvořilé říkat „prosím“ a „děkuji“.', 'rude, lazy, jealous'],
+    ['rude', 'nezdvořilý, hrubý', "It's ___ to shout at people in a shop.", 'Je nezdvořilé v obchodě na lidi křičet.', 'polite, patient, brave'],
+    ['patient', 'trpělivý', 'A good teacher must be ___ and explain things again and again.', 'Dobrý učitel musí být trpělivý a vysvětlovat věci znovu a znovu.', 'rude, lazy, jealous'],
+    ['reliable', 'spolehlivý', 'Jane is ___. If she promises something, she always does it.', 'Na Janu je spolehnutí. Co slíbí, to vždycky udělá.', 'selfish, lazy, shy'],
+    ['stubborn', 'tvrdohlavý', "He's as ___ as a mule. He never changes his mind.", 'Je tvrdohlavý jako mezek. Nikdy nezmění názor.', 'patient, polite, generous'],
+    ['cheerful', 'veselý', 'Our neighbour is always ___. She smiles and sings all day.', 'Naše sousedka je pořád veselá. Celý den se usmívá a zpívá.', 'angry, worried, rude'],
+  ] },
+  volno: { nazev: 'Volný čas', slova: [
+    ['knit', 'plést (z vlny)', "I've got some wool and I'm going to ___ a scarf.", 'Mám vlnu a budu plést šálu.', 'ride, climb, collect'],
+    ['draw', 'kreslit', "Give me a pencil and I'll ___ your portrait.", 'Dej mi tužku a nakreslím tvůj portrét.', 'knit, ride, practise'],
+    ['collect', 'sbírat', "I ___ old coins. I've got more than two hundred.", 'Sbírám staré mince. Mám jich přes dvě stě.', 'climb, ride, join'],
+    ['climb', 'lézt, vylézt na', "I'd like to ___ that mountain, but it's very high.", 'Rád(a) bych na tu horu vylezl(a), ale je moc vysoká.', 'knit, collect, join'],
+    ['ride', 'jezdit na (koni, kole)', 'I learned to ___ a horse at summer camp.', 'Na letním táboře jsem se naučil(a) jezdit na koni.', 'knit, join, hike'],
+    ['skate', 'bruslit', 'The lake is frozen, so we can ___ on it.', 'Jezero je zamrzlé, takže na něm můžeme bruslit.', 'climb, knit, spend'],
+    ['hike', 'chodit na túry', 'We ___ in the mountains every summer, about twenty kilometres a day.', 'Každé léto chodíme po horách, asi dvacet kilometrů denně.', 'collect, draw, knit'],
+    ['chess', 'šachy', 'In ___ you have to protect your king.', 'V šachu musíš chránit svého krále.', 'choir, racket, audience'],
+    ['board game', 'desková hra', 'On rainy evenings we play a ___ with dice and cards.', 'Za deštivých večerů hrajeme deskovou hru s kostkami a kartami.', 'helmet, tent, choir'],
+    ['instrument', 'hudební nástroj', 'Which ___ do you play? – The violin.', 'Na jaký nástroj hraješ? – Na housle.', 'team, audience, racket'],
+    ['choir', 'pěvecký sbor', 'My sister sings in a ___.', 'Moje sestra zpívá ve sboru.', 'helmet, match, racket'],
+    ['team', 'tým, družstvo', 'There are eleven players in a football ___.', 'Ve fotbalovém týmu je jedenáct hráčů.', 'audience, racket, choir'],
+    ['match', 'zápas', 'Our school won the ___ three–nil.', 'Naše škola vyhrála zápas tři nula.', 'racket, helmet, audience'],
+    ['audience', 'diváci, publikum', 'At the end of the concert the ___ stood up and clapped.', 'Na konci koncertu publikum vstalo a tleskalo.', 'tent, racket, exhibition'],
+    ['exhibition', 'výstava', "There's an ___ of modern paintings at the gallery.", 'V galerii je výstava moderních obrazů.', 'audience, instrument, helmet'],
+    ['competition', 'soutěž', 'She won first prize in a singing ___.', 'Vyhrála první cenu v pěvecké soutěži.', 'tent, helmet, audience'],
+    ['rehearsal', 'zkouška (před vystoupením)', "We've got a ___ tonight; the first performance is on Friday.", 'Dnes večer máme zkoušku, premiéra je v pátek.', 'racket, helmet, tent'],
+    ['join', 'přidat se k, vstoupit do', 'Would you like to ___ our basketball club?', 'Chceš se přidat k našemu basketbalovému klubu?', 'skate, spend, ride'],
+    ['spend', 'trávit (čas)', 'How much time do you ___ on your phone?', 'Kolik času trávíš na telefonu?', 'join, ride, climb'],
+    ['practise', 'cvičit, trénovat', 'If you want to play the piano well, you must ___ every day.', 'Jestli chceš dobře hrát na klavír, musíš každý den cvičit.', 'join, collect, climb'],
+    ['relax', 'odpočívat, uvolnit se', 'After a hard week I just want to ___ on the sofa.', 'Po náročném týdnu chci jen odpočívat na pohovce.', 'climb, skate, join'],
+    ['tent', 'stan', 'We slept in a ___ by the lake.', 'Spali jsme ve stanu u jezera.', 'helmet, racket, team'],
+    ['racket', 'raketa (na tenis)', 'You need a ___ and a ball to play tennis.', 'Na tenis potřebuješ raketu a míček.', 'helmet, tent, choir'],
+    ['helmet', 'helma', 'Always wear a ___ when you ride your bike.', 'Na kole vždycky nos helmu.', 'tent, racket, match'],
+  ] },
+};
+let tema = 'vse';
+const klice = () => tema === 'vse' ? Object.keys(TEMATA) : [tema];
+const VYZNAM = {};
+Object.values(TEMATA).forEach(t => t.slova.forEach(s => { VYZNAM[s[0]] = s[1]; }));
+/* z každého tématu se líže zvlášť; u volby „Všechna témata“ se téma losuje */
+function lizniSlovo(rez) {
+  const k = Uloha.nahodne(klice());
+  return [k, lizni(rez + '-' + k, TEMATA[k].slova)];
+}
+const s_mezerou = v => '{' + v.replace('___', '<span class="mezera" role="img" aria-label="chybějící slovo"></span>') + '}';
+const nadpis = (t, k) => `${t} · ${TEMATA[k].nazev}`;
+
+/* ---- Význam (oběma směry) ---- */
+function vyznam() {
+  const [k, s] = lizniSlovo('vyznam');
+  const jine = Uloha.zamichej(TEMATA[k].slova.filter(x => x !== s)).slice(0, 3);
+  const doCestiny = Math.random() < .5;
+  const popis = x => doCestiny ? x[1] : `{${x[0]}}`;
+  const chyby = {};
+  jine.forEach((x, i) => { chyby['x' + i] = doCestiny ? `„${x[1]}“ je anglicky {${x[0]}}. Hledáš význam slova {${s[0]}}.`
+    : `{${x[0]}} znamená „${x[1]}“. Hledáš slovo pro „${s[1]}“.`; });
+  return { druh: nadpis(doCestiny ? 'Co to znamená?' : 'Jak se to řekne anglicky?', k), text: doCestiny ? `{${s[0]}}` : s[1], kratka: true, trida: '',
+    spravny: 's', chyby, ok: `{${s[0]}} = ${s[1]}. {${s[2].replace('___', s[0])}}`,
+    moznosti: Uloha.zamichej([{ klic: 's', popis: popis(s) }, ...jine.map((x, i) => ({ klic: 'x' + i, popis: popis(x) }))]) };
+}
+
+/* ---- Slovo do věty ---- */
+function veta() {
+  const [k, s] = lizniSlovo('veta');
+  const jine = s[4].split(', ');
+  const chyby = {};
+  jine.forEach((x, i) => { chyby['x' + i] = `{${x}} = ${VYZNAM[x]}. To sem nesedí, věta má říct: „${s[3]}“`; });
+  return { druh: nadpis('Které slovo patří do věty?', k), text: s_mezerou(s[2]), trida: '', spravny: 's', chyby, ok: `{${s[0]}} = ${s[1]}. „${s[3]}“`,
+    moznosti: Uloha.zamichej([{ klic: 's', popis: `{${s[0]}}` }, ...jine.map((x, i) => ({ klic: 'x' + i, popis: `{${x}}` }))]) };
+}
+
+/* ---- Najdi vetřelce: téma, co spojuje skupinu, slova skupiny, vetřelci (slovo = proč nepatří) ---- */
+const SKUPINY = [
+  ['cestovani', 'co potřebuješ předložit nebo mít s sebou při odbavení', 'passport, boarding pass, luggage, suitcase', { delay: 'zpoždění si s sebou nikdo nebere', journey: 'je celá cesta, ne věc na odbavení', platform: 'je nástupiště na nádraží' }],
+  ['cestovani', 'slovesa – co cestující dělá', 'arrive, leave, book, pack', { crowded: 'je přídavné jméno: přeplněný', customs: 'je podstatné jméno: celní kontrola', delay: 'je tady podstatné jméno: zpoždění' }],
+  ['zdravi', 'potíže – co ti může být', 'headache, sore throat, cough, flu', { bandage: 'je obvaz, tedy pomůcka k ošetření', prescription: 'je recept na lék', knee: 'je část těla, ne potíž' }],
+  ['zdravi', 'věci, kterými se léčí nebo ošetřuje', 'medicine, tablet, bandage, plaster', { ankle: 'je část těla', injury: 'je zranění, tedy to, co se ošetřuje', flu: 'je nemoc' }],
+  ['zdravi', 'přídavná jména – jaký člověk je', 'healthy, ill, tired, allergic', { recover: 'je sloveso: uzdravit se', sneeze: 'je sloveso: kýchat', stomach: 'je podstatné jméno: žaludek' }],
+  ['jidlo', 'tepelná úprava jídla', 'boil, fry, bake, roast', { peel: 'je loupat, a při tom se nic neohřívá', cut: 'je krájet, a při tom se nic neohřívá', add: 'je přidat' }],
+  ['jidlo', 'chutě', 'salty, sour, spicy, sweet', { raw: 'je syrový – to není chuť, ale že jídlo není uvařené', bowl: 'je mísa', onion: 'je cibule, tedy potravina' }],
+  ['jidlo', 'vybavení kuchyně', 'knife, bowl, oven, pan', { flour: 'je mouka, tedy surovina', beef: 'je hovězí maso', butter: 'je máslo' }],
+  ['skola', 'povolání', 'engineer, accountant, hairdresser, nurse', { interview: 'je pohovor', salary: 'je plat, ne povolání', timetable: 'je rozvrh' }],
+  ['skola', 'co patří ke škole', 'subject, mark, timetable, break', { salary: 'je plat a dostává ho zaměstnanec', boss: 'je šéf v práci', employee: 'je zaměstnanec firmy' }],
+  ['technologie', 'vybavení, na které si sáhneš', 'keyboard, printer, headphones, charger', { password: 'je heslo – nedá se vzít do ruky', link: 'je odkaz na stránce', download: 'je sloveso: stáhnout' }],
+  ['technologie', 'slovesa – co děláš se souborem', 'download, upload, save, delete', { battery: 'je baterie', screen: 'je obrazovka', charge: 'je nabít – to se dělá s telefonem, ne se souborem' }],
+  ['prostredi', 'co přírodě pomáhá', 'recycle, protect, reuse, plant', { waste: 'je plýtvat, a to přírodě škodí', pollution: 'je znečištění, a to přírodě škodí', 'cut down': 'je kácet, a to lesu nepomáhá' }],
+  ['prostredi', 'problémy a pohromy', 'pollution, drought, flood, climate change', { 'solar energy': 'je sluneční energie, čistý zdroj', 'public transport': 'je veřejná doprava – znečištění pomáhá snižovat', recycle: 'je recyklovat, tedy součást řešení' }],
+  ['pocity', 'dobré vlastnosti', 'honest, generous, reliable, polite', { selfish: 'je sobecký', rude: 'je nezdvořilý', lazy: 'je líný' }],
+  ['pocity', 'nepříjemné pocity', 'worried, lonely, disappointed, scared', { cheerful: 'je veselý', proud: 'je hrdý, a to je příjemný pocit', excited: 'je natěšený' }],
+  ['volno', 'pohyb', 'skate, climb, hike, swim', { knit: 'je plést, a u toho se sedí', draw: 'je kreslit', collect: 'je sbírat (například mince)' }],
+  ['volno', 'sportovní potřeby', 'racket, helmet, ball, skis', { choir: 'je pěvecký sbor', audience: 'jsou diváci', exhibition: 'je výstava' }],
+];
+Object.assign(VYZNAM, { roast: 'péct (maso)', sweet: 'sladký', pan: 'pánev', nurse: 'zdravotní sestra', swim: 'plavat', ball: 'míč', skis: 'lyže' });
+function vetrelec() {
+  const banka = SKUPINY.filter(s => klice().includes(s[0]));
+  const [k, spolecne, slova, vetrelci] = lizni('vetrelec-' + tema, banka);
+  const v = Uloha.nahodne(Object.keys(vetrelci));
+  const tri = Uloha.zamichej(slova.split(', ')).slice(0, 3);
+  const ctyri = [...tri, v].sort();
+  const chyby = {};
+  tri.forEach((x, i) => { chyby['x' + i] = `{${x}} (${VYZNAM[x]}) do skupiny patří. Co mají společného ostatní tři slova?`; });
+  return { druh: nadpis('Tři slova něco spojuje. Najdi vetřelce', k), text: `Jedno slovo mezi ostatní nepatří: {${ctyri.join(', ')}}`, trida: '', spravny: 's', chyby,
+    ok: `Skupina: ${spolecne}. Slovo {${v}} ${vetrelci[v]}.`,
+    moznosti: Uloha.zamichej([{ klic: 's', popis: `{${v}}` }, ...tri.map((x, i) => ({ klic: 'x' + i, popis: `{${x}}` }))]) };
+}
+
+/* ---- Make, do, have, take: [sloveso, tvar ve větě, věta, spojení, česky] ---- */
+const TVARY = { make: ['make', 'made', 'making'], do: ['do', 'did', 'doing'], have: ['have', 'had', 'having'], take: ['take', 'took', 'taking'] };
+const SPOJENI = [
+  ['do', 0, 'I usually ___ my homework right after school.', 'do homework', 'dělat domácí úkol'],
+  ['do', 0, 'We ___ the shopping at the supermarket every Friday.', 'do the shopping', 'nakupovat'],
+  ['do', 1, 'Dad cooked dinner and I ___ the washing-up.', 'do the washing-up', 'umýt nádobí'],
+  ['do', 0, "Don't worry about the result. Just ___ your best!", 'do your best', 'snažit se, jak nejlíp umíš'],
+  ['do', 0, 'Could you ___ me a favour and post this letter?', 'do somebody a favour', 'udělat někomu laskavost'],
+  ['do', 0, 'We all ___ the housework on Saturday morning.', 'do the housework', 'uklízet, dělat domácí práce'],
+  ['do', 0, "Let's ___ an experiment and see what happens!", 'do an experiment', 'dělat pokus'],
+  ['make', 1, "He wasn't careful and ___ a silly mistake.", 'make a mistake', 'udělat chybu'],
+  ['make', 1, 'On the first day at camp I ___ friends with a boy called Max.', 'make friends', 'spřátelit se'],
+  ['make', 0, "Please don't ___ so much noise, the baby is sleeping.", 'make a noise', 'dělat hluk'],
+  ['make', 1, 'He ___ a promise to phone me every day.', 'make a promise', 'dát slib'],
+  ['make', 0, 'You get up, wash and ___ the bed.', 'make the bed', 'ustlat postel'],
+  ['make', 2, "Your English is much better. You're ___ progress!", 'make progress', 'dělat pokroky'],
+  ['make', 0, "It isn't nice to ___ fun of other people.", 'make fun of', 'dělat si legraci z někoho'],
+  ['have', 1, 'We ___ great fun at the water park.', 'have fun', 'dobře se bavit'],
+  ['have', 0, 'I ___ a cold, so I need a lot of tissues.', 'have a cold', 'mít rýmu'],
+  ['have', 1, 'I ___ a strange dream last night.', 'have a dream', 'mít sen'],
+  ['have', 1, 'I ___ an argument with my sister, and now we are not talking.', 'have an argument', 'pohádat se'],
+  ['have', 0, 'My aunt is going to ___ a baby in May.', 'have a baby', 'čekat dítě, mít dítě'],
+  ['have', 0, 'If you ___ a temperature, stay in bed.', 'have a temperature', 'mít horečku'],
+  ['take', 1, 'We ___ a lot of photos on our trip to Vienna.', 'take a photo', 'fotit'],
+  ['take', 0, "It's too far to walk. Let's ___ the bus.", 'take the bus', 'jet autobusem'],
+  ['take', 0, 'Who will ___ care of the dog when we are away?', 'take care of', 'starat se o'],
+  ['take', 1, 'Two hundred runners ___ part in the race.', 'take part in', 'účastnit se'],
+  ['take', 0, 'The concert will ___ place in the park on Sunday.', 'take place', 'konat se'],
+  ['take', 0, 'There is only one computer, so we must ___ turns.', 'take turns', 'střídat se'],
+  ['take', 0, "There's no hurry. You can ___ your time.", 'take your time', 'nespěchat'],
+];
+const CHYBNE_SLOVESO = {
+  make: '{Make} bývá tam, kde něco vznikne nebo to způsobíš ({make a mistake}).',
+  do: '{Do} se pojí hlavně s prací, úkoly a činnostmi ({do homework}).',
+  have: '{Have} se pojí se zážitky a potížemi ({have fun, have a cold}).',
+  take: '{Take} bývá v ustálených spojeních jako {take a photo} nebo {take the bus}.',
+};
+function spojeni() {
+  const [sloveso, t, v, fraze, cesky] = lizni('spojeni', SPOJENI);
+  const chyby = {};
+  Object.keys(TVARY).forEach(x => { if (x !== sloveso) chyby[x] = `${CHYBNE_SLOVESO[x]} Se spojením „${cesky}“ se ale {${x}} nepoužívá.`; });
+  return { druh: 'Které sloveso patří do spojení?', text: s_mezerou(v), trida: '', spravny: sloveso, chyby, ok: `{${fraze}} = ${cesky}.`,
+    moznosti: Uloha.zamichej(Object.keys(TVARY)).map(x => ({ klic: x, popis: `{${TVARY[x][t]}}` })) };
+}
+
+/* ---- Falešní přátelé: [slovo, skutečný význam, lákavý český význam, ten je anglicky, věta] ---- */
+const FALESNI = [
+  ['actual', 'skutečný', 'aktuální', 'current', 'He looks old, but his actual age is thirty.'],
+  ['sympathetic', 'soucitný, chápavý', 'sympatický', 'nice, likeable', 'When I was sad, my friends were very sympathetic.'],
+  ['chef', 'šéfkuchař', 'šéf', 'boss', 'The chef in this restaurant cooks excellent soups.'],
+  ['eventually', 'nakonec', 'eventuálně, případně', 'possibly', 'We waited for an hour, and the bus eventually came.'],
+  ['gymnasium', 'tělocvična', 'gymnázium', 'grammar school', 'We play basketball in the school gymnasium.'],
+  ['sensible', 'rozumný', 'citlivý', 'sensitive', 'Be sensible and wear a warm coat. It is freezing.'],
+  ['fabric', 'látka, tkanina', 'fabrika, továrna', 'factory', 'This dress is made of very soft fabric.'],
+  ['novel', 'román', 'novela', 'novella', "She's reading a long novel. It has six hundred pages."],
+  ['receipt', 'účtenka', 'recept na jídlo', 'recipe', "Keep the receipt. You'll need it if you bring the shoes back."],
+  ['magazine', 'časopis', 'magacín, skladiště', 'warehouse', 'I read about it in a fashion magazine.'],
+  ['billion', 'miliarda', 'bilion', 'trillion', 'About eight billion people live on Earth.'],
+  ['list', 'seznam', 'list papíru', 'sheet', 'Write a shopping list: milk, eggs and bread.'],
+  ['host', 'hostitel', 'host', 'guest', 'Our host opened the door and offered us tea.'],
+  ['control', 'ovládat, řídit', 'kontrolovat (úkol)', 'check', 'You can control the drone with your phone.'],
+  ['promotion', 'povýšení (v práci)', 'promoce', 'graduation', 'She got a promotion, and now she earns more money.'],
+  ['stadium', 'stadion', 'stadium, fáze', 'stage', 'Sixty thousand fans came to the stadium.'],
+  ['ordinary', 'obyčejný', 'ordinérní, sprostý', 'vulgar', 'It was just an ordinary day; nothing special happened.'],
+  ['confident', 'sebejistý', 'konfident, udavač', 'informer', 'Before the exam she felt confident because she knew everything.'],
+  ['pasta', 'těstoviny', 'pasta na zuby', 'toothpaste', 'Spaghetti is my favourite kind of pasta.'],
+  ['hymn', 'náboženská píseň', 'státní hymna', 'national anthem', 'They sang a hymn in church.'],
+  ['costume', 'převlek, kostým (divadelní)', 'dámský kostým (sako a sukně)', 'suit', 'He wore a pirate costume at the party.'],
+  ['plaster', 'náplast; omítka', 'plast', 'plastic', 'Put a plaster on that cut finger.'],
+  ['biscuit', 'sušenka', 'piškotové těsto', 'sponge', 'Would you like a chocolate biscuit with your tea?'],
+  ['lecture', 'přednáška', 'lektura, četba', 'reading', 'The professor gave a lecture on dinosaurs.'],
+];
+function falesni() {
+  const s = lizni('falesni', FALESNI);
+  const jine = Uloha.zamichej(FALESNI.filter(x => x !== s)).slice(0, 2);
+  const chyby = { past: `Pozor, falešný přítel! „${s[2]}“ se anglicky řekne {${s[3]}}. Přečti si znovu celou větu.` };
+  jine.forEach((x, i) => { chyby['x' + i] = `„${x[1]}“ je anglicky {${x[0]}}. Význam slova {${s[0]}} ti napoví věta.`; });
+  return { druh: `Co znamená slovo <span lang="en">${s[0]}</span>?`, text: `{${s[4].replace(new RegExp(s[0], 'i'), '<b>$&</b>')}}`, trida: '', spravny: 's', chyby,
+    ok: `{${s[0]}} = ${s[1]}. „${s[2]}“ je anglicky {${s[3]}}.`,
+    moznosti: Uloha.zamichej([{ klic: 's', popis: s[1] }, { klic: 'past', popis: s[2] }, ...jine.map((x, i) => ({ klic: 'x' + i, popis: x[1] }))]) };
+}
+
+/* ---- výběr tématu a slovníček ---- */
+const S_TEMATEM = ['vyznam', 'veta', 'vetrelec'];
+function ukazTema() {
+  $('temata').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tema === tema)));
+  $('slovnicek').innerHTML = klice().map(k => `<h3>${TEMATA[k].nazev}</h3><ul>${TEMATA[k].slova.map(s => `<li><b lang="en">${s[0]}</b> – ${s[1]}</li>`).join('')}</ul>`).join('');
+}
+$('temata').innerHTML = [['vse', { nazev: 'Všechna témata' }], ...Object.entries(TEMATA)].map(([k, t]) => `<button type="button" data-tema="${k}">${t.nazev}</button>`).join('');
+$('temata').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  tema = b.dataset.tema;
+  ukazTema();
+  novaUloha();
+});
+$('rezimy').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) $('temata').hidden = !S_TEMATEM.includes(b.dataset.rezim);
+});
+ukazTema();
+
+const GENERATORY = { vyznam, veta, vetrelec, spojeni, falesni };
+
+/* ---- zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  if (q.vlastni) return q.vlastni();
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span>${q.obraz || ''}
+    ${q.text ? `<div class="situace${q.kratka ? ' kratka' : ''}">${html(q.text)}</div>` : ''}</div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  const zprava = k => k === q.spravny ? '✅ ' + q.ok : q.chyby[k];
+  const cisty = t => t.replace(/[{}]/g, '');
+  const { prvek } = Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti.map(m => ({ ...m, popis: html(m.popis) })), spravnyKlic: q.spravny,
+    zpravaOk: cisty(zprava(q.spravny)), zpravaChyba: k => cisty(zprava(k)),
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => Math.min(9000, 1600 + q.ok.length * (napoprve ? 26 : 40)),
+  });
+  // uloha.js píše zpětnou vazbu jako prostý text; po ní se doplní označení cizího jazyka
+  prvek.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b && odezva.textContent === cisty(zprava(b.dataset.klic))) odezva.innerHTML = html(zprava(b.dataset.klic));
+  });
+  p.appendChild(odezva);
+}
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

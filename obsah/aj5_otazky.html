@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angličtina – otázky a tázací slova</title>
+  <meta name="description" data-kat content="Otázky a tázací slova: Who, what, where, when, why, how a stavba otázky s be, do, does a can. Interaktivní lekce – Anglický jazyk, 5.–6. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Angličtina – otázky a tázací slova – Metodus">
+  <meta property="og:description" content="Otázky a tázací slova: Who, what, where, when, why, how a stavba otázky s be, do, does a can. Interaktivní lekce – Anglický jazyk, 5.–6. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .druh span[lang] { text-transform: none; }
+    .veta-en { font-size: var(--pismo-xl); font-weight: 700; line-height: 1.5; max-width: 640px; overflow-wrap: anywhere; }
+    .veta-en .mezera { color: var(--accent); border-bottom: 3px solid var(--accent); }
+    .preklad { color: var(--text-muted); font-size: var(--pismo-m); }
+    .moznosti button { max-width: 100%; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(560px, 100%); }
+    :is(.vyklad, .ukazka-kroky) .obsah :is(p, li) span[lang], .napoveda span[lang] { font-style: italic; }
+    .skladana { min-height: 2.4em; min-width: min(420px, 100%); max-width: 100%; padding: var(--m2) var(--m4); border-bottom: 2px solid var(--border); font-size: var(--pismo-xl); font-weight: 700; }
+    .skladana .kurzor { color: var(--text-muted); }
+    .moznosti.slova button { min-width: 64px; }
+    .moznosti.slova button.pouzite { opacity: .35; }
+  </style>
+</head>
+<body>
+  <h1>Otázky a tázací slova</h1>
+  <p class="podtitul"><span lang="en">Who, what, where, when, why, how</span> a stavba otázky s <span lang="en">be, do, does</span> a <span lang="en">can</span>.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: jak se anglicky ptát</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Anglická otázka má pevné pořadí slov. Na začátku stojí <b>tázací slovo</b>, hned za ním <b>pomocné sloveso</b>, potom <b>podmět</b> (kdo) a nakonec zbytek: <span lang="en">Where does she live?</span></p>
+          <p>V češtině stačí změnit hlas („Ty bydlíš v Brně?“). V angličtině musíš změnit i <b>pořadí slov</b>. <span lang="en">Where she lives?</span> ✗ proto není správná otázka.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Stavba otázky: tázací slovo, pomocné sloveso, podmět, sloveso. Where does she live? What can you play? Where is the dog?"><text class="tm" x="51" y="22">tázací slovo</text><text class="tm" x="137" y="22">pomocné</text><text class="tm" x="223" y="22">podmět</text><text class="tm" x="309" y="22">sloveso</text><rect class="a" x="10" y="34" width="82" height="38" rx="7"/><text x="51" y="58" lang="en">Where</text><rect class="b" x="96" y="34" width="82" height="38" rx="7"/><text x="137" y="58" lang="en">does</text><rect class="g" x="182" y="34" width="82" height="38" rx="7"/><text x="223" y="58" lang="en">she</text><rect class="bez" x="268" y="34" width="82" height="38" rx="7"/><text x="309" y="58" lang="en">live</text><rect class="a" x="10" y="94" width="82" height="38" rx="7"/><text x="51" y="118" lang="en">What</text><rect class="b" x="96" y="94" width="82" height="38" rx="7"/><text x="137" y="118" lang="en">can</text><rect class="g" x="182" y="94" width="82" height="38" rx="7"/><text x="223" y="118" lang="en">you</text><rect class="bez" x="268" y="94" width="82" height="38" rx="7"/><text x="309" y="118" lang="en">play</text><rect class="a" x="10" y="154" width="82" height="38" rx="7"/><text x="51" y="178" lang="en">Where</text><rect class="b" x="96" y="154" width="82" height="38" rx="7"/><text x="137" y="178" lang="en">is</text><rect class="g" x="182" y="154" width="82" height="38" rx="7"/><text x="223" y="178" lang="en">the dog</text><text class="tv" x="309" y="185">?</text></svg>
+          <figcaption>Každá část otázky má své místo. S <span lang="en">be</span> už žádné další sloveso nepotřebuješ.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Na co se ptám</h3><p><span lang="en"><b>who</b></span> kdo · <span lang="en"><b>what</b></span> co, jaký · <span lang="en"><b>where</b></span> kde, kam · <span lang="en"><b>when</b></span> kdy · <span lang="en"><b>why</b></span> proč · <span lang="en"><b>how</b></span> jak</p></article>
+        <article class="vyklad-karta"><h3>Kolik?</h3><p><span lang="en"><b>how many</b></span> – co se dá spočítat: <span lang="en">how many apples</span>. <span lang="en"><b>how much</b></span> – nepočitatelné a cena: <span lang="en">how much milk, How much is it?</span> <span lang="en"><b>how old</b></span> – věk.</p></article>
+        <article class="vyklad-karta"><h3>Be a <span lang="en">can</span></h3><p>Prohoď sloveso s podmětem: <span lang="en">She is late. → Why <b>is she</b> late?</span> <span lang="en">You can swim. → Where <b>can you</b> swim?</span></p></article>
+        <article class="vyklad-karta"><h3>Ostatní slovesa</h3><p>Pomáhá <span lang="en">do</span> (u <span lang="en">he, she, it</span> <span lang="en">does</span>). Hlavní sloveso pak zůstane bez <span lang="en">-s</span>: <span lang="en">Where <b>does</b> he <b>work</b>?</span></p></article>
+      </div>
+      <p><b>Výjimka:</b> když se ptáš na podmět, tedy kdo něco dělá, <span lang="en">do</span> nepotřebuješ: <span lang="en">Who helps you?</span> – Kdo ti pomáhá?</p>
+      <aside class="zapamatuj">Tázací slovo + pomocné sloveso + podmět + sloveso. Koncovku <span lang="en">-s</span> nese <span lang="en">does</span>, hlavní sloveso už ji nemá.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: otázka k odpovědi</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Odpověď zní: <span lang="en">My brother gets up <b>at six o'clock</b>.</span> Zeptej se na zvýrazněnou část.</p>
+      <ol class="kroky">
+        <li>Zvýrazněný je čas → tázací slovo <span lang="en">When</span>.</li>
+        <li>Ve větě je sloveso <span lang="en">gets up</span>, ne <span lang="en">be</span> ani <span lang="en">can</span> → potřebuju <span lang="en">do</span> nebo <span lang="en">does</span>.</li>
+        <li>Podmět <span lang="en">your brother</span> (v otázce změním <span lang="en">my</span> na <span lang="en">your</span>) je <span lang="en">he</span> → <span lang="en">does</span>.</li>
+        <li>Koncovku <span lang="en">-s</span> převzalo <span lang="en">does</span>, takže <span lang="en">gets</span> se vrátí na <span lang="en">get</span>.</li>
+        <li>Složím části: <span lang="en">When + does + your brother + get up?</span></li>
+      </ol>
+      <p class="vysledek-ukazky">✅ <span lang="en">When does your brother get up?</span></p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="slovo" class="active">Tázací slovo</button>
+    <button data-rezim="prirad">Otázka a odpověď</button>
+    <button data-rezim="kolik"><span lang="en">How many, much, old</span></button>
+    <button data-rezim="pomocne"><span lang="en">Do, does, is, are</span></button>
+    <button data-rezim="stavba">Stavba otázky</button>
+    <button data-rezim="serad">Seřaď otázku</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Stavba:</b> tázací slovo + pomocné sloveso + podmět + sloveso: <span lang="en">Where do you live?</span>
+    <b>Be:</b> <span lang="en">Where is he? How old are you?</span> <b>Can:</b> <span lang="en">What can you play?</span> <b>Do/does:</b> <span lang="en">When do they start? When does it start?</span>
+    <b>Slova:</b> <span lang="en">who</span> kdo, <span lang="en">what</span> co, <span lang="en">where</span> kde, <span lang="en">when</span> kdy, <span lang="en">why</span> proč (<span lang="en">because</span>…), <span lang="en">how</span> jak, <span lang="en">how many</span> kolik kusů, <span lang="en">how much</span> kolik (množství, cena), <span lang="en">how old</span> jak starý.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_aj5_otazky', $('skore'));
+let rezim = document.querySelector('#rezimy .active').dataset.rezim;
+// {anglicky} → span s jazykem; čtečka obrazovky pak čte anglicky
+const en = s => String(s).replace(/\{([^}]*)\}/g, '<span lang="en">$1</span>');
+const holy = s => String(s).replace(/[{}]/g, '').replace(/<[^>]*>/g, '');
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+const doplnit = '<span class="mezera" aria-label="vynechané místo">&nbsp;?&nbsp;</span>';
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* ---- zobrazení úlohy ------------------------------------------------------------- */
+// uloha.js píše zpětnou vazbu jako prostý text; hned po něm ji nahradí verze s vyznačenou angličtinou
+function odezvaHtml(prvek, html) { queueMicrotask(() => { prvek.innerHTML = en(html); }); return holy(html); }
+
+function kartaUlohy(q) {
+  return `<div class="karta"><span class="druh">${en(q.druh)}</span>${q.obraz || ''}
+    ${q.text ? `<div class="veta-en">${en(q.text).replace('___', doplnit)}</div>` : ''}
+    ${q.cs ? `<div class="preklad">${en(q.cs)}</div>` : ''}</div>`;
+}
+function poloz(q) {
+  const p = $('plocha');
+  p.innerHTML = kartaUlohy(q);
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  if (q.slova) return sklada(q, p, odezva);
+  Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti.map(m => ({ klic: m.klic, popis: en(m.popis) })), spravnyKlic: q.spravny,
+    zpravaOk: holy(q.ok), zpravaChyba: k => odezvaHtml(odezva, q.chyby[k]),
+    poSpravne: napoprve => { odezvaHtml(odezva, q.ok); skore.vyhodnot(napoprve); }, dalsi: novaUloha,
+    prodleva: napoprve => napoprve ? 2600 : 4200,
+  });
+  p.appendChild(odezva);
+}
+/* Seřaď větu: slova se klepáním skládají zleva doprava, každé špatné hned dostane vysvětlení. */
+function sklada(q, p, odezva) {
+  Uloha.zrusPosun();
+  const stav = { chyboval: false, hotovo: false };
+  const cil = q.slova, konec = q.konec || '.';
+  const cela = velke(cil.map(s => s[0]).join(' ')) + konec;
+  Uloha.ohlas('otazka', { stav, reseni: en(`{${cela}}`) });
+  const radek = document.createElement('div');
+  radek.className = 'skladana';
+  radek.setAttribute('aria-label', 'Složená věta');
+  const m = document.createElement('div');
+  m.className = 'moznosti slova';
+  let hotovo = 0;
+  const vykresli = () => {
+    const t = velke(cil.slice(0, hotovo).map(s => s[0]).join(' '));
+    radek.innerHTML = en(`{${t}}`) + (hotovo === cil.length ? konec : ' <span class="kurzor" aria-hidden="true">…</span>');
+  };
+  // zamíchané pořadí se nesmí shodovat s řešením
+  let poradi;
+  do poradi = Uloha.zamichej(cil.map((_, i) => i)); while (poradi.every((x, i) => x === i));
+  poradi.forEach(i => {
+    const [slovo, role] = cil[i];
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.klic = slovo;
+    b.innerHTML = en(`{${slovo}}`);
+    b.addEventListener('click', () => {
+      if (stav.hotovo || b.disabled) return;
+      if (slovo === cil[hotovo][0]) {
+        hotovo++;
+        vykresli();
+        if (hotovo < cil.length) {
+          b.disabled = true; b.classList.add('pouzite');
+          odezva.className = 'odezva'; odezva.textContent = '';
+          const dalsiSlovo = m.querySelector('button:not(:disabled)');
+          if (document.activeElement === b || document.activeElement === document.body) dalsiSlovo.focus({ preventScroll: true });
+          return;
+        }
+        Uloha.odpoved({ prvek: b, spravne: true, stav, odezva, zpravaOk: holy(`✅ ${cela} – ${q.cs}`),
+          poSpravne: napoprve => { odezvaHtml(odezva, `✅ {${cela}} – ${q.cs}`); skore.vyhodnot(napoprve); }, dalsi: novaUloha,
+          prodleva: napoprve => napoprve ? 2600 : 4200 });
+      } else {
+        const ceka = cil[hotovo][1];
+        const proc = hotovo ? `Za {${cil[hotovo - 1][0]}} teď patří ${ROLE[ceka]}.` : `Na začátek patří ${ROLE[ceka]}.`;
+        Uloha.odpoved({ prvek: b, spravne: false, stav, odezva,
+          zpravaChyba: () => odezvaHtml(odezva, `{${slovo}} je ${ROLE[role]} – to přijde až později. ${role === ceka ? `Nejdřív patří jiné slovo: ${q.pozn || 'zkus větu říct pomalu nahlas.'}` : proc}`) });
+      }
+    });
+    m.appendChild(b);
+  });
+  vykresli();
+  p.append(radek, m, odezva);
+}
+
+
+/* ---- Tázací slova: význam a jaká odpověď k nim patří -------------------------------- */
+const TAZ = {
+  who: ['kdo', 'člověk', "My sister."], what: ['co', 'věc nebo název', 'A sandwich.'], where: ['kde, kam', 'místo', 'In the park.'],
+  when: ['kdy', 'čas nebo den', 'On Monday.'], why: ['proč', 'důvod', "Because I'm tired."], how: ['jak', 'způsob nebo to, jak se někdo má', 'By train.'],
+  'how many': ['kolik (kusů)', 'počet', 'Six.'], 'how much': ['kolik (množství, cena)', 'cena nebo množství', 'Two pounds.'], 'how old': ['jak starý', 'věk', "I'm eleven."],
+};
+// k: správné slovo, ne: slova, která by šla v téže větě obhájit
+const DOPLN = [
+  { t: '___ is that girl?', a: "She's my cousin.", k: 'who' }, { t: '___ is your English teacher?', a: 'Mrs Brown.', k: 'who' },
+  { t: '___ helps you at home?', a: 'My grandpa.', k: 'who' }, { t: '___ lives in that house?', a: 'My friend Adam.', k: 'who' },
+  { t: '___ is in your bag?', a: 'Two books and an apple.', k: 'what' }, { t: '___ do you have for lunch?', a: 'Soup and bread.', k: 'what' },
+  { t: '___ is your favourite sport?', a: 'Volleyball.', k: 'what' }, { t: '___ does this word mean?', a: 'It means „dům“.', k: 'what' },
+  { t: '___ do you live?', a: 'In a small town.', k: 'where' }, { t: '___ is my jacket?', a: 'On the chair.', k: 'where' },
+  { t: '___ do your grandparents live?', a: 'In Prague.', k: 'where' }, { t: '___ are you from?', a: "I'm from Slovakia.", k: 'where' },
+  { t: '___ is your birthday?', a: "It's on 5 June.", k: 'when' }, { t: '___ do you go to bed?', a: "At nine o'clock.", k: 'when' },
+  { t: '___ does school start?', a: 'At eight in the morning.', k: 'when' }, { t: '___ do you play tennis?', a: 'On Tuesdays.', k: 'when' },
+  { t: '___ are you late?', a: 'Because my bus was late.', k: 'why' }, { t: '___ do you like summer?', a: 'Because I love swimming.', k: 'why' },
+  { t: '___ is Tom at home?', a: "Because he's ill.", k: 'why' }, { t: '___ are you laughing?', a: 'Because this book is funny.', k: 'why' },
+  { t: '___ do you go to school?', a: 'By bike.', k: 'how' }, { t: '___ are you today?', a: "I'm fine, thanks.", k: 'how' },
+  { t: '___ does your dad go to work?', a: 'By train.', k: 'how' }, { t: '___ do you spell „dog“?', a: 'D-O-G.', k: 'how' },
+  { t: '___ sisters have you got?', a: "I've got two.", k: 'how many' }, { t: '___ days are there in a week?', a: 'Seven.', k: 'how many' },
+  { t: '___ is this cap?', a: "It's five pounds.", k: 'how much' }, { t: '___ water do you drink a day?', a: 'About two litres.', k: 'how much' },
+  { t: '___ is your sister?', a: "She's fourteen.", k: 'how old' }, { t: '___ are your parents?', a: 'They are both forty.', k: 'how old' },
+];
+function slovo() {
+  const q = lizni('slovo', DOPLN);
+  const jine = Uloha.zamichej(Object.keys(TAZ).filter(x => x !== q.k)).slice(0, 3);
+  const chyby = {};
+  jine.forEach(x => { chyby[x] = `{${velke(x)}} = ${TAZ[x][0]}. Odpověď by byla ${TAZ[x][1]}, třeba {${TAZ[x][2]}} Tady ale zní {${q.a}}`; });
+  return {
+    druh: 'Doplň tázací slovo podle odpovědi', text: `{${q.t}}`, cs: `Odpověď: {${q.a}}`,
+    moznosti: Uloha.zamichej([q.k, ...jine]).map(x => ({ klic: x, popis: `{${velke(x)}}` })), spravny: q.k,
+    ok: `✅ {${q.t.replace('___', velke(q.k))}} – {${velke(q.k)}} = ${TAZ[q.k][0]}, odpověď říká: ${TAZ[q.k][1]}.`, chyby,
+  };
+}
+
+/* ---- Otázka a odpověď -------------------------------------------------------------- */
+const PARY = [
+  ['where', 'Where do you live?', 'In a small village near Brno.'], ['where', 'Where is my pencil case?', "It's under your desk."],
+  ['where', 'Where are you from?', "I'm from the Czech Republic."],
+  ['when', 'When is your birthday?', "It's in May."], ['when', 'When does the film start?', 'At half past seven.'], ['when', 'When do you play football?', 'On Mondays and Fridays.'],
+  ['who', 'Who is that man?', "He's our new teacher."], ['who', 'Who helps you with your homework?', 'My older sister.'], ['who', 'Who are those girls?', 'They are my cousins.'],
+  ['what', 'What is your favourite subject?', "It's maths."], ['what', 'What do you have for breakfast?', 'Bread and butter with tea.'],
+  ['what', 'What is your name?', "I'm Lucy."], ['what', 'What colour is your bike?', "It's red and black."],
+  ['why', 'Why are you sad?', 'Because my cat is ill.'], ['why', 'Why do you learn English?', 'Because I want to travel.'], ['why', 'Why is she running?', "Because she's late for school."],
+  ['how', 'How are you?', "I'm fine, thank you."], ['how', 'How do you go to school?', 'By bus.'], ['how', 'How do you spell your name?', 'L-U-C-Y.'],
+  ['how many', 'How many brothers have you got?', "I've got two."], ['how many', 'How many pupils are there in your class?', 'There are twenty-four.'],
+  ['how much', 'How much is this T-shirt?', "It's ten pounds."], ['how much', 'How much milk do we need?', 'Two litres.'],
+  ['how old', 'How old is your brother?', "He's twelve."], ['how old', 'How old are your grandparents?', 'They are seventy.'],
+];
+// jméno a jeho hláskování se potkat nesmějí – odpovědi by se daly zaměnit
+const smiSpolu = (a, b) => a[0] !== b[0] && !([a, b].some(x => x[1] === 'What is your name?') && [a, b].some(x => x[1] === 'How do you spell your name?'));
+function prirad() {
+  const q = lizni('prirad', PARY), naOdpoved = Math.random() < 0.5;
+  const jine = [];
+  for (const x of Uloha.zamichej(PARY)) if (jine.length < 3 && x !== q && smiSpolu(x, q) && jine.every(y => y[0] !== x[0])) jine.push(x);
+  const chyby = {};
+  jine.forEach(x => {
+    chyby[x[1]] = naOdpoved ? `{${x[2]}} odpovídá na otázku {${x[1]}} Ty máš ale otázku se slovem {${velke(q[0])}} = ${TAZ[q[0]][0]}.`
+      : `{${velke(x[0])}} = ${TAZ[x[0]][0]}. Na tuhle otázku by se hodila odpověď {${x[2]}}`;
+  });
+  return {
+    druh: naOdpoved ? 'Která odpověď patří k otázce?' : 'Která otázka patří k odpovědi?', text: `{${naOdpoved ? q[1] : q[2]}}`, trida: 'dlouhe',
+    moznosti: Uloha.zamichej([q, ...jine]).map(x => ({ klic: x[1], popis: `{${naOdpoved ? x[2] : x[1]}}` })), spravny: q[1],
+    ok: `✅ {${q[1]}} – {${q[2]}} ({${velke(q[0])}} = ${TAZ[q[0]][0]})`, chyby,
+  };
+}
+
+/* ---- How many, how much, how old --------------------------------------------------- */
+const POCET = ['apples', 'eggs', 'chairs', 'tickets', 'bananas', 'plates', 'potatoes', 'pencils'];
+const MNOZSTVI = [['milk', 'One litre.'], ['water', 'Two litres.'], ['sugar', 'Half a kilo.'], ['flour', 'One kilo.'], ['rice', 'Two kilos.'], ['orange juice', 'Three litres.'], ['butter', 'Half a kilo.']];
+const CENA = [['is this book', "It's eight pounds."], ['is the ticket', "It's four pounds."], ['are these shoes', "They're thirty pounds."], ['does this cap cost', 'Six pounds.'],
+  ['do the apples cost', 'Two pounds a kilo.'], ['is a cup of tea', "It's two pounds."], ['is that red bag', "It's nineteen pounds."]];
+const VEK = [['is your cat', "She's three years old."], ['are you', "I'm eleven."], ['is your grandma', "She's sixty-eight."], ['is this castle', "It's 700 years old."],
+  ['are your brothers', "They're six and nine."], ['is your best friend', "He's twelve."], ['is your school', "It's fifty years old."]];
+const CO_JE = {
+  'how many': 'se ptá na počet věcí, které jdou spočítat', 'how much': 'se ptá na množství nebo cenu', 'how old': 'se ptá na věk', how: 'samotné znamená „jak“',
+};
+function kolik() {
+  const druh = lizni('kolik', ['p', 'm', 'c', 'v']);
+  let t, a, k, proc;
+  if (druh === 'p') { const v = lizni('kp', POCET); t = `${v} do we need?`; a = velke(Uloha.nahodne(['four', 'six', 'ten', 'twelve'])) + '.'; k = 'how many'; proc = `{${velke(v)}} jdou spočítat po kusech → {how many}.`; }
+  if (druh === 'm') { const [v, o] = lizni('km', MNOZSTVI); t = `${v} do we need?`; a = o; k = 'how much'; proc = `{${velke(v)}} je nepočitatelné, nemá {-s} → {how much}.`; }
+  if (druh === 'c') { const [v, o] = lizni('kc', CENA); t = `${v}?`; a = o; k = 'how much'; proc = 'Odpověď udává cenu v librách → {how much}.'; }
+  if (druh === 'v') { const [v, o] = lizni('kv', VEK); t = `${v}?`; a = o; k = 'how old'; proc = 'Odpověď udává věk → {how old}.'; }
+  const vse = ['how many', 'how much', 'how old', 'how'], chyby = {};
+  vse.filter(x => x !== k).forEach(x => { chyby[x] = `{${velke(x)}} ${CO_JE[x]}. ${proc}`; });
+  return {
+    druh: 'Doplň začátek otázky', text: `{___ ${t}}`, cs: `Odpověď: {${a}}`,
+    moznosti: Uloha.zamichej(vse).map(x => ({ klic: x, popis: `{${velke(x)}}` })), spravny: k,
+    ok: `✅ {${velke(k)} ${t}} ${proc}`, chyby,
+  };
+}
+
+/* ---- Do, does, is, are ------------------------------------------------------------- */
+// s: podmět, v: hlavní sloveso (chybí u be)
+const POMOC = [
+  { t: 'Where ___ you live?', s: 'you', v: 'live', k: 'do' }, { t: 'What ___ they eat for lunch?', s: 'they', v: 'eat', k: 'do' },
+  { t: 'When ___ your parents get up?', s: 'your parents', v: 'get up', k: 'do' }, { t: 'Why ___ we need a map?', s: 'we', v: 'need', k: 'do' },
+  { t: 'How many books ___ you read a year?', s: 'you', v: 'read', k: 'do' }, { t: 'Where ___ the boys play football?', s: 'the boys', v: 'play', k: 'do' },
+  { t: 'Where ___ she live?', s: 'she', v: 'live', k: 'does' }, { t: 'When ___ the lesson start?', s: 'the lesson', v: 'start', k: 'does' },
+  { t: 'What ___ your dad do?', s: 'your dad', v: 'do', k: 'does' }, { t: 'How ___ he go to school?', s: 'he', v: 'go', k: 'does' },
+  { t: 'Why ___ Eva learn Spanish?', s: 'Eva', v: 'learn', k: 'does' }, { t: 'How much ___ it cost?', s: 'it', v: 'cost', k: 'does' },
+  { t: 'Where ___ my bag?', s: 'my bag', k: 'is' }, { t: 'When ___ your birthday?', s: 'your birthday', k: 'is' }, { t: 'How old ___ your sister?', s: 'your sister', k: 'is' },
+  { t: 'Why ___ he sad?', s: 'he', k: 'is' }, { t: 'Who ___ your best friend?', s: 'your best friend', k: 'is' }, { t: 'How much ___ this book?', s: 'this book', k: 'is' },
+  { t: 'Where ___ my shoes?', s: 'my shoes', k: 'are' }, { t: 'How ___ you today?', s: 'you', k: 'are' }, { t: 'How old ___ your parents?', s: 'your parents', k: 'are' },
+  { t: 'Why ___ they late?', s: 'they', k: 'are' }, { t: 'Who ___ those boys?', s: 'those boys', k: 'are' }, { t: 'How much ___ the apples?', s: 'the apples', k: 'are' },
+];
+function pomocne() {
+  const q = lizni('pomocne', POMOC), tri = q.k === 'does' || q.k === 'is';
+  const osoba = tri ? `{${velke(q.s)}} je 3. osoba jednotného čísla` : q.s === 'you' ? '{You} se chová jako množné číslo' : `{${velke(q.s)}} je množné číslo`;
+  const proc = q.v ? `Ve větě je sloveso {${q.v}} a ${osoba} → {${q.k}}.` : `Chybí tu sloveso být a ${osoba} → {${q.k}}.`;
+  const chyby = {};
+  ['do', 'does', 'is', 'are'].filter(x => x !== q.k).forEach(x => {
+    const be = x === 'is' || x === 'are', xTri = x === 'does' || x === 'is';
+    if (be !== !q.v) chyby[x] = q.v ? `Ve větě už sloveso je: {${q.v}}. Otázku k němu tvoří {do / does}, ne {${x}}.` : `Za podmětem {${q.s}} žádné další sloveso není, takže {${x}} nemá komu pomáhat. Chybí tvar slovesa být.`;
+    else chyby[x] = `Druh slovesa máš dobře, ale {${x}} patří k {${xTri ? 'he, she, it' : be ? 'you, we, they' : 'I, you, we, they'}}. ${osoba} → {${q.k}}.`;
+  });
+  return {
+    druh: 'Doplň slovo do otázky', text: `{${q.t}}`,
+    moznosti: Uloha.zamichej(['do', 'does', 'is', 'are']).map(x => ({ klic: x, popis: `{${x}}` })), spravny: q.k,
+    ok: `✅ {${q.t.replace('___', q.k)}} ${proc}`, chyby,
+  };
+}
+
+/* ---- Stavba otázky ----------------------------------------------------------------- */
+// [tázací slovo, sloveso, tvar s -s, zbytek]
+const CINNOSTI = [
+  ['Where', 'live', 'lives', ''], ['When', 'get up', 'gets up', ''], ['What', 'eat', 'eats', ' for lunch'],
+  ['Why', 'learn', 'learns', ' English'], ['How', 'go', 'goes', ' to school'], ['When', 'play', 'plays', ' football'],
+  ['Where', 'buy', 'buys', ' bread'], ['What', 'read', 'reads', ' in bed'],
+];
+const TRI = ['she', 'he', 'your brother', 'Eva', 'your friend'], VIC = ['you', 'they', 'your parents', 'the girls', 'Tom and Eva'];
+const SBE = [['Where', 'my keys', 'are', ''], ['When', 'your birthday', 'is', ''], ['How old', 'your sister', 'is', ''], ['Why', 'they', 'are', ' late'], ['Who', 'that man', 'is', ''],
+  ['How', 'your grandparents', 'are', ''], ['Where', 'the bathroom', 'is', ''], ['Why', 'the children', 'are', ' sad']];
+const SCAN = [['What', 'you', 'cook', ''], ['Where', 'we', 'park', ''], ['How', 'I', 'help', ' you'], ['When', 'she', 'come', ''], ['Who', 'he', 'ask', ''], ['Where', 'they', 'swim', ''], ['What', 'your brother', 'play', '']];
+function stavba() {
+  const typ = lizni('stavba', ['does', 'do', 'be', 'can', 'does']);
+  let sp, ch, druh, dilky;
+  if (typ === 'does') {
+    const [w, v, vs, z] = lizni('cin', CINNOSTI), s = lizni('tri', TRI);
+    dilky = [w, s, v + z]; sp = `${w} does ${s} ${v}${z}?`;
+    ch = [[`${w} ${s} ${vs}${z}?`, 'Chybí pomocné sloveso. Takhle vypadá oznamovací věta, ne otázka – za tázací slovo patří {does}.'],
+      [`${w} do ${s} ${v}${z}?`, `{${velke(s)}} je 3. osoba jednotného čísla, proto {does}, ne {do}.`],
+      [`${w} does ${s} ${vs}${z}?`, `Koncovku {-s} už nese {does}. Hlavní sloveso zůstane v základním tvaru: {${v}}.`]];
+    druh = '{Does} nese koncovku, hlavní sloveso je v základním tvaru.';
+  } else if (typ === 'do') {
+    const [w, v, , z] = lizni('cin', CINNOSTI), s = lizni('vic', VIC);
+    dilky = [w, s, v + z]; sp = `${w} do ${s} ${v}${z}?`;
+    ch = [[`${w} ${s} ${v}${z}?`, 'Chybí pomocné sloveso. Za tázací slovo patří {do}.'],
+      [`${w} does ${s} ${v}${z}?`, `{Does} patří k {he, she, it}. K {${s}} patří {do}.`],
+      [`${w} ${s} do ${v}${z}?`, `Slova jsou správná, ale {do} musí stát před podmětem {${s}}.`]];
+    druh = 'Tázací slovo + {do} + podmět + sloveso.';
+  } else if (typ === 'be') {
+    const [w, s, b, z] = lizni('sbe', SBE), j = b === 'is' ? 'are' : 'is', d = b === 'is' ? 'does' : 'do';
+    dilky = [w, s, 'be' + z]; sp = `${w} ${b} ${s}${z}?`;
+    ch = [[`${w} ${s} ${b}${z}?`, `Pořadí je jako v oznamovací větě. V otázce jde {${b}} před podmět.`],
+      [`${w} ${j} ${s}${z}?`, `{${velke(s)}} je ${b === 'is' ? 'jednotné' : 'množné'} číslo, patří k němu {${b}}.`],
+      [`${w} ${d} ${s} ${b}${z}?`, `Sloveso být tvoří otázku samo, bez {${d}}. Stačí ho dát před podmět.`]];
+    druh = 'Sloveso být se jen prohodí s podmětem.';
+  } else {
+    const [w, s, v, z] = lizni('scan', SCAN), d = s === 'she' || s === 'he' || s === 'your brother' ? 'does' : 'do';
+    dilky = [w, s, 'can', v + z]; sp = `${w} can ${s} ${v}${z}?`;
+    ch = [[`${w} ${s} can ${v}${z}?`, 'Pořadí je jako v oznamovací větě. V otázce jde {can} před podmět.'],
+      [`${w} ${d} ${s} can ${v}${z}?`, `{Can} tvoří otázku samo, bez {${d}}.`],
+      [`${w} can ${s} to ${v}${z}?`, `Po {can} je sloveso bez {to}: {can ${v}}.`]];
+    druh = '{Can} se prohodí s podmětem a sloveso je bez {to}.';
+  }
+  const chyby = {}; ch.forEach(([k, p]) => { chyby[k] = p; });
+  return {
+    druh: 'Která otázka je z těchto slov složená správně?', text: `{${dilky.join(' / ')}}`, trida: 'dlouhe',
+    moznosti: Uloha.zamichej([sp, ...ch.map(x => x[0])]).map(k => ({ klic: k, popis: `{${k}}` })), spravny: sp,
+    ok: `✅ {${sp}} ${druh}`, chyby,
+  };
+}
+
+/* ---- Seřaď otázku ------------------------------------------------------------------ */
+const ROLE = { Q: 'tázací slovo', P: 'pomocné sloveso', B: 'sloveso být', S: 'podmět (kdo, co)', V: 'hlavní sloveso', Z: 'zbytek věty', N: 'to, čeho počet nebo množství zjišťujeme' };
+const RADY = [
+  ['where/Q does/P your_uncle/S work/V', 'Kde pracuje tvůj strýc?'], ['when/Q do/P the_shops/S open/V', 'Kdy otevírají obchody?'],
+  ['what/Q do/P you/S do/V after_school/Z', 'Co děláš po škole?'], ['why/Q does/P she/S learn/V German/Z', 'Proč se učí německy?'],
+  ['how/Q do/P they/S travel/V to_school/Z', 'Jak cestují do školy?'], ['where/Q are/B my_new_shoes/S', 'Kde jsou moje nové boty?'],
+  ['who/Q is/B that_tall_man/S', 'Kdo je ten vysoký muž?'], ['how_old/Q is/B your_little_brother/S', 'Kolik je tvému malému bratrovi?'],
+  ['why/Q are/B the_children/S so_happy/Z', 'Proč jsou ty děti tak šťastné?'], ['what/Q can/P we/S buy/V for_Mum/Z', 'Co můžeme koupit mámě?'],
+  ['where/Q can/P I/S wash/V my_hands/Z', 'Kde si můžu umýt ruce?'], ['how_many/Q eggs/N do/P you/S need/V', 'Kolik vajec potřebuješ?'],
+  ['how_much/Q does/P this_game/S cost/V', 'Kolik stojí tahle hra?'], ['how_much/Q juice/N do/P they/S drink/V', 'Kolik džusu vypijí?'],
+  ['what_time/Q does/P the_film/S start/V', 'V kolik hodin začíná film?'], ['when/Q can/P you/S come/V to_my_house/Z', 'Kdy ke mně můžeš přijít?'],
+];
+function serad() {
+  const [rada, cs] = lizni('serad', RADY);
+  return { druh: 'Seřaď otázku – klepej na slova popořadě', cs, konec: '?', slova: rada.split(' ').map(x => { const [s, r] = x.split('/'); return [s.replace(/_/g, ' '), r]; }) };
+}
+
+const GENERATORY = { slovo, prirad, kolik, pomocne, stavba, serad };
+
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+
+</script>
+</body>
+</html>

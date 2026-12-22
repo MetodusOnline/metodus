@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slovo a věta</title>
+  <meta name="description" data-kat content="Slovo a věta: Poznej větu, dej jí velké písmeno, mezery i znaménko a slož ji ze slov. Interaktivní lekce – Český jazyk, 1.–2. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Slovo a věta – Metodus">
+  <meta property="og:description" content="Slovo a věta: Poznej větu, dej jí velké písmeno, mezery i znaménko a slož ji ze slov. Interaktivní lekce – Český jazyk, 1.–2. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    /* Písmo úloh je větší než jinde – čte ho začínající čtenář. */
+    .zadani { font-size: var(--pismo-xl); color: var(--text); }
+    .karta { gap: var(--m3); min-width: min(320px, 100%); }
+    .obrazek { font-size: clamp(4.5rem, 20vw, 7rem); }
+    .napis { font-size: clamp(1.7rem, 7vw, 2.8rem); font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+    .hint { font-size: var(--pismo-l); color: var(--text-muted); }
+    .moznosti { max-width: 100%; }
+    .moznosti button { max-width: 100%; min-height: 60px; justify-content: center; font-size: clamp(1.35rem, 5vw, 1.8rem); font-weight: 700; }
+    .moznosti.dve button { font-size: clamp(1.25rem, 5vw, 1.6rem); }
+    .odezva { font-size: var(--pismo-xl); }
+
+    .stavba { display: flex; flex-wrap: wrap; gap: var(--m2); justify-content: center; }
+    .misto {
+      min-width: 56px; min-height: 64px; padding: var(--m1) var(--m2); border: 2px dashed var(--border-strong); border-radius: var(--radius);
+      display: inline-flex; align-items: center; justify-content: center; font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 700;
+    }
+    .misto.slovo { min-width: 92px; }
+    .misto.plne { border-style: solid; background: var(--bg-elevated); }
+    .moznosti.dilky button { min-width: 60px; }
+    .moznosti.dilky button:disabled { opacity: .25; }
+
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+    .dira { display: inline-block; min-width: .7em; border-bottom: 5px solid var(--accent); margin-left: .1em; }
+  </style>
+</head>
+<body>
+  <h1>Slovo a věta</h1>
+  <p class="podtitul">Poznej větu, dej jí velké písmeno, mezery i znaménko a slož ji ze slov.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Slovo a věta</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p><b>Slovo</b> pojmenuje jednu věc: pes. <b>Věta</b> už něco řekne: Pes spí doma. Věta se skládá ze slov.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Věta Pes spí doma. Na začátku je velké písmeno, mezi slovy jsou mezery a na konci je tečka."><rect class="a" x="24" y="70" width="84" height="54" rx="8"/><rect class="bez" x="126" y="70" width="84" height="54" rx="8"/><rect class="bez" x="228" y="70" width="92" height="54" rx="8"/><rect class="b" x="324" y="70" width="20" height="54" rx="6"/><text x="66" y="106" style="font-size:27px">Pes</text><text x="168" y="106" style="font-size:27px">spí</text><text x="274" y="106" style="font-size:27px">doma</text><circle class="p" cx="334" cy="106" r="4"/><text class="ta" x="66" y="34">velké písmeno</text><path class="c" d="M66 42V62M60 55L66 62L72 55"/><text class="tb" x="318" y="34">tečka</text><path class="c" d="M334 42V62M328 55L334 62L340 55"/><path class="c" d="M117 158V132M111 139L117 132L123 139M219 158V132M213 139L219 132L225 139"/><text x="168" y="178">mezi slovy je mezera</text><text class="tm" x="180" y="204">tři slova = jedna věta</text></svg>
+          <figcaption>Věta má velké písmeno na začátku, mezery mezi slovy a tečku na konci.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Začátek</h3><p>První slovo píšeme s <b>velkým písmenem</b>.</p></article>
+        <article class="vyklad-karta"><h3>Konec</h3><p>Na konci je <b>tečka</b>. Když se ptáme, je tam <b>otazník</b>: Kde je pes?</p></article>
+        <article class="vyklad-karta"><h3>Mezery</h3><p>Mezi slovy je vždy <b>mezera</b>. Slovo uvnitř mezeru nemá.</p></article>
+      </div>
+      <p>I malé slovo je slovo. Věta <b>Pes je v boudě.</b> má čtyři slova: Pes – je – v – boudě.</p>
+      <p>Když větu píšeš, řekni si ji nejdřív celou nahlas. Potom ji napiš slovo po slovu. Nakonec se podívej, jestli nechybí tečka.</p>
+      <aside class="zapamatuj">Velké písmeno, mezery, tečka nebo otazník. To má každá věta.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: oprav větu</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Oprav větu: <b>kočkapije mléko</b></p>
+      <ol class="kroky">
+        <li>Hledám slova: kočka – pije – mléko. Jsou <b>tři</b>.</li>
+        <li>Dám mezi ně <b>mezery</b>: kočka pije mléko</li>
+        <li>Začátek věty: <b>K</b> bude velké.</li>
+        <li>Věta nic nechce vědět. Na konec dám <b>tečku</b>.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Kočka pije mléko.</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="druh" class="active">Slovo, nebo věta?</button>
+    <button data-rezim="spravne">Která je správně?</button>
+    <button data-rezim="znamenko">Tečka, nebo otazník?</button>
+    <button data-rezim="mezery">Mezery</button>
+    <button data-rezim="serad">Seřaď slova</button>
+    <button data-rezim="pocet">Kolik slov?</button>
+    <button data-rezim="kObrazku">Věta k obrázku</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    Věta začíná <b>velkým písmenem</b>. Mezi slovy jsou <b>mezery</b>. Na konci je <b>tečka</b>, a když se ptáme, <b>otazník</b>.
+    I <b>v</b>, <b>a</b> nebo <b>na</b> je slovo.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_cj1_vety', $('skore'));
+let rezim = 'druh';
+const { zamichej, nahodne, nahodneCislo } = Uloha;
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = zamichej(pole);
+    // nový balíček nesmí začít položkou, kterou ten minulý skončil
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+const velke = t => t.charAt(0).toLocaleUpperCase('cs') + t.slice(1);
+const male = t => t.charAt(0).toLocaleLowerCase('cs') + t.slice(1);
+const napis = t => `<div class="napis">${t}</div>`;
+
+/* ---- Slovo, nebo věta ---------------------------------------------------------------- */
+const JEDNOSLOVA = ['strom', 'maminka', 'velký', 'škola', 'běží', 'autobus', 'červená', 'kamarád', 'zmrzlina', 'rychle', 'medvídek', 'spí', 'knížka', 'okno', 'veselý', 'sluníčko'];
+const KRATKE = ['Pes štěká.', 'Venku prší.', 'Máma vaří.', 'Eva čte.', 'Auto jede.', 'Svítí slunce.', 'Děti si hrají.', 'Kos zpívá.', 'Kdo je to?', 'Táta přišel domů.', 'Kočka spí.', 'Mám hlad.', 'Kde je míč?', 'Sněží.', 'Vlak už jede.', 'Babička peče koláč.'];
+const DRUH = [...JEDNOSLOVA.map(t => ({ t, v: false })), ...KRATKE.map(t => ({ t, v: true }))];
+function druh() {
+  const q = lizni('druh', DRUH);
+  const jedno = !q.t.includes(' ');
+  return {
+    zadani: 'Je to slovo, nebo věta?', karta: napis(q.t), trida: 'dve',
+    moznosti: [{ klic: 'slovo', popis: 'jen slovo' }, { klic: 'veta', popis: 'celá věta' }],
+    spravny: q.v ? 'veta' : 'slovo',
+    ok: q.v ? (jedno ? '✅ Věta. Něco říká, má velké písmeno a tečku. I jedno slovo může být věta!' : '✅ Věta. Něco říká, má velké písmeno a znaménko na konci.') : '✅ Slovo. Je jedno a nemá velké písmeno ani tečku.',
+    chyby: q.v
+      ? { slovo: jedno ? 'Podívej se: je tu velké písmeno i tečka. A něco se dozvíš.' : 'Slov je tu víc a dohromady něco říkají.' }
+      : { veta: `„${velke(q.t)}“ je tu samo. Chybí velké písmeno na začátku i tečka na konci.` },
+  };
+}
+
+/* ---- Banka vět (bez jmen uvnitř, druhé slovo je vždy s malým písmenem) ------------------- */
+const VETY = [
+  'Pes běží do boudy.', 'Kočka spí na gauči.', 'Táta jede do práce.', 'Máma vaří polévku.', 'Děti jdou do školy.', 'Žába skáče do vody.',
+  'Naše babička peče koláč.', 'Vlak stojí na nádraží.', 'Medvěd spí v jeskyni.', 'Pták sedí na stromě.', 'Kluci hrají fotbal.', 'Míč leží pod stolem.',
+  'Holka maluje obrázek.', 'Ryba plave ve vodě.', 'Moje sestra čte knihu.', 'Včela letí na květ.', 'Slunce svítí do okna.', 'Myš utekla do díry.',
+];
+const OTAZKY = [
+  'Kde je moje čepice?', 'Kam jede ten vlak?', 'Kdo rozbil okno?', 'Máš doma psa?', 'Kdy půjdeme ven?', 'Proč pláče miminko?', 'Co je v krabici?', 'Umíš jezdit na kole?',
+  'Kolik stojí ten rohlík?', 'Jak se máš?', 'Chceš kousek dortu?', 'Kde bydlí veverka?', 'Kdo klepe na dveře?', 'Půjdeš se mnou ven?',
+];
+const hola = v => v.slice(0, -1);
+
+/* ---- Která věta je napsaná správně --------------------------------------------------------- */
+function spravne() {
+  const v = lizni('spravne', [...VETY, ...OTAZKY]);
+  const s = v.split(' ');
+  const i = nahodneCislo(1, s.length - 2 > 0 ? s.length - 2 : 1);
+  const uprostred = s.map((x, k) => k === i ? velke(x) : x).join(' ');
+  const otaz = v.endsWith('?');
+  const konec = otaz ? '?' : '.';
+  const slovoUprostred = s[i].length === 1 ? s[i].toLocaleUpperCase('cs') : velke(s[i]).replace(/[.?]$/, '');
+  const chyby = {
+    zacatek: 'Chybí velké písmeno na začátku věty.',
+    konec: `Začátek je dobře. Na konci ale chybí ${otaz ? 'otazník' : 'tečka'}.`,
+    stred: `Slovo „${slovoUprostred}“ není první. Velké písmeno tam nepatří.`,
+  };
+  return {
+    zadani: 'Která věta je napsaná správně?', trida: 'dlouhe',
+    moznosti: zamichej([{ klic: 'ok', popis: v }, { klic: 'zacatek', popis: male(v) }, { klic: 'konec', popis: hola(v) }, { klic: 'stred', popis: uprostred }]),
+    spravny: 'ok', ok: `✅ Ano. Velké písmeno je na začátku a na konci je ${konec === '?' ? 'otazník' : 'tečka'}.`, chyby,
+  };
+}
+
+/* ---- Tečka, nebo otazník ---------------------------------------------------------------------- */
+function znamenko() {
+  const otaz = Math.random() < .5;
+  const v = otaz ? lizni('zn_o', OTAZKY) : lizni('zn_v', VETY);
+  return {
+    zadani: 'Co patří na konec věty?', karta: napis(hola(v) + '<span class="dira" aria-label="chybí znaménko">&nbsp;</span>'), trida: 'dve',
+    moznosti: [{ klic: '.', popis: '. &nbsp;tečka' }, { klic: '?', popis: '? &nbsp;otazník' }],
+    spravny: otaz ? '?' : '.',
+    ok: otaz ? `✅ ${v} Věta se ptá, proto má otazník.` : `✅ ${v} Věta něco oznamuje, proto má tečku.`,
+    chyby: otaz ? { '.': 'Tečka tu nestačí. Věta se na něco ptá a čeká odpověď.' } : { '?': 'Tahle věta se neptá. Něco nám říká.' },
+  };
+}
+
+/* ---- Mezery mezi slovy --------------------------------------------------------------------------- */
+function mezery() {
+  const v = lizni('mezery', [...VETY, ...OTAZKY].filter(x => /[^ .?]{4}/.test(x)));
+  const s = v.split(' ');
+  const bez = x => x.replace(/[.?]$/, '');
+  const i = nahodneCislo(0, s.length - 2);
+  const slepene = s.slice(0, i).concat(s[i] + s[i + 1], s.slice(i + 2)).join(' ');
+  // roztrhnout se dá jen delší slovo a nikdy uprostřed ch
+  const kde = nahodne(s.map((x, k) => k).filter(k => bez(s[k]).length >= 4));
+  let rez = Math.floor(bez(s[kde]).length / 2);
+  if (s[kde].slice(rez - 1, rez + 1).toLowerCase() === 'ch') rez++;
+  const trh = s.map((x, k) => k === kde ? x.slice(0, rez) + ' ' + x.slice(rez) : x).join(' ');
+  return {
+    zadani: 'Která věta má správné mezery?', trida: 'dlouhe',
+    moznosti: zamichej([{ klic: 'ok', popis: v }, { klic: 'slepene', popis: slepene }, { klic: 'trh', popis: trh }]),
+    spravny: 'ok', ok: '✅ Ano. Mezera je mezi všemi slovy a žádné slovo není roztržené.',
+    chyby: {
+      slepene: `„${bez(s[i])}“ a „${bez(s[i + 1])}“ jsou dvě slova. Tady mezi nimi mezera chybí.`,
+      trh: `Slovo „${bez(s[kde])}“ patří k sobě. Tady je v něm mezera navíc.`,
+    },
+  };
+}
+
+/* ---- Seřaď slova ------------------------------------------------------------------------------------
+   Velké písmeno prozradí první slovo a znaménko poslední; prostřední dvojice se prohodit nedá,
+   takže každá věta z banky má jen jedno správné pořadí. */
+const RADY = [...VETY, 'Kde je moje čepice?', 'Kam jede ten vlak?', 'Kdo rozbil okno?', 'Máš doma psa?', 'Co je v krabici?', 'Kolik stojí ten rohlík?', 'Kdo klepe na dveře?'];
+function serad() {
+  const v = lizni('serad', RADY);
+  const cil = v.split(' ');
+  let dilky;
+  do dilky = zamichej(cil); while (dilky.join(' ') === v);
+  return {
+    zadani: 'Seřaď slova do věty.', ok: `✅ ${v}`, reseni: v,
+    skladej: {
+      dilky, cil, mista: 'slovo',
+      chyba: (d, i) => i === 0 ? `„${d.replace(/[.?]$/, '')}“ nemá velké písmeno. Najdi slovo, které ho má.`
+        : /[.?]$/.test(d) ? `Za slovem „${hola(d)}“ je ${d.endsWith('?') ? 'otazník' : 'tečka'}. Patří až na konec.`
+        : `„${cil.slice(0, i).join(' ')} ${d}…“ – to nezní dobře. Zkus jiné slovo.`,
+    },
+  };
+}
+
+/* ---- Kolik slov má věta ------------------------------------------------------------------------------- */
+const POCTY = ['Prší.', 'Pes štěká.', 'Venku fouká vítr.', 'Máma je v kuchyni.', 'Mám psa a kočku.', 'Jdeme spolu do lesa.', 'Na stole je velký dort.', 'V lese roste mnoho hub.', 'Táta umyl nové auto.', 'Kdo má dnes narozeniny?',
+  'Kluci staví na zahradě hrad.', 'Mám ráda jahody a maliny.', 'U rybníka sedí malá žába.', 'Půjdeme dnes do kina?', 'Sova v noci loví myši.', 'Ježek spí.', 'Naše kočka má tři koťata.', 'Děda čte noviny.', 'Dám si čaj s medem.', 'Eva a Petr jdou do školy.'];
+const slov = n => Uloha.tvar(n, 'slovo', 'slova', 'slov');
+function pocet() {
+  const v = lizni('pocet', POCTY);
+  const n = v.split(' ').length;
+  const malicke = v.split(' ').find(x => x.length === 1);
+  const vse = [
+    [n - 1, malicke ? `To je o jedno méně. I malé „${malicke}“ je slovo.` : 'To je o jedno méně. Ukaž si prstem na každé slovo.'],
+    [n + 1, 'To je o jedno víc. Nové slovo začíná až za mezerou.'],
+    [n + 2, 'To je moc. Nepočítej slabiky ani písmena, jen slova.'],
+    [n - 2, 'To je málo. Čti pomalu a za každé slovo zvedni prst.'],
+  ].filter(x => x[0] > 0);
+  const volby = zamichej(vse).slice(0, 3);
+  return {
+    zadani: 'Kolik slov má věta?', karta: napis(v), trida: 'velke',
+    moznosti: zamichej([n, ...volby.map(x => x[0])]).map(x => ({ klic: String(x), popis: String(x) })),
+    spravny: String(n), ok: `✅ ${slov(n)}: ${v.replace(/[.?]$/, '').split(' ').join(' – ')}.`,
+    chyby: Object.fromEntries(volby.map(([x, t]) => [String(x), t])),
+  };
+}
+
+/* ---- Věta k obrázku --------------------------------------------------------------------------------------- */
+const OBRAZKY = [
+  ['🐟', 'ryba', 'Plave ve vodě a má ploutve.', { 'Sedí na stromě a zpívá.': 'Na stromě zpívá pták.', 'Jede po silnici.': 'Po silnici jezdí auto.' }],
+  ['🐘', 'slon', 'Má dlouhý chobot.', { 'Má dlouhý krk.': 'Dlouhý krk má žirafa.', 'Má na zádech ulitu.': 'Ulitu má hlemýžď.' }],
+  ['🐝', 'včela', 'Létá z květu na květ.', { 'Leze po zemi a syčí.': 'Po zemi leze a syčí had.', 'Plave pod vodou.': 'Pod vodou plave ryba.' }],
+  ['🚗', 'auto', 'Jede po silnici.', { 'Letí nad mraky.': 'Nad mraky letí letadlo.', 'Jede po kolejích.': 'Po kolejích jede vlak.' }],
+  ['🚆', 'vlak', 'Jede po kolejích.', { 'Pluje po moři.': 'Po moři pluje loď.', 'Stojí na zahradě a kvete.': 'Na zahradě kvete květina.' }],
+  ['✈️', 'letadlo', 'Letí vysoko v oblacích.', { 'Pluje po řece.': 'Po řece pluje loď.', 'Orá na poli.': 'Na poli orá traktor.' }],
+  ['🔑', 'klíč', 'Odemkneme s ním dveře.', { 'Zametáme s ním podlahu.': 'Podlahu zametáme koštětem.', 'Jíme s ním polévku.': 'Polévku jíme lžící.' }],
+  ['🧹', 'koště', 'Zametáme s ním podlahu.', { 'Stříháme s ním papír.': 'Papír stříháme nůžkami.', 'Píšeme s ním do sešitu.': 'Do sešitu píšeme tužkou nebo perem.' }],
+  ['✂️', 'nůžky', 'Stříháme s nimi papír.', { 'Zatloukáme s nimi hřebík.': 'Hřebík zatlouká kladivo.', 'Čistíme si s nimi zuby.': 'Zuby čistí kartáček.' }],
+  ['🌙', 'měsíc', 'Svítí na nebi v noci.', { 'Roste na zahradě.': 'Na zahradě rostou květiny a stromy.', 'Hřeje nás v létě.': 'V létě nás hřeje slunce.' }],
+  ['☔', 'deštník', 'Schováme se pod ním před deštěm.', { 'Jezdíme na něm s kopce.': 'S kopce jezdíme na sáňkách.', 'Pijeme z něj čaj.': 'Čaj pijeme z hrnku.' }],
+  ['⛄', 'sněhulák', 'Postavíme ho ze sněhu.', { 'Upečeme ho v troubě.': 'V troubě se peče koláč.', 'Koupeme se v něm.': 'Koupeme se ve vaně nebo v rybníku.' }],
+  ['🍎', 'jablko', 'Roste na stromě a dá se jíst.', { 'Obouváme si ho na nohu.': 'Na nohu si obouváme botu.', 'Snesla ho slepice.': 'Slepice snesla vejce.' }],
+  ['🥚', 'vejce', 'Snesla ho slepice.', { 'Utrhli jsme ho ze stromu.': 'Ze stromu utrhneme jablko nebo hrušku.', 'Vykopali jsme ho ze země.': 'Ze země vykopeme bramboru.' }],
+  ['🛏️', 'postel', 'V noci v ní spíme.', { 'Vaříme v ní oběd.': 'Oběd vaříme v hrnci.', 'Jezdíme v ní do školy.': 'Do školy jezdíme autem nebo autobusem.' }],
+  ['🐸', 'žába', 'Skáče u rybníka a kváká.', { 'Štěká a hlídá dům.': 'Štěká a dům hlídá pes.', 'Nosí na hlavě parohy.': 'Parohy má jelen.' }],
+  ['📖', 'kniha', 'Čteme si v ní pohádky.', { 'Kopeme do ní na hřišti.': 'Na hřišti kopeme do míče.', 'Nosíme ji na hlavě v zimě.': 'V zimě nosíme na hlavě čepici.' }],
+  ['🐑', 'ovce', 'Dává nám vlnu na svetr.', { 'Dělá nám med.': 'Med dělají včely.', 'Snáší nám vejce.': 'Vejce snáší slepice.' }],
+];
+function kObrazku() {
+  const [z, nazev, v, jine] = lizni('kObrazku', OBRAZKY);
+  const chyby = {};
+  for (const [k, t] of Object.entries(jine)) chyby[k] = t;
+  return {
+    zadani: 'Která věta se hodí k obrázku?', karta: `<div class="obrazek">${z}</div><div class="hint">${nazev}</div>`, trida: 'dlouhe',
+    moznosti: zamichej([v, ...Object.keys(jine)]).map(x => ({ klic: x, popis: x })),
+    spravny: v, ok: '✅ Ano, tahle věta k obrázku patří.', chyby,
+  };
+}
+
+const REZIMY = { druh, spravne, znamenko, mezery, serad, pocet, kObrazku };
+
+/* ---- Zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  const p = $('plocha');
+  Uloha.zrusPosun();
+  p.innerHTML = `<div class="zadani">${q.zadani}</div>${q.karta ? `<div class="karta">${q.karta}</div>` : ''}`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  const prodleva = napoprve => (napoprve ? 1800 : 3400) + (q.navic || 0);
+  if (q.skladej) { skladej(p, q, odezva, prodleva); return; }
+  Uloha.vyber({
+    kam: p, odezva, trida: q.trida || '',
+    moznosti: q.moznosti, spravnyKlic: q.spravny,
+    zpravaOk: q.ok, zpravaChyba: k => q.chyby[k] || 'Ještě ne – zkus jinou možnost.',
+    poSpravne: skore.vyhodnot, dalsi: novaUloha, prodleva,
+  });
+  p.appendChild(odezva);
+}
+
+/* Skládání klepáním: dílky se kladou zleva doprava, chybný dílek se jen vysvětlí. */
+function skladej(p, q, odezva, prodleva) {
+  const { dilky, cil, mista, chyba } = q.skladej;
+  const stavba = document.createElement('div');
+  stavba.className = 'stavba';
+  cil.forEach(() => {
+    const m = document.createElement('span');
+    m.className = 'misto' + (mista ? ' ' + mista : '');
+    stavba.appendChild(m);
+  });
+  const nabidka = document.createElement('div');
+  nabidka.className = 'moznosti dilky';
+  const stav = { chyboval: false, hotovo: false };
+  let hotovo = 0;
+  dilky.forEach(d => {
+    const b = document.createElement('button');
+    b.dataset.klic = d;
+    b.textContent = d;
+    b.addEventListener('click', () => {
+      if (stav.hotovo) return;
+      const sedi = d === cil[hotovo];
+      if (sedi) {
+        const m = stavba.children[hotovo];
+        m.textContent = d;
+        m.classList.add('plne');
+        hotovo++;
+        if (hotovo < cil.length) {
+          b.disabled = true;
+          odezva.className = 'odezva';
+          odezva.textContent = '';
+          nabidka.querySelector('button:not(:disabled)').focus({ preventScroll: true });
+          return;
+        }
+      }
+      Uloha.odpoved({
+        prvek: b, spravne: sedi, stav, odezva,
+        zpravaOk: q.ok, zpravaChyba: () => chyba(d, hotovo),
+        poSpravne: skore.vyhodnot, dalsi: novaUloha, prodleva,
+      });
+    });
+    nabidka.appendChild(b);
+  });
+  p.append(stavba, nabidka, odezva);
+  Uloha.ohlas('otazka', { stav, reseni: q.reseni });
+}
+
+let uloha = null;
+function novaUloha() { uloha = REZIMY[rezim](); poloz(uloha); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

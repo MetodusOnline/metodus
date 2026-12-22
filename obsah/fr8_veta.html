@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Francouzština: stavba věty</title>
+  <meta name="description" data-kat content="Francouzština: stavba věty: Zápor, otázky, blízká budoucnost, shoda přídavného jména a stažené členy au a du. Interaktivní lekce – Další cizí jazyk, 8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Francouzština: stavba věty – Metodus">
+  <meta property="og:description" content="Francouzština: stavba věty: Zápor, otázky, blízká budoucnost, shoda přídavného jména a stažené členy au a du. Interaktivní lekce – Další cizí jazyk, 8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .veta { font-size: var(--pismo-xl); font-weight: 600; line-height: 1.45; max-width: 640px; overflow-wrap: anywhere; }
+    .veta .mezera { color: var(--accent); border-bottom: 2px dashed var(--accent); padding: 0 var(--m3); }
+    .preklad { color: var(--text-muted); font-size: var(--pismo-m); max-width: 640px; }
+    .moznosti button { max-width: 100%; white-space: normal; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+    table.tvary { border-collapse: collapse; font-size: var(--pismo-s); margin: var(--m3) 0; }
+    table.tvary :is(td, th) { border: 1px solid var(--border-strong); padding: 6px 10px; text-align: left; }
+    table.tvary th { background: var(--bg-control); color: var(--text-muted); font-weight: 600; }
+    /* francouzština uvnitř české věty musí být poznat na pohled */
+    :is(.vyklad p, .zapamatuj, .vyklad figcaption, .ukazka-kroky, .napoveda, .odezva, .preklad) span[lang="fr"] { font-style: italic; }
+  </style>
+</head>
+<body>
+  <h1>Francouzština: stavba věty</h1>
+  <p class="podtitul">Zápor, otázky, blízká budoucnost, shoda přídavného jména a stažené členy au a du.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak se staví francouzská věta</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Francouzská věta má pevné pořadí: <b>kdo – sloveso – zbytek</b>. Zápor má <b>dvě části</b>, které sloveso
+            obejmou z obou stran: <span lang="fr"><b>ne</b> … <b>pas</b></span>. Před samohláskou a němým h se <span lang="fr">ne</span> krátí na <span lang="fr">n’</span>:
+            <span lang="fr">je <b>n’</b>aime <b>pas</b></span>.</p>
+          <p>Neurčitý člen <span lang="fr">un, une, des</span> se po záporu mění na <span lang="fr">de</span> (<span lang="fr">d’</span>): <span lang="fr">J’ai un chien</span> → <span lang="fr">Je n’ai pas <b>de</b> chien</span>.
+            Po <span lang="fr">être</span> se nemění a určitý člen <span lang="fr">le, la, les</span> zůstává také: <span lang="fr">Je n’aime pas <b>le</b> café</span>.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Tři věty rozložené do políček: Je regarde la télé; Je ne regarde pas la télé, kde ne a pas obklopují sloveso; Je vais regarder la télé, kde za vais stojí infinitiv."><text class="tm l" x="14" y="24">oznámení</text><g><rect class="bez" x="14" y="32" width="44" height="32" rx="6"/><rect class="a" x="106" y="32" width="84" height="32" rx="6"/><rect class="bez" x="248" y="32" width="98" height="32" rx="6"/></g><g lang="fr"><text x="36" y="53">Je</text><text x="148" y="53">regarde</text><text x="297" y="53">la télé</text></g><text class="tm l" x="14" y="92">zápor</text><rect class="bez" x="14" y="100" width="44" height="32" rx="6"/><rect class="b" x="62" y="100" width="40" height="32" rx="6"/><rect class="a" x="106" y="100" width="84" height="32" rx="6"/><rect class="b" x="194" y="100" width="50" height="32" rx="6"/><rect class="bez" x="248" y="100" width="98" height="32" rx="6"/><g lang="fr"><text x="36" y="121">Je</text><text x="82" y="121">ne</text><text x="148" y="121">regarde</text><text x="219" y="121">pas</text><text x="297" y="121">la télé</text></g><text class="tm l" x="14" y="160">chystám se</text><rect class="bez" x="14" y="168" width="44" height="32" rx="6"/><rect class="g" x="62" y="168" width="58" height="32" rx="6"/><rect class="a" x="124" y="168" width="120" height="32" rx="6"/><rect class="bez" x="248" y="168" width="98" height="32" rx="6"/><g lang="fr"><text x="36" y="189">Je</text><text x="91" y="189">vais</text><text x="184" y="189">regarder</text><text x="297" y="189">la télé</text></g></svg>
+          <figcaption><span lang="fr">Ne</span> a <span lang="fr">pas</span> obejmou sloveso. Po <span lang="fr">vais</span> stojí sloveso v infinitivu.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Otázka ano/ne</h3><p>Buď jen zvedneš hlas: <span lang="fr">Tu aimes le sport ?</span>, nebo dáš na začátek <span lang="fr">est-ce que</span>: <span lang="fr">Est-ce que tu aimes le sport ?</span> Před samohláskou <span lang="fr">est-ce qu’</span>.</p></article>
+        <article class="vyklad-karta"><h3>Tázací slova</h3><p><span lang="fr">où</span> kde, <span lang="fr">quand</span> kdy, <span lang="fr">comment</span> jak, <span lang="fr">pourquoi</span> proč, <span lang="fr">qui</span> kdo, <span lang="fr">combien</span> kolik, <span lang="fr">qu’est-ce que</span> co, <span lang="fr">quel / quelle</span> jaký, který.</p></article>
+        <article class="vyklad-karta"><h3>Blízká budoucnost</h3><p><span lang="fr">aller</span> v přítomném čase + infinitiv: <span lang="fr">je vais, tu vas, il va, nous allons, vous allez, ils vont</span> + <span lang="fr">manger</span>.</p></article>
+        <article class="vyklad-karta"><h3>Přídavné jméno</h3><p>Řídí se podstatným jménem: <span lang="fr">petit, petite, petits, petites</span>. Barvy a národnosti stojí <b>za</b> podstatným jménem: <span lang="fr">un chat noir</span>.</p></article>
+        <article class="vyklad-karta"><h3>Stažené členy</h3><p><span lang="fr">à + le = <b>au</b></span>, <span lang="fr">à + les = <b>aux</b></span>, <span lang="fr">de + le = <b>du</b></span>, <span lang="fr">de + les = <b>des</b></span>. S <span lang="fr">la</span> a <span lang="fr">l’</span> se nic nestahuje.</p></article>
+      </div>
+      <aside class="zapamatuj"><span lang="fr">ne</span> + sloveso + <span lang="fr">pas</span>. Po <span lang="fr">aller</span> infinitiv. <span lang="fr">à + le = au</span>, <span lang="fr">de + le = du</span>.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: věta s budoucností, členem a záporem</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Řekni francouzsky: „Emma dnes večer nepůjde do kina.“</p>
+      <ol class="kroky">
+        <li>„Nepůjde“ je blízká budoucnost: <span lang="fr">aller</span> + infinitiv. Emma = <span lang="fr">elle</span>, tvar je <span lang="fr">va</span>: <span lang="fr">Emma va aller…</span></li>
+        <li>„Do kina“ = <span lang="fr">à</span> + <span lang="fr">le cinéma</span>. <span lang="fr">À + le</span> se stáhne: <span lang="fr"><b>au</b> cinéma</span>.</li>
+        <li>Kladná věta zní: <span lang="fr">Emma va aller au cinéma ce soir.</span></li>
+        <li>V záporu obejmu <span lang="fr">ne … pas</span> to sloveso, které se časuje, tedy <span lang="fr">va</span>: <span lang="fr">ne va pas</span>.</li>
+        <li>Infinitiv <span lang="fr">aller</span> zůstane až za <span lang="fr">pas</span>.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ <span lang="fr">Emma ne va pas aller au cinéma ce soir.</span></p>
+    </div>
+  </details>
+
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="zapor" class="active">Zápor</button>
+    <button data-rezim="anone">Otázka ano/ne</button>
+    <button data-rezim="tazaci">Tázací slova</button>
+    <button data-rezim="budouci">Co se chystá</button>
+    <button data-rezim="pridavna">Přídavná jména</button>
+    <button data-rezim="stazene">Stažené členy</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Zápor:</b> <span lang="fr">ne (n’)</span> + sloveso + <span lang="fr">pas</span>; <span lang="fr">un, une, des</span> → <span lang="fr">de (d’)</span>, ale po <span lang="fr">être</span> se člen nemění.
+    <b>Otázka:</b> <span lang="fr">est-ce que (qu’)</span> + oznamovací věta. <b>Budoucnost:</b> <span lang="fr">vais, vas, va, allons, allez, vont</span> + infinitiv.
+    <b>Shoda:</b> ženský rod +<span lang="fr">e</span>, množné číslo +<span lang="fr">s</span>; zvláštní tvary <span lang="fr">blanche, belle, vieille, nouvelle, longue</span>.
+    <b>Členy:</b> <span lang="fr">à + le = au, à + les = aux, de + le = du, de + les = des</span>; <span lang="fr">à la, à l’, de la, de l’</span> se nestahují.
+  </p>
+
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_fr8_veta', $('skore'));
+let rezim = 'zapor';
+
+/* Zápis textů: {francouzsky} se obalí do <span lang="fr">, ___ je mezera k doplnění.
+   Před ? ! : ; je ve francouzštině pevná mezera, aby znaménko nezůstalo samo na řádku. */
+const pevne = t => t.replace(/ ([?!:;€%])/g, '\u00a0$1').replace(/(\d) (h|heures|euros|ans|minutes)(?![a-zé])/g, '$1\u00a0$2').replace(/ h (\d)/g, '\u00a0h\u00a0$1').replace(/\u00a0h (\d)/g, '\u00a0h\u00a0$1');
+const F = t => t.replace(/\{([^{}]*)\}/g, (_, x) => `<span lang="fr">${pevne(x)}</span>`)
+  .replace(/___/g, '<span class="mezera">…</span>');
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+const samohlaska = t => /^[aeiouyhàâéèêëîïôûœ]/i.test(t);
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+/* Z kandidátů [text, vysvětlení] vezme první n různých, které se liší od správné odpovědi. */
+function ruzne(spravna, kandidati, n = 3) {
+  const videne = new Set([spravna]), ven = [];
+  for (const k of kandidati) {
+    if (ven.length === n) break;
+    if (videne.has(k[0])) continue;
+    videne.add(k[0]); ven.push(k);
+  }
+  return ven;
+}
+
+/* ---- Zápor ------------------------------------------------------------------------
+   s podmět, v sloveso, r zbytek kladné věty, nr zbytek záporné věty (když se člen mění),
+   x = zvláštní chybná možnost s vysvětlením */
+const ZAPORY = [
+  { s: 'Je', v: 'parle', r: 'anglais', cz: 'Nemluvím anglicky.' },
+  { s: 'Tu', v: 'manges', r: 'à la cantine', cz: 'Nejíš v jídelně.' },
+  { s: 'Il', v: 'joue', r: 'au tennis', cz: 'On nehraje tenis.' },
+  { s: 'Nous', v: 'habitons', r: 'à Prague', cz: 'Nebydlíme v Praze.' },
+  { s: 'Vous', v: 'écoutez', r: 'la radio', cz: 'Neposloucháte rádio.' },
+  { s: 'Elles', v: 'regardent', r: 'le film', cz: 'Nedívají se na ten film.' },
+  { s: 'Léa', v: 'est', r: 'à la maison', cz: 'Léa není doma.' },
+  { s: 'Je', v: 'aime', r: 'le café', cz: 'Nemám rád(a) kávu.', x: ['Je n’aime pas de café.', 'Na {de} se mění jen {un, une, des}. Po {aimer} je určitý člen {le} a ten zůstává.'] },
+  { s: 'Hugo', v: 'aime', r: 'les maths', cz: 'Hugo nemá rád matematiku.', x: ['Hugo n’aime pas de maths.', 'Na {de} se mění jen {un, une, des}. Určitý člen {les} zůstává.'] },
+  { s: 'Tu', v: 'arrives', r: 'à l’heure', cz: 'Nepřicházíš včas.' },
+  { s: 'Mes amis', v: 'chantent', r: 'bien', cz: 'Moji kamarádi nezpívají dobře.' },
+  { s: 'Nous', v: 'travaillons', r: 'le dimanche', cz: 'V neděli nepracujeme.' },
+  { s: 'Je', v: 'ai', r: 'un chien', nr: 'de chien', cz: 'Nemám psa.' },
+  { s: 'Il', v: 'a', r: 'une sœur', nr: 'de sœur', cz: 'On nemá sestru.' },
+  { s: 'Tu', v: 'as', r: 'des frères', nr: 'de frères', cz: 'Nemáš bratry.' },
+  { s: 'Nous', v: 'avons', r: 'une voiture', nr: 'de voiture', cz: 'Nemáme auto.' },
+  { s: 'Emma', v: 'a', r: 'un ordinateur', nr: 'd’ordinateur', cz: 'Emma nemá počítač.' },
+  { s: 'Vous', v: 'avez', r: 'des amis ici', nr: 'd’amis ici', cz: 'Nemáte tady kamarády.' },
+  { s: 'Je', v: 'mange', r: 'une pomme', nr: 'de pomme', cz: 'Nejím jablko.' },
+  { s: 'Ils', v: 'cherchent', r: 'un hôtel', nr: 'd’hôtel', cz: 'Nehledají hotel.' },
+  { s: 'Ce', v: 'est', r: 'un chat', cz: 'To není kočka.', x: ['Ce n’est pas de chat.', 'Po slovese {être} se člen v záporu nemění: zůstává {un}.'] },
+  { s: 'Ce', v: 'est', r: 'une école', cz: 'To není škola.', x: ['Ce n’est pas d’école.', 'Po slovese {être} se člen v záporu nemění: zůstává {une}.'] },
+];
+const elize = (slovo, dalsi) => samohlaska(dalsi) ? slovo.slice(0, -1) + '’' + dalsi : `${slovo} ${dalsi}`;
+const klad = q => `${/^(Je|Ce)$/.test(q.s) ? elize(q.s, q.v) : `${q.s} ${q.v}`} ${q.r}.`;
+function zapor() {
+  const q = lizni('zapor', ZAPORY), nr = q.nr || q.r, N = elize('ne', q.v);
+  const spravna = `${q.s} ${N} pas ${nr}.`;
+  const hlavni = [], ostatni = [];
+  if (q.x) hlavni.push(q.x);
+  if (q.nr) hlavni.push([`${q.s} ${N} pas ${q.r}.`, `Po záporu se neurčitý člen {${q.r.split(' ')[0]}} mění na {${q.nr.startsWith('d’') ? 'd’' : 'de'}}.`]);
+  if (q.nr && q.nr.startsWith('d’')) hlavni.push([`${q.s} ${N} pas de ${q.nr.slice(2)}.`, 'Před samohláskou a němým h se {de} zkracuje na {d’}.']);
+  if (samohlaska(q.v)) ostatni.push([`${q.s} ne ${q.v} pas ${nr}.`, `Před samohláskou a němým h se {ne} zkracuje: {n’${q.v}}.`]);
+  ostatni.push([`${q.s} ne pas ${q.v} ${nr}.`, `{Ne} a {pas} nemají stát vedle sebe. Sloveso {${q.v}} patří mezi ně.`]);
+  ostatni.push([`${q.s} ${N} ${nr} pas.`, `{Pas} patří hned za sloveso {${q.v}}, ne na konec věty.`]);
+  if (!samohlaska(q.v)) ostatni.push([`${q.s} pas ${q.v} ${nr}.`, `Chybí {ne} a {pas} stojí před slovesem. Správně {ne ${q.v} pas}.`]);
+  return {
+    druh: 'Převeď do záporu', text: `{${klad(q)}}`, preklad: `Má vyjít: ${q.cz}`, o: spravna, trida: 'dlouhe',
+    n: ruzne(spravna, [...hlavni, ...Uloha.zamichej(ostatni)]),
+    ok: `{${spravna}} Sloveso je mezi {${samohlaska(q.v) ? 'n’' : 'ne'}} a {pas}${q.nr ? ` a člen se změnil na {${q.nr.startsWith('d’') ? 'd’' : 'de'}}` : ''}.`,
+  };
+}
+
+/* ---- Otázka ano/ne ---------------------------------------------------------------- */
+const ANONE = [
+  ['Tu aimes le sport', 'Máš rád(a) sport?', 'aimes-tu le sport'], ['Il aime la musique', 'Má rád hudbu?', 'aime-t-il la musique'],
+  ['Elle habite à Lyon', 'Bydlí (ona) v Lyonu?', 'habite-t-elle à Lyon'], ['Vous parlez français', 'Mluvíte francouzsky?', 'parlez-vous français'],
+  ['Tu as un vélo', 'Máš kolo?', 'as-tu un vélo'], ['Ils jouent au foot', 'Hrají (oni) fotbal?', 'jouent-ils au foot'],
+  ['Elles sont en classe', 'Jsou (ony) ve třídě?', 'sont-elles en classe'], ['Nous avons un test demain', 'Máme zítra test?', 'avons-nous un test demain'],
+  ['Il est à la maison', 'Je (on) doma?', 'est-il à la maison'], ['Vous avez une chambre libre', 'Máte volný pokoj?', 'avez-vous une chambre libre'],
+  ['Tu regardes la télé', 'Díváš se na televizi?', 'regardes-tu la télé'], ['Elle travaille ici', 'Pracuje (ona) tady?', 'travaille-t-elle ici'],
+  ['Ils arrivent ce soir', 'Přijedou (oni) dnes večer?', 'arrivent-ils ce soir'], ['Tu vas à la piscine', 'Jdeš do bazénu?', 'vas-tu à la piscine'],
+  ['Elle a un chat', 'Má (ona) kočku?', 'a-t-elle un chat'], ['Nous allons au cinéma', 'Jdeme do kina?', 'allons-nous au cinéma'],
+];
+function anone() {
+  const [veta, cz, inverze] = lizni('anone', ANONE);
+  const v = veta.charAt(0).toLowerCase() + veta.slice(1), sam = samohlaska(v), zajm = v.split(' ')[0];
+  const spravna = `Est-ce ${sam ? 'qu’' : 'que '}${v} ?`;
+  return {
+    druh: 'Zeptej se pomocí <span lang="fr">est-ce que</span>', text: `{${veta}.}`, preklad: `Má vyjít: ${cz}`, o: spravna, trida: 'dlouhe',
+    n: [
+      sam ? [`Est-ce que ${v} ?`, `Před samohláskou se {que} zkracuje: {est-ce qu’${zajm}}.`] : [`Est-ce qu’${v} ?`, `{Que} se zkracuje jen před samohláskou. {${velke(zajm)}} začíná souhláskou, takže {est-ce que ${zajm}}.`],
+      [`Qu’est-ce ${sam ? 'qu’' : 'que '}${v} ?`, '{Qu’est-ce que} se ptá „co?“. Tady čekáš jen odpověď ano, nebo ne – stačí {est-ce que}.'],
+      [`Est-ce ${samohlaska(inverze) ? 'qu’' : 'que '}${inverze} ?`, 'Po {est-ce que} zůstává běžné pořadí: podmět a pak sloveso. Prohození je jiný způsob otázky a obojí najednou nejde.'],
+    ],
+    ok: `{${spravna}} Slova za {est-ce ${sam ? 'qu’' : 'que'}} zůstala ve stejném pořadí jako v oznamovací větě.`,
+  };
+}
+
+/* ---- Tázací slova ------------------------------------------------------------------- */
+const SLOVA = {
+  'Où': 'se ptá na místo (kde, kam)', 'Quand': 'se ptá na čas (kdy)', 'Comment': 'se ptá na způsob nebo vlastnost (jak, jaký)',
+  'Pourquoi': 'se ptá na důvod (proč)', 'Combien': 'se ptá na počet nebo cenu (kolik)', 'Qui': 'se ptá na osobu (kdo)',
+  'Qu’est-ce que': 'se ptá na věc (co)', 'Est-ce que': 'uvádí otázku, na kterou se odpovídá ano, nebo ne',
+  'Quel': 'patří k jednomu slovu mužského rodu', 'Quelle': 'patří k jednomu slovu ženského rodu', 'Quels': 'patří k množnému číslu mužského rodu', 'Quelles': 'patří k množnému číslu ženského rodu',
+};
+const TAZACI = [
+  { q: 'est-ce que tu habites ?', a: 'J’habite à Lyon.', o: 'Où', n: ['Quand', 'Pourquoi', 'Combien'], p: 'Odpověď {à Lyon} je místo.' },
+  { q: 'est la gare ?', a: 'À côté du cinéma.', o: 'Où', n: ['Quand', 'Qui', 'Combien'], p: 'Odpověď {à côté du cinéma} je místo.' },
+  { q: 'est-ce que tu pars ?', a: 'Demain matin.', o: 'Quand', n: ['Où', 'Comment', 'Pourquoi'], p: 'Odpověď {demain matin} je čas.' },
+  { q: 'est ton anniversaire ?', a: 'Le 5 mai.', o: 'Quand', n: ['Où', 'Combien', 'Qui'], p: 'Odpověď {le 5 mai} je datum.' },
+  { q: 'est-ce que tu vas à l’école ?', a: 'En bus.', o: 'Comment', n: ['Quand', 'Pourquoi', 'Où'], p: 'Odpověď {en bus} je způsob dopravy.' },
+  { q: 'est ton professeur ?', a: 'Il est grand et sympa.', o: 'Comment', n: ['Quand', 'Où', 'Combien'], p: 'Odpověď popisuje, jaký učitel je.' },
+  { q: 'est-ce que tu apprends le français ?', a: 'Parce que j’aime la France.', o: 'Pourquoi', n: ['Où', 'Quand', 'Comment'], p: '{Parce que} = protože, odpověď je důvod.' },
+  { q: 'est-ce que tu es fatigué ?', a: 'Parce que je dors mal.', o: 'Pourquoi', n: ['Où', 'Quand', 'Qui'], p: '{Parce que} = protože, odpověď je důvod.' },
+  { q: 'de frères est-ce que tu as ?', a: 'Deux.', o: 'Combien', n: ['Comment', 'Quand', 'Où'], p: 'Odpověď {deux} je počet.' },
+  { q: 'coûte ce pull ?', a: 'Vingt euros.', o: 'Combien', n: ['Qui', 'Où', 'Pourquoi'], p: 'Odpověď {vingt euros} je cena.' },
+  { q: 'est cette fille ?', a: 'C’est ma cousine.', o: 'Qui', n: ['Où', 'Quand', 'Combien'], p: 'Odpověď {ma cousine} je osoba.' },
+  { q: 'chante ?', a: 'C’est Marie.', o: 'Qui', n: ['Quand', 'Où', 'Combien'], p: 'Odpověď {Marie} je osoba.' },
+  { q: 'tu manges ?', a: 'Une pomme.', o: 'Qu’est-ce que', n: ['Est-ce que', 'Quelle', 'Qui'], p: 'Odpověď {une pomme} je věc.' },
+  { q: 'tu regardes ?', a: 'Un film.', o: 'Qu’est-ce que', n: ['Est-ce que', 'Quel', 'Combien'], p: 'Odpověď {un film} je věc.' },
+  { q: 'c’est ?', a: 'C’est un ordinateur.', o: 'Qu’est-ce que', n: ['Est-ce que', 'Quand', 'Combien'], p: 'Odpověď {un ordinateur} je věc.' },
+  { q: 'tu aimes le chocolat ?', a: 'Oui, beaucoup.', o: 'Est-ce que', n: ['Qu’est-ce que', 'Qui', 'Quel'], p: 'Odpověď začíná {oui}, je to otázka ano/ne.' },
+  { q: 'vous parlez anglais ?', a: 'Non, désolé.', o: 'Est-ce que', n: ['Qu’est-ce que', 'Quelle', 'Qui'], p: 'Odpověď začíná {non}, je to otázka ano/ne.' },
+  { q: 'âge as-tu ?', a: 'Treize ans.', o: 'Quel', n: ['Quelle', 'Quels', 'Combien'], p: '{Âge} je mužského rodu: {quel âge}.' },
+  { q: 'heure est-il ?', a: 'Il est huit heures.', o: 'Quelle', n: ['Quel', 'Quelles', 'Quand'], p: '{Heure} je ženského rodu: {quelle heure}.' },
+  { q: 'est ta couleur préférée ?', a: 'Le bleu.', o: 'Quelle', n: ['Quel', 'Quelles', 'Combien'], p: '{Couleur} je ženského rodu: {quelle couleur}.' },
+  { q: 'sont tes sports préférés ?', a: 'Le foot et le ski.', o: 'Quels', n: ['Quelles', 'Quel', 'Quand'], p: '{Sports} jsou mužského rodu v množném čísle.' },
+];
+function tazaci() {
+  const q = lizni('tazaci', TAZACI);
+  return {
+    druh: 'Doplň začátek otázky podle odpovědi', text: `{– ___ ${q.q}}<br>{– ${q.a}}`, o: q.o, trida: 'velke',
+    n: q.n.map(x => [x, `{${x}} ${SLOVA[x]}. ${q.p}`]), ok: `{${q.o} ${q.q}} ${q.p}`,
+  };
+}
+
+/* ---- Co se chystá: aller + infinitiv ---------------------------------------------------- */
+const ALLER = [
+  { s: 'Je', v: 'vais', k: 'e', cz: 'Budu', kdo: 'je' }, { s: 'Tu', v: 'vas', k: 'es', cz: 'Budeš', kdo: 'tu' },
+  { s: 'Il', v: 'va', k: 'e', cz: 'On bude', kdo: 'il, elle' }, { s: 'Léa', v: 'va', k: 'e', cz: 'Léa bude', kdo: 'il, elle' },
+  { s: 'Nous', v: 'allons', k: 'ons', cz: 'Budeme', kdo: 'nous' }, { s: 'Vous', v: 'allez', k: 'ez', cz: 'Budete', kdo: 'vous' },
+  { s: 'Ils', v: 'vont', k: 'ent', cz: 'Oni budou', kdo: 'ils, elles' }, { s: 'Mes amis', v: 'vont', k: 'ent', cz: 'Moji kamarádi budou', kdo: 'ils, elles' },
+];
+const CINNOSTI = [
+  ['regard', 'la télé', 'se dívat na televizi'], ['jou', 'au foot', 'hrát fotbal'], ['écout', 'la radio', 'poslouchat rádio'], ['travaill', 'à la maison', 'pracovat doma'],
+  ['prépar', 'le dîner', 'připravovat večeři'], ['chant', 'à la fête', 'zpívat na oslavě'], ['dans', 'ce soir', 'dnes večer tancovat'], ['dessin', 'dans le parc', 'kreslit v parku'],
+  ['parl', 'avec le professeur', 'mluvit s učitelem'], ['visit', 'le château', 'si prohlížet zámek'], ['cherch', 'les clés', 'hledat klíče'],
+  ['téléphon', 'à Paul', 'telefonovat Paulovi'], ['étudi', 'l’histoire', 'studovat dějepis'], ['dîn', 'au restaurant', 'večeřet v restauraci'],
+  ['invit', 'les voisins', 'zvát sousedy'],
+];
+function budouci() {
+  const o = lizni('aller', ALLER), [km, r, cz] = lizni('cinnosti', CINNOSTI), inf = km + 'er', cas = km + o.k;
+  const jine = Uloha.zamichej(ALLER.filter((x, i, p) => x.v !== o.v && p.findIndex(y => y.v === x.v) === i));
+  const spatneOsoby = jine.map(x => x.v);
+  const kdo = v => ALLER.find(x => x.v === v).kdo;
+  const zapor = Math.random() < 0.3;
+  const N = samohlaska(o.v) ? `n’${o.v}` : `ne ${o.v}`;
+  const spravna = zapor ? `${o.s} ${N} pas ${inf} ${r}.` : `${o.s} ${o.v} ${inf} ${r}.`;
+  const kand = zapor ? [
+    [`${o.s} ${N} ${inf} pas ${r}.`, `{Ne … pas} obejme jen časované sloveso: {${N} pas}. Infinitiv {${inf}} stojí až za {pas}.`],
+    [`${o.s} ${N} pas ${cas} ${r}.`, `Po {aller} musí být infinitiv {${inf}}, ne vyčasovaný tvar {${cas}}.`],
+    [`${o.s} ${samohlaska(spatneOsoby[0]) ? 'n’' : 'ne '}${spatneOsoby[0]} pas ${inf} ${r}.`, `Tvar {${spatneOsoby[0]}} patří k {${kdo(spatneOsoby[0])}}. Tady má být {${o.v}}.`],
+  ] : Uloha.zamichej([
+    [`${o.s} ${o.v} ${cas} ${r}.`, `Po {${o.v}} musí být infinitiv {${inf}}, ne vyčasovaný tvar {${cas}}.`],
+    [`${o.s} ${spatneOsoby[0]} ${inf} ${r}.`, `Tvar {${spatneOsoby[0]}} patří k {${kdo(spatneOsoby[0])}}. Tady má být {${o.v}}.`],
+    [o.s === 'Je' ? `J’aller ${inf} ${r}.` : `${o.s} aller ${inf} ${r}.`, `Sloveso {aller} se musí vyčasovat: {${o.s === 'Mes amis' || o.s === 'Léa' ? o.s : o.s.toLowerCase()} ${o.v}}.`],
+    [`${o.s} ${o.v} à ${inf} ${r}.`, `Mezi {${o.v}} a infinitivem nestojí žádná předložka: {${o.v} ${inf}}.`],
+  ]);
+  const cesky = zapor ? o.cz.replace(/bud(u|e[šmt]?e?|ou)$/i, x => (x[0] === 'B' ? 'Neb' : 'neb') + x.slice(1)) : o.cz;
+  /* se/si patří na druhé místo ve větě: „Budu se dívat“, ale „Léa se bude dívat“ */
+  const [prvni, ...dal] = cz.split(' '), podmet = cesky.lastIndexOf(' ');
+  const veta = podmet > 0 && /^s[ei]$/.test(prvni) ? `${cesky.slice(0, podmet)} ${prvni} ${cesky.slice(podmet + 1)} ${dal.join(' ')}` : `${cesky} ${cz}`;
+  return {
+    druh: 'Řekni, co se chystá', text: `${veta}.`, o: spravna, n: ruzne(spravna, kand), trida: 'dlouhe',
+    ok: `{${spravna}} ${zapor ? `Zápor obejme {${o.v}}, infinitiv zůstane za ním.` : `{${o.v}} + infinitiv {${inf}}.`}`,
+  };
+}
+
+/* ---- Přídavná jména ---------------------------------------------------------------------- */
+const JMENA = [
+  { s: 'Le livre', i: 0, d: 'v' }, { s: 'Le vélo', i: 0, d: 'v' }, { s: 'Le sac', i: 0, d: 'v' }, { s: 'La maison', i: 1, d: 'v' }, { s: 'La voiture', i: 1, d: 'v' }, { s: 'La robe', i: 1, d: 'v' },
+  { s: 'Les livres', i: 2, d: 'v', r: 'le livre' }, { s: 'Les vélos', i: 2, d: 'v', r: 'le vélo' }, { s: 'Les maisons', i: 3, d: 'v', r: 'la maison' }, { s: 'Les robes', i: 3, d: 'v', r: 'la robe' }, { s: 'Les chaises', i: 3, d: 'v', r: 'la chaise' },
+  { s: 'Mon frère', i: 0, d: 'o' }, { s: 'Paul', i: 0, d: 'o' }, { s: 'Ma sœur', i: 1, d: 'o' }, { s: 'Marie', i: 1, d: 'o' },
+  { s: 'Mes frères', i: 2, d: 'o' }, { s: 'Paul et Marie', i: 2, d: 'o' }, { s: 'Mes sœurs', i: 3, d: 'o' }, { s: 'Marie et Emma', i: 3, d: 'o' },
+];
+const PRID = {
+  v: [['petit petite petits petites', 'malý'], ['grand grande grands grandes', 'velký'], ['noir noire noirs noires', 'černý'], ['vert verte verts vertes', 'zelený'], ['bleu bleue bleus bleues', 'modrý'],
+    ['blanc blanche blancs blanches', 'bílý'], ['beau belle beaux belles', 'krásný'], ['nouveau nouvelle nouveaux nouvelles', 'nový'], ['vieux vieille vieux vieilles', 'starý'], ['joli jolie jolis jolies', 'hezký'], ['cher chère chers chères', 'drahý']],
+  o: [['petit petite petits petites', 'malý'], ['grand grande grands grandes', 'velký'], ['content contente contents contentes', 'spokojený'], ['gentil gentille gentils gentilles', 'milý'], ['sportif sportive sportifs sportives', 'sportovní'],
+    ['heureux heureuse heureux heureuses', 'šťastný'], ['intelligent intelligente intelligents intelligentes', 'chytrý'], ['français française français françaises', 'francouzský'], ['fatigué fatiguée fatigués fatiguées', 'unavený']],
+};
+function popisTvaru(tvary, t) {
+  const kde = tvary.map((x, i) => x === t ? i : -1).filter(i => i >= 0);
+  const rod = kde.every(i => i % 2 === 0) ? 'mužský rod' : kde.every(i => i % 2 === 1) ? 'ženský rod' : '';
+  const cislo = kde.every(i => i < 2) ? 'jednotné číslo' : kde.every(i => i > 1) ? 'množné číslo' : '';
+  return [rod, cislo].filter(Boolean).join(', ');
+}
+const ROD_CISLO = ['mužský rod, jednotné číslo', 'ženský rod, jednotné číslo', 'mužský rod, množné číslo', 'ženský rod, množné číslo'];
+const VECI = [['un pull', 0], ['un sac', 0], ['un pantalon', 0], ['un vélo', 0], ['une voiture', 1], ['une robe', 1], ['une jupe', 1], ['une chaise', 1]];
+const ZA = [['noir', 'noire', 'černý', 'barva'], ['vert', 'verte', 'zelený', 'barva'], ['bleu', 'bleue', 'modrý', 'barva'], ['blanc', 'blanche', 'bílý', 'barva'], ['gris', 'grise', 'šedý', 'barva'], ['français', 'française', 'francouzský', 'národnost'], ['italien', 'italienne', 'italský', 'národnost'], ['anglais', 'anglaise', 'anglický', 'národnost']];
+function pridavna() {
+  if (Math.random() < 0.35) {
+    const [jm, i] = lizni('veci', VECI), z = lizni('za', ZA), [clen, sl] = jm.split(' ');
+    const shoda = `{${velke(jm)}} je ${i ? 'ženského' : 'mužského'} rodu, proto {${z[i]}}`;
+    const misto = `${velke(z[3])} stojí ve francouzštině až za podstatným jménem`;
+    const spravna = `${jm} ${z[i]}`;
+    return {
+      druh: 'Spoj slova dohromady', text: `{${jm}} + {${z[0]}}`, preklad: `{${z[0]}} = ${z[2]}`, o: spravna, trida: '',
+      n: [[`${clen} ${z[i]} ${sl}`, `${misto}: {${sl} ${z[i]}}.`], [`${jm} ${z[1 - i]}`, `Pořadí je dobře, ale rod ne. ${shoda}.`], [`${clen} ${z[1 - i]} ${sl}`, `Dvě chyby: ${misto.toLowerCase()} a nesedí rod. ${shoda}.`]],
+      ok: `{${velke(spravna)}}. ${misto} a shoduje se s ním v rodě.`,
+    };
+  }
+  const j = lizni('jmena', JMENA), [tv, cz] = lizni('prid' + j.d, PRID[j.d]), tvary = tv.split(' '), spravna = tvary[j.i];
+  const duvod = j.s === 'Paul et Marie' ? 've smíšené skupině platí mužský rod, množné číslo' : `{${j.s}} = ${ROD_CISLO[j.i]}`;
+  return {
+    druh: 'Doplň přídavné jméno ve správném tvaru', text: `{${j.s} ${j.i > 1 ? 'sont' : 'est'} ___.}`, preklad: `{${tvary[0]}} = ${cz}`, o: spravna,
+    n: ruzne(spravna, Uloha.zamichej(tvary).filter(t => t !== spravna).map(t => [t, `{${velke(t)}} = ${popisTvaru(tvary, t)}. ${velke(duvod)}.`])),
+    ok: `{${j.s} ${j.i > 1 ? 'sont' : 'est'} ${spravna}.} ${velke(duvod)}${j.r ? ` ({${j.r}})` : ''}.`,
+  };
+}
+
+/* ---- Stažené členy: au, aux, du, des --------------------------------------------------------- */
+const MISTA = [ // člen, slovo, kam, odkud, vedle čeho
+  ['le', 'cinéma', 'do kina', 'z kina', 'kina'], ['le', 'parc', 'do parku', 'z parku', 'parku'], ['le', 'marché', 'na trh', 'z trhu', 'trhu'],
+  ['le', 'stade', 'na stadion', 'ze stadionu', 'stadionu'], ['le', 'restaurant', 'do restaurace', 'z restaurace', 'restaurace'], ['le', 'collège', 'do školy (2. stupeň)', 'ze školy (2. stupeň)', 'školy (2. stupeň)'],
+  ['la', 'piscine', 'do bazénu', 'z bazénu', 'bazénu'], ['la', 'gare', 'na nádraží', 'z nádraží', 'nádraží'], ['la', 'bibliothèque', 'do knihovny', 'z knihovny', 'knihovny'], ['la', 'plage', 'na pláž', 'z pláže', 'pláže'],
+  ['l’', 'école', 'do školy', 'ze školy', 'školy'], ['l’', 'hôtel', 'do hotelu', 'z hotelu', 'hotelu'], ['l’', 'aéroport', 'na letiště', 'z letiště', 'letiště'], ['l’', 'hôpital', 'do nemocnice', 'z nemocnice', 'nemocnice'],
+  ['les', 'magasins', 'do obchodů', 'z obchodů', 'obchodů'], ['les', 'halles', 'do tržnice', 'z tržnice', 'tržnice'],
+];
+const HRY = [ // jouer à + hra, jouer de + nástroj
+  ['à', 'le', 'foot', 'fotbal'], ['à', 'le', 'tennis', 'tenis'], ['à', 'les', 'cartes', 'karty'], ['à', 'les', 'échecs', 'šachy'],
+  ['de', 'le', 'piano', 'na klavír'], ['de', 'le', 'violon', 'na housle'], ['de', 'la', 'guitare', 'na kytaru'], ['de', 'la', 'flûte', 'na flétnu'], ['de', 'l’', 'accordéon', 'na akordeon'],
+];
+const STAH = { à: { le: 'au', la: 'à la', 'l’': 'à l’', les: 'aux' }, de: { le: 'du', la: 'de la', 'l’': 'de l’', les: 'des' } };
+const RAMCE = [['à', 'Je vais', 'Jdu', 2], ['à', 'Marie va', 'Marie jde', 2], ['de', 'Je viens', 'Jdu', 3], ['de', 'Nous rentrons', 'Vracíme se', 3], ['de', 'Le café est à côté', 'Kavárna je vedle', 4], ['de', 'J’habite près', 'Bydlím blízko', 4]];
+function stazene() {
+  let pr, cl, slovo, zacatek, cz;
+  if (Math.random() < 0.3) {
+    const h = lizni('hry', HRY); [pr, cl, slovo] = h; zacatek = 'Tu joues'; cz = `Hraješ ${h[3]}.`;
+  } else {
+    const r = lizni('ramce', RAMCE), m = lizni('mista', MISTA);
+    [pr] = r; [cl, slovo] = m; zacatek = r[1]; cz = `${r[2]} ${m[r[3]]}.`;
+  }
+  const S = STAH[pr], spravna = S[cl], co = `{${velke(cl === 'l’' ? cl + slovo : cl + ' ' + slovo)}}`;
+  const proc = { le: `má člen {le}, takže {${pr} + le = ${S.le}}`, la: `má člen {la} a s ním se {${pr}} nestahuje`, 'l’': `má člen {l’} a s ním se {${pr}} nestahuje`, les: `jsou v množném čísle, takže {${pr} + les = ${S.les}}` }[cl];
+  const kand = Uloha.zamichej(Object.entries(S).filter(([k]) => k !== cl).map(([k, v]) => [v, `{${velke(v)}} je {${pr}} a člen {${k}}. ${co} ${proc}.`]));
+  if (cl === 'le' || cl === 'les') kand.unshift([`${pr} ${cl}`, `{${velke(pr)} ${cl}} se vždy stáhne do jednoho slova: {${spravna}}.`]);
+  return {
+    druh: `Spoj {${pr}} se členem`.replace(/\{(.*)\}/, '<span lang="fr">$1</span>'), text: `{${zacatek} ___ ${slovo}.}`, preklad: cz, o: spravna, trida: 'velke', n: ruzne(spravna, kand),
+    ok: `{${zacatek} ${spravna.endsWith('’') ? spravna + slovo : spravna + ' ' + slovo}.} ${co} ${proc}.`,
+  };
+}
+
+const GENERATORY = { zapor, anone, tazaci, budouci, pridavna, stazene };
+
+/* ---- zobrazení ------------------------------------------------------------------
+   q = { druh, text, preklad?, extra?, o: správná, n: [[chybná, proč], …], ok, cesky?, trida? } */
+function poloz(q) {
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span>
+    ${q.extra || ''}${q.text ? `<div class="veta">${F(q.text)}</div>` : ''}${q.preklad ? `<div class="preklad">${F(q.preklad)}</div>` : ''}</div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  if (q.pole) { q.pole(p, odezva); return; }
+  const proc = new Map(q.n);
+  const cist = t => F(t).replace(/<[^>]+>/g, '');
+  const { prvek } = Uloha.vyber({
+    kam: p, odezva, trida: q.trida || (Math.max(q.o.length, ...q.n.map(x => x[0].length)) > 26 ? 'dlouhe' : ''),
+    moznosti: Uloha.zamichej([q.o, ...q.n.map(x => x[0])]).map(t => ({ klic: t, popis: q.cesky ? F(t) : F(`{${t}}`) })),
+    spravnyKlic: q.o,
+    zpravaOk: '✅ ' + cist(q.ok), zpravaChyba: k => cist(proc.get(k)),
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => napoprve ? 2600 : 4200,
+  });
+  /* uloha.js píše odezvu jako prostý text – tady se doplní označení jazyka pro čtečky */
+  prvek.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    odezva.innerHTML = odezva.classList.contains('ok') ? '✅ ' + F(q.ok) : F(proc.get(b.dataset.klic) || q.ok);
+  });
+  p.appendChild(odezva);
+}
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

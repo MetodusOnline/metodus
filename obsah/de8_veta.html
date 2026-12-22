@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stavba německé věty</title>
+  <meta name="description" data-kat content="Stavba německé věty: Sloveso na druhém místě, otázky, zápor nicht a kein, slovesa können, müssen a möchten s infinitivem na konci. Interaktivní lekce – Další cizí jazyk, 8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Stavba německé věty – Metodus">
+  <meta property="og:description" content="Stavba německé věty: Sloveso na druhém místě, otázky, zápor nicht a kein, slovesa können, müssen a möchten s infinitivem na konci. Interaktivní lekce – Další cizí jazyk, 8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .druh { display: block; font-size: var(--pismo-s); font-weight: 600; color: var(--text-muted); }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.5; max-width: 640px; overflow-wrap: anywhere; }
+    .pozn { font-size: var(--pismo-s); color: var(--text-muted); max-width: 640px; }
+    .moznosti button { max-width: 100%; white-space: normal; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+    .vyklad .obsah p span[lang="de"], .ukazka-kroky .obsah span[lang="de"], .napoveda span[lang="de"], .odezva span[lang="de"] { font-style: italic; }
+    .skladana { display: flex; flex-wrap: wrap; gap: var(--m2); justify-content: center; align-items: center; min-height: 48px; font-size: var(--pismo-l); font-weight: 600; }
+    .skladana span { padding: 6px 12px; border-radius: var(--radius); background: var(--accent-soft); border: 1px solid var(--accent); }
+    .skladana i { font-style: normal; color: var(--text-muted); }
+    .nabidka button { min-height: 44px; font-size: var(--pismo-m); }
+    .nabidka button.spatne { background: var(--danger); border-color: var(--danger); color: var(--na-akcentu, #fff); }
+    .nabidka button.spravne { background: var(--ok); border-color: var(--ok); color: var(--na-akcentu, #fff); opacity: 1; }
+    .nabidka button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <h1>Stavba německé věty</h1>
+  <p class="podtitul">Sloveso na druhém místě, otázky, zápor <span lang="de">nicht</span> a <span lang="de">kein</span>, slovesa <span lang="de">können</span>, <span lang="de">müssen</span> a <span lang="de">möchten</span> s infinitivem na konci.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Kde má v němčině místo sloveso</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>V češtině můžeš slova ve větě přehazovat skoro volně. Němčina má pevné pravidlo: v oznamovací větě stojí
+            <b>časované sloveso na druhém místě</b>. Na prvním místě může být podmět, ale i čas nebo místo. Podmět se pak
+            přesune hned <b>za sloveso</b>: <span lang="de">Heute spiele ich Tennis.</span></p>
+          <p>Pozor, druhé <b>místo</b> není druhé <b>slovo</b>. <span lang="de">Am Montag</span> jsou dvě slova, ale jeden větný člen:
+            <span lang="de">Am Montag habe ich Sport.</span></p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Tři německé věty rozdělené na místa: Ich spiele heute Tennis. Heute spiele ich Tennis. Heute möchte ich Tennis spielen. Sloveso je vždy na druhém místě, infinitiv na konci."><text class="tm" x="56" y="24">1. místo</text><text class="tb" x="148" y="24">2. místo</text><text class="tm" x="230" y="24">střed</text><text class="tm" x="312" y="24">konec</text><rect class="bez" x="14" y="36" width="84" height="38" rx="6"/><rect class="b" x="106" y="36" width="84" height="38" rx="6"/><rect class="bez" x="198" y="36" width="148" height="38" rx="6"/><text lang="de" x="56" y="60">Ich</text><text lang="de" x="148" y="60">spiele</text><text lang="de" x="272" y="60">heute Tennis.</text><rect class="bez" x="14" y="88" width="84" height="38" rx="6"/><rect class="b" x="106" y="88" width="84" height="38" rx="6"/><rect class="bez" x="198" y="88" width="148" height="38" rx="6"/><text lang="de" x="56" y="112">Heute</text><text lang="de" x="148" y="112">spiele</text><text lang="de" x="272" y="112">ich Tennis.</text><rect class="bez" x="14" y="140" width="84" height="38" rx="6"/><rect class="b" x="106" y="140" width="84" height="38" rx="6"/><rect class="bez" x="198" y="140" width="76" height="38" rx="6"/><rect class="a" x="282" y="140" width="64" height="38" rx="6"/><text lang="de" x="56" y="164">Heute</text><text lang="de" x="148" y="164">möchte</text><text lang="de" x="236" y="164">ich Tennis</text><text lang="de" x="314" y="164">spielen.</text><text class="tb" x="148" y="204">časované sloveso</text><text class="ta" x="310" y="204">infinitiv</text></svg>
+          <figcaption>Ať věta začíná čímkoli, časované sloveso zůstává druhé. Infinitiv uzavírá větu.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Otázky</h3><p>S tázacím slovem: <span lang="de">Wo wohnst du?</span> – sloveso je druhé. Na odpověď ano/ne: <span lang="de">Wohnst du in Brno?</span> – sloveso je první.</p></article>
+        <article class="vyklad-karta"><h3><span lang="de">kein</span></h3><p>Zapírá podstatné jméno s <span lang="de">ein</span> nebo bez členu: <span lang="de">Ich habe keinen Hund. Wir haben keine Zeit.</span></p></article>
+        <article class="vyklad-karta"><h3><span lang="de">nicht</span></h3><p>Zapírá všechno ostatní – sloveso, vlastnost, místo: <span lang="de">Ich verstehe nicht. Sie ist nicht müde.</span></p></article>
+        <article class="vyklad-karta"><h3>Způsobová slovesa</h3><p><span lang="de">können</span> (umět, moci), <span lang="de">müssen</span> (muset), <span lang="de">möchte</span> (zdvořilé „chci“). Ke druhému slovesu nepatří <span lang="de">zu</span> a stojí <b>na konci v infinitivu</b>.</p></article>
+      </div>
+      <p>U způsobových sloves pozor na tvary: <span lang="de">ich</span> a <span lang="de">er/sie/es</span> mají stejný tvar bez <span lang="de">-t</span>: <span lang="de">ich kann, er kann; ich muss, er muss;
+        ich möchte, er möchte</span>.</p>
+      <aside class="zapamatuj">Oznamovací věta: časované sloveso vždy druhé. Otázka ano/ne: sloveso první. Se způsobovým slovesem: infinitiv na konec.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: slož větu „Dnes musím psát úkol“</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Začni slovem <span lang="de">Heute</span> a použij: <span lang="de">ich – muss – die Hausaufgabe – schreiben</span>.</p>
+      <ol class="kroky">
+        <li>První místo je obsazené: <span lang="de">Heute</span>.</li>
+        <li>Na druhé místo patří <b>časované</b> sloveso. Mám dvě slovesa: <span lang="de">muss</span> je časované, <span lang="de">schreiben</span> je infinitiv → <span lang="de">Heute muss</span>.</li>
+        <li>Větu nezačal podmět, takže <span lang="de">ich</span> jde hned za sloveso: <span lang="de">Heute muss ich</span>.</li>
+        <li>Infinitiv <span lang="de">schreiben</span> si nechám na úplný konec.</li>
+        <li>Doprostřed zbývá <span lang="de">die Hausaufgabe</span>.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ <span lang="de"><b>Heute muss ich die Hausaufgabe schreiben.</b></span></p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="serad" class="active">Slož větu</button>
+    <button data-rezim="poradi">Která věta je správně</button>
+    <button data-rezim="otazky">Tázací slova</button>
+    <button data-rezim="anone">Otázky ano/ne</button>
+    <button data-rezim="zapor"><span lang="de">nicht</span>, nebo <span lang="de">kein</span></button>
+    <button data-rezim="tvary"><span lang="de">können, müssen, möchte</span></button>
+    <button data-rezim="infinitiv">Infinitiv na konec</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Oznamovací věta:</b> 1. cokoli – <b>2. časované sloveso</b> – podmět (když nezačínal) – zbytek: <span lang="de">Heute lerne ich Deutsch.</span>
+    <b>Otázka:</b> <span lang="de">Wo wohnst du?</span> / <span lang="de">Wohnst du hier?</span>
+    <b><span lang="de">kein</span></b> před podstatným jménem (4. pád: <span lang="de">keinen Hund, keine Katze, kein Auto, keine Freunde</span>), jinak <b><span lang="de">nicht</span></b>.
+    <b><span lang="de">können</span>:</b> <span lang="de">kann, kannst, kann, können, könnt, können</span>. <b><span lang="de">müssen</span>:</b> <span lang="de">muss, musst, muss, müssen, müsst, müssen</span>.
+    <b><span lang="de">möchte</span>:</b> <span lang="de">möchte, möchtest, möchte, möchten, möchtet, möchten</span> – a <b>infinitiv na konec</b>.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+/* Německý text se v datech píše do složených závorek: {Guten Tag!} → <span lang="de">Guten Tag!</span>. */
+const nem = t => t.replace(/\{([^}]*)\}/g, '<span lang="de">$1</span>');
+const holy = t => t.replace(/[{}]/g, '').replace(/<[^>]+>/g, '');
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+const vyberJine = (pole, kolik) => Uloha.zamichej(pole).slice(0, kolik);
+function odezvaEl() { const d = document.createElement('div'); d.className = 'odezva'; return d; }
+
+/* q = { druh, text, extra, s: správná možnost, ok: vysvětlení, ne: [[možnost, proč je špatně], …], nemecky: možnosti jsou německy } */
+function poloz(q) {
+  const p = $('plocha');
+  const obal = t => q.nemecky ? '{' + t + '}' : t;
+  const moznosti = Uloha.zamichej([q.s, ...q.ne.map(x => x[0])]);
+  const proc = Object.fromEntries(q.ne.map(([m, d]) => [holy(m), d]));
+  p.innerHTML = `<div class="karta"><span class="druh">${nem(q.druh)}</span>
+    ${q.text ? `<div class="situace">${nem(q.text)}</div>` : ''}${nem(q.extra || '')}</div>`;
+  const odezva = odezvaEl();
+  Uloha.vyber({
+    kam: p, odezva, trida: moznosti.some(m => holy(m).length > 26) ? 'dlouhe' : '',
+    moznosti: moznosti.map(m => ({ klic: holy(m), popis: nem(obal(m)) })), spravnyKlic: holy(q.s),
+    zpravaOk: '✅ ' + holy(q.ok),
+    zpravaChyba: k => {
+      const d = proc[k] || 'Ještě ne – zkus jinou možnost.';
+      queueMicrotask(() => { odezva.innerHTML = nem(d); });   // uloha.js píše prostý text; tady se doplní vyznačení němčiny
+      return holy(d);
+    },
+    poSpravne: napoprve => { odezva.innerHTML = '✅ ' + nem(q.ok); skore.vyhodnot(napoprve); },
+    dalsi: novaUloha, prodleva: napoprve => napoprve ? 2600 : 4200,
+  });
+  p.appendChild(odezva);
+}
+
+const skore = Uloha.skore('metodus_de8_veta', $('skore'));
+let rezim = 'serad';
+
+/* ---- Slož větu ---------------------------------------------------------------------
+   v: všechna přijatelná pořadí (díly oddělené |), sl: časované sloveso, inf: infinitiv na konci,
+   d: druh věty – o oznamovací (první díl je předem položený), w s tázacím slovem, a ano/ne */
+const VETY = [
+  { cz: 'Dnes hraju fotbal.', d: 'o', v: ['heute|spiele|ich|Fußball'] },
+  { cz: 'V pondělí mám němčinu.', d: 'o', v: ['am Montag|habe|ich|Deutsch'] },
+  { cz: 'Zítra jedeme do Vídně.', d: 'o', v: ['morgen|fahren|wir|nach Wien'] },
+  { cz: 'Můj bratr chodí často do kina.', d: 'o', v: ['mein Bruder|geht|oft|ins Kino'] },
+  { cz: 'V sobotu hraju tenis.', d: 'o', v: ['ich|spiele|am Samstag|Tennis', 'ich|spiele|Tennis|am Samstag'] },
+  { cz: 'Po škole dělám domácí úkoly.', d: 'o', v: ['nach der Schule|mache|ich|die Hausaufgaben'] },
+  { cz: 'V sedm hodin spolu snídáme.', d: 'o', v: ['um sieben Uhr|frühstücken|wir|zusammen'] },
+  { cz: 'V létě jezdíme k moři.', d: 'o', v: ['im Sommer|fahren|wir|ans Meer'] },
+  { cz: 'Bohužel nemám čas.', d: 'o', v: ['leider|habe|ich|keine Zeit'] },
+  { cz: 'Teď bydlíme v Brně.', d: 'o', v: ['jetzt|wohnen|wir|in Brno'] },
+  { cz: 'Nemám psa.', d: 'o', v: ['ich|habe|keinen|Hund'] },
+  { cz: 'Umím dobře plavat.', d: 'o', inf: 'schwimmen', v: ['ich|kann|gut|schwimmen'] },
+  { cz: 'Teď musíme jít domů.', d: 'o', inf: 'gehen', v: ['jetzt|müssen|wir|nach Hause|gehen'] },
+  { cz: 'Dnes musím uklidit svůj pokoj.', d: 'o', inf: 'putzen', v: ['heute|muss|ich|mein Zimmer|putzen'] },
+  { cz: 'Tom by chtěl jíst pizzu.', d: 'o', inf: 'essen', v: ['Tom|möchte|eine Pizza|essen'] },
+  { cz: 'V neděli chci dlouho spát.', d: 'o', inf: 'schlafen', v: ['am Sonntag|möchte|ich|lange|schlafen'] },
+  { cz: 'Moji rodiče by chtěli koupit auto.', d: 'o', inf: 'kaufen', v: ['meine Eltern|möchten|ein Auto|kaufen'] },
+  { cz: 'Ve škole musíme hodně číst.', d: 'o', inf: 'lesen', v: ['in der Schule|müssen|wir|viel|lesen'] },
+  { cz: 'Co děláš o víkendu?', d: 'w', v: ['was|machst|du|am Wochenende'] },
+  { cz: 'Proč nejíš maso?', d: 'w', v: ['warum|isst|du|kein|Fleisch'] },
+  { cz: 'Jak často chodíš na plovárnu?', d: 'w', v: ['wie oft|gehst|du|ins Schwimmbad'] },
+  { cz: 'Kdy dnes začíná film?', d: 'w', v: ['wann|beginnt|heute|der Film', 'wann|beginnt|der Film|heute'] },
+  { cz: 'Co chceš pít?', d: 'w', inf: 'trinken', v: ['was|möchtest|du|trinken'] },
+  { cz: 'Kde se dá koupit jízdenka?', d: 'w', inf: 'kaufen', v: ['wo|kann|man|eine Fahrkarte|kaufen'] },
+  { cz: 'Baví tě hrát tenis?', d: 'a', v: ['spielst|du|gern|Tennis'] },
+  { cz: 'Máš dnes čas?', d: 'a', v: ['hast|du|heute|Zeit'] },
+  { cz: 'Bydlí tvoje teta ve Vídni?', d: 'a', v: ['wohnt|deine Tante|in|Wien'] },
+  { cz: 'Můžeš mi pomoct?', d: 'a', inf: 'helfen', v: ['kannst|du|mir|helfen'] },
+  { cz: 'Umí tvůj bratr vařit polévku?', d: 'a', inf: 'kochen', v: ['kann|dein Bruder|Suppe|kochen'] },
+];
+/* Proč zvolený díl na tohle místo nepatří. */
+function procNe(u, x, polozeno, cekane) {
+  const n = polozeno.length, sl = u.v[0].split('|')[u.d === 'a' ? 0 : 1];
+  if (n === 0) return u.d === 'w' ? `{${velke(x)}} počká. Tahle otázka začíná tázacím slovem.` : `{${velke(x)}} počká. Otázka na odpověď ano/ne začíná časovaným slovesem.`;
+  if (cekane.includes(sl)) return x === u.inf
+    ? `{${x}} je infinitiv a patří na konec. Na druhé místo potřebuješ časované sloveso.`
+    : `{${x}} sem ještě nepatří. Druhé místo je vyhrazené časovanému slovesu.`;
+  if (x === u.inf) return `{${x}} je infinitiv – ten si nech až na úplný konec věty.`;
+  if (polozeno[n - 1] === sl && n === (u.d === 'a' ? 1 : 2) && (u.d !== 'o' || cekane.some(c => ['ich', 'wir'].includes(c)))) return `{${x}} musí ještě počkat. Hned za sloveso {${sl}} patří podmět – kdo to dělá.`;
+  if (cekane.includes('keinen') || cekane.includes('kein')) return `Před {${x}} chybí zápor – {kein} stojí vždy před podstatným jménem.`;
+  if (cekane.includes('in')) return `Před {${x}} chybí předložka, která říká, kde to je.`;
+  return `{${x}} patří až za {${cekane[0]}}. Nejdřív řekni {${cekane[0]}}, pak teprve {${x}}.`;
+}
+function serad() {
+  Uloha.zrusPosun();
+  const u = lizni('vety', VETY);
+  const poradi = u.v.map(x => x.split('|'));
+  const p = $('plocha'), znak = u.d === 'o' ? '.' : '?';
+  const popisDruhu = { o: 'Slož oznamovací větu. Začátek už máš.', w: 'Slož otázku s tázacím slovem.', a: 'Slož otázku, na kterou se odpovídá ano, nebo ne.' }[u.d];
+  p.innerHTML = `<div class="karta"><span class="druh">${popisDruhu}</span><div class="situace">${u.cz}</div>
+    <div class="skladana" lang="de" aria-label="Skládaná věta"></div></div><div class="nabidka" lang="de"></div>`;
+  const veta = p.querySelector('.skladana'), nabidka = p.querySelector('.nabidka'), odezva = odezvaEl();
+  p.appendChild(odezva);
+  const polozeno = u.d === 'o' ? [poradi[0][0]] : [];
+  const celek = d => velke(d.join(' ')) + znak;
+  const kresli = hotovo => {
+    veta.innerHTML = polozeno.map((x, i) => `<span>${i ? x : velke(x)}</span>`).join('') + `<i>${hotovo ? znak : '…'}</i>`;
+  };
+  kresli(false);
+  const stav = { chyboval: false, hotovo: false };
+  const reseni = poradi.map(d => `<span lang="de">${celek(d)}</span>`).join(' / ');
+  Uloha.ohlas('otazka', { stav, reseni });
+  Uloha.zamichej(poradi[0].slice(polozeno.length)).forEach(x => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = x;
+    b.dataset.dil = x;
+    b.addEventListener('click', () => {
+      if (stav.hotovo || b.disabled) return;
+      const mozna = poradi.filter(d => polozeno.every((y, i) => d[i] === y));
+      const cekane = [...new Set(mozna.map(d => d[polozeno.length]))];
+      if (!cekane.includes(x)) {
+        const d = procNe(u, x, polozeno, cekane);
+        Uloha.odpoved({ prvek: b, spravne: false, stav, odezva, zpravaChyba: holy(d) });
+        odezva.innerHTML = nem(d);
+        return;
+      }
+      polozeno.push(x);
+      const hotovo = polozeno.length === poradi[0].length;
+      kresli(hotovo);
+      if (!hotovo) {
+        b.disabled = true;
+        odezva.className = 'odezva'; odezva.textContent = '';
+        nabidka.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
+        return;
+      }
+      const jina = poradi.find(d => d.join('|') !== polozeno.join('|'));
+      const duvod = { o: 'Časované sloveso je na druhém místě', w: 'Po tázacím slově následuje sloveso a pak podmět', a: 'Otázka začíná slovesem' }[u.d]
+        + (u.inf ? ' a infinitiv na konci.' : '.') + (jina ? ` Správně je i {${celek(jina)}}` : '');
+      const ok = `{${celek(polozeno)}} ${duvod}`;
+      Uloha.odpoved({ prvek: b, spravne: true, stav, odezva, zpravaOk: '✅ ' + holy(ok),
+        poSpravne: n => { odezva.innerHTML = '✅ ' + nem(ok); skore.vyhodnot(n); }, dalsi: novaUloha, prodleva: n => n ? 2600 : 4200 });
+    });
+    nabidka.appendChild(b);
+  });
+  return null;
+}
+
+/* ---- Která věta je správně ------------------------------------------------------- */
+const CASY = [['heute', 'Dnes'], ['morgen', 'Zítra'], ['am Montag', 'V pondělí'], ['am Wochenende', 'O víkendu'], ['am Nachmittag', 'Odpoledne'], ['am Freitag', 'V pátek']];
+const DEJE = [
+  ['ich', 'spiele', 'Fußball', 'hraju fotbal'], ['wir', 'lernen', 'Deutsch', 'se učíme německy'], ['er', 'geht', 'ins Kino', 'jde do kina'],
+  ['meine Schwester', 'spielt', 'Tennis', 'hraje moje sestra tenis'], ['du', 'hast', 'Englisch', 'máš angličtinu'], ['wir', 'fahren', 'nach Prag', 'jedeme do Prahy'],
+  ['mein Bruder', 'kauft', 'ein Buch', 'koupí můj bratr knihu'], ['ich', 'mache', 'die Hausaufgaben', 'dělám úkoly'], ['ihr', 'habt', 'Zeit', 'máte čas'],
+  ['meine Eltern', 'arbeiten', 'im Garten', 'pracují rodiče na zahradě'], ['Lena', 'besucht', 'ihre Oma', 'navštíví Lena babičku'], ['ich', 'koche', 'Suppe', 'vařím polévku'],
+  ['die Kinder', 'bleiben', 'zu Hause', 'zůstanou děti doma'], ['Tom', 'repariert', 'sein Fahrrad', 'opraví Tom kolo'], ['wir', 'schreiben', 'einen Test', 'píšeme test'],
+  ['unsere Oma', 'backt', 'einen Kuchen', 'peče naše babička koláč'], ['ich', 'treffe', 'meine Freunde', 'se setkám s kamarády'], ['Paul', 'schwimmt', 'im See', 'plave Paul v jezeře'],
+];
+function poradi() {
+  const [S, V, R, cz] = lizni('deje', DEJE), [T, tcz] = lizni('casy', CASY);
+  const veta = (...d) => velke(d.join(' ')) + '.';
+  const zad = `${tcz} ${cz}.`;
+  if (Math.random() < 0.7) {
+    const s = veta(T, V, S, R);
+    return { druh: 'Která německá oznamovací věta je správně?', text: zad, nemecky: true, s,
+      ok: `Na prvním místě je {${velke(T)}}, na druhém sloveso {${V}} a podmět {${S}} hned za ním.`,
+      ne: [[veta(T, S, V, R), `Sloveso {${V}} je tu až třetí: 1. {${T}}, 2. {${S}}, 3. {${V}}. Po {${velke(T)}} musí následovat hned sloveso.`],
+        [veta(T, S, R, V), `Sloveso {${V}} je tu až na konci. Na konec patří infinitiv, časované sloveso musí být druhé.`],
+        [veta(V, T, S, R), `Slovesem {${V}} začíná otázka na odpověď ano/ne. V oznamovací větě patří až na druhé místo.`]] };
+  }
+  return { druh: 'Která německá oznamovací věta je správně?', text: zad, nemecky: true, s: veta(S, V, T, R),
+    ok: `Větu začíná podmět {${velke(S)}} a hned po něm je na druhém místě sloveso {${V}}.`,
+    ne: [[veta(S, T, V, R), `Mezi podmět a sloveso se vklínilo {${T}}. Sloveso {${V}} je až třetí, a má být druhé.`],
+      [veta(S, T, R, V), `Časované sloveso {${V}} nesmí čekat na konci – patří hned za podmět.`],
+      [veta(V, S, T, R), `Pořadí sloveso – podmět má otázka na odpověď ano/ne. V oznamovací větě musí být před slovesem {${V}} ještě jeden člen.`]] };
+}
+
+/* ---- Tázací slova ---------------------------------------------------------------- */
+const TAZACI = {
+  Wer: '„kdo“ – ptá se na osobu', Was: '„co“ – ptá se na věc nebo činnost', Wo: '„kde“ – ptá se na místo, kde něco je', Woher: '„odkud“', Wohin: '„kam“ – ptá se na cíl cesty',
+  Wann: '„kdy“ – ptá se na čas', Warum: '„proč“ – ptá se na důvod', Wie: '„jak“', 'Wie viel': '„kolik“ – ptá se třeba na cenu', 'Wie viele': '„kolik“ – ptá se na počet',
+  'Wie alt': '„jak starý“ – ptá se na věk', 'Wie oft': '„jak často“',
+};
+const DOTAZY = [
+  ['wohnst du?', 'In Brno.', 'Wo', ['Woher', 'Wohin', 'Wann'], 'kde někdo bydlí'],
+  ['kommst du?', 'Aus Österreich.', 'Woher', ['Wo', 'Wohin', 'Wann'], 'odkud někdo je'],
+  ['gehst du?', 'Ins Kino.', 'Wohin', ['Wo', 'Woher', 'Wer'], 'kam někdo jde'],
+  ['beginnt der Film?', 'Um acht Uhr.', 'Wann', ['Wo', 'Wie', 'Warum'], 'v kolik hodin film začíná'],
+  ['ist das?', 'Das ist mein Onkel.', 'Wer', ['Wo', 'Wann', 'Wie'], 'kdo to je'],
+  ['trinkst du?', 'Einen Tee.', 'Was', ['Wer', 'Wo', 'Wann'], 'co někdo pije'],
+  ['heißt deine Katze?', 'Sie heißt Micka.', 'Wie', ['Wer', 'Wo', 'Wann'], 'jak se kočka jmenuje'],
+  ['lernst du Deutsch?', 'Weil ich nach Wien fahre.', 'Warum', ['Wann', 'Wo', 'Wie'], 'důvod ({weil} = protože)'],
+  ['kostet das Brot?', 'Zwei Euro fünfzig.', 'Wie viel', ['Wie alt', 'Wann', 'Wo'], 'cenu'],
+  ['Geschwister hast du?', 'Zwei.', 'Wie viele', ['Wie oft', 'Wo', 'Wer'], 'počet sourozenců'],
+  ['bist du?', 'Dreizehn Jahre alt.', 'Wie alt', ['Wer', 'Wo', 'Wie oft'], 'věk'],
+  ['spielst du Tennis?', 'Zweimal pro Woche.', 'Wie oft', ['Warum', 'Wo', 'Wer'], 'jak často se něco děje – dvakrát týdně'],
+  ['ist dein Geburtstag?', 'Am 5. Mai.', 'Wann', ['Wo', 'Wohin', 'Wer'], 'datum'],
+  ['ist mein Handy?', 'Auf dem Tisch.', 'Wo', ['Wohin', 'Woher', 'Wann'], 'kde věc leží'],
+  ['fahrt ihr im Sommer?', 'Nach Italien.', 'Wohin', ['Wo', 'Woher', 'Warum'], 'kam někdo jede'],
+  ['spielt Gitarre?', 'Mein Bruder.', 'Wer', ['Was', 'Wo', 'Wie'], 'kdo hraje'],
+  ['macht ihr am Samstag?', 'Wir spielen Karten.', 'Was', ['Wer', 'Woher', 'Wann'], 'co budou dělat'],
+  ['ist dein neuer Lehrer?', 'Er ist sehr nett.', 'Wie', ['Wann', 'Woher', 'Wohin'], 'jaký učitel je'],
+  ['kommt der Bus?', 'In zehn Minuten.', 'Wann', ['Woher', 'Wo', 'Wer'], 'za jak dlouho autobus přijede'],
+  ['bist du müde?', 'Weil es schon spät ist.', 'Warum', ['Wohin', 'Wo', 'Wer'], 'důvod ({weil} = protože)'],
+];
+function otazky() {
+  const [q, a, s, jine, co] = lizni('dotazy', DOTAZY);
+  return { druh: 'Doplň tázací slovo podle odpovědi', text: `{– <b>___</b> ${q}}<br>{– ${a}}`, nemecky: true, s, ok: `{${s} ${q}} Odpověď říká ${co}.`,
+    ne: jine.map(x => [x, `{${x}} znamená ${TAZACI[x]}. Odpověď {${a}} ale říká ${co}.`]) };
+}
+
+/* ---- Otázky ano/ne --------------------------------------------------------------- */
+const ANONE = [
+  ['du', 'spielst', 'Tennis', 'spielen', 'Hraješ tenis?'], ['du', 'kommst', 'aus Brno', 'kommen', 'Jsi z Brna?'], ['ihr', 'wohnt', 'in Wien', 'wohnen', 'Bydlíte ve Vídni?'],
+  ['er', 'lernt', 'Deutsch', 'lernen', 'Učí se německy?'], ['du', 'hast', 'einen Hund', 'haben', 'Máš psa?'], ['ihr', 'habt', 'Geschwister', 'haben', 'Máte sourozence?'],
+  ['er', 'geht', 'ins Kino', 'gehen', 'Jde do kina?'], ['du', 'trinkst', 'Tee', 'trinken', 'Piješ čaj?'], ['sie', 'kauft', 'ein Buch', 'kaufen', 'Kupuje si knihu? (ona)'],
+  ['ihr', 'geht', 'nach Hause', 'gehen', 'Jdete domů?'], ['er', 'heißt', 'Martin', 'heißen', 'Jmenuje se Martin?'], ['du', 'bist', 'zu Hause', 'sein', 'Jsi doma?'],
+  ['ihr', 'seid', 'aus Wien', 'sein', 'Jste z Vídně?'], ['sie', 'hat', 'Geburtstag', 'haben', 'Má narozeniny? (ona)'], ['du', 'isst', 'Fleisch', 'essen', 'Jíš maso?'],
+  ['er', 'fährt', 'nach Prag', 'fahren', 'Jede do Prahy?'], ['du', 'sprichst', 'Englisch', 'sprechen', 'Mluvíš anglicky?'],
+];
+function anone() {
+  const [S, V, R, I, cz] = lizni('anone', ANONE);
+  const o = (...d) => velke(d.join(' ')) + '?';
+  return { druh: 'Udělej z věty otázku na odpověď ano/ne', text: `{${velke(S)} ${V} ${R}.} → ${cz}`, nemecky: true, s: o(V, S, R),
+    ok: `Časované sloveso {${V}} jde na první místo, podmět {${S}} hned za něj.`,
+    ne: [[o(S, R, V), `Sloveso {${V}} je tu na konci. V otázce ano/ne musí být úplně první.`],
+      [o(V, R, S), `Sloveso je dobře, ale podmět {${S}} má stát hned za ním, ne až na konci.`],
+      [o(I, S, R), `Na začátek patří sloveso ve správné osobě: {${V}}. {${velke(I)}} je infinitiv.`]] };
+}
+
+/* ---- nicht, nebo kein ------------------------------------------------------------ */
+// kein: rod m/z/s/p (mužský, ženský, střední, množné), pad 1/4
+const ZAPOR = [
+  ['Ich habe ___ Hund.', 'Hund', 'm', 4], ['Wir haben heute ___ Zeit.', 'Zeit', 'z', 4], ['Ich trinke ___ Kaffee.', 'Kaffee', 'm', 4], ['Sie hat ___ Geschwister.', 'Geschwister', 'p', 4],
+  ['Das ist ___ Katze, das ist ein Hund.', 'Katze', 'z', 1], ['Ich esse ___ Fleisch.', 'Fleisch', 's', 4], ['Er hat ___ Auto.', 'Auto', 's', 4], ['Das ist ___ Kuli, das ist ein Bleistift.', 'Kuli', 'm', 1],
+  ['Wir haben heute ___ Hausaufgaben.', 'Hausaufgaben', 'p', 4], ['Ich habe ___ Bruder, nur eine Schwester.', 'Bruder', 'm', 4], ['Hier ist ___ Telefon.', 'Telefon', 's', 1], ['Ich habe ___ Hunger.', 'Hunger', 'm', 4],
+  ['Sie ist ___ müde.', 'müde je vlastnost', 0], ['Das Wetter ist heute ___ schön.', 'schön je vlastnost', 0], ['Ich komme ___ aus Wien.', 'aus Wien začíná předložkou', 0], ['Er wohnt ___ hier.', 'hier je místo („tady“)', 0],
+  ['Das ist ___ mein Rucksack.', 'před podstatným jménem už stojí mein', 0], ['Ich verstehe dich ___.', 'zapíráš sloveso verstehe', 0], ['Das stimmt ___.', 'zapíráš sloveso stimmt', 0], ['Mein Bruder kocht ___ gern.', 'gern není podstatné jméno', 0],
+  ['Das Buch ist ___ teuer.', 'teuer je vlastnost', 0], ['Wir sind heute ___ zu Hause.', 'zu Hause je místo („doma“)', 0], ['Ich kenne den Mann ___.', 'před Mann už stojí určitý člen den', 0], ['Kommst du heute ___?', 'zapíráš sloveso kommst', 0],
+];
+const RODY = { m: 'je mužského rodu ({der})', z: 'je ženského rodu ({die})', s: 'je středního rodu ({das})', p: 'je množné číslo' };
+const KEIN = { kein: 'patří k mužskému rodu v 1. pádě a ke střednímu rodu', keine: 'patří k ženskému rodu a k množnému číslu', keinen: 'patří k mužskému rodu ve 4. pádě' };
+const oznac = t => t.replace(/^(müde|schön|aus Wien|hier|gern|teuer|zu Hause)|(mein|verstehe|stimmt|den|kommst|Mann)(?=$| )/g, '{$&}');
+function zapor() {
+  const [v, x, rod, pad] = lizni('zapor', ZAPOR);
+  const text = `{${v.replace('___', '<b>___</b>')}}`;
+  if (rod) {
+    const s = rod === 'm' ? (pad === 4 ? 'keinen' : 'kein') : rod === 's' ? 'kein' : 'keine';
+    const kde = `{${x}} ${RODY[rod]}${rod === 'm' ? ` a věta potřebuje ${pad}. pád` : ''}`;
+    return { druh: 'Doplň zápor', text, nemecky: true, s, ok: `{${v.replace('___', s)}} Zapírá se podstatné jméno: ${kde}.`,
+      ne: [['nicht', `Zapíráš podstatné jméno {${x}}, před kterým by jinak stálo {ein}, nebo nic. Na to má němčina {kein}, ne {nicht}.`],
+        ...Object.keys(KEIN).filter(k => k !== s).map(k => [k, `Slovo {kein} je dobře, ale tvar {${k}} ${KEIN[k]}. Tady ${kde}.`])] };
+  }
+  const d = oznac(x);
+  return { druh: 'Doplň zápor', text, nemecky: true, s: 'nicht', ok: `{${v.replace('___', 'nicht')}} Důvod: ${d}.`,
+    ne: [['kein', `{kein} zastupuje „žádný“ a stojí před podstatným jménem bez jiného členu. Tady ${d}, proto {nicht}.`],
+      ['keine', `{keine} je „žádná, žádné“ před jménem ženského rodu nebo v množném čísle. Tady ${d}, proto {nicht}.`],
+      ['nein', '{nein} je samostatná odpověď „ne“. Uvnitř věty se zapírá slovem {nicht}.']] };
+}
+
+/* ---- Tvary způsobových sloves ---------------------------------------------------- */
+const MODAL = {
+  'können': { cz: 'umět, moci', t: { ich: 'kann', du: 'kannst', er: 'kann', wir: 'können', ihr: 'könnt', oni: 'können' } },
+  'müssen': { cz: 'muset', t: { ich: 'muss', du: 'musst', er: 'muss', wir: 'müssen', ihr: 'müsst', oni: 'müssen' } },
+  'möchte': { cz: 'chtít – zdvořile', t: { ich: 'möchte', du: 'möchtest', er: 'möchte', wir: 'möchten', ihr: 'möchtet', oni: 'möchten' } },
+};
+const OSOBY = [['Ich', 'ich', '{ich}'], ['Du', 'du', '{du}'], ['Er', 'er', '{er}'], ['Lena', 'er', '{Lena} = {sie} (ona)'], ['Mein Bruder', 'er', '{mein Bruder} = {er}'], ['Wir', 'wir', '{wir}'], ['Ihr', 'ihr', '{ihr}'], ['Meine Eltern', 'oni', '{meine Eltern} = {sie} (oni)'], ['Tom und Eva', 'oni', '{Tom und Eva} = {sie} (oni)']];
+const CINNOSTI = {
+  'können': ['gut schwimmen', 'Klavier spielen', 'Deutsch sprechen', 'Rad fahren', 'gut kochen'], 'müssen': ['heute lernen', 'nach Hause gehen', 'früh schlafen', 'das Zimmer putzen', 'zum Arzt gehen'],
+  'möchte': ['eine Pizza essen', 'nach Wien fahren', 'einen Film sehen', 'Tee trinken', 'Karten spielen'],
+};
+function tvary() {
+  const sl = lizni('modal', Object.keys(MODAL)), m = MODAL[sl];
+  const [pod, os, vys] = lizni('osoby', OSOBY);
+  const cin = lizni('cin' + sl, CINNOSTI[sl]);
+  const s = m.t[os];
+  const komu = f => Object.keys(m.t).filter(k => m.t[k] === f).map(k => ({ er: '{er/sie/es}', oni: '{sie} (oni) a {Sie}' }[k] || `{${k}}`)).join(', ');
+  return { druh: `Doplň tvar slovesa {${sl}} (${m.cz})`, text: `{${pod} <b>___</b> ${cin}.}`, nemecky: true, s,
+    ok: `{${pod} ${s} ${cin}.} Podmět: ${vys}.${os === 'er' ? ' Stejný tvar jako u {ich}, bez koncovky {-t}.' : ''}`,
+    ne: [...new Set(Object.values(m.t))].filter(x => x !== s).map(x => [x, `Tvar {${x}} patří k: ${komu(x)}. Tady je podmět ${vys}.`]) };
+}
+
+/* ---- Infinitiv na konec ----------------------------------------------------------- */
+const INFIN = [
+  ['ich', 'kann', 'gut', 'schwimmen', 'schwimme', 'Umím dobře plavat.'], ['du', 'kannst', 'Klavier', 'spielen', 'spielst', 'Umíš hrát na klavír.'], ['er', 'kann', 'Deutsch', 'sprechen', 'spricht', 'Umí mluvit německy.'],
+  ['ihr', 'könnt', 'Rad', 'fahren', 'fahrt', 'Umíte jezdit na kole.'], ['ich', 'muss', 'das Zimmer', 'putzen', 'putze', 'Musím uklidit pokoj.'], ['du', 'musst', 'ein Buch', 'lesen', 'liest', 'Musíš číst knihu.'],
+  ['Lena', 'muss', 'Vokabeln', 'lernen', 'lernt', 'Lena se musí učit slovíčka.'], ['ihr', 'müsst', 'die Tür', 'schließen', 'schließt', 'Musíte zavřít dveře.'], ['ich', 'möchte', 'eine Pizza', 'essen', 'esse', 'Chci si dát pizzu.'],
+  ['du', 'möchtest', 'einen Film', 'sehen', 'siehst', 'Chceš vidět film.'], ['er', 'möchte', 'ein Fahrrad', 'kaufen', 'kauft', 'Chtěl by si koupit kolo.'], ['Tom', 'möchte', 'Tee', 'trinken', 'trinkt', 'Tom by chtěl pít čaj.'],
+  ['ihr', 'möchtet', 'Musik', 'hören', 'hört', 'Chtěli byste poslouchat hudbu.'], ['mein Bruder', 'kann', 'gut', 'kochen', 'kocht', 'Můj bratr umí dobře vařit.'], ['ich', 'kann', 'den Text', 'lesen', 'lese', 'Umím ten text přečíst.'],
+  ['wir', 'müssen', 'einen Brief', 'schreiben', '', 'Musíme napsat dopis.'], ['wir', 'möchten', 'Karten', 'spielen', '', 'Chtěli bychom hrát karty.'], ['du', 'kannst', 'die Aufgabe', 'machen', 'machst', 'Můžeš udělat tu úlohu.'],
+];
+function infinitiv() {
+  const [S, M, R, I, C, cz] = lizni('infin', INFIN);
+  const v = (...d) => velke(d.join(' ')) + '.';
+  const ne = [[v(S, M, I, R), `Infinitiv {${I}} stojí moc brzy – hned za {${M}}, jako v češtině. V němčině patří až na konec, za {${R}}.`],
+    [v(S, M, R, 'zu', I), `Po způsobovém slovese {${M}} se před infinitiv {zu} nedává.`],
+    [v(S, R, M, I), `Časované sloveso {${M}} je až třetí. Má stát na druhém místě, hned za podmětem.`]];
+  if (C) ne.push([v(S, M, R, C), `Časuje se jen jedno sloveso – {${M}}. To druhé zůstává v infinitivu: {${I}}, ne {${C}}.`]);
+  return { druh: 'Která německá věta je správně?', text: cz, nemecky: true, s: v(S, M, R, I), ok: `{${M}} je na druhém místě a infinitiv {${I}} větu uzavírá.`, ne: vyberJine(ne, 3) };
+}
+
+const GENERATORY = { serad, poradi, otazky, anone, zapor, tvary, infinitiv };
+
+function novaUloha() {
+  const q = GENERATORY[rezim]();
+  if (q) poloz(q);
+}
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

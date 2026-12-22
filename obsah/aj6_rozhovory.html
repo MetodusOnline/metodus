@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anglické rozhovory v běžných situacích</title>
+  <meta name="description" data-kat content="Anglické rozhovory v běžných situacích: Obchod, restaurace, cesta, lékař, nádraží a domluva schůzky: co se ptát, co odpovědět a jak mluvit zdvořile. Interaktivní lekce – Anglický jazyk, 6.–8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Anglické rozhovory v běžných situacích – Metodus">
+  <meta property="og:description" content="Anglické rozhovory v běžných situacích: Obchod, restaurace, cesta, lékař, nádraží a domluva schůzky: co se ptát, co odpovědět a jak mluvit zdvořile. Interaktivní lekce – Anglický jazyk, 6.–8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.5; max-width: 640px; overflow-wrap: anywhere; }
+    .situace.kratka { font-size: var(--pismo-xl); }
+    .moznosti button { max-width: 100%; white-space: normal; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+    .odezva { font-size: var(--pismo-m); line-height: 1.5; }
+    :is(.vyklad, .ukazka-kroky, .napoveda) :not(svg *)[lang="en"] { font-style: italic; }
+    .sestaveno { list-style: none; margin: 0; padding: 0; width: min(640px, 100%); display: grid; gap: var(--m1); text-align: left; }
+    .sestaveno li { padding: 8px 14px; border-radius: var(--radius); background: var(--accent-soft); border: 1px solid var(--accent); line-height: 1.45; }
+    .sestaveno:empty { display: none; }
+    .moznosti.razeni button { align-items: flex-start; text-align: left; padding: 10px 14px; }
+    .kdo { font-weight: 700; color: var(--text-muted); margin-right: 6px; }
+    .dialog { display: grid; gap: var(--m1); text-align: left; font-size: var(--pismo-l); line-height: 1.5; max-width: 640px; }
+    .dialog p { margin: 0; overflow-wrap: anywhere; }
+    .mezera { display: inline-block; min-width: 5em; border-bottom: 2px dashed var(--accent); }
+    .plan { width: 440px; max-width: 100%; height: auto; }
+    .plan .zem { fill: var(--bg-panel); }
+    .plan .ulice { fill: color-mix(in srgb, var(--text-faint) 32%, var(--bg-panel)); }
+    .plan .dum { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+    .plan .cil { fill: color-mix(in srgb, var(--warn) 30%, var(--bg-panel)); stroke: var(--zvyraz-text); stroke-width: 3; }
+    .plan text { font: 600 15px var(--font); fill: var(--text); text-anchor: middle; }
+    .plan .ja { fill: var(--accent); }
+    @media (max-width: 520px) { .plocha { padding-inline: var(--m3); } .plocha .karta { padding-inline: var(--m3); } }
+  </style>
+</head>
+<body>
+  <h1>Anglické rozhovory v běžných situacích</h1>
+  <p class="podtitul">Obchod, restaurace, cesta, lékař, nádraží a domluva schůzky: co se ptát, co odpovědět a jak mluvit zdvořile.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak vést rozhovor</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Rozhovory v obchodě, v restauraci nebo na nádraží mají podobnou stavbu: <b>oslovíš</b> (<span lang="en">Excuse me…</span>),
+            <b>řekneš, co potřebuješ</b>, <b>zareaguješ</b> na odpověď a <b>poděkuješ</b>. Když tuhle kostru znáš,
+            stačí do ní dosadit slovíčka. Neboj se zeptat znovu: <span lang="en">Sorry, could you say that again, please?</span></p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Čtyři kroky rozhovoru pod sebou: oslovení Excuse me, prosba Could I have, reakce Here you are a poděkování Thank you."><path class="c" d="M112 44V60M112 92V108M112 140V156"/><rect class="a" x="14" y="12" width="196" height="32" rx="8"/><rect class="a" x="14" y="60" width="196" height="32" rx="8"/><rect class="b" x="14" y="108" width="196" height="32" rx="8"/><rect class="a" x="14" y="156" width="196" height="32" rx="8"/><g lang="en"><text x="112" y="33">Excuse me…</text><text x="112" y="81">Could I have a map?</text><text x="112" y="129">Yes, here you are.</text><text x="112" y="177">Thank you. Goodbye.</text></g><text class="tm l" x="222" y="33">oslovení</text><text class="tm l" x="222" y="81">prosba</text><text class="tm l" x="222" y="129">reakce druhého</text><text class="tm l" x="222" y="177">poděkování</text><text class="tm" x="180" y="210">modře mluvíš ty, okrově druhý člověk</text></svg>
+          <figcaption>Čtyři kroky, které najdeš skoro v každém krátkém rozhovoru.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Zdvořilost</h3><p><span lang="en">I want…</span> zní jako rozkaz. Říkej <span lang="en">I'd like…</span> (= <span lang="en">I would like</span>, chtěl(a) bych),
+          <span lang="en">Could I have…?</span> (mohu dostat) a <span lang="en">Could you…, please?</span> (mohl(a) byste). Pozor: <span lang="en">I like</span> znamená „mám rád(a)“.</p></article>
+        <article class="vyklad-karta"><h3>Tři různá „prosím“</h3><p>Žádáš: <span lang="en">please</span>. Něco podáváš: <span lang="en">Here you are.</span> Někdo ti děkuje: <span lang="en">You're welcome.</span></p></article>
+        <article class="vyklad-karta"><h3>Cesta</h3><p><span lang="en">Go straight on</span> (rovně), <span lang="en">turn left / right</span> (zahni vlevo / vpravo),
+          <span lang="en">take the second turning on the left</span> (druhou ulicí vlevo), <span lang="en">it's on your right</span> (bude po tvé pravé ruce).</p></article>
+        <article class="vyklad-karta"><h3>Nádraží a lékař</h3><p><span lang="en">a single / a return</span> (tam / tam i zpět), <span lang="en">platform</span> (nástupiště).
+          <span lang="en">What's the matter?</span> (co je vám), <span lang="en">I've got a sore throat.</span> (bolí mě v krku)</p></article>
+      </div>
+      <p>Domlouváš se? Navrhni <span lang="en">Shall we…?</span> nebo <span lang="en">How about…?</span>, přijmi <span lang="en">That's fine.</span> a odmítni slušně:
+        <span lang="en">I'm afraid I can't.</span> – a přidej důvod.</p>
+      <aside class="zapamatuj">Ne <span lang="en">I want</span>, ale <span lang="en">I'd like</span> nebo <span lang="en">Could I have…, please?</span> Vlevo a vpravo se počítá z pohledu toho, kdo jde.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: objednávka v kavárně</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Číšník se ptá: <span lang="en">Are you ready to order?</span> Objednej si toast a čaj a na konci zaplať.</p>
+      <ol class="kroky">
+        <li>Otázka znamená „Máte vybráno?“. Mám, začnu tedy <span lang="en">Yes</span>.</li>
+        <li>Objednám zdvořile, ne přes <span lang="en">I want</span>: <span lang="en">Yes, <b>I'd like</b> a cheese toast, please.</span></li>
+        <li>Číšník se zeptá <span lang="en">Anything to drink?</span> Stačí krátce: <span lang="en">A cup of tea, please.</span></li>
+        <li>Když jídlo přinese, řekne <span lang="en">Here you are.</span> Odpovím <span lang="en">Thank you.</span></li>
+        <li>Účet: <span lang="en">Excuse me, <b>could I have the bill</b>, please?</span></li>
+      </ol>
+      <p class="vysledek-ukazky">✅ <span lang="en">I'd like…</span> – <span lang="en">Thank you.</span> – <span lang="en">Could I have the bill, please?</span> Celá objednávka stojí na třech větách.</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="dopln" class="active">Doplň repliku</button>
+    <button data-rezim="reaguj">Co odpovíš?</button>
+    <button data-rezim="zdvorile">Řekni to zdvořile</button>
+    <button data-rezim="cesta">Cesta podle plánku</button>
+    <button data-rezim="serad">Seřaď rozhovor</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Prosba:</b> <span lang="en">I'd like…, Could I have…?, Could you…, please?</span>
+    <b>Prosím:</b> <span lang="en">please</span> (žádám), <span lang="en">Here you are.</span> (podávám), <span lang="en">You're welcome.</span> (není zač).
+    <b>Obchod:</b> <span lang="en">Can I try it on? How much is it / are they?</span> <b>Restaurace:</b> <span lang="en">Can I have the menu / the bill, please?</span>
+    <b>Cesta:</b> <span lang="en">go straight on, turn left, take the first turning on the right, it's on your left.</span>
+    <b>Nádraží:</b> <span lang="en">a single / a return to…, Which platform?</span> <b>Lékař:</b> <span lang="en">I've got a headache / a cough / a sore throat.</span>
+    <b>Schůzka:</b> <span lang="en">Shall we meet at six? – That's fine. / I'm afraid I can't.</span>
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_aj6_rozhovory', $('skore'));
+let rezim = 'dopln';
+
+/* V textech znamená {…} cizojazyčný úsek (obalí se lang="en"), číslo a jednotka se nesmějí rozdělit. */
+const html = t => t.replace(/\{([^{}]*)\}/g, '<span lang="en">$1</span>').replace(/(\d) (?=\d{3}(?!\d)|%|let|cm|m )/g, '$1\u00a0');
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    // nový balíček nesmí začít položkou, kterou ten minulý skončil
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* Položka banky: [zadání, správná odpověď, vysvětlení správné, [chybná, proč], [chybná, proč], …] */
+function zPolozky([text, spravna, ok, ...spatne], druh, navic = {}) {
+  const chyby = {};
+  spatne.forEach(([, proc], i) => { chyby['x' + i] = proc; });
+  return {
+    druh, text, trida: 'dlouhe', spravny: 's', ok, chyby,
+    moznosti: Uloha.zamichej([{ klic: 's', popis: spravna }, ...spatne.map(([t], i) => ({ klic: 'x' + i, popis: t }))]),
+    ...navic,
+  };
+}
+
+/* Řazení: řádky se klepnutím skládají od prvního k poslednímu. Radek = { kdo, t, p } – p říká, na co řádek navazuje. */
+function polozRazeni(q) {
+  Uloha.zrusPosun();
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span><div class="situace">${html(q.text)}</div></div>
+    <ol class="sestaveno" aria-label="Už seřazené řádky"></ol><div class="moznosti dlouhe razeni"></div><div class="odezva"></div>`;
+  const [hotove, nabidka, odezva] = ['.sestaveno', '.moznosti', '.odezva'].map(s => p.querySelector(s));
+  const radek = r => (r.kdo ? `<span class="kdo">${r.kdo}:</span>` : '') + html(r.t);
+  const stav = { chyboval: false, hotovo: false };
+  let dalsiRadek = 0;
+  Uloha.ohlas('otazka', { stav, reseni: q.radky.map(radek).join(' / ') });
+  Uloha.zamichej(q.radky.map((r, i) => i)).forEach(i => {
+    const r = q.radky[i], b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.klic = String(i);
+    b.innerHTML = `<span>${radek(r)}</span>`;
+    b.addEventListener('click', () => {
+      if (stav.hotovo) return;
+      if (i !== dalsiRadek) {
+        Uloha.odpoved({ prvek: b, spravne: false, stav, odezva, zpravaChyba: '…' });
+        odezva.innerHTML = 'Ještě ne. ' + html(r.p);
+        return;
+      }
+      dalsiRadek++;
+      const li = document.createElement('li');
+      li.innerHTML = radek(r);
+      hotove.appendChild(li);
+      odezva.className = 'odezva';
+      odezva.textContent = '';
+      if (dalsiRadek < q.radky.length) {
+        b.remove();
+        nabidka.querySelector('button').focus({ preventScroll: true });
+        return;
+      }
+      Uloha.odpoved({ prvek: b, spravne: true, stav, odezva, zpravaOk: '✅', poSpravne: skore.vyhodnot, dalsi: novaUloha,
+        prodleva: 5000 });
+      odezva.innerHTML = '✅ ' + html(q.ok);
+      b.disabled = true;
+      b.hidden = true;
+    });
+    nabidka.appendChild(b);
+  });
+}
+
+const dialog = text => '<div class="dialog">' + text.split('|').map(r => {
+  const [, kdo, co] = r.match(/^([^:]+): (.*)$/);
+  return `<p><span class="kdo">${kdo}:</span><span lang="en">${co.replace('___', '<span class="mezera" role="img" aria-label="chybějící část"></span>')}</span></p>`;
+}).join('') + '</div>';
+
+/* ---- Doplň repliku: [místo, rozhovor, správně, proč, [chybně, proč]…] ---- */
+const DOPLN = [
+  ['V obchodě', "Assistant: Can I help you?|You: ___|Assistant: Of course. The changing rooms are over there.",
+    "{Yes, can I try on this T-shirt, please?}", '{Try on} znamená vyzkoušet si, proto tě prodavačka posílá do kabinek ({changing rooms}).',
+    ["{Yes, how much is this T-shirt, please?}", 'Tím se ptáš na cenu, ale prodavačka odpovídá, kde jsou zkušební kabinky.'],
+    ["{No, thanks. I'm just looking around.}", 'Tím pomoc odmítáš – prodavačka by tě pak do kabinek neposílala.'],
+    ["{Yes, do you take credit cards here?}", 'To je otázka na placení kartou. S kabinkami ({changing rooms}) nesouvisí.']],
+  ['V obchodě', "You: How much are these trainers?|Assistant: ___|You: OK, I'll take them.",
+    "{They're forty-five pounds.}", '{Trainers} (tenisky) jsou množné číslo, proto {they are} – a odpověď je cena.',
+    ["{It's forty-five pounds.}", 'Cena by seděla, ale {trainers} jsou množné číslo: říká se {they\'re}, ne {it\'s}.'],
+    ["{They're size forty-five.}", '{Size} je velikost. Otázka {How much…?} se ptá na cenu.'],
+    ["{There are forty-five pairs.}", 'To je odpověď na {How many…?} (kolik kusů), ne na cenu.']],
+  ['V obchodě', "You: Have you got this jacket in a smaller size?|Assistant: ___|You: Great, thank you.",
+    "{Yes, here's a medium.}", 'Prodavačka ti podává menší velikost – {medium} je M.',
+    ["{Yes, it's very warm.}", 'Ptáš se na velikost, ne na to, jestli bunda hřeje.'],
+    ["{Sorry, this is the last one.}", 'Tím by řekla, že menší nemá – pak by nedávalo smysl odpovědět {Great}.'],
+    ["{Yes, we close at six.}", 'To je informace o zavírací době. Otázka byla na velikost ({size}).']],
+  ['V obchodě', "Assistant: That's twelve pounds, please.|You: ___|Assistant: Yes, of course. Tap it here, please.",
+    "{Can I pay by card?}", '{Tap it here} – kartu přilož sem. Ptáš se tedy na placení kartou.',
+    ["{Can I pay in cash?}", '{In cash} je v hotovosti. Bankovky se k terminálu nepřikládají ({tap}).'],
+    ["{Can I try it on?}", 'To je otázka na vyzkoušení. Tady už se platí.'],
+    ["{Can I have a menu?}", 'Jídelní lístek patří do restaurace, tady se platí v obchodě.']],
+  ['V restauraci', "Waiter: Are you ready to order?|You: ___|Waiter: Certainly. And what would you like to drink?",
+    "{Yes, I'd like the tomato soup, please.}", 'Objednáváš jídlo a číšník se pak ptá na pití.',
+    ["{Yes, could I have the bill, please?}", '{The bill} je účet. O ten se žádá až na konci, ne při objednávce.'],
+    ["{Yes, I'd like an apple juice, please.}", 'Džus už je pití – číšník by se na něj pak znovu neptal.'],
+    ["{Not yet. Can we have five minutes?}", 'Tím říkáš, že ještě vybráno nemáš. Číšník by nepokračoval v objednávce.']],
+  ['V restauraci', "Waiter: ___|You: A glass of water, please.|Waiter: Still or sparkling?",
+    "{What would you like to drink?}", 'Odpovídáš objednávkou pití, číšník se tedy ptal, co si dáš. {Still / sparkling} = neperlivá / perlivá.',
+    ["{Would you like a dessert?}", 'Na otázku o zákusku bys neodpověděl(a) sklenicí vody.'],
+    ["{How was your meal today?}", 'Tak se číšník ptá po jídle, jestli ti chutnalo. Ty ale teprve objednáváš.'],
+    ["{Do you usually drink water?}", 'To je otázka na zvyk; odpověď by byla {Yes, I do.}, ne objednávka.']],
+  ['V restauraci', "You: Excuse me, ___|Waiter: Of course. It's eighteen pounds fifty altogether.",
+    "{could we have the bill, please?}", 'Číšník říká celkovou částku ({altogether} = dohromady), chtěl(a) jsi tedy účet.',
+    ["{could we have the menu, please?}", 'Po prosbě o jídelní lístek by přinesl lístek, ne řekl částku.'],
+    ["{have you got a table for two?}", 'To se ptáš při příchodu na volný stůl. Odpovědí by nebyla cena.'],
+    ["{are there any nuts in this cake?}", 'To je otázka na alergii na ořechy. Odpověď by byla ano, nebo ne.']],
+  ['V restauraci', "Waiter: How was your meal?|You: ___|Waiter: I'm glad you liked it.",
+    "{It was delicious, thank you.}", '{I\'m glad you liked it} – těší ho, že ti jídlo chutnalo.',
+    ["{It was a bit cold, I'm afraid.}", 'To je stížnost. Číšník by se omluvil, ne radoval.'],
+    ["{It was at half past twelve.}", 'To říká kdy. Otázka {How was…?} se ptá, jaké to bylo.'],
+    ["{I'm very hungry, thank you.}", '„Mám velký hlad“ říkáš před jídlem, ne po něm.']],
+  ['Na ulici', "You: Excuse me, ___|Woman: Yes, there's one next to the post office.",
+    "{is there a chemist's near here?}", 'Ptáš se, jestli je poblízku lékárna. Odpověď {there\'s one} = jedna tu je.',
+    ["{where is the nearest chemist's?}", 'Na otázku s {where} se neodpovídá {yes}.'],
+    ["{what time does the chemist's open?}", 'To je otázka na čas. Odpověď ale říká místo a začíná {yes}.'],
+    ["{is this building the chemist's?}", 'Ptáš se na jednu určitou budovu. Odpověď by byla {Yes, it is.}, ne {there\'s one}.']],
+  ['Na ulici', "You: How far is the station?|Man: ___|You: Good, I can walk there.",
+    "{It's about five minutes on foot.}", '{How far} = jak daleko. Pět minut pěšky ({on foot}) se dá dojít.',
+    ["{It's at twenty past five.}", 'To je čas podle hodin. Ptáš se na vzdálenost.'],
+    ["{It's about fifty kilometres away.}", 'Vzdálenost to je, ale padesát kilometrů pěšky těžko dojdeš – pokračování nesedí.'],
+    ["{It's a big modern building.}", 'To popisuje, jak nádraží vypadá, ne jak je daleko.']],
+  ['U lékaře', "Doctor: What's the matter?|You: ___|Doctor: Open your mouth and let me look.",
+    "{I've got a sore throat.}", '{A sore throat} je bolest v krku, proto se lékařka dívá do pusy.',
+    ["{I've got a sore foot.}", 'Bolí tě chodidlo – kvůli tomu by se do pusy nedívala.'],
+    ["{I'm fine, thank you.}", 'Tím říkáš, že ti nic není. U lékaře potřebuješ popsat potíže.'],
+    ["{I've got a new doctor.}", 'To není odpověď na {What\'s the matter?} (Co je ti?).']],
+  ['U lékaře', "Doctor: How long have you had this cough?|You: ___|Doctor: So that's three days. Let me listen to your chest.",
+    "{Since Monday.}", '{Since} + začátek: „od pondělí“. Lékařka si spočítala, že to jsou tři dny.',
+    ["{On Monday.}", 'To znamená „v pondělí“. Neříká, že kašel od té doby trvá.'],
+    ["{Three times a day.}", 'Třikrát denně odpovídá na {How often?} (jak často).'],
+    ["{For three weeks.}", 'Doba by to byla, ale lékařka mluví o třech dnech, ne týdnech.']],
+  ['U lékaře', "Doctor: Take one tablet three times a day.|You: ___|Doctor: After meals, please.",
+    "{Before or after meals?}", 'Ptáš se, jestli před jídlem, nebo po jídle. Odpověď: po jídle.',
+    ["{How many tablets a day?}", 'Kolik tablet denně, to lékař právě řekl. Odpověď navíc není číslo.'],
+    ["{Is it anything serious?}", 'Na otázku, jestli je to vážné, se neodpovídá „po jídle“.'],
+    ["{Where can I buy them?}", 'Na otázku kde by odpověděl {At the chemist\'s.}']],
+  ['Na nádraží', "You: A ticket to Oxford, please.|Clerk: ___|You: Return, please.",
+    "{Single or return?}", '{Single} je jízdenka tam, {return} tam i zpět.',
+    ["{Window or aisle?}", 'To je volba sedadla u okna, nebo do uličky.'],
+    ["{Cash or card?}", 'To je otázka na placení. {Return} je druh jízdenky.'],
+    ["{Today or tomorrow?}", 'Na den bys odpověděl(a) {today} nebo {tomorrow}, ne {return}.']],
+  ['Na nádraží', "You: What time does the next train to Brighton leave?|Clerk: ___|You: Oh no, I've only got five minutes!",
+    "{At ten fifteen. It's ten past ten now.}", 'Od 10.10 do 10.15 zbývá pět minut.',
+    ["{From platform four, over there.}", 'To říká odkud ({platform} = nástupiště). Ptáš se na čas.'],
+    ["{It takes about an hour and a half.}", 'To je délka cesty. Otázka {What time…?} se ptá, kdy vlak odjíždí.'],
+    ["{It's twenty-five pounds for a single.}", 'To je cena jízdenky tam, ne čas odjezdu.']],
+  ['Na letišti', "Agent: Good morning. ___|You: Here you are.",
+    "{Can I see your passport, please?}", '{Here you are} říkáš, když něco podáváš – tady cestovní pas.',
+    ["{How many bags have you got?}", 'Na {how many} se odpovídá počtem, například {Two.}'],
+    ["{Would you like a window seat?}", 'Na nabídku místa u okna se odpovídá {Yes, please.}, nic nepodáváš.'],
+    ["{Did you have a good flight?}", 'Na otázku, jaký byl let, se neodpovídá „tady to je“.']],
+  ['Na letišti', "Agent: Have you got any hand luggage?|You: ___|Agent: That's fine. You can take it on the plane.",
+    "{Yes, just this small backpack.}", 'Malý batoh je příruční zavazadlo ({hand luggage}) a smí do letadla.',
+    ["{Yes, two large suitcases.}", 'Dva velké kufry nejsou příruční zavazadlo a agentka mluví o jedné věci ({it}).'],
+    ["{No, I haven't got any.}", 'Kdybys žádné neměl(a), agentka by neřekla „můžete si ho vzít do letadla“.'],
+    ["{Yes, my gate is number twelve.}", '{Gate} je východ k letadlu, ne zavazadlo.']],
+  ['Domluva schůzky', "Ben: Are you free on Saturday?|You: ___|Ben: What about Sunday, then?",
+    "{Sorry, I'm visiting my grandparents.}", 'V sobotu nemůžeš, proto Ben navrhuje neděli. Domluvený plán vyjadřuje průběhový čas.',
+    ["{Yes, I am. What time shall we meet?}", 'Kdybys měl(a) čas, Ben by jiný den nenavrhoval.'],
+    ["{Yes, Saturday sounds great to me.}", 'Se sobotou souhlasíš, neděle by pak nebyla potřeba.'],
+    ["{Sorry, I was at home on Friday.}", 'Mluvíš o pátku v minulosti, Ben se ptá na příští sobotu.']],
+  ['Domluva schůzky', "Ben: Where shall we meet?|You: ___|Ben: OK, see you there.",
+    "{In front of the cinema.}", '{Where} se ptá na místo: před kinem.',
+    ["{At half past six.}", 'To je čas – odpověď na {What time?} nebo {When?}'],
+    ["{By bus or by tram.}", 'To je způsob dopravy – odpověď na {How?}'],
+    ["{With my sister Amy.}", 'To říká s kým – odpověď na {Who with?}']],
+  ['Domluva schůzky', "You: Shall we go swimming?|Ben: ___|You: Never mind. Let's play chess instead.",
+    "{I'm afraid I can't. I've got a cold.}", 'Ben slušně odmítá a uvádí důvod. {Never mind} = nevadí, {instead} = místo toho.',
+    ["{That's a great idea! Let's go now.}", 'Souhlasil by – a pak bys nenavrhoval(a) šachy místo plavání.'],
+    ["{I can swim very well, you know.}", 'Mluví o tom, že umí plavat, ale neříká, jestli půjde.'],
+    ["{You're welcome. See you tomorrow.}", '{You\'re welcome} je odpověď na poděkování, ne na návrh.']],
+];
+function dopln() {
+  const [misto, rozhovor, ...zbytek] = lizni('dopln', DOPLN);
+  return zPolozky(['', ...zbytek], misto + ' – co patří na prázdné místo?', { obraz: dialog(rozhovor) });
+}
+
+/* ---- Co odpovíš? ---- */
+const REAGUJ = [
+  ["{Thank you very much for your help.}", "{You're welcome.}", 'Na poděkování se odpovídá {You\'re welcome.} (Není zač.)',
+    ["{Here you are.}", 'To říkáš, když někomu něco podáváš.'],
+    ["{Please, please.}", '{Please} je prosba. Jako odpověď na poděkování se nepoužívá.'],
+    ["{It's for nothing.}", 'To je doslovný překlad z češtiny, anglicky se tak neodpovídá.']],
+  ["{Here's your change.}", "{Thank you.}", '{Change} jsou tady drobné, které ti vracejí. Stačí poděkovat.',
+    ["{You're welcome.}", 'To říká ten, komu se děkuje. Drobné ale dostáváš ty.'],
+    ["{Yes, I do.}", 'Nikdo se na nic neptal, krátká odpověď s {do} sem nepatří.'],
+    ["{I can't change it.}", '{Change} tu nejsou „změny“, ale vrácené peníze.']],
+  ["{Hi! How are you?}", "{I'm fine, thanks. And you?}", 'Odpovíš, jak se máš, a otázku vrátíš.',
+    ["{I'm fourteen years old.}", 'To je věk – odpověď na {How old are you?}'],
+    ["{I'm from Brno, and you?}", 'To je odpověď na {Where are you from?}'],
+    ["{I'm Adam, nice to meet you.}", 'Tak se představuješ, když se někdo ptá na jméno.']],
+  ["{I'm sorry I'm late.}", "{That's all right.}", 'Na omluvu odpovíš „to je v pořádku“.',
+    ["{You're welcome.}", 'To patří k poděkování, ne k omluvě.'],
+    ["{Congratulations!}", 'Tím bys k pozdnímu příchodu blahopřál(a).'],
+    ["{Yes, please.}", 'Tím přijímáš nabídku. Kamarád ti ale nic nenabízí.']],
+  ["{Would you like some more tea?}  (Čaj si dáš.)", "{Yes, please.}", 'Nabídku přijmeš slovy {Yes, please.}',
+    ["{Yes, I like.}", 'Po {like} chybí předmět a otázka se neptá, co máš rád(a), ale jestli si dáš.'],
+    ["{Here you are.}", 'To řekne ten, kdo čaj podává. Ty si ho necháváš nalít.'],
+    ["{No, thank you.}", 'Tím nabídku slušně odmítáš – ty si ale čaj dát chceš.']],
+  ["{Do you mind if I open the window?}  (Souhlasíš.)", "{No, not at all.}", '{Do you mind…?} = Vadí ti…? Souhlas proto začíná {No}: vůbec mi to nevadí.',
+    ["{Yes, I do.}", 'Odpovídáš „ano, vadí“ – tedy nesouhlasíš.'],
+    ["{No, you can't.}", 'To je zákaz: „ne, nesmíš“.'],
+    ["{Yes, it's a window.}", 'Nikdo se neptá, co to je, ale jestli ho smí otevřít.']],
+  ["{Can I help you?}  (V obchodě se chceš jen podívat.)", "{No, thanks. I'm just looking.}", '„Jen se dívám“ je v obchodě obvyklá slušná odpověď.',
+    ["{No, you can't help me at all.}", 'Zní to hrubě, jako by byl prodavač neschopný.'],
+    ["{Yes, please. I need a belt.}", 'Tím o pomoc žádáš, ale ty si chceš zboží jen prohlédnout.'],
+    ["{No, I'm not. Thanks a lot.}", 'Otázka začíná {can}, odpověď s {I\'m not} na ni nenavazuje.']],
+  ["{What would you like to eat?}", "{I'd like a cheese sandwich, please.}", '{I\'d like} = chtěl(a) bych; tak se objednává.',
+    ["{I like cheese sandwiches very much.}", 'Říkáš, co máš obecně rád(a). Otázka je, co si dáš teď.'],
+    ["{I'm eating a cheese sandwich now.}", 'Popisuješ, co právě děláš, místo abys objednával(a).'],
+    ["{I'd like to eat at one o'clock.}", 'To říká kdy. Otázka je, co si dáš.']],
+  ["{Excuse me, do you know where the library is?}  (Nevíš to.)", "{Sorry, I'm not from here.}", 'Slušně vysvětlíš, že to tu neznáš.',
+    ["{No, it isn't a library.}", 'Nikdo se neptá, jestli to je knihovna, ale kde je.'],
+    ["{Yes, I like reading books.}", 'To je o čtení, ne o cestě ke knihovně.'],
+    ["{Sorry, it's closed today.}", 'Říkáš, že je zavřeno, ne že cestu neznáš.']],
+  ["{Shall we meet at six?}  (Hodí se ti to.)", "{Yes, six is fine.}", '{…is fine} = to se hodí.',
+    ["{Yes, we met at six.}", '{Met} je minulý čas – jako by schůzka už proběhla.'],
+    ["{Six is too early for me.}", 'Tím návrh odmítáš: v šest je to na tebe moc brzy.'],
+    ["{Yes, I'm nearly sixteen.}", 'To je věk. {At six} je tady čas schůzky.']],
+  ["{Have a nice weekend!}", "{Thanks, you too!}", '{You too} = ty taky. Přání vracíš.',
+    ["{Thanks, me too!}", '{Me too} = já taky. Přeješ pak víkend sobě, ne druhému.'],
+    ["{Yes, I have it.}", '{Have} je tu součást přání, nejde o otázku, jestli něco máš.'],
+    ["{It was lovely!}", 'Mluvíš o víkendu v minulosti, ten ale teprve přijde.']],
+  ["{What does your brother look like?}", "{He's tall with short dark hair.}", '{What does he look like?} se ptá na vzhled.',
+    ["{He's very kind and friendly.}", 'To je povaha – odpověď na {What is he like?}'],
+    ["{He likes football and music.}", 'To jsou záliby – odpověď na {What does he like?}'],
+    ["{He looks for his new jacket.}", '{Look for} je hledat. Otázka obsahuje {look like} (vypadat).']],
+  ["{How long does the flight take?}", "{About two hours.}", '{How long…take?} = jak dlouho to trvá.',
+    ["{At two o'clock.}", 'To je čas odletu – odpověď na {What time?}'],
+    ["{Twice a week.}", 'Dvakrát týdně odpovídá na {How often?}'],
+    ["{Two hundred euros.}", 'To je cena – odpověď na {How much?}']],
+  ["{Could you speak more slowly, please?}", "{Of course. I'm sorry.}", 'Prosbě vyhovíš a krátce se omluvíš.',
+    ["{Yes, I can speak English.}", 'Nejde o to, jestli umíš anglicky, ale o pomalejší řeč.'],
+    ["{You're welcome. Bye.}", 'To patří k poděkování. Tady tě někdo o něco prosí.'],
+    ["{I speak slowly at school.}", 'Věta nesouvisí s prosbou, abys zpomalil(a) teď.']],
+  ["{What's the matter? You look ill.}", "{I've got a headache.}", '{What\'s the matter?} = Co je ti?',
+    ["{It doesn't matter.}", 'To znamená „na tom nezáleží“. Slovo je stejné, význam jiný.'],
+    ["{I'm looking at you.}", '{You look ill} = vypadáš nemocně; nejde o to, kam se díváš.'],
+    ["{I'm really happy today.}", 'Odpověď nevysvětluje, proč vypadáš nemocně.']],
+  ["{Is anybody sitting here?}  (Místo je volné.)", "{No, it's free.}", 'Otázka zní „Sedí tu někdo?“ – nesedí, proto {No}.',
+    ["{Yes, please sit down.}", '{Yes} tu znamená „ano, někdo tu sedí“, a to si s pozváním odporuje.'],
+    ["{No, you can't sit here.}", 'Tím místo odmítáš uvolnit, přestože volné je.'],
+    ["{Yes, it's taken.}", '{Taken} = obsazeno. Místo je ale volné.']],
+  ["{Did you enjoy the film?}", "{Yes, it was really funny.}", 'Ptají se na zážitek v minulosti, odpovídáš v minulém čase.',
+    ["{Yes, I'd love to see it.}", 'Tak přijímáš pozvání na film, který jsi ještě neviděl(a).'],
+    ["{Yes, it starts at eight.}", 'To je čas začátku, ne to, jestli se ti film líbil.'],
+    ["{Yes, I'm watching it now.}", 'Říkáš, že se díváš teď. Otázka je v minulém čase.']],
+  ["{My grandad is in hospital.}", "{Oh, I'm sorry to hear that.}", 'Na smutnou zprávu odpovíš „to je mi líto“.',
+    ["{Oh, that sounds like a good idea.}", 'Nejde o návrh, ale o smutnou zprávu.'],
+    ["{Congratulations to your grandad!}", 'Blahopřání k pobytu v nemocnici by druhého zranilo.'],
+    ["{Never mind. It isn't important.}", 'Tím zprávu zlehčuješ, jako by na ní nezáleželo.']],
+];
+const reaguj = () => zPolozky(lizni('reaguj', REAGUJ), 'Někdo ti řekne… Co odpovíš?');
+
+/* ---- Řekni to zdvořile ---- */
+const ZDVORILE = [
+  ['V kavárně si objednáváš čaj.', "{I'd like a cup of tea, please.}", '{I\'d like} je zdvořilé „chtěl(a) bych“.',
+    ["{I want a cup of tea right now.}", '{I want} („chci“) s dodatkem {right now} zní jako rozkaz.'],
+    ["{I like a cup of tea, please.}", '{I like} znamená „mám rád(a)“. Chybí {\'d} = {would}.'],
+    ["{Give me a cup of tea, waiter.}", 'Rozkazovací způsob a oslovení {waiter} zní povýšeně.']],
+  ['Neznámý člověk ti něco řekl a ty jsi to neslyšel(a).', "{Sorry, could you say that again, please?}", '{Could you…, please?} je zdvořilá prosba.',
+    ["{What? I can't hear you, say it again!}", 'Samotné {What?} a rozkaz znějí příkře.'],
+    ["{Say it again and speak more loudly.}", 'Dva rozkazy za sebou bez {please} jsou nezdvořilé.'],
+    ["{Sorry, could I say that again, please?}", '{Could I} = mohl(a) bych já. Opakovat má ale ten druhý.']],
+  ['Prosíš učitelku o pomoc se cvičením.', "{Could you help me with this exercise, please?}", '{Could you} = mohla byste. Hodí se pro dospělého i cizího člověka.',
+    ["{You must help me with this exercise, please.}", '{You must} = musíte. Ani {please} z toho neudělá prosbu.'],
+    ["{Help me with this exercise, it's difficult.}", 'Rozkaz je vůči učitelce příliš přímý.'],
+    ["{Do you help me with this exercise, please?}", 'Přítomný čas prostý se ptá na zvyk („pomáháte mi obvykle?“), není to prosba.']],
+  ['V obchodě si chceš vyzkoušet džíny.', "{Could I try these jeans on, please?}", '{Could I…?} = mohl(a) bych… Tak žádáš o dovolení.',
+    ["{I want to try these jeans on now.}", '{I want…now} je požadavek, ne prosba.'],
+    ["{Would you try these jeans on, please?}", '{Would you} žádá prodavače, aby si je vyzkoušel on.'],
+    ["{Show me where I can try these jeans.}", 'Rozkaz {Show me} bez prosby je příkrý (a chybí {on}).']],
+  ['Ptáš se kolemjdoucího na cestu k hradu.', "{Excuse me, could you tell me the way to the castle?}", 'Cizího člověka oslovíš {Excuse me} a prosíš přes {could you}.',
+    ["{Hey, you! Where's the castle? I'm in a hurry.}", '{Hey, you!} je hrubé oslovení.'],
+    ["{Tell me the way to the castle as fast as you can.}", 'Rozkaz a pobízení cizímu člověku se nehodí.'],
+    ["{Excuse me, could I tell you the way to the castle?}", 'Osoby jsou prohozené: takhle nabízíš, že cestu poradíš ty.']],
+  ['Nabízíš hostovi pití.', "{Would you like something to drink?}", '{Would you like…?} = dal(a) byste si…?',
+    ["{Do you want a drink or not?}", 'Dodatek {or not} zní netrpělivě.'],
+    ["{Do you like something to drink?}", '{Do you like} se ptá, co má host rád. Pro nabídku je {Would you like}.'],
+    ["{You must drink something now.}", '{You must} hosta nutí, nejde o nabídku.']],
+  ['Na návštěvě odmítáš další kus dortu.', "{No, thank you. It was lovely, but I'm full.}", 'Poděkuješ, pochválíš a uvedeš důvod ({full} = najezený).',
+    ["{No, please. I don't want any more cake.}", '{No, please} anglicky odmítnutí není; říká se {No, thank you.}'],
+    ["{No. I don't really like your cake, sorry.}", 'Hostitelku to urazí, i když přidáš {sorry}.'],
+    ["{Yes, please. It was lovely, but I'm full.}", '{Yes, please} další kus přijímá, a to si odporuje s {I\'m full}.']],
+  ['Prodavačka mluví rychle a ty jí nerozumíš.', "{I'm sorry, I don't understand. Could you speak slowly?}", 'Chybu bereš na sebe a poprosíš.',
+    ["{You speak too fast. Nobody can understand you!}", 'Vyčítáš jí to, místo abys poprosil(a).'],
+    ["{Speak slowly! I don't understand anything!}", 'Rozkaz s vykřičníkem zní jako křik.'],
+    ["{I'm sorry, you don't understand. Could I speak slowly?}", 'Osoby jsou prohozené: nerozumíš ty a zpomalit má ona.']],
+  ['V plném autobuse se potřebuješ dostat ke dveřím.', "{Excuse me, can I get past, please?}", '{Get past} = projít kolem. {Excuse me} upozorní na to, že chceš projít.',
+    ["{Go away, please, I'm getting off!}", '{Go away} = jdi pryč, a to je hrubé i s {please}.'],
+    ["{You're standing in my way again.}", 'Výčitka místo prosby.'],
+    ["{Excuse me, can you get off, please?}", 'Žádáš druhého, ať vystoupí on.']],
+  ['Kamarád mluví v knihovně moc nahlas.', "{Could you be a bit quieter, please?}", '{A bit} (trochu) a {could you} prosbu zjemní.',
+    ["{Shut up, please. This is a library.}", '{Shut up} = drž pusu; {please} to nezachrání.'],
+    ["{Be quiet! Everybody is looking at you.}", 'Rozkaz a zahanbení nejsou zdvořilá prosba.'],
+    ["{Could you be a bit louder, please?}", '{Louder} = hlasitěji – to je opak toho, co chceš.']],
+  ['V restauraci ti přinesli studenou polévku.', "{Excuse me, I'm afraid this soup is cold.}", '{I\'m afraid} tu znamená „bohužel“ a stížnost zjemní.',
+    ["{Excuse me, I'm afraid of this soup.}", '{Afraid of} = bát se. Říkáš, že se polévky bojíš.'],
+    ["{This soup is terrible. Take it away!}", 'Hodnotíš a rozkazuješ; číšník ani neví, co je špatně.'],
+    ["{Why do you always bring me cold soup?}", 'Výčitka s {always} útočí na číšníka.']],
+  ['Zítra nemůžeš přijít na schůzku a omlouváš se.', "{I'm really sorry, but I can't come tomorrow.}", 'Omluvíš se a jasně řekneš, že nemůžeš.',
+    ["{I don't want to come tomorrow, so I won't.}", '„Nechci“ není omluva.'],
+    ["{I'm really sorry, but I couldn't come yesterday.}", 'Mluvíš o včerejšku, schůzka je ale zítra.'],
+    ["{I'm not coming tomorrow. Find somebody else.}", 'Chybí omluva a dáváš příkaz.']],
+  ['Voláš ke kamarádce domů a zvedne to její táta.', "{Hello, this is Adam. Could I speak to Kate, please?}", 'Do telefonu se představuje {This is…}',
+    ["{Hello, here is Adam. Give me Kate, please.}", '{Here is Adam} je doslovný překlad z češtiny a {Give me Kate} je rozkaz.'],
+    ["{Who is that? I want to speak to Kate, quickly.}", 'Voláš ty, představit se máš tedy ty – a {I want} je příkré.'],
+    ["{Hello, this is Adam. Could Kate speak to you, please?}", 'Ptáš se, jestli by Kate mohla mluvit s ním, ne s tebou.']],
+  ['Potřebuješ si od spolužáka půjčit pero.', "{Could I borrow your pen, please?}", '{Borrow} = půjčit si od někoho.',
+    ["{Could I lend your pen, please?}", '{Lend} = půjčit někomu. Ty si pero půjčuješ od něj, tedy {borrow}.'],
+    ["{Give me your pen, I need it.}", 'Rozkaz; chybí prosba.'],
+    ["{Could you borrow my pen, please?}", 'Tím ho prosíš, aby si pero půjčil od tebe.']],
+  ['V hotelu neteče sprcha a jdeš na recepci.', "{Sorry to bother you, but the shower doesn't work.}", '{Sorry to bother you} = promiňte, že obtěžuji. {Doesn\'t work} = nefunguje.',
+    ["{Your hotel is awful, even the shower doesn't work.}", 'Urážíš celý hotel, místo abys popsal(a) závadu.'],
+    ["{Come and repair the shower at once, please.}", '{At once} = okamžitě; je to rozkaz.'],
+    ["{Sorry to bother you, but I don't work in the shower.}", 'Říkáš, že ve sprše nepracuješ. Podmětem má být sprcha.']],
+  ['U pokladny muzea se ptáš na cenu.', "{Excuse me, how much is a student ticket?}", '{How much is…?} + {Excuse me} je zdvořilé a stačí.',
+    ["{Excuse me, how many is a student ticket?}", '{How many} se ptá na počet kusů, na cenu {how much}.'],
+    ["{Tell me how much a student ticket is.}", 'Rozkaz {Tell me} bez {please} je příkrý.'],
+    ["{Why are student tickets so expensive?}", 'Neptáš se na cenu, ale stěžuješ si na ni.']],
+];
+const zdvorile = () => zPolozky(lizni('zdvorile', ZDVORILE), 'Co řekneš, aby to bylo zdvořilé i správné?');
+
+/* ---- Cesta podle plánku: 3 příčné ulice × 2 směry × 2 strany = 12 budov ---- */
+const MISTA = [['bank', 'banka'], ['post office', 'pošta'], ['museum', 'muzeum'], ['library', 'knihovna'], ["chemist's", 'lékárna'],
+  ['café', 'kavárna'], ['cinema', 'kino'], ['school', 'škola'], ['hotel', 'hotel'], ['supermarket', 'supermarket'], ['theatre', 'divadlo'],
+  ['police station', 'policie'], ['hospital', 'nemocnice'], ['bookshop', 'knihkupectví']];
+const PORADI = ['first', 'second', 'third'], PORADI_CZ = ['první', 'druhou', 'třetí'];
+const SMER = { left: 'vlevo', right: 'vpravo' };
+// po odbočení vlevo jdeš na západ (severní strana je vpravo), po odbočení vpravo na východ (severní strana je vlevo)
+const naSeveru = b => b.smer === 'left' ? b.strana === 'right' : b.strana === 'left';
+const popisCesty = b => `Go straight on. Take the ${PORADI[b.ulice]} turning on the ${b.smer}. It's on your ${b.strana}.`;
+function planek(budovy, cil) {
+  const yUlice = [262, 162, 62], S = 22;
+  return `<svg class="plan" viewBox="0 0 320 356" role="img" aria-label="Plánek: hlavní ulice vede od tebe rovně nahoru, kříží ji tři příčné ulice, v každé jsou čtyři budovy. ${budovy.map(b => `${b.nazev[1]}: ${PORADI_CZ[b.ulice]} ulicí ${SMER[b.smer]}, po odbočení ${SMER[b.strana]}`).join('; ')}.">
+    <rect class="zem" width="320" height="356" rx="10"/><rect class="ulice" x="148" y="6" width="24" height="310"/>
+    ${yUlice.map(y => `<rect class="ulice" x="6" y="${y - S / 2}" width="308" height="${S}"/>`).join('')}
+    <g lang="en">${budovy.map(b => {
+    const x = b.smer === 'left' ? 14 : 180, y = naSeveru(b) ? yUlice[b.ulice] - 11 - 30 - 3 : yUlice[b.ulice] + 11 + 3;
+    return `<rect class="${b === cil ? 'cil' : 'dum'}" x="${x}" y="${y}" width="126" height="30" rx="5"/><text x="${x + 63}" y="${y + 20}">${b.nazev[0]}</text>`;
+  }).join('')}<path class="ja" d="M160 300l13 22h-26z"/><text x="160" y="344">You are here</text></g></svg>`;
+}
+function cesta() {
+  const nazvy = Uloha.zamichej(MISTA);
+  const budovy = [];
+  for (let ulice = 0; ulice < 3; ulice++) for (const smer of ['left', 'right']) for (const strana of ['left', 'right'])
+    budovy.push({ ulice, smer, strana, nazev: nazvy[budovy.length] });
+  const cil = Uloha.nahodne(budovy);
+  const najdi = (ulice, smer, strana) => budovy.find(b => b.ulice === ulice && b.smer === smer && b.strana === strana);
+  const op = s => s === 'left' ? 'right' : 'left';
+  const jina = (cil.ulice + Uloha.nahodneCislo(1, 2)) % 3;
+  // tři typické omyly: strana po odbočení, směr odbočení, pořadí ulice
+  const omyly = [
+    [najdi(cil.ulice, cil.smer, op(cil.strana)), 'strana'],
+    [najdi(cil.ulice, op(cil.smer), cil.strana), 'smer'],
+    [najdi(jina, cil.smer, cil.strana), 'ulice'],
+  ];
+  const chyby = {};
+  const podleTextu = Math.random() < .5;
+  omyly.forEach(([b, typ], i) => {
+    const kde = `{${b.nazev[0]}} (${b.nazev[1]})`;
+    chyby['x' + i] = podleTextu
+      ? { strana: `Ulice je správná, ale ${kde} je po odbočení ${SMER[b.strana]}. V popisu je {on your ${cil.strana}} = ${SMER[cil.strana]}. Otoč si plánek ve směru chůze.`,
+          smer: `K cíli ${kde} se odbočuje ${SMER[b.smer]}. V popisu je {turning on the ${cil.smer}} = ${SMER[cil.smer]}.`,
+          ulice: `Na ${kde} by bylo potřeba zahnout až ${PORADI_CZ[b.ulice]} ulicí. V popisu je {${PORADI[cil.ulice]}} = ${PORADI_CZ[cil.ulice]}.`.replace('zahnout až první', 'zahnout už první') }[typ]
+      : { strana: `Odbočení sedí, ale budova bude po odbočení ${SMER[cil.strana]}, ne ${SMER[b.strana]}. Tahle cesta vede k místu ${kde}.`,
+          smer: `{On the ${b.smer}} = ${SMER[b.smer]}, ty ale potřebuješ zahnout ${SMER[cil.smer]}. Tahle cesta vede k místu ${kde}.`,
+          ulice: `{${PORADI[b.ulice]}} = ${PORADI_CZ[b.ulice]} ulicí, ty ale potřebuješ ${PORADI_CZ[cil.ulice]}. Tahle cesta vede k místu ${kde}.` }[typ];
+  });
+  const popis = b => podleTextu ? `{${b.nazev[0]}}` : `{${popisCesty(b)}}`;
+  return {
+    druh: podleTextu ? 'Kam dojdeš?' : 'Která cesta vede k označené budově?',
+    obraz: planek(budovy, podleTextu ? null : cil),
+    text: podleTextu ? `{${popisCesty(cil)}}` : `{How do I get to the ${cil.nazev[0]}?}`,
+    trida: podleTextu ? '' : 'dlouhe', spravny: 's', chyby,
+    ok: `Rovně, ${PORADI_CZ[cil.ulice]} ulicí ${SMER[cil.smer]} a budova je po odbočení ${SMER[cil.strana]}: {${cil.nazev[0]}} (${cil.nazev[1]}).`,
+    moznosti: Uloha.zamichej([{ klic: 's', popis: popis(cil) }, ...omyly.map(([b], i) => ({ klic: 'x' + i, popis: popis(b) }))]),
+  };
+}
+
+/* ---- Seřaď rozhovor: řádek [kdo, co, na co navazuje] ---- */
+const ROZHOVORY = [
+  ['V obchodě s oblečením', 'Pozdrav a nabídka → velikost → vyzkoušení → nákup.', [
+    ['Assistant', 'Good morning. Can I help you?', 'Pozdravem a nabídkou pomoci rozhovor začíná.'],
+    ['You', "Yes, please. I'm looking for a black jumper.", 'Tohle odpovídá na nabídku pomoci.'],
+    ['Assistant', 'What size are you?', 'Na velikost se prodavačka ptá, až když ví, co hledáš.'],
+    ['You', "I'm a small. Can I try it on?", 'Tohle odpovídá na otázku po velikosti.'],
+    ['Assistant', 'Sure. The changing room is on the left.', 'Do kabinky tě pošle, až když se zeptáš na vyzkoušení.'],
+    ['You', "It fits very well. I'll take it.", 'Že svetr padne, víš až po vyzkoušení.']]],
+  ['U pokladny', 'Cena → placení → účtenka → rozloučení.', [
+    ['Assistant', 'Hello. That\'s nine pounds twenty, please.', 'Rozhovor u pokladny začíná pozdravem a cenou.'],
+    ['You', 'Can I pay by card?', 'Na způsob placení se ptáš, až když znáš cenu.'],
+    ['Assistant', 'Yes, of course. Tap it here, please.', 'Tohle dovoluje placení kartou – nejdřív se na ně musíš zeptat.'],
+    ['Assistant', 'Thank you. Would you like the receipt?', 'Účtenku nabídne po zaplacení.'],
+    ['You', 'No, thanks. Goodbye.', 'Odmítáš účtenku, a tu ti nejdřív musí nabídnout.']]],
+  ['Vracíš zboží', 'Problém → důkaz o koupi → řešení → volba.', [
+    ['You', "Excuse me, I bought these headphones yesterday, but they don't work.", 'Na začátku vysvětlíš, co je za problém.'],
+    ['Assistant', "I'm sorry about that. Have you got the receipt?", 'Omluva reaguje na tvou stížnost.'],
+    ['You', 'Yes, here it is.', 'Podáváš účtenku, o kterou tě nejdřív musí požádat.'],
+    ['Assistant', 'Thank you. Would you like a new pair or your money back?', 'Řešení nabídne, až když uvidí účtenku.'],
+    ['You', "I'd like a new pair, please.", 'Tohle vybírá ze dvou nabídek – ty musí zaznít předtím.']]],
+  ['Objednávka jídla', 'Lístek → objednávka jídla → pití → přinesení.', [
+    ['You', 'Excuse me, could I have the menu, please?', 'Nejdřív potřebuješ jídelní lístek.'],
+    ['Waiter', 'Here you are.', 'Číšník podává to, o co požádáš – tady lístek.'],
+    ['Waiter', 'Are you ready to order now?', 'Na objednávku se ptá, až když máš lístek.'],
+    ['You', "Yes, I'd like the fish and chips, please.", 'Tohle odpovídá na otázku, jestli máš vybráno.'],
+    ['Waiter', 'And anything to drink?', '{And} přidává pití k objednanému jídlu.'],
+    ['You', 'A glass of lemonade, please.', 'Pití objednáváš na otázku po pití.']]],
+  ['Placení v restauraci', 'Zájem o hosta → zákusek → účet → placení.', [
+    ['Waiter', 'How was your pizza?', 'Číšník se nejdřív zeptá, jestli ti chutnalo.'],
+    ['You', 'It was really tasty, thank you.', 'Tohle odpovídá na otázku, jaká byla pizza.'],
+    ['Waiter', "I'm glad. Would you like a dessert?", 'Těší ho pochvala – a teprve pak nabízí zákusek.'],
+    ['You', "No, thanks. I'm full. Could I have the bill, please?", 'Odmítáš zákusek a prosíš o účet.'],
+    ['Waiter', 'Of course. It\'s fourteen pounds.', 'Částku řekne, až když požádáš o účet.'],
+    ['You', 'Here you are. Keep the change.', 'Platíš – cenu už musíš znát. {Keep the change} = drobné si nechte.']]],
+  ['Rezervace stolu', 'Pozdrav → den a hodina → počet lidí → jméno.', [
+    ['Waiter', 'Good evening, Green Garden. How can I help you?', 'Kdo zvedne telefon, představí podnik.'],
+    ['You', "I'd like to book a table for Friday at seven.", 'Tohle odpovídá na {How can I help you?}'],
+    ['Waiter', 'Certainly. How many people?', 'Na počet lidí se ptá, až když ví o rezervaci.'],
+    ['You', 'Four, please.', 'Počet říkáš na otázku {How many?}'],
+    ['Waiter', 'And what name is it, please?', '{And} – další údaj, po počtu lidí.'],
+    ['You', "It's Novák. N-O-V-A-K.", 'Jméno hláskuješ, až když se na ně zeptá.']]],
+  ['Cesta na poštu', 'Oslovení → rada → ujištění → poděkování.', [
+    ['You', 'Excuse me, is there a post office near here?', 'Cizího člověka nejdřív oslovíš a zeptáš se.'],
+    ['Woman', 'Yes, there is. Go straight on and turn left at the bank.', 'Tohle odpovídá na otázku {is there…?}'],
+    ['You', 'Left at the bank. Is it far?', 'Opakuješ pokyn, který už musel zaznít.'],
+    ['Woman', "No, it's just two minutes on foot.", 'Tohle odpovídá na {Is it far?}'],
+    ['You', 'Great. Thank you very much.', 'Děkuješ, až když víš vše potřebné.'],
+    ['Woman', "You're welcome.", 'Tohle je odpověď na poděkování.']]],
+  ['U lékaře', 'Potíže → jak dlouho → vyšetření → rada.', [
+    ['Doctor', "Hello. What's the matter?", 'Lékař se nejdřív zeptá, co ti je.'],
+    ['You', "I've got a bad cough.", 'Potíže popisuješ na otázku {What\'s the matter?}'],
+    ['Doctor', 'How long have you had it?', '{It} je kašel – o tom už musíš mluvit.'],
+    ['You', 'For about four days.', 'Tohle odpovídá na {How long…?}'],
+    ['Doctor', 'I see. Take a deep breath, please… It isn\'t serious.', 'Vyšetřuje, až když ví, co ti je a jak dlouho.'],
+    ['You', "That's good news. Can I go to school?", 'Dobrá zpráva je, že to není vážné – to musí nejdřív zaznít.'],
+    ['Doctor', 'Not yet. Stay at home until Monday.', '{Not yet} odpovídá na otázku, jestli můžeš do školy.']]],
+  ['Objednání k lékaři', 'Pozdrav → prosba → návrh času → potvrzení.', [
+    ['Receptionist', 'Good morning, Doctor Hill\'s surgery.', 'Kdo zvedne telefon, ohlásí ordinaci ({surgery}).'],
+    ['You', "Good morning. I'd like to see the doctor, please.", 'Pozdrav vracíš a říkáš, co potřebuješ.'],
+    ['Receptionist', 'Can you come at three this afternoon?', 'Čas navrhuje, až když ví, že chceš k lékaři.'],
+    ['You', "I'm afraid I can't. I finish school at half past three.", 'Odmítáš třetí hodinu – tu ti nejdřív musí nabídnout.'],
+    ['Receptionist', 'How about four fifteen, then?', '{Then} = v tom případě. Jiný čas přijde po odmítnutí prvního.'],
+    ['You', "That's perfect. Thank you.", 'Souhlasíš s posledním návrhem.']]],
+  ['Jízdenka na vlak', 'Jízdenka → druh → cena → nástupiště.', [
+    ['You', 'Hello. A ticket to Bath, please.', 'Nejdřív řekneš, co a kam chceš.'],
+    ['Clerk', 'Single or return?', 'Na druh jízdenky se ptá, až když ví kam.'],
+    ['You', 'Return, please. How much is it?', 'Volíš z nabídky {single / return}.'],
+    ['Clerk', "It's sixteen pounds.", 'Cenu řekne na otázku {How much is it?}'],
+    ['You', 'Here you are. Which platform is it?', 'Podáváš peníze – cenu už znáš.'],
+    ['Clerk', 'Platform two. Have a good journey!', 'Tohle odpovídá na otázku po nástupišti a loučí se.']]],
+  ['Odbavení na letišti', 'Pas → kufr → sedadlo → brána.', [
+    ['Agent', 'Good morning. Your passport, please.', 'Odbavení začíná pozdravem a pasem.'],
+    ['You', 'Good morning. Here it is.', 'Vracíš pozdrav a podáváš, o co tě žádá.'],
+    ['Agent', 'Thank you. How many suitcases have you got?', 'Děkuje za pas a pokračuje zavazadly.'],
+    ['You', 'Just one.', 'Počet říkáš na otázku {How many…?}'],
+    ['Agent', 'Fine. Put it here, please. Window or aisle seat?', '{It} je kufr – o něm už musela být řeč.'],
+    ['You', 'Window, please.', 'Vybíráš z nabídky {window / aisle}.'],
+    ['Agent', "Here's your boarding pass. You're at gate nine.", 'Palubní lístek dostaneš, až když je vybráno i sedadlo.']]],
+  ['Pozvání do kina', 'Návrh → film → čas → místo → rozloučení.', [
+    ['Ben', 'Hi! Would you like to go to the cinema tonight?', 'Ben volá, pozdraví a navrhne kino.'],
+    ['You', "I'd love to. What's on?", 'Přijímáš pozvání a ptáš se, co dávají.'],
+    ['Ben', "A new comedy. It starts at seven.", 'Tohle odpovídá na {What\'s on?}'],
+    ['You', 'Great, I love comedies. Where shall we meet?', 'Komedii Ben nejdřív musí zmínit.'],
+    ['Ben', 'In front of the cinema at a quarter to seven.', 'Místo říká na otázku {Where…?}'],
+    ['You', 'OK. See you there!', '{There} = tam. Místo už musí být domluvené.']]],
+  ['Hledání volného dne', 'Návrh → odmítnutí → jiný den → souhlas.', [
+    ['Emma', 'Shall we play tennis on Thursday?', 'Rozhovor začíná návrhem na čtvrtek.'],
+    ['You', "I'm sorry, I can't. I've got a piano lesson on Thursdays.", 'Odmítáš čtvrtek, a ten musí nejdřív zaznít.'],
+    ['Emma', 'What about Friday, then?', '{Then} – jiný den navrhuje až po odmítnutí.'],
+    ['You', 'Friday is fine. What time?', 'S pátkem souhlasíš, až když ho navrhne.'],
+    ['Emma', "At four. Don't forget your racket!", 'Hodinu říká na otázku {What time?}'],
+    ['You', "Don't worry, I won't. Bye!", '{I won\'t} = nezapomenu. Reaguješ na {Don\'t forget}.']]],
+  ['V informačním centru', 'Mapa → cena → památky → otevírací doba.', [
+    ['Clerk', 'Hello. How can I help you?', 'Rozhovor otevírá pracovnice centra.'],
+    ['You', 'Hello. Could I have a map of the town, please?', 'Říkáš, s čím potřebuješ pomoci.'],
+    ['Clerk', 'Here you are.', 'Podává mapu, o kterou požádáš.'],
+    ['You', 'Thank you. How much is it?', 'Děkuješ za podanou mapu a ptáš se na cenu.'],
+    ['Clerk', "It's free. Would you like any other information?", 'Cenu ({free} = zdarma) říká na tvou otázku.'],
+    ['You', 'Yes, please. What time does the castle open?', 'Přijímáš nabídku dalších informací.'],
+    ['Clerk', 'At ten. Enjoy your visit!', 'Čas říká na otázku {What time…?}']]],
+];
+function serad() {
+  const [misto, ok, radky] = lizni('serad', ROZHOVORY);
+  return { vlastni: () => polozRazeni({ druh: 'Klepej na repliky od první k poslední', text: misto, ok: 'Rozhovor je celý. ' + ok,
+    radky: radky.map(([kdo, t, p]) => ({ kdo: `<span lang="en">${kdo}</span>`, t: `{${t}}`, p })) }) };
+}
+
+const GENERATORY = { dopln, reaguj, zdvorile, cesta, serad };
+
+/* ---- zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  if (q.vlastni) return q.vlastni();
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span>${q.obraz || ''}
+    ${q.text ? `<div class="situace${q.kratka ? ' kratka' : ''}">${html(q.text)}</div>` : ''}</div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  const zprava = k => k === q.spravny ? '✅ ' + q.ok : q.chyby[k];
+  const cisty = t => t.replace(/[{}]/g, '');
+  const { prvek } = Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti.map(m => ({ ...m, popis: html(m.popis) })), spravnyKlic: q.spravny,
+    zpravaOk: cisty(zprava(q.spravny)), zpravaChyba: k => cisty(zprava(k)),
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => Math.min(9000, 1600 + q.ok.length * (napoprve ? 26 : 40)),
+  });
+  // uloha.js píše zpětnou vazbu jako prostý text; po ní se doplní označení cizího jazyka
+  prvek.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b && odezva.textContent === cisty(zprava(b.dataset.klic))) odezva.innerHTML = html(zprava(b.dataset.klic));
+  });
+  p.appendChild(odezva);
+}
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

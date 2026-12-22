@@ -160,7 +160,7 @@ const MISTA = [
 
 function hradiste() {
   const p = $('plocha');
-  const body = Uloha.zamichej([...MISTA]).slice(0, 6);
+  const body = Mapy.vyber('cesko', MISTA, 6);
   const cil = Uloha.nahodne(body);
   const stav = { chyboval: false, hotovo: false };
 

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angličtina – there is, there are</title>
+  <meta name="description" data-kat content="There is, there are: Věty o tom, co kde je, otázka a zápor, slovíčka místností a nábytku. Interaktivní lekce – Anglický jazyk, 4.–5. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Angličtina – there is, there are – Metodus">
+  <meta property="og:description" content="There is, there are: Věty o tom, co kde je, otázka a zápor, slovíčka místností a nábytku. Interaktivní lekce – Anglický jazyk, 4.–5. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .druh span[lang] { text-transform: none; }
+    .veta-en { font-size: var(--pismo-xl); font-weight: 700; line-height: 1.5; max-width: 640px; overflow-wrap: anywhere; }
+    .veta-en .mezera { color: var(--accent); border-bottom: 3px solid var(--accent); }
+    .preklad { color: var(--text-muted); font-size: var(--pismo-m); }
+    .moznosti button { max-width: 100%; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(560px, 100%); }
+    :is(.vyklad, .ukazka-kroky) .obsah :is(p, li) span[lang], .napoveda span[lang] { font-style: italic; }
+    .skladana { min-height: 2.4em; min-width: min(420px, 100%); max-width: 100%; padding: var(--m2) var(--m4); border-bottom: 2px solid var(--border); font-size: var(--pismo-xl); font-weight: 700; }
+    .skladana .kurzor { color: var(--text-muted); }
+    .moznosti.slova button { min-width: 64px; }
+    .moznosti.slova button.pouzite { opacity: .35; }
+    .obraz-pokoj { width: 480px; max-width: 100%; }
+    .obraz-pokoj svg.schema { display: block; width: 100%; height: auto; }
+    .legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--m1) var(--m3); margin-top: var(--m2); font-size: var(--pismo-xs); color: var(--text-muted); }
+    .legenda span.vec { display: inline-flex; align-items: center; gap: 4px; }
+    .legenda svg.schema { width: 26px; height: 26px; border: 0; background: none; }
+  </style>
+</head>
+<body>
+  <h1><span lang="en">There is, there are</span> – co kde je</h1>
+  <p class="podtitul">Věty o tom, co kde je, otázka a zápor, slovíčka místností a nábytku.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: jak říct, co kde je</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Když chceš anglicky říct, že někde <b>něco je</b>, začni slovy <span lang="en">There is</span> nebo <span lang="en">There are</span>. Podle čeho vybrat?</p>
+          <p><b><span lang="en">There is</span></b> – jedna věc: <span lang="en">There is a cat on the bed.</span><br><b><span lang="en">There are</span></b> – víc věcí: <span lang="en">There are two books on the shelf.</span></p>
+          <p>Čeština začíná místem („Na posteli je kočka“). Angličtina obvykle místo nechá až <b>na konec</b>: <span lang="en">There is</span> + co + kde.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Pokoj: na posteli sedí kočka, na polici jsou dvě knihy, pod stolem leží míč."><path class="c ten" d="M8 178H352"/><rect class="bez" x="34" y="20" width="62" height="54"/><path class="c ten" d="M65 20V74M34 47H96"/><path class="c" d="M12 104V194M118 128V194"/><rect class="bez" x="12" y="142" width="106" height="34" rx="4"/><rect class="a" x="16" y="131" width="24" height="12" rx="5"/><rect class="b" x="146" y="126" width="98" height="7"/><path class="c" d="M152 133V194M238 133V194"/><rect class="b" x="222" y="76" width="118" height="6"/><path class="c" d="M238 82V92M324 82V92"/><ellipse class="a" cx="302" cy="200" rx="50" ry="10"/><g transform="translate(78 142)"><path class="c" d="M8 -3Q17 -4 13 -14"/><path class="g" d="M-8 0Q-9 -14 0 -14Q9 -14 8 0Z"/><path class="g" d="M-7 -14V-26L-3 -22H3L7 -26V-14Q0 -8 -7 -14Z"/><circle class="p" cx="-3" cy="-17" r="1.3"/><circle class="p" cx="3" cy="-17" r="1.3"/></g><g transform="translate(264 76)"><rect class="a" x="-8" y="-24" width="16" height="24" rx="1"/><path class="c ten" d="M-4 -24V0M0 -18H5M0 -14H5"/></g><g transform="translate(298 76)"><rect class="a" x="-8" y="-24" width="16" height="24" rx="1"/><path class="c ten" d="M-4 -24V0M0 -18H5M0 -14H5"/></g><g transform="translate(195 193)"><circle class="b" cx="0" cy="-10" r="10"/><path class="c ten" d="M-10 -10H10M0 -20Q-7 -10 0 0M0 -20Q7 -10 0 0"/></g><text class="ta" x="86" y="104" lang="en">a cat</text><text class="tb" x="281" y="42" lang="en">two books</text><text class="ta" x="195" y="160" lang="en">a ball</text></svg>
+          <figcaption><span lang="en">There is a cat on the bed. There are two books on the shelf. There is a ball under the table.</span></figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Zápor</h3><p>Přidej <span lang="en">not</span>: <span lang="en">There <b>isn't</b> a lamp in the room.</span> <span lang="en">There <b>aren't</b> any chairs in the hall.</span></p></article>
+        <article class="vyklad-karta"><h3>Otázka</h3><p>Prohoď první dvě slova: <span lang="en"><b>Is there</b> a bath?</span> <span lang="en"><b>Are there</b> any books?</span></p></article>
+        <article class="vyklad-karta"><h3>Krátká odpověď</h3><p><span lang="en">Yes, there is. / No, there isn't.</span><br><span lang="en">Yes, there are. / No, there aren't.</span></p></article>
+        <article class="vyklad-karta"><h3><span lang="en">Some</span> a <span lang="en">any</span></h3><p>„Nějaké“ je v oznamovací větě obvykle <span lang="en">some</span>, v otázce a v záporu <span lang="en">any</span>. S nepočitatelným slovem je <span lang="en">is</span>: <span lang="en">There is some milk.</span></p></article>
+      </div>
+      <p><b>Kde to je:</b> <span lang="en">kitchen</span> = kuchyně, <span lang="en">bathroom</span> = koupelna, <span lang="en">bedroom</span> = ložnice, <span lang="en">living room</span> = obývací pokoj, <span lang="en">hall</span> = předsíň, <span lang="en">garden</span> = zahrada. <b>Co tam je:</b> <span lang="en">bed</span> = postel, <span lang="en">table</span> = stůl, <span lang="en">chair</span> = židle, <span lang="en">wardrobe</span> = šatní skříň, <span lang="en">shelf</span> = police, <span lang="en">fridge</span> = lednička, <span lang="en">mirror</span> = zrcadlo.</p>
+      <p>Pozor na častou chybu: <span lang="en">There has a lamp</span> ✗ ani <span lang="en">There have two chairs</span> ✗ se neříká. Sloveso „mít“ sem nepatří, vždy je tam sloveso <b>být</b>: <span lang="en">There <b>is</b> a lamp.</span></p>
+      <aside class="zapamatuj">Jedna věc → <span lang="en">There is</span>. Víc věcí → <span lang="en">There are</span>. Místo patří na konec věty.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: věta podle obrázku</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Na stole jsou tři hrnky. Řekni to anglicky a pak se na to zeptej.</p>
+      <ol class="kroky">
+        <li>Něco někde je, začnu tedy slovem <span lang="en">There</span>.</li>
+        <li>Hrnky jsou tři, to je množné číslo → <span lang="en">There <b>are</b></span>.</li>
+        <li>Doplním, co tam je: <span lang="en">three cups</span>. Nezapomenu na koncovku <span lang="en">-s</span>.</li>
+        <li>Na konec dám místo: <span lang="en">on the table</span>. → <span lang="en">There are three cups on the table.</span></li>
+        <li>Otázka: prohodím první dvě slova a „nějaké“ bude <span lang="en">any</span> → <span lang="en">Are there any cups on the table?</span></li>
+      </ol>
+      <p class="vysledek-ukazky">✅ <span lang="en">There are three cups on the table. – Are there any cups on the table? – Yes, there are.</span></p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="obrazek" class="active">Pravda o obrázku</button>
+    <button data-rezim="isare">Doplň <span lang="en">is</span>, nebo <span lang="en">are</span></button>
+    <button data-rezim="odpoved">Otázka a krátká odpověď</button>
+    <button data-rezim="zmena">Zápor a otázka</button>
+    <button data-rezim="serad">Seřaď větu</button>
+    <button data-rezim="slovicka">Místnosti a nábytek</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Oznamovací věta:</b> <span lang="en">There is</span> + jedna věc, <span lang="en">There are</span> + víc věcí; místo až na konec. <b>Nepočitatelné</b> (<span lang="en">milk, water</span>) → <span lang="en">There is some milk.</span>
+    <b>Zápor:</b> <span lang="en">There isn't a…</span>, <span lang="en">There aren't any…</span>. <b>Otázka:</b> <span lang="en">Is there a…?</span>, <span lang="en">Are there any…?</span>
+    <b>Krátká odpověď:</b> <span lang="en">Yes, there is. / No, there isn't. / Yes, there are. / No, there aren't.</span>
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_aj4_there_is', $('skore'));
+let rezim = document.querySelector('#rezimy .active').dataset.rezim;
+// {anglicky} → span s jazykem; čtečka obrazovky pak čte anglicky
+const en = s => String(s).replace(/\{([^}]*)\}/g, '<span lang="en">$1</span>');
+const holy = s => String(s).replace(/[{}]/g, '').replace(/<[^>]*>/g, '');
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+const doplnit = '<span class="mezera" aria-label="vynechané místo">&nbsp;?&nbsp;</span>';
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* ---- zobrazení úlohy ------------------------------------------------------------- */
+// uloha.js píše zpětnou vazbu jako prostý text; hned po něm ji nahradí verze s vyznačenou angličtinou
+function odezvaHtml(prvek, html) { queueMicrotask(() => { prvek.innerHTML = en(html); }); return holy(html); }
+
+function kartaUlohy(q) {
+  return `<div class="karta"><span class="druh">${en(q.druh)}</span>${q.obraz || ''}
+    ${q.text ? `<div class="veta-en">${en(q.text).replace('___', doplnit)}</div>` : ''}
+    ${q.cs ? `<div class="preklad">${en(q.cs)}</div>` : ''}</div>`;
+}
+function poloz(q) {
+  const p = $('plocha');
+  p.innerHTML = kartaUlohy(q);
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  if (q.slova) return sklada(q, p, odezva);
+  Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti.map(m => ({ klic: m.klic, popis: en(m.popis) })), spravnyKlic: q.spravny,
+    zpravaOk: holy(q.ok), zpravaChyba: k => odezvaHtml(odezva, q.chyby[k]),
+    poSpravne: napoprve => { odezvaHtml(odezva, q.ok); skore.vyhodnot(napoprve); }, dalsi: novaUloha,
+    prodleva: napoprve => napoprve ? 2600 : 4200,
+  });
+  p.appendChild(odezva);
+}
+/* Seřaď větu: slova se klepáním skládají zleva doprava, každé špatné hned dostane vysvětlení. */
+function sklada(q, p, odezva) {
+  Uloha.zrusPosun();
+  const stav = { chyboval: false, hotovo: false };
+  const cil = q.slova, konec = q.konec || '.';
+  const cela = velke(cil.map(s => s[0]).join(' ')) + konec;
+  Uloha.ohlas('otazka', { stav, reseni: en(`{${cela}}`) });
+  const radek = document.createElement('div');
+  radek.className = 'skladana';
+  radek.setAttribute('aria-label', 'Složená věta');
+  const m = document.createElement('div');
+  m.className = 'moznosti slova';
+  let hotovo = 0;
+  const vykresli = () => {
+    const t = velke(cil.slice(0, hotovo).map(s => s[0]).join(' '));
+    radek.innerHTML = en(`{${t}}`) + (hotovo === cil.length ? konec : ' <span class="kurzor" aria-hidden="true">…</span>');
+  };
+  // zamíchané pořadí se nesmí shodovat s řešením
+  let poradi;
+  do poradi = Uloha.zamichej(cil.map((_, i) => i)); while (poradi.every((x, i) => x === i));
+  poradi.forEach(i => {
+    const [slovo, role] = cil[i];
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.klic = slovo;
+    b.innerHTML = en(`{${slovo}}`);
+    b.addEventListener('click', () => {
+      if (stav.hotovo || b.disabled) return;
+      if (slovo === cil[hotovo][0]) {
+        hotovo++;
+        vykresli();
+        if (hotovo < cil.length) {
+          b.disabled = true; b.classList.add('pouzite');
+          odezva.className = 'odezva'; odezva.textContent = '';
+          const dalsiSlovo = m.querySelector('button:not(:disabled)');
+          if (document.activeElement === b || document.activeElement === document.body) dalsiSlovo.focus({ preventScroll: true });
+          return;
+        }
+        Uloha.odpoved({ prvek: b, spravne: true, stav, odezva, zpravaOk: holy(`✅ ${cela} – ${q.cs}`),
+          poSpravne: napoprve => { odezvaHtml(odezva, `✅ {${cela}} – ${q.cs}`); skore.vyhodnot(napoprve); }, dalsi: novaUloha,
+          prodleva: napoprve => napoprve ? 2600 : 4200 });
+      } else {
+        const ceka = cil[hotovo][1];
+        const proc = hotovo ? `Za {${cil[hotovo - 1][0]}} teď patří ${ROLE[ceka]}.` : `Na začátek patří ${ROLE[ceka]}.`;
+        Uloha.odpoved({ prvek: b, spravne: false, stav, odezva,
+          zpravaChyba: () => odezvaHtml(odezva, `{${slovo}} je ${ROLE[role]} – to přijde až později. ${role === ceka ? `Nejdřív patří jiné slovo: ${q.pozn || 'zkus větu říct pomalu nahlas.'}` : proc}`) });
+      }
+    });
+    m.appendChild(b);
+  });
+  vykresli();
+  p.append(radek, m, odezva);
+}
+
+/* ---- Pokoj: nábytek stojí pevně, věci se rozmisťují náhodně --------------------- */
+// kresba věci: bod [0, 0] je uprostřed dole
+const KRESBY = {
+  ball: '<circle class="b" cx="0" cy="-10" r="10"/><path class="c ten" d="M-10 -10H10M0 -20Q-7 -10 0 0M0 -20Q7 -10 0 0"/>',
+  book: '<rect class="a" x="-8" y="-24" width="16" height="24" rx="1"/><path class="c ten" d="M-4 -24V0M0 -18H5M0 -14H5"/>',
+  box: '<rect class="b" x="-10" y="-15" width="20" height="15"/><path class="c" d="M-10 -15L-12 -20M10 -15L12 -20M-4 -8H4"/>',
+  cat: '<path class="c" d="M8 -3Q17 -4 13 -14"/><path class="g" d="M-8 0Q-9 -14 0 -14Q9 -14 8 0Z"/><path class="g" d="M-7 -14V-26L-3 -22H3L7 -26V-14Q0 -8 -7 -14Z"/><circle class="p" cx="-3" cy="-17" r="1.3"/><circle class="p" cx="3" cy="-17" r="1.3"/>',
+  cup: '<path class="c" d="M6 -12Q13 -12 12 -7Q11 -3 6 -4"/><path class="bez" d="M-8 -15H7L5 0H-6Z"/>',
+  bag: '<path class="c" d="M-5 -20Q-5 -27 0 -27Q5 -27 5 -20"/><rect class="a" x="-11" y="-21" width="22" height="21" rx="6"/><rect class="bez" x="-7" y="-10" width="14" height="8" rx="2"/>',
+  apple: '<path class="c" d="M0 -14Q0 -19 3 -21"/><path class="g" d="M0 -14Q-9 -18 -9 -8Q-8 1 0 -1Q8 1 9 -8Q9 -18 0 -14Z"/>',
+  bear: '<circle class="b" cx="-6" cy="-24" r="3"/><circle class="b" cx="6" cy="-24" r="3"/><ellipse class="b" cx="0" cy="-7" rx="8" ry="7"/><circle class="b" cx="0" cy="-19" r="7"/><circle class="p" cx="-2.5" cy="-20" r="1.2"/><circle class="p" cx="2.5" cy="-20" r="1.2"/><path class="c ten" d="M-2 -16Q0 -14 2 -16"/>',
+};
+const NABYTEK = '<path class="c ten" d="M8 178H352"/>'
+  + '<rect class="bez" x="34" y="20" width="62" height="54"/><path class="c ten" d="M65 20V74M34 47H96"/>'
+  + '<path class="c" d="M12 104V194M118 128V194"/><rect class="bez" x="12" y="142" width="106" height="34" rx="4"/><rect class="a" x="16" y="131" width="24" height="12" rx="5"/>'
+  + '<rect class="b" x="146" y="126" width="98" height="7"/><path class="c" d="M152 133V194M238 133V194"/>'
+  + '<rect class="b" x="222" y="76" width="118" height="6"/><path class="c" d="M238 82V92M324 82V92"/>'
+  + '<ellipse class="a" cx="302" cy="200" rx="50" ry="10"/>';
+// střed plochy, výška, odkud věc „stojí“, a rozestup mezi věcmi
+const MISTA = {
+  bed:   { x: 78,  y: 142, r: 25, en: 'on the bed', cs: 'na posteli' },
+  table: { x: 195, y: 126, r: 30, en: 'on the table', cs: 'na stole' },
+  under: { x: 195, y: 193, r: 27, en: 'under the table', cs: 'pod stolem' },
+  shelf: { x: 281, y: 76,  r: 34, en: 'on the shelf', cs: 'na polici' },
+  rug:   { x: 302, y: 202, r: 30, en: 'on the rug', cs: 'na koberci' },
+};
+function nakresliPokoj(veci, popis, navic = '') {
+  let s = `<svg class="schema" viewBox="0 0 360 220" role="img" aria-label="${popis}">` + NABYTEK;
+  veci.forEach(v => {
+    const m = MISTA[v.kde];
+    for (let i = 0; i < v.n; i++) s += `<g transform="translate(${m.x + (i - (v.n - 1) / 2) * m.r} ${m.y})">${KRESBY[v.co]}</g>`;
+  });
+  return s + navic + '</svg>';
+}
+
+const VECI = {
+  ball:  { a: 'a ball', pl: 'balls', cs: ['míč', 'míče'], rod: 'm' },
+  book:  { a: 'a book', pl: 'books', cs: ['kniha', 'knihy'], rod: 'z' },
+  box:   { a: 'a box', pl: 'boxes', cs: ['krabice', 'krabice'], rod: 'z' },
+  cat:   { a: 'a cat', pl: 'cats', cs: ['kočka', 'kočky'], rod: 'z' },
+  cup:   { a: 'a cup', pl: 'cups', cs: ['hrnek', 'hrnky'], rod: 'm' },
+  bag:   { a: 'a school bag', pl: 'school bags', cs: ['aktovka', 'aktovky'], rod: 'z' },
+  apple: { a: 'an apple', pl: 'apples', cs: ['jablko', 'jablka'], rod: 's' },
+  bear:  { a: 'a teddy bear', pl: 'teddy bears', cs: ['plyšový medvídek', 'plyšoví medvídci'], rod: 'm' },
+};
+const CISLA = [, 'one', 'two', 'three', 'four'];
+const kolikCs = v => `${v.n}\u00a0× ${VECI[v.co].cs[0]}`;
+const LEGENDA = '<div class="legenda">' + Object.keys(VECI).map(k =>
+  `<span class="vec"><svg class="schema" viewBox="-18 -29 36 31" aria-hidden="true">${KRESBY[k]}</svg><span lang="en">${VECI[k].a.replace(/^an? /, '')}</span> ${VECI[k].cs[0]}</span>`).join('') + '</div>';
+
+function novyPokoj() {
+  const co = Uloha.zamichej(Object.keys(VECI)), kde = Uloha.zamichej(Object.keys(MISTA));
+  const veci = kde.slice(0, 4).map((m, i) => ({ co: co[i], kde: m, n: Uloha.nahodneCislo(1, 3) }));
+  // vždy aspoň jedna věc sama a aspoň jedna ve větším počtu
+  veci[0].n = 1; veci[1].n = Uloha.nahodneCislo(2, 3);
+  const popis = 'Pokoj. ' + veci.map(v => `${velke(MISTA[v.kde].cs)}: ${kolikCs(v)}.`).join(' ');
+  return { veci, chybi: co.slice(4), prazdno: kde[4],
+    obraz: `<div class="obraz-pokoj">${nakresliPokoj(veci, popis)}${LEGENDA}</div>` };
+}
+
+/* ---- Pravda, nebo nepravda o obrázku ---------------------------------------------- */
+const jeTam = (co, n, kde) => n === 1 ? `There is ${VECI[co].a} ${MISTA[kde].en}.` : `There are ${CISLA[n]} ${VECI[co].pl} ${MISTA[kde].en}.`;
+const neniTam = (co, vic, kde) => vic ? `There aren't any ${VECI[co].pl} ${MISTA[kde].en}.` : `There isn't ${VECI[co].a} ${MISTA[kde].en}.`;
+function obrazek() {
+  const pokoj = novyPokoj(), v = Uloha.nahodne(pokoj.veci), m = MISTA[v.kde];
+  const jine = Uloha.nahodne(Object.keys(MISTA).filter(k => k !== v.kde)), vec = VECI[v.co].cs;
+  const chybi = Uloha.nahodne(pokoj.chybi);
+  const pravda = Math.random() < 0.5;
+  let text, proc;
+  if (pravda) {
+    if (Math.random() < 0.6) { text = jeTam(v.co, v.n, v.kde); proc = `{${velke(m.en)}} = ${m.cs}. Na obrázku tam opravdu je ${kolikCs(v)}.`; }
+    else if (Math.random() < 0.5) { text = neniTam(v.co, v.n > 1, jine); proc = `Věta říká, že ${MISTA[jine].cs} ${vec[v.n > 1 ? 1 : 0]} ${v.n > 1 ? 'nejsou' : 'není'}. A opravdu: ${vec[v.n > 1 ? 1 : 0]} ${v.n > 1 ? 'jsou' : 'je'} ${m.cs}.`; }
+    else { text = neniTam(chybi, false, v.kde); proc = `Věta říká, že ${m.cs} není ${VECI[chybi].cs[0]}. A opravdu tam je jen ${kolikCs(v)}.`; }
+  } else {
+    const druh = Uloha.nahodneCislo(1, 4);
+    if (druh === 1) { text = jeTam(v.co, v.n, jine); proc = `${velke(vec[v.n > 1 ? 1 : 0])} na obrázku ${v.n > 1 ? 'jsou' : 'je'}, ale jinde: ${m.cs} = {${m.en}}. Věta říká {${MISTA[jine].en}} = ${MISTA[jine].cs}.`; }
+    else if (druh === 2) { text = jeTam(v.co, v.n + 1, v.kde); proc = `Místo sedí, ale počet ne: ${m.cs} je ${kolikCs(v)}, kdežto {${CISLA[v.n + 1]}} = ${v.n + 1}.`; }
+    else if (druh === 3) { text = jeTam(chybi, 1, v.kde); proc = `{${velke(VECI[chybi].a)}} = ${VECI[chybi].cs[0]}. Nic takového na obrázku není, ${m.cs} je ${kolikCs(v)}.`; }
+    else { text = neniTam(v.co, v.n > 1, v.kde); proc = `Zkrácené {${v.n > 1 ? "aren't" : "isn't"}} znamená „${v.n > 1 ? 'nejsou' : 'není'}“. Na obrázku ale ${m.cs} je ${kolikCs(v)}.`; }
+  }
+  return {
+    druh: 'Je to na obrázku pravda?', obraz: pokoj.obraz, text: `{${text}}`, trida: 'dve',
+    moznosti: [{ klic: 'ano', popis: 'pravda' }, { klic: 'ne', popis: 'nepravda' }], spravny: pravda ? 'ano' : 'ne',
+    ok: `✅ ${pravda ? 'Pravda.' : 'Nepravda.'} ${proc}`,
+    chyby: pravda ? { ne: `Věta je pravdivá. ${proc}` } : { ano: `Věta neplatí. ${proc}` },
+  };
+}
+
+/* ---- Doplň is, nebo are ----------------------------------------------------------- */
+// c: číslo (j / m / n = nepočitatelné), v: co tam je, m: kde, cs: překlad
+const VETY = [
+  { c: 'j', v: 'a mirror', m: 'in the bathroom', cs: 'V koupelně je zrcadlo.' },
+  { c: 'j', v: 'a big window', m: 'in the living room', cs: 'V obývacím pokoji je velké okno.' },
+  { c: 'j', v: 'an armchair', m: 'next to the sofa', cs: 'Vedle pohovky je křeslo.' },
+  { c: 'j', v: 'a clock', m: 'on the wall', cs: 'Na zdi jsou hodiny.' },
+  { c: 'j', v: 'a wardrobe', m: 'in my bedroom', cs: 'V mé ložnici je šatní skříň.' },
+  { c: 'j', v: 'an old lamp', m: 'on the desk', cs: 'Na psacím stole je stará lampa.' },
+  { c: 'j', v: 'a tree', m: 'in the garden', cs: 'Na zahradě je strom.' },
+  { c: 'j', v: 'a small table', m: 'in the hall', cs: 'V předsíni je malý stolek.' },
+  { c: 'm', v: 'two chairs', m: 'in the kitchen', cs: 'V kuchyni jsou dvě židle.' },
+  { c: 'm', v: 'some books', m: 'on the shelf', cs: 'Na polici jsou nějaké knihy.' },
+  { c: 'm', v: 'four rooms', m: 'in our flat', cs: 'V našem bytě jsou čtyři pokoje.' },
+  { c: 'm', v: 'some pictures', m: 'on the wall', cs: 'Na zdi jsou nějaké obrázky.' },
+  { c: 'm', v: 'three beds', m: 'in the room', cs: 'V pokoji jsou tři postele.' },
+  { c: 'm', v: 'some shoes', m: 'in the hall', cs: 'V předsíni jsou nějaké boty.' },
+  { c: 'm', v: 'five plates', m: 'on the table', cs: 'Na stole je pět talířů.' },
+  { c: 'm', v: 'some children', m: 'in the garden', cs: 'Na zahradě jsou nějaké děti.' },
+  { c: 'm', v: 'two doors', m: 'in the living room', cs: 'V obývacím pokoji jsou dvoje dveře.' },
+  { c: 'm', v: 'some toys', m: 'under the bed', cs: 'Pod postelí jsou nějaké hračky.' },
+  { c: 'n', v: 'some milk', m: 'in the fridge', cs: 'V ledničce je nějaké mléko.' },
+  { c: 'n', v: 'some water', m: 'in the bath', cs: 'Ve vaně je nějaká voda.' },
+  { c: 'n', v: 'some bread', m: 'on the table', cs: 'Na stole je nějaký chléb.' },
+  { c: 'n', v: 'some cheese', m: 'in the kitchen', cs: 'V kuchyni je nějaký sýr.' },
+];
+const DUVOD = {
+  j: v => v.v === 'a clock' ? 'Česky „jsou hodiny“, ale anglicky je {a clock} jedna věc → {is}.' : `{${velke(v.v)}} je jedna věc → {is}.`,
+  m: v => v.v === 'some children' ? '{Children} je množné číslo od {child} (nepravidelné, bez {-s}) → {are}.' : `{${velke(v.v)}} je víc věcí (množné číslo) → {are}.`,
+  n: v => `{${velke(v.v.replace('some ', ''))}} se nepočítá na kusy, proto se bere jako jedno → {is}.`,
+};
+function isare() {
+  const q = lizni('isare', VETY), k = q.c === 'm' ? 'are' : 'is', d = DUVOD[q.c](q), ma = k === 'is' ? 'has' : 'have';
+  const chyby = { [ma]: `{${velke(ma)}} znamená „mít“. Že někde něco je, řekneš se slovesem být: {There ${k}…}` };
+  if (k === 'is') chyby.are = q.c === 'n' ? `{Are} patří k množnému číslu. ${d}` : `{Are} by znamenalo, že je těch věcí víc. ${d}`;
+  else chyby.is = `{Is} patří k jedné věci. ${d}`;
+  return {
+    druh: 'Doplň sloveso', text: `{There ___ ${q.v} ${q.m}.}`, cs: q.cs,
+    moznosti: Uloha.zamichej(['is', 'are', ma]).map(x => ({ klic: x, popis: `{${x}}` })), spravny: k,
+    ok: `✅ {There ${k} ${q.v} ${q.m}.} ${d}`, chyby,
+  };
+}
+
+/* ---- Otázka a krátká odpověď ------------------------------------------------------ */
+function odpoved() {
+  const pokoj = novyPokoj(), v = Uloha.nahodne(pokoj.veci), ano = Math.random() < 0.5;
+  const vic = v.n > 1;
+  const kde = ano ? v.kde : Uloha.nahodne(Object.keys(MISTA).filter(k => k !== v.kde));
+  const otazka = vic ? `Are there any ${VECI[v.co].pl} ${MISTA[kde].en}?` : `Is there ${VECI[v.co].a} ${MISTA[kde].en}?`;
+  const s = vic ? 'are' : 'is';
+  const VSE = { ais: 'Yes, there is.', nis: "No, there isn't.", aare: 'Yes, there are.', nare: "No, there aren't." };
+  const spravny = (ano ? 'a' : 'n') + s;
+  const skut = ano ? `${velke(MISTA[kde].cs)} je ${kolikCs(v)}.` : `${velke(VECI[v.co].cs[vic ? 1 : 0])} na obrázku ${vic ? 'jsou' : 'je'}, ale jinde: ${MISTA[v.kde].cs}, ne ${MISTA[kde].cs}.`;
+  const tvarem = `Otázka začíná {${velke(s)} there}, proto se i v odpovědi opakuje {${s}}.`;
+  const chyby = {};
+  Object.keys(VSE).forEach(k => {
+    if (k === spravny) return;
+    const dobrySmysl = k[0] === spravny[0], dobryTvar = k.slice(1) === s;
+    chyby[k] = dobrySmysl ? `Ano/ne máš dobře, ale nesedí sloveso. ${tvarem}`
+      : dobryTvar ? `Sloveso sedí, ale podívej se znovu na obrázek. ${skut}`
+        : `Nesedí sloveso ani obrázek. ${tvarem} ${skut}`;
+  });
+  return {
+    druh: 'Odpověz podle obrázku', obraz: pokoj.obraz, text: `{${otazka}}`,
+    moznosti: Uloha.zamichej(Object.keys(VSE)).map(k => ({ klic: k, popis: `{${VSE[k]}}` })), spravny,
+    ok: `✅ {${VSE[spravny]}} ${skut}`, chyby,
+  };
+}
+
+/* ---- Zápor a otázka --------------------------------------------------------------- */
+function zmena() {
+  const q = lizni('zmena', VETY.filter(v => v.c === 'j' || v.v.startsWith('some '))), k = q.c === 'm' ? 'are' : 'is';
+  const jiny = k === 'is' ? 'are' : 'is', v = q.v.replace('some ', 'any ');
+  const cislo = `${DUVOD[q.c](q)}`, some = q.v === v ? '' : ' A {some} se změní na {any}.';
+  let sp, ch, zadani;
+  if (Math.random() < 0.5) {
+    zadani = 'Změň větu na zápor';
+    sp = `There ${k}n't ${v} ${q.m}.`;
+    ch = {
+      a: [`There ${jiny}n't ${v} ${q.m}.`, `Zápor je utvořený dobře, ale {${jiny}n't} sem nepatří. ${cislo}`],
+      b: [`There not ${k} ${v} ${q.m}.`, `Slovo {not} patří až za sloveso: {${k} not}, zkráceně {${k}n't}.`],
+      c: [`There don't ${v} ${q.m}.`, `Věta přišla o sloveso být. Zápor se tvoří přímo od něj, bez {don't}: {${k}n't}.`],
+    };
+  } else {
+    zadani = 'Změň větu na otázku';
+    sp = `${velke(k)} there ${v} ${q.m}?`;
+    ch = {
+      a: [`${velke(jiny)} there ${v} ${q.m}?`, `Pořadí slov je dobře, ale {${velke(jiny)}} sem nepatří. ${cislo}`],
+      b: [`Does there ${k} ${v} ${q.m}?`, `Se slovesem být se {does} nepoužívá. Stačí prohodit první dvě slova: {${velke(k)} there…?}`],
+      c: [`There ${v} ${k} ${q.m}?`, `Otázka začíná slovesem. Prohoď {There ${k}} na {${velke(k)} there}.`],
+    };
+  }
+  const m = { ok: sp }; const chyby = {};
+  Object.keys(ch).forEach(x => { m[x] = ch[x][0]; chyby[x] = ch[x][1]; });
+  return {
+    druh: zadani, text: `{There ${k} ${q.v} ${q.m}.}`, cs: q.cs, trida: 'dlouhe',
+    moznosti: Uloha.zamichej(Object.keys(m)).map(x => ({ klic: x, popis: `{${m[x]}}` })), spravny: 'ok',
+    ok: `✅ {${sp}}${some}`, chyby,
+  };
+}
+
+/* ---- Seřaď větu ------------------------------------------------------------------- */
+const ROLE = { T: 'slovo {there}', B: 'sloveso být', C: 'to, co tam je', P: 'předložka místa', M: 'místo', K: 'krátké {yes} nebo {no}' };
+const RADY = [
+  ['there/T is/B a_cat/C under/P the_table/M', 'Pod stolem je kočka.'],
+  ['there/T are/B two_lamps/C in/P the_bedroom/M', 'V ložnici jsou dvě lampy.'],
+  ['there/T is/B a_mirror/C in/P the_bathroom/M', 'V koupelně je zrcadlo.'],
+  ['there/T are/B six_chairs/C in/P the_kitchen/M', 'V kuchyni je šest židlí.'],
+  ['there/T is/B an_old_clock/C on/P the_wall/M', 'Na zdi jsou staré hodiny.'],
+  ['there/T are/B some_books/C on/P the_shelf/M', 'Na polici jsou nějaké knihy.'],
+  ["there/T isn't/B a_sofa/C in/P my_room/M", 'V mém pokoji není pohovka.'],
+  ["there/T aren't/B any_pictures/C in/P the_hall/M", 'V předsíni nejsou žádné obrázky.'],
+  ["there/T isn't/B any_milk/C in/P the_fridge/M", 'V ledničce není žádné mléko.'],
+  ["there/T aren't/B any_toys/C under/P the_bed/M", 'Pod postelí nejsou žádné hračky.'],
+  ['is/B there/T a_shower/C in/P the_bathroom/M ?', 'Je v koupelně sprcha?'],
+  ['are/B there/T any_cups/C on/P the_table/M ?', 'Jsou na stole nějaké hrnky?'],
+  ['is/B there/T a_garden/C behind/P your_house/M ?', 'Je za vaším domem zahrada?'],
+  ['are/B there/T any_windows/C in/P the_hall/M ?', 'Jsou v předsíni nějaká okna?'],
+  ['is/B there/T a_desk/C in/P your_bedroom/M ?', 'Je ve tvé ložnici psací stůl?'],
+  ['are/B there/T two_beds/C in/P the_room/M ?', 'Jsou v tom pokoji dvě postele?'],
+];
+function serad() {
+  const [rada, cs] = lizni('serad', RADY), otazka = rada.endsWith(' ?');
+  return {
+    druh: otazka ? 'Seřaď otázku – klepej na slova popořadě' : 'Seřaď větu – klepej na slova popořadě', cs, konec: otazka ? '?' : '.',
+    slova: rada.replace(' ?', '').split(' ').map(x => { const [s, r] = x.split('/'); return [s.replace(/_/g, ' '), r]; }),
+  };
+}
+
+/* ---- Místnosti a nábytek ---------------------------------------------------------- */
+const SLOVA = [
+  ['kitchen', 'kuchyně'], ['bathroom', 'koupelna'], ['bedroom', 'ložnice'], ['living room', 'obývací pokoj'], ['hall', 'předsíň'],
+  ['garden', 'zahrada'], ['toilet', 'záchod'], ['bed', 'postel'], ['table', 'stůl'], ['desk', 'psací stůl'], ['chair', 'židle'],
+  ['armchair', 'křeslo'], ['sofa', 'pohovka'], ['wardrobe', 'šatní skříň'], ['shelf', 'police'], ['lamp', 'lampa'], ['rug', 'kobereček'],
+  ['mirror', 'zrcadlo'], ['window', 'okno'], ['door', 'dveře'], ['wall', 'zeď'], ['floor', 'podlaha'], ['fridge', 'lednička'],
+  ['cooker', 'sporák'], ['shower', 'sprcha'], ['bath', 'vana'], ['clock', 'hodiny (na zdi)'], ['picture', 'obrázek'],
+];
+// dvojice s překrývajícím se významem se nesmějí potkat v jedné nabídce
+const NESPOLU = [['table', 'desk'], ['bathroom', 'toilet'], ['bathroom', 'bath'], ['chair', 'armchair'], ['floor', 'rug']];
+const smiSpolu = (a, b) => !NESPOLU.some(d => d.includes(a) && d.includes(b));
+function slovicka() {
+  const q = lizni('slovicka', SLOVA), doCj = Math.random() < 0.5;
+  const jine = Uloha.zamichej(SLOVA.filter(x => x !== q && smiSpolu(x[0], q[0]))).slice(0, 3);
+  const chyby = {};
+  jine.forEach(x => { chyby[x[0]] = doCj ? `${velke(x[1])} je anglicky {${x[0]}}, ne {${q[0]}}.` : `{${velke(x[0])}} znamená ${x[1]}.`; });
+  return {
+    druh: doCj ? 'Co to znamená česky?' : 'Jak se to řekne anglicky?', text: doCj ? `{${q[0]}}` : q[1],
+    moznosti: Uloha.zamichej([q, ...jine]).map(x => ({ klic: x[0], popis: doCj ? x[1] : `{${x[0]}}` })), spravny: q[0],
+    ok: `✅ {${q[0]}} = ${q[1]}`, chyby,
+  };
+}
+
+const GENERATORY = { obrazek, isare, odpoved, zmena, serad, slovicka };
+
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+
+</script>
+</body>
+</html>

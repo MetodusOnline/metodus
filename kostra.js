@@ -180,19 +180,46 @@
 
   /* Tisk obsahu dialogu (Tahák, pracovní list). Modální dialog leží v horní vrstvě a při tisku se
      delší obsah ořezával; proto se na dobu tisku opíše do obyčejného bloku na konci stránky. */
-  function tiskDialogu(dlg) {
+  function pripravTisk(dlg) {
     document.getElementById('kostraTisk')?.remove();
     const blok = el('div');
     blok.id = 'kostraTisk';
     blok.className = dlg.className.replace('kostra-dialog', 'kostra-tisk');
-    [...dlg.children].forEach(d => { if (!d.matches('.kostra-dialog-tlacitka')) blok.appendChild(d.cloneNode(true)); });
+    /* Kopie obrázku se načítá znovu a tisk na ni nepočká (na papíře by bylo prázdné místo);
+       do bloku proto jdou už načtené originály a po tisku se vrátí. */
+    const vymeny = [];
+    [...dlg.children].forEach(d => {
+      if (d.matches('.kostra-dialog-tlacitka')) return;
+      const kopie = d.cloneNode(true), obr = [...d.querySelectorAll('img')];
+      kopie.querySelectorAll('img').forEach((k, i) => vymeny.push([obr[i], k]));
+      blok.appendChild(kopie);
+    });
+    const prohod = (a, b) => { const misto = document.createComment(''); a.replaceWith(misto); b.replaceWith(a); misto.replaceWith(b); };
+    vymeny.forEach(([o, k]) => prohod(o, k));
     blok.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    blok.querySelectorAll('details:not([open])').forEach(x => x.remove());   // sbalený slovníček by byl jen prázdný řádek
     document.body.appendChild(blok);
     document.body.classList.add('kostra-tiskne');
-    const uklid = () => { document.body.classList.remove('kostra-tiskne'); blok.remove(); window.removeEventListener('afterprint', uklid); };
+    // na papír ve světlém motivu – kresby v tmavém mají bílé čáry a na bílém papíře by nebyly vidět
+    const koren = document.documentElement, motiv = koren.dataset.theme, ton = koren.dataset.tone;
+    if (ton) koren.dataset.tone = 'light';
+    koren.dataset.theme = 'light';
+    const uklid = () => {
+      if (koren.dataset.theme === 'light') {
+        if (ton) koren.dataset.tone = ton;
+        if (motiv) koren.dataset.theme = motiv; else delete koren.dataset.theme;
+      }
+      vymeny.forEach(([o, k]) => prohod(k, o));
+      document.body.classList.remove('kostra-tiskne'); blok.remove(); window.removeEventListener('afterprint', uklid);
+    };
     window.addEventListener('afterprint', uklid);
-    window.print();
   }
+  function tiskDialogu(dlg) { pripravTisk(dlg); window.print(); }
+  /* Ctrl+P při otevřeném Taháku nebo listu: vytiskne se totéž co tlačítkem, ne oříznuté okno */
+  window.addEventListener('beforeprint', () => {
+    const dlg = document.querySelector('dialog.kostra-dialog[open]');
+    if (dlg && !document.body.classList.contains('kostra-tiskne')) pripravTisk(dlg);
+  });
 
   /* ---- Tahák ---------------------------------------------------------- */
   function otevriTahak(prvky, nadpis) {
@@ -514,7 +541,7 @@
       if (rezim && ok.includes(rezim)) ok = [rezim];
       if (!ok.length) return null;
       const puvodni = aktivniRezim();
-      const ulohy = [], videne = new Set();
+      const ulohy = [], videne = new Set(), podklady = new Map();
       let reseni = null;
       const hlidej = e => { if (e.detail && e.detail.reseni != null) reseni = e.detail.reseni; };
       document.addEventListener('metodus:otazka', hlidej);
@@ -550,9 +577,16 @@
           const text = (bezMoznosti.textContent.replace(/\s+/g, ' ').trim() || kopie.textContent.replace(/\s+/g, ' ').trim());
           // úlohy s obrázkem mívají stejný text a liší se kresbou („Jaký je to úhel?“) – do klíče patří i otisk kresby
           const kresba = [...bezMoznosti.querySelectorAll('svg, img')].map(x => otisk(x.tagName === 'IMG' ? x.src : x.outerHTML)).join(',');
-          const klic = text + '|' + kresba;
+          // v režimech „Která je správně?“ nebo „Najdi vetřelce“ je zadání pořád stejné a mění se jen nabídka – rozliší je správná odpověď
+          const klic = text + '|' + kresba + '|' + (reseni ?? '');
           if ((!text && !kresba) || videne.has(klic)) continue;      // stejná úloha se na list nedává dvakrát; když stránka jiné nemá, list je kratší
           videne.add(klic);
+          // společný podklad více otázek (článek ke čtení: data-list-spolecne) se tiskne jen poprvé, dál se na něj odkáže
+          kopie.querySelectorAll('[data-list-spolecne]').forEach(x => {
+            const o = otisk(x.textContent);
+            if (podklady.has(o)) x.replaceWith(el('p', 'kostra-list-odkaz', `Čti ${x.dataset.listSpolecne} u úlohy ${podklady.get(o)}.`));
+            else podklady.set(o, ulohy.length + 1);
+          });
           ulohy.push({ prvek: kopie, reseni, rezim: r });
           break;
         }
@@ -864,6 +898,22 @@
       if (i < rodina.cesta.length - 1) pridej('Potom:', rodina.cesta[i + 1]);
       if (p.childNodes.length) obsah.append(el('h3', null, 'Návaznost'), p);
     }
+    // 2b) výstupy RVP ZV, které lekce rozvíjí (data/rvp.json, přiřazení v tools/rvp_mapovani.txt)
+    const rvpMisto = el('div', 'kostra-rvp');
+    obsah.append(rvpMisto);
+    if (SOUBOR) fetch(new URL('data/rvp.json', KOREN)).then(r => r.ok ? r.json() : null).then(d => {
+      const kody = d && d.lekce[SOUBOR];
+      if (!kody) return;
+      const ul = el('ul', 'kostra-ucitel-kroky');
+      kody.forEach(k => {
+        const li = el('li');
+        li.append(el('b', null, d.vystupy[k][0]), document.createTextNode(' ' + d.vystupy[k][1]));
+        ul.append(li);
+      });
+      const p = el('p', 'kostra-ucitel-tip');
+      p.append('Lekce výstup rozvíjí, sama ho celý nepokrývá. Přehled všech výstupů je v ', odkazNaLekci('obsah/osnova.html', 'Osnově'), '.');
+      rvpMisto.append(el('h3', null, 'Výstupy RVP ZV'), ul, p);
+    }).catch(() => { /* bez dat (offline poprvé, file://) se blok jen neukáže */ });
     // 3) zadání odkazem – jen u lekcí, které umějí Ověř se
     if (faze.overse) {
       obsah.append(el('h3', null, 'Zadat práci odkazem nebo na papíře'));

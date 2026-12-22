@@ -210,15 +210,15 @@ const SADA2 = [
   {
     "klic": "dunaj",
     "popis": "Dunaj",
-    "lon": 19.0,
-    "lat": 47.5,
+    "lon": 18.93,
+    "lat": 47.31,
     "info": "druhá nejdelší řeka Evropy, protéká deseti státy"
   },
   {
     "klic": "volha",
     "popis": "Volha",
-    "lon": 47.0,
-    "lat": 48.5,
+    "lon": 44.87,
+    "lat": 48.46,
     "info": "nejdelší řeka Evropy, ústí do Kaspického moře"
   },
   {
@@ -240,11 +240,11 @@ const SADA2 = [
 /* Slepá mapa: na plochu se vloží šest značek a hledá se jedna z nich. */
 function mapaUloha(sada, zadaniText) {
   const p = $('plocha');
-  const body = Uloha.zamichej([...sada]).slice(0, 6);
+  const body = Mapy.vyber('evropa', sada, 6);
   const cil = Uloha.nahodne(body);
   const stav = { chyboval: false, hotovo: false };
 
-  p.innerHTML = `<div class="zadani">${zadaniText} <b>${cil.popis}</b></div>` + Mapy.svg('evropa', body);
+  p.innerHTML = `<div class="zadani">${zadaniText} <b>${cil.popis}</b></div>` + Mapy.svg('evropa', body, { staty: sada === SADA1 });
   const odezva = odezvaEl();
   p.querySelectorAll('.znacka').forEach(g => g.addEventListener('click', () => {
     const trefa = sada.find(x => x.klic === g.dataset.klic);

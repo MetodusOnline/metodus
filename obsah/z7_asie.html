@@ -153,7 +153,7 @@ const STATY = [
   {
     "klic": "turecko",
     "popis": "Turecko",
-    "lon": 35,
+    "lon": 33,
     "lat": 39,
     "info": "leží na pomezí Evropy a Asie, průliv Bospor"
   },
@@ -181,8 +181,8 @@ const STATY = [
   {
     "klic": "vietnam",
     "popis": "Vietnam",
-    "lon": 106,
-    "lat": 16,
+    "lon": 108,
+    "lat": 14,
     "info": "jihovýchodní Asie, pěstování rýže v deltách"
   }
 ];
@@ -212,15 +212,15 @@ const PRIRODA = [
   {
     "klic": "ganga",
     "popis": "Ganga",
-    "lon": 85,
-    "lat": 25,
+    "lon": 83.95,
+    "lat": 25.57,
     "info": "posvátná řeka Indie"
   },
   {
     "klic": "jangc",
     "popis": "Jang-c'-ťiang",
-    "lon": 112,
-    "lat": 30,
+    "lon": 112.2,
+    "lat": 30.09,
     "info": "nejdelší řeka Asie"
   },
   {
@@ -233,8 +233,8 @@ const PRIRODA = [
   {
     "klic": "mrtve",
     "popis": "Mrtvé moře",
-    "lon": 35,
-    "lat": 31,
+    "lon": 35.5,
+    "lat": 31.5,
     "info": "nejníže položené místo souše, asi 430 m pod hladinou moře"
   },
   {
@@ -263,11 +263,11 @@ const PRIRODA = [
 /* Slepá mapa: na plochu se vloží šest značek a hledá se jedna z nich. */
 function mapaUloha(sada, zadaniText) {
   const p = $('plocha');
-  const body = Uloha.zamichej([...sada]).slice(0, 6);
+  const body = Mapy.vyber('asie', sada, 6);
   const cil = Uloha.nahodne(body);
   const stav = { chyboval: false, hotovo: false };
 
-  p.innerHTML = `<div class="zadani">${zadaniText} <b>${cil.popis}</b></div>` + Mapy.svg('asie', body);
+  p.innerHTML = `<div class="zadani">${zadaniText} <b>${cil.popis}</b></div>` + Mapy.svg('asie', body, { staty: sada === STATY });
   const odezva = odezvaEl();
   p.querySelectorAll('.znacka').forEach(g => g.addEventListener('click', () => {
     const trefa = sada.find(x => x.klic === g.dataset.klic);

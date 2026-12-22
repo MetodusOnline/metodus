@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peníze a můj rozpočet</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Peníze a můj rozpočet – Metodus">
+  <meta property="og:description" content="Peníze a můj rozpočet: placení, potřeby a přání, osobní rozpočet a spoření.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <meta name="description" content="Peníze a můj rozpočet: placení, potřeby a přání, osobní rozpočet a spoření.">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.45; max-width: 640px; overflow-wrap: anywhere; }
+    .situace.kratka { font-size: var(--pismo-xl); }
+    .moznosti button { max-width: 100%; white-space: normal; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+    .ucet { display: grid; gap: var(--m1); align-self: stretch; text-align: left; font-size: var(--pismo-m); }
+    .ucet div { display: flex; justify-content: space-between; gap: var(--m5); padding: var(--m1) 0; border-bottom: 1px dotted var(--border); }
+    .ucet div span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Peníze a můj rozpočet</h1>
+  <p class="podtitul">Placení a vracení peněz, potřeby a přání, osobní rozpočet a spoření.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Na co peníze stačí</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Peníze dostáváme za práci a platíme jimi za věci a služby. Kolik jich přijde, to jsou <b>příjmy</b> (třeba
+            kapesné). Kolik jich utratíme, to jsou <b>výdaje</b>. Peněz není nekonečně, a proto <b>nejde koupit všechno, co
+            chceme</b>. Musíme vybírat, co je důležitější.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Kapesné 300 Kč rozdělené na tři díly: 120 Kč potřeby, 100 Kč přání a 80 Kč úspory."><text x="180" y="34">kapesné 300 Kč</text><path class="c" d="M30 60V48H330V60"/><rect class="a" x="30" y="72" width="120" height="66"/><rect class="b" x="150" y="72" width="100" height="66"/><rect class="g" x="250" y="72" width="80" height="66"/><text x="90" y="110">120 Kč</text><text x="200" y="110">100 Kč</text><text x="290" y="110">80 Kč</text><text x="90" y="162">potřeby</text><text x="200" y="162">přání</text><text x="290" y="162">úspory</text><text class="tm" x="180" y="198">120 + 100 + 80 = 300</text></svg>
+          <figcaption>Osobní rozpočet: každá koruna z kapesného má svůj úkol.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Potřeba, nebo přání?</h3><p><b>Potřeba</b> je to, bez čeho se neobejdeš: jídlo, bydlení, teplé oblečení, léky. <b>Přání</b> je to, co by tě potěšilo, ale počká.</p></article>
+        <article class="vyklad-karta"><h3>Rozpočet</h3><p>Je to plán peněz. Napíšeš si příjmy a výdaje a odečteš je: <b>příjmy − výdaje = kolik zbude</b>. Když jsou výdaje větší, peníze chybějí.</p></article>
+        <article class="vyklad-karta"><h3>Spoření</h3><p>Na dražší věc si dáváš stranou po částech. Cenu vydělíš tím, co odložíš každý týden, a víš, <b>jak dlouho budeš šetřit</b>.</p></article>
+        <article class="vyklad-karta"><h3>V obchodě</h3><p>Platí se mincemi a bankovkami nebo kartou. Když platíš větší bankovkou, <b>spočítej si, kolik ti mají vrátit</b>, a peníze hned zkontroluj.</p></article>
+      </div>
+      <p>České mince mají hodnotu 1, 2, 5, 10, 20 a 50 korun, bankovky 100, 200, 500, 1&nbsp;000, 2&nbsp;000 a 5&nbsp;000 korun.
+        I kartou se platí skutečnými penězi – jen je nevidíš, protože ubývají z účtu.</p>
+      <aside class="zapamatuj">Nejdřív potřeby, potom přání. Příjmy − výdaje = kolik zbude. Na větší přání si našetři.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: Eliščin rozpočet</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Eliška dostává 300&nbsp;Kč měsíčně. Každý měsíc dá 120&nbsp;Kč za svačiny v bufetu a 100&nbsp;Kč za plavání s kamarádkou. Chce si koupit hru za 400&nbsp;Kč. Kdy na ni bude mít?</p>
+      <ol class="kroky">
+        <li>Sečtu výdaje: 120 + 100 = <b>220&nbsp;Kč</b>.</li>
+        <li>Odečtu je od příjmu: 300 − 220 = <b>80&nbsp;Kč</b> zbude každý měsíc.</li>
+        <li>Zjistím, kolikrát se 80&nbsp;Kč vejde do ceny: 400 : 80 = <b>5</b>. Eliška našetří za pět měsíců.</li>
+        <li>Zkusím to rychleji: když na plavání nepůjde, zbude jí 180&nbsp;Kč měsíčně. Za dva měsíce má 360&nbsp;Kč, za tři 540&nbsp;Kč.</li>
+        <li>Obojí najednou nejde. Eliška si musí <b>vybrat</b>: plavání každý měsíc, nebo hra o dva měsíce dřív.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Eliška odloží 80&nbsp;Kč měsíčně a na hru našetří za pět měsíců. Bez plavání by to stihla za tři.</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="vraceni" class="active">Kolik ti vrátí</button>
+    <button data-rezim="presne">Zaplať přesně</button>
+    <button data-rezim="prani">Potřeba, nebo přání</button>
+    <button data-rezim="rozpocet">Můj rozpočet</button>
+    <button data-rezim="vyber">Na co peníze stačí</button>
+    <button data-rezim="sporeni">Jak dlouho šetřit</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Vrácené peníze</b> = kolik dáš − kolik to stojí. <b>Rozpočet:</b> příjmy − výdaje = kolik zbude.
+    <b>Potřeba</b> (jídlo, bydlení, teplé oblečení, léky) má přednost, <b>přání</b> počká.
+    <b>Spoření:</b> cena : částka, kterou pravidelně odložíš = za jak dlouho našetříš.
+    <b>Mince:</b> 1, 2, 5, 10, 20, 50&nbsp;Kč. <b>Bankovky:</b> 100, 200, 500, 1&nbsp;000, 2&nbsp;000, 5&nbsp;000&nbsp;Kč.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_prv4_penize', $('skore'));
+let rezim = 'vraceni';
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+// čísla se nesmějí zalomit uprostřed ani odtrhnout od jednotky
+const pevne = t => t.replace(/(\d) (?=\d{3}(?!\d)|Kč|%|×|dnů)/g, '$1\u00a0');
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    // nový balíček nesmí začít položkou, kterou ten minulý skončil
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+const kc = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0Kč';
+const tabulka = radky => `<div class="ucet">${radky.map(([a, b]) => `<div><span>${a}</span><span>${b}</span></div>`).join('')}</div>`;
+
+/* Správná hodnota + chybné s vlastním vysvětlením; stejné, záporné a nulové se vynechají. */
+function cisla(spravna, chybne, popis = kc) {
+  const chyby = {}, hodnoty = [spravna];
+  for (const [n, proc] of chybne) {
+    if (hodnoty.length === 4) break;
+    if (n <= 0 || hodnoty.includes(n)) continue;
+    hodnoty.push(n);
+    chyby[String(n)] = proc;
+  }
+  return { moznosti: Uloha.zamichej(hodnoty).map(n => ({ klic: String(n), popis: popis(n) })), spravny: String(spravna), chyby };
+}
+
+/* ---- Kolik ti vrátí? ------------------------------------------------------------ */
+const ZBOZI = [
+  ['sešit', 14, 32], ['tužku', 9, 24], ['bochník chleba', 38, 62], ['litr mléka', 19, 32], ['jogurt', 12, 29], ['pravítko', 16, 45],
+  ['časopis', 49, 89], ['jízdenku', 18, 36], ['rohlík se šunkou', 28, 49], ['pexeso', 35, 79], ['lepidlo', 25, 59], ['pastelky', 69, 139],
+  ['pohled se známkou', 32, 48], ['krabičku křehkého pečiva', 34, 69],
+];
+function vraceni() {
+  const [a, b] = Uloha.zamichej(ZBOZI);
+  const dve = Math.random() < 0.6;
+  const ca = Uloha.nahodneCislo(a[1], a[2]), cb = dve ? Uloha.nahodneCislo(b[1], b[2]) : 0;
+  const cena = ca + cb;
+  const dano = [50, 100, 200, 500].find(x => x > cena);
+  const zpet = dano - cena;
+  const vypocet = dve ? `${ca} + ${cb} = ${cena}, ` : '';
+  const chybne = [
+    ...(dve ? [[dano - ca, `Od ${kc(dano)} je odečtená jen první věc. Zaplatit musíš obě: ${ca} + ${cb} = ${cena} Kč.`]] : []),
+    [zpet + 10, `O desítku víc. Zkus zkoušku: ${cena} + ${zpet + 10} = ${dano + 10}, a to je víc než ${dano}.`],
+    [zpet - 10, `O desítku míň. Zkus zkoušku: ${cena} + ${zpet - 10} = ${dano - 10}, a to je míň než ${dano}.`],
+    [cena, `${kc(cena)} je cena nákupu. Zajímá nás, kolik se vrátí z ${kc(dano)}.`],
+    [zpet + 1, `Skoro. Zkouška nevyjde: ${cena} + ${zpet + 1} = ${dano + 1}.`],
+    [zpet + 2, `Skoro. Zkouška nevyjde: ${cena} + ${zpet + 2} = ${dano + 2}.`],
+  ];
+  return {
+    druh: 'Kolik ti vrátí?', trida: 'velke',
+    text: `Kupuješ ${a[0]} za ${kc(ca)}${dve ? ` a ${b[0]} za ${kc(cb)}` : ''}. Platíš ${dano === 50 ? 'mincí 50 Kč' : `bankovkou ${kc(dano)}`}. Kolik ti mají vrátit?`,
+    ...cisla(zpet, chybne), ok: `✅ ${vypocet}${dano} − ${cena} = ${zpet} Kč.`,
+  };
+}
+
+/* ---- Zaplať přesně ---------------------------------------------------------------- */
+const PLATIDLA = [200, 100, 50, 20, 10, 5, 2, 1];
+const soucet = p => p.reduce((x, y) => x + y, 0);
+const vypis = p => p.map(kc).join(' + ');
+function presne() {
+  const castka = Uloha.nahodneCislo(23, 389);
+  let zbytek = castka;
+  const spravne = [];
+  PLATIDLA.forEach(h => { while (zbytek >= h) { spravne.push(h); zbytek -= h; } });
+  const varianty = new Map([[castka, spravne]]);
+  let pokus = 0;
+  while (varianty.size < 4 && pokus++ < 200) {
+    const p = [...spravne];
+    const i = Uloha.nahodneCislo(0, p.length - 1);
+    const j = PLATIDLA.indexOf(p[i]) + Uloha.nahodne([-1, 1]);
+    if (j < 0 || j >= PLATIDLA.length) continue;
+    p[i] = PLATIDLA[j];
+    p.sort((x, y) => y - x);
+    if (!varianty.has(soucet(p))) varianty.set(soucet(p), p);
+  }
+  const chyby = {};
+  varianty.forEach((p, s) => { if (s !== castka) chyby[s] = `Tohle dá dohromady ${kc(s)}, to je o ${kc(Math.abs(s - castka))} ${s > castka ? 'víc' : 'míň'}, než máš zaplatit.`; });
+  return {
+    druh: 'Zaplať přesně', text: `Máš zaplatit ${kc(castka)}. Které mince a bankovky dají přesně tuto částku?`, trida: 'dlouhe',
+    moznosti: Uloha.zamichej([...varianty]).map(([s, p]) => ({ klic: String(s), popis: vypis(p) })),
+    spravny: String(castka), chyby, ok: `✅ ${vypis(spravne)} = ${kc(castka)}.`,
+  };
+}
+
+/* ---- Potřeba, nebo přání ------------------------------------------------------------ */
+const VECI = [
+  ['teplá zimní bunda, když ti loňská je malá', 1, 'V zimě se bez teplého oblečení neobejdeš.'],
+  ['oběd ve školní jídelně', 1, 'Tělo potřebuje pravidelné jídlo.'],
+  ['léky od lékaře', 1, 'Zdraví má přednost před vším ostatním.'],
+  ['nájem za byt', 1, 'Každá rodina potřebuje někde bydlet.'],
+  ['elektřina a teplo v bytě', 1, 'Bez nich nejde doma svítit, vařit ani topit.'],
+  ['kartáček a zubní pasta', 1, 'Čistit si zuby musíš každý den.'],
+  ['sešity do školy, když ti došly', 1, 'Bez sešitů se ve škole neobejdeš.'],
+  ['voda z kohoutku', 1, 'Vodu potřebuješ na pití, vaření i mytí.'],
+  ['nové brýle, když přes staré už špatně vidíš', 1, 'Dobře vidět potřebuješ ve škole i na ulici.'],
+  ['jízdenka na autobus, kterým jezdíš do školy', 1, 'Do školy se dostat musíš.'],
+  ['chléb, zelenina a mléko', 1, 'Základní jídlo je potřeba.'],
+  ['pevné boty, když staré mají díru', 1, 'Děravé boty už nohy před deštěm neochrání.'],
+  ['další plyšák do sbírky', 0, 'Plyšák udělá radost, ale sbírka se bez něj obejde.'],
+  ['nová hra do počítače', 0, 'Hra je zábava. Počká, až na ni našetříš.'],
+  ['zmrzlina po obědě', 0, 'Zmrzlina je pochoutka navíc.'],
+  ['značkové tenisky, i když ty tvoje jsou v pořádku', 0, 'Dobré boty už máš, tyhle jsou jen pro radost.'],
+  ['lístek do zábavního parku', 0, 'Je to hezký zážitek, ale dá se odložit.'],
+  ['nálepky s fotbalisty', 0, 'Nálepky potěší, potřeba to ale není.'],
+  ['nový telefon, i když starý funguje', 0, 'Zavolat a napsat jde i ze starého.'],
+  ['limonáda, když máš s sebou vodu', 0, 'Žízeň zaženeš vodou, limonáda je navíc.'],
+  ['svítící obal na mobil', 0, 'Telefon funguje i s obyčejným obalem.'],
+  ['druhá koloběžka', 0, 'Jednu už máš, na dvou najednou nepojedeš.'],
+  ['balonek na pouti', 0, 'Balonek je pro radost.'],
+  ['kino s kamarády', 0, 'Kino je příjemné, ale není nutné.'],
+];
+function prani() {
+  const [t, je, p] = lizni('prani', VECI);
+  return {
+    druh: 'Je to potřeba, nebo přání?', text: velke(t), kratka: true, trida: 'dve',
+    moznosti: [{ klic: 'potreba', popis: 'potřeba' }, { klic: 'prani', popis: 'přání' }],
+    spravny: je ? 'potreba' : 'prani', ok: `✅ ${je ? 'Potřeba' : 'Přání'}. ${p}`,
+    chyby: je ? { prani: `Tohle odložit nejde. ${p}` } : { potreba: `Bez toho se obejdeš. ${p}` },
+  };
+}
+
+/* ---- Můj rozpočet ------------------------------------------------------------------- */
+const DETI = ['Eliška', 'Matěj', 'Anežka', 'Vojta', 'Tereza', 'Kuba', 'Nela', 'Ondra'];
+const PRIJEM = ['kapesné od rodičů', 'od babičky', 'za pomoc sousedce', 'za prodané hračky na bleším trhu'];
+const VYDAJ = ['svačiny v bufetu', 'dárek pro kamaráda', 'plavání', 'nálepky', 'časopis', 'krmivo pro křečka', 'zmrzlina', 'výtvarné potřeby', 'vstup na hřiště'];
+function rozpocet() {
+  const kdo = Uloha.nahodne(DETI);
+  const p = Uloha.zamichej(PRIJEM.slice(1))[0];
+  const [v1, v2, v3] = Uloha.zamichej(VYDAJ);
+  const des = (a, b) => Uloha.nahodneCislo(a, b) * 10;
+  let P, V, x1, x2, y1, y2, y3;
+  do {
+    x1 = des(15, 35); x2 = des(5, 15); y1 = des(4, 20); y2 = des(3, 15); y3 = des(2, 12);
+    P = x1 + x2; V = y1 + y2 + y3;
+  } while (P === V || Math.abs(P - V) > 200);
+  const d = Math.abs(P - V), zbude = P > V;
+  const klic = (z, n) => (z ? 'z' : 'c') + n;
+  const popis = k => (k[0] === 'z' ? 'zbude ' : 'bude chybět ') + kc(+k.slice(1));
+  const spravny = klic(zbude, d);
+  const chyby = {};
+  const pridej = (k, t) => { if (k !== spravny && !chyby[k] && +k.slice(1) > 0 && Object.keys(chyby).length < 3) chyby[k] = t; };
+  pridej(klic(!zbude, d), `Rozdíl je dobře, ale porovnej, co je větší: příjmy jsou ${kc(P)}, výdaje ${kc(V)}.`);
+  pridej(klic(P > V - y3, Math.abs(P - (V - y3))), `Ve výdajích chybí poslední řádek (${v3}, ${kc(y3)}). Sečti všechny tři.`);
+  pridej(klic(x1 > V, Math.abs(x1 - V)), `V příjmech chybí druhý řádek (${kc(x2)}). Dohromady přišlo ${kc(P)}.`);
+  pridej(klic(zbude, d + 100), `Sto korun navíc. Příjmy jsou ${kc(P)}, výdaje ${kc(V)} – odečti je znovu.`);
+  pridej(klic(zbude, d + 10), `O desítku vedle. Příjmy jsou ${kc(P)}, výdaje ${kc(V)}.`);
+  return {
+    druh: 'Můj rozpočet', text: `${kdo} si zapisuje peníze za jeden měsíc. Jak měsíc dopadne?`,
+    extra: tabulka([[`příjem: ${PRIJEM[0]}`, kc(x1)], [`příjem: ${p}`, kc(x2)], [`výdaj: ${v1}`, kc(y1)], [`výdaj: ${v2}`, kc(y2)], [`výdaj: ${v3}`, kc(y3)]]),
+    moznosti: Uloha.zamichej([spravny, ...Object.keys(chyby)]).map(k => ({ klic: k, popis: popis(k) })),
+    spravny, chyby,
+    ok: `✅ Příjmy ${kc(P)}, výdaje ${kc(V)}. ${zbude ? `Zbude ${kc(d)}, ty se dají odložit.` : `Chybí ${kc(d)}, některý výdaj je potřeba vynechat.`}`,
+  };
+}
+
+/* ---- Na co peníze stačí -------------------------------------------------------------- */
+const NUTNE = ['sešity do školy', 'jízdenku na celý týden', 'příspěvek na školní výlet', 'nové přezůvky', 'svačinu na zítřek', 'náplň do pera'];
+const RADOSTI = ['časopis', 'plyšový přívěsek', 'lístek do kina', 'stavebnici', 'balíček kartiček', 'zmrzlinový pohár', 'knížku komiksů', 'míček', 'barevné fixy', 'vstup do bazénu'];
+function vyber() {
+  const nutne = Uloha.nahodne(NUTNE), cn = Uloha.nahodneCislo(6, 15) * 10;
+  const zbyde = Uloha.nahodneCislo(6, 14) * 10, mam = cn + zbyde;
+  const n = Uloha.zamichej(RADOSTI).slice(0, 4);
+  const cs = zbyde - Uloha.nahodneCislo(0, 2) * 10;
+  // první věc se vejde; ostatní jsou dražší než zbytek, ale levnější než celá částka
+  const drazsi = Uloha.zamichej([...Array(cn / 10)].map((_, i) => zbyde + 10 * (i + 1))).slice(0, 3);
+  const veci = n.map((v, i) => [v, i ? drazsi[i - 1] : cs]);
+  const chyby = {};
+  veci.slice(1).forEach(([v, c]) => { chyby[v] = `Dohromady by to bylo ${cn} + ${c} = ${kc(cn + c)}, ale máš jen ${kc(mam)}. Chybělo by ${kc(cn + c - mam)}.`; });
+  return {
+    druh: 'Na co peníze stačí?', text: `Máš ${kc(mam)}. Nejdřív musíš zaplatit ${nutne} za ${kc(cn)}. Co si ještě můžeš koupit pro radost?`, trida: 'dlouhe',
+    moznosti: Uloha.zamichej(veci).map(([v, c]) => ({ klic: v, popis: `${v} za ${kc(c)}` })),
+    spravny: n[0], chyby, ok: `✅ Po zaplacení potřeby zbude ${mam} − ${cn} = ${zbyde} Kč. Na ${n[0]} za ${kc(cs)} to stačí. Všechno najednou koupit nejde, proto se vybírá.`,
+  };
+}
+
+/* ---- Jak dlouho šetřit ---------------------------------------------------------------- */
+const CILE = ['koloběžku', 'fotbalový míč', 'společenskou hru', 'sluchátka', 'batoh', 'helmu na kolo', 'knihu o vesmíru', 'stavebnici', 'brusle', 'dárek pro mamku'];
+const tydnu = n => `${n} ${n === 1 ? 'týden' : n < 5 ? 'týdny' : 'týdnů'}`;
+function sporeni() {
+  const cil = Uloha.nahodne(CILE), krok = Uloha.nahodne([20, 25, 30, 40, 50, 60]), n = Uloha.nahodneCislo(4, 12);
+  const uz = Math.random() < 0.5 ? krok * Uloha.nahodneCislo(1, 3) : 0;
+  const cena = krok * n + uz;
+  const chybne = [
+    ...(uz ? [[cena / krok, `Tak dlouho by to trvalo od nuly. Už ale máš ${kc(uz)}, takže chybí jen ${kc(cena - uz)}.`]] : []),
+    [n - 1, `Za ${tydnu(n - 1)} budeš mít ${uz ? `${uz} + ` : ''}${n - 1} × ${krok} = ${kc(uz + (n - 1) * krok)}. To ještě nestačí.`],
+    [n + 1, `Za ${tydnu(n + 1)} budeš mít už ${kc(uz + (n + 1) * krok)}. Stačí to dřív.`],
+    [n + 2, `Za ${tydnu(n + 2)} budeš mít už ${kc(uz + (n + 2) * krok)}. Stačí to dřív.`],
+    [n - 2, `Za ${tydnu(n - 2)} budeš mít jen ${kc(uz + (n - 2) * krok)}.`],
+  ];
+  return {
+    druh: 'Jak dlouho šetřit?', trida: 'velke',
+    text: `Chceš si koupit ${cil} za ${kc(cena)}. ${uz ? `Už máš našetřeno ${kc(uz)}. ` : ''}Každý týden si odložíš ${kc(krok)}. Za jak dlouho na to budeš mít?`,
+    ...cisla(n, chybne, tydnu), ok: `✅ ${uz ? `Chybí ${cena} − ${uz} = ${cena - uz} Kč, ` : ''}${cena - uz} : ${krok} = ${n}. Našetříš za ${tydnu(n)}.`,
+  };
+}
+
+const GENERATORY = { vraceni, presne, prani, rozpocet, vyber, sporeni };
+
+/* ---- zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span>
+    <div class="situace${q.kratka ? ' kratka' : ''}">${pevne(q.text)}</div>${q.extra || ''}</div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti.map(m => ({ ...m, popis: pevne(m.popis) })), spravnyKlic: q.spravny,
+    zpravaOk: pevne(q.ok), zpravaChyba: k => pevne(q.chyby[k] || 'Ještě ne – zkus jinou možnost.'),
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => napoprve ? 2600 : 4200,
+  });
+  p.appendChild(odezva);
+}
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

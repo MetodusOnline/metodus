@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hudební nástroje</title>
+  <meta name="description" data-kat content="Hudební nástroje: Poznej nástroje, zařaď je do rodin a zjisti, jak se na ně hraje a co dělá dirigent. Interaktivní lekce – Hudební výchova, 1.–3. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Hudební nástroje – Metodus">
+  <meta property="og:description" content="Hudební nástroje: Poznej nástroje, zařaď je do rodin a zjisti, jak se na ně hraje a co dělá dirigent. Interaktivní lekce – Hudební výchova, 1.–3. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .zadani { font-size: var(--pismo-xl); color: var(--text); }
+    .zadani b { font-size: inherit; }
+    /* kresby mají přirozené barvy, proto leží na světlém papíru i v tmavém motivu */
+    .nastroj { width: 260px; max-width: 100%; aspect-ratio: 1; padding: var(--m2); background: #f8f1e5; border-radius: var(--radius); display: block; }
+    .napis { font-size: clamp(1.5rem, 6vw, 2.2rem); font-weight: 700; }
+    .hint { font-size: var(--pismo-l); color: var(--text-muted); max-width: 420px; }
+    .otazka { font-size: clamp(1.3rem, 5vw, 1.8rem); font-weight: 700; line-height: 1.35; max-width: 560px; }
+    .moznosti button { max-width: 100%; min-height: 56px; justify-content: center; font-size: clamp(1.15rem, 4.4vw, 1.45rem); font-weight: 650; }
+    .moznosti.obrazkove { display: grid; grid-template-columns: repeat(4, minmax(0, 190px)); }
+    .moznosti.obrazkove button { min-width: 0; padding: var(--m2); }
+    .moznosti.obrazkove button > span { width: 100%; }
+    .moznosti.obrazkove .nastroj { width: 100%; }
+    .jmeno { display: block; margin-top: var(--m2); font-size: var(--pismo-l); overflow-wrap: anywhere; }
+    @media (max-width: 760px) { .moznosti.obrazkove { grid-template-columns: repeat(2, minmax(0, 190px)); } }
+    .odezva { font-size: var(--pismo-xl); }
+  </style>
+</head>
+<body>
+  <h1>Hudební nástroje</h1>
+  <p class="podtitul">Poznej nástroje, zařaď je do rodin a zjisti, jak se na ně hraje a co dělá dirigent.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Rodiny hudebních nástrojů</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Hudebních nástrojů je mnoho. Dělíme je do <b>rodin</b> podle toho, jak na ně hrajeme.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Orchestr shora. Nejblíž dirigentovi sedí hráči na strunné nástroje, za nimi dechové a úplně vzadu bicí."><path class="b" d="M10 196A170 170 0 0 1 350 196H302A122 122 0 0 0 58 196Z"/><path class="g" d="M60 196A120 120 0 0 1 300 196H258A78 78 0 0 0 102 196Z"/><path class="a" d="M104 196A76 76 0 0 1 256 196H214A34 34 0 0 0 146 196Z"/><text x="180" y="54">bicí</text><text x="180" y="102">dechové</text><text x="180" y="146">strunné</text><circle class="p" cx="180" cy="184" r="6"/><path class="c" d="M186 178L198 168"/><text class="tm" x="180" y="213">dirigent</text></svg>
+          <figcaption>Orchestr shora: nejblíž dirigentovi jsou strunné nástroje, vzadu bicí.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Strunné</h3><p>Zní <b>struny</b>. Hrajeme <b>smyčcem</b>, nebo na struny brnkáme prsty. Housle, violoncello, kytara, harfa.</p></article>
+        <article class="vyklad-karta"><h3>Dechové</h3><p><b>Foukáme</b> do nich. Zobcová flétna, klarinet, trubka.</p></article>
+        <article class="vyklad-karta"><h3>Bicí</h3><p><b>Ťukáme</b> do nich, nebo jimi třeseme. Buben, triangl, xylofon, činely, tamburína.</p></article>
+        <article class="vyklad-karta"><h3>Klávesové</h3><p>Prsty mačkáme <b>klávesy</b>. Klavír, varhany, akordeon.</p></article>
+      </div>
+      <p>Klavír má uvnitř také struny. Hráč se jich ale nedotýká, hraje na klávesy. Proto ho tu řadíme ke klávesovým nástrojům.</p>
+      <p>Když hraje mnoho hráčů spolu, je to <b>orchestr</b>. Řídí ho <b>dirigent</b>. V ruce mívá <b>taktovku</b> a ukazuje, kdy a jak rychle hrát.</p>
+      <aside class="zapamatuj">Ptej se: Co dělá hráč? Smyčec nebo brnkání, foukání, ťukání, nebo klávesy?</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: kam patří triangl</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Do které rodiny patří <b>triangl</b>?</p>
+      <ol class="kroky">
+        <li>Podívám se na něj. Je to ohnutá kovová tyčka.</li>
+        <li>Struny ani klávesy nemá.</li>
+        <li>Fouká se do něj? Ne.</li>
+        <li>Hráč do něj ťuká kovovou paličkou. To dělají <b>bicí</b> nástroje.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Triangl patří mezi bicí nástroje.</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="poznej" class="active">Poznej nástroj</button>
+    <button data-rezim="zarad">Zařaď do rodiny</button>
+    <button data-rezim="cim">Jak se na něj hraje?</button>
+    <button data-rezim="vetrelec">Vetřelec</button>
+    <button data-rezim="orchestr">Orchestr a dirigent</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Strunné:</b> housle, violoncello, kytara, harfa. <b>Dechové:</b> zobcová flétna, klarinet, trubka.
+    <b>Bicí:</b> buben, triangl, xylofon, činely, tamburína. <b>Klávesové:</b> klavír, varhany, akordeon.
+    Orchestr řídí <b>dirigent</b>.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_hv1_nastroje', $('skore'));
+let rezim = 'poznej';
+const { zamichej, nahodne, nahodneCislo } = Uloha;
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = zamichej(pole);
+    // nový balíček nesmí začít položkou, kterou ten minulý skončil
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* ---- Kresby nástrojů (viewBox 0 0 200 200) ----------------------------------------------- */
+const KRESBY = {
+  housle: '<g transform="rotate(-32 100 100) translate(0 4)"><path d="M100 86C117 83 131 92 129 107C127 118 116 119 116 130C116 141 133 140 136 158C138 179 120 187 100 187C80 187 62 179 64 158C67 140 84 141 84 130C84 119 73 118 71 107C69 92 83 83 100 86Z" fill="#b5652b" stroke="#5b3a1e" stroke-width="3"/><path d="M86 122q-7 10-1 20M114 122q7 10 1 20" fill="none" stroke="#2b1a0d" stroke-width="3" stroke-linecap="round"/><path d="M95 22H105L108 122H92Z" fill="#2b2320"/><path d="M95 158H105L108 180H92Z" fill="#2b2320"/><path d="M86 149Q100 141 114 149" fill="none" stroke="#e8c48e" stroke-width="5" stroke-linecap="round"/><path d="M97 24L95 160M99 24L99 160M101 24L101 160M103 24L105 160" stroke="#f4efe2" stroke-width="1.1"/><path d="M100 2C110 2 111 14 103 14C98 14 98 8 102 8M95 24C94 14 92 4 100 2" fill="none" stroke="#5b3a1e" stroke-width="5" stroke-linecap="round"/><path d="M84 14H95M84 22H95M106 17H117M106 25H117" stroke="#5b3a1e" stroke-width="5" stroke-linecap="round"/><ellipse cx="80" cy="174" rx="15" ry="10" fill="#2b2320"/></g><g transform="translate(186 176) rotate(-112)"><path d="M0 0L160 0" stroke="#7a4a22" stroke-width="5" stroke-linecap="round"/><path d="M6 8L154 8" stroke="#fff" stroke-width="3.5"/><path d="M6 8L154 8" stroke="#b9ae97" stroke-width="1"/><path d="M4 0V9H18V0M154 0V8" fill="#2b2320" stroke="#2b2320" stroke-width="3"/></g>',
+  violoncello: '<path d="M10 196H190" stroke="#b9ae97" stroke-width="3"/><g fill="none" stroke="#9c8f7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 194V96M20 146H58V194M20 108H20M22 100V146"/></g><g transform="translate(4 8) scale(1.16 .93)"><path d="M100 184V200" stroke="#444" stroke-width="4"/><path d="M100 86C117 83 131 92 129 107C127 118 116 119 116 130C116 141 133 140 136 158C138 179 120 187 100 187C80 187 62 179 64 158C67 140 84 141 84 130C84 119 73 118 71 107C69 92 83 83 100 86Z" fill="#b5652b" stroke="#5b3a1e" stroke-width="3"/><path d="M86 122q-7 10-1 20M114 122q7 10 1 20" fill="none" stroke="#2b1a0d" stroke-width="3" stroke-linecap="round"/><path d="M95 22H105L108 122H92Z" fill="#2b2320"/><path d="M95 158H105L108 180H92Z" fill="#2b2320"/><path d="M86 149Q100 141 114 149" fill="none" stroke="#e8c48e" stroke-width="5" stroke-linecap="round"/><path d="M97 24L95 160M99 24L99 160M101 24L101 160M103 24L105 160" stroke="#f4efe2" stroke-width="1.1"/><path d="M100 2C110 2 111 14 103 14C98 14 98 8 102 8M95 24C94 14 92 4 100 2" fill="none" stroke="#5b3a1e" stroke-width="5" stroke-linecap="round"/><path d="M84 14H95M84 22H95M106 17H117M106 25H117" stroke="#5b3a1e" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(198 132) rotate(172)"><path d="M0 0L136 0" stroke="#7a4a22" stroke-width="5" stroke-linecap="round"/><path d="M6 8L130 8" stroke="#fff" stroke-width="3.5"/><path d="M6 8L130 8" stroke="#b9ae97" stroke-width="1"/><path d="M4 0V9H18V0M130 0V8" fill="#2b2320" stroke="#2b2320" stroke-width="3"/></g>',
+  kytara: '<g transform="rotate(32 100 100) translate(0 2)"><path d="M100 90C120 84 134 96 131 112C129 124 141 131 143 150C145 176 124 190 100 190C76 190 55 176 57 150C59 131 71 124 69 112C66 96 80 84 100 90Z" fill="#e0a254" stroke="#5b3a1e" stroke-width="3"/><circle cx="100" cy="126" r="15" fill="#3a2514" stroke="#8a4f1f" stroke-width="4"/><rect x="82" y="160" width="36" height="7" rx="2" fill="#3a2514"/><rect x="93" y="18" width="14" height="94" fill="#4a2c16"/><path d="M93 32H107M93 44H107M93 55H107M93 65H107M93 74H107M93 82H107M93 90H107" stroke="#e8dcc0" stroke-width="1.6"/><path d="M89 -10H111L108 20H92Z" fill="#8a4f1f" stroke="#5b3a1e" stroke-width="2"/><path d="M82 -4H89M82 5H90M83 14H91M111 -4H118M110 5H118M109 14H117" stroke="#777" stroke-width="4" stroke-linecap="round"/><path d="M95 18V162M97 18V162M99 18V162M101 18V162M103 18V162M105 18V162" stroke="#f4efe2" stroke-width=".9"/></g>',
+  harfa: '<path d="M58 20V176M66 22V166M74 25V156M82 30V146M90 36V136M98 41V126M106 46V116M114 49V106M122 51V96M130 52V85M138 51V75M146 49V65" stroke="#8a7a5c" stroke-width="1.8"/><path d="M158 44L52 184" stroke="#c98a3b" stroke-width="15" stroke-linecap="round"/><path d="M158 44L52 184" stroke="#5b3a1e" stroke-width="2"/><path d="M46 24V184" stroke="#c98a3b" stroke-width="12" stroke-linecap="round"/><path d="M46 24C80 4 100 74 158 44" fill="none" stroke="#c98a3b" stroke-width="13" stroke-linecap="round"/><circle cx="46" cy="20" r="9" fill="#e0a254" stroke="#5b3a1e" stroke-width="2"/><path d="M34 194H70L62 180H40Z" fill="#8a4f1f"/>',
+  klavir: '<rect x="22" y="22" width="156" height="150" rx="4" fill="#6b4226" stroke="#3a2514" stroke-width="3"/><rect x="16" y="16" width="168" height="10" rx="3" fill="#8a5a34" stroke="#3a2514" stroke-width="2"/><rect x="34" y="36" width="132" height="42" rx="3" fill="#7d4f2e"/><path d="M80 44H99V74H80ZM101 44H120V74H101Z" fill="#fff" stroke="#999"/><path d="M83 51H96M83 57H96M83 63H96M104 51H117M104 57H117M104 63H117" stroke="#888" stroke-width="1.2"/><rect x="12" y="84" width="176" height="42" rx="3" fill="#3a2514"/><rect x="20" y="88" width="160.0" height="32" fill="#fff" stroke="#333" stroke-width="1.5"/><path d="M31.4 88V120M42.9 88V120M54.3 88V120M65.7 88V120M77.2 88V120M88.6 88V120M100.0 88V120M111.4 88V120M122.9 88V120M134.3 88V120M145.7 88V120M157.2 88V120M168.6 88V120" stroke="#555" stroke-width="1"/><rect x="28.0" y="88" width="6.9" height="19.2" fill="#222"/><rect x="39.4" y="88" width="6.9" height="19.2" fill="#222"/><rect x="62.3" y="88" width="6.9" height="19.2" fill="#222"/><rect x="73.7" y="88" width="6.9" height="19.2" fill="#222"/><rect x="85.2" y="88" width="6.9" height="19.2" fill="#222"/><rect x="108.0" y="88" width="6.9" height="19.2" fill="#222"/><rect x="119.4" y="88" width="6.9" height="19.2" fill="#222"/><rect x="142.3" y="88" width="6.9" height="19.2" fill="#222"/><rect x="153.7" y="88" width="6.9" height="19.2" fill="#222"/><rect x="165.2" y="88" width="6.9" height="19.2" fill="#222"/><rect x="34" y="132" width="132" height="32" rx="3" fill="#7d4f2e"/><path d="M14 126V186M186 126V186" stroke="#3a2514" stroke-width="9"/><path d="M8 188H192" stroke="#b9ae97" stroke-width="3"/><path d="M92 172V184M108 172V184" stroke="#d9a520" stroke-width="6" stroke-linecap="round"/>',
+  varhany: '<rect x="14" y="112" width="172" height="76" fill="#7d4f2e" stroke="#3a2514" stroke-width="3"/><path d="M20 52Q28.0 46 36 52V104L28.0 112L20 104Z" fill="#cfd4da" stroke="#6b7280" stroke-width="1.6"/><path d="M24 92H32L28.0 84Z" fill="#444"/><path d="M37 40Q45.0 34 53 40V104L45.0 112L37 104Z" fill="#cfd4da" stroke="#6b7280" stroke-width="1.6"/><path d="M41 92H49L45.0 84Z" fill="#444"/><path d="M54 28Q62.0 22 70 28V104L62.0 112L54 104Z" fill="#cfd4da" stroke="#6b7280" stroke-width="1.6"/><path d="M58 92H66L62.0 84Z" fill="#444"/><path d="M71 18Q79.5 12 88 18V104L79.5 112L71 104Z" fill="#cfd4da" stroke="#6b7280" stroke-width="1.6"/><path d="M75 92H84L79.5 84Z" fill="#444"/><path d="M91.5 10Q100.0 4 108.5 10V104L100.0 112L91.5 104Z" fill="#cfd4da" stroke="#6b7280" stroke-width="1.6"/><path d="M95.5 92H104.5L100.0 84Z" fill="#444"/><path d="M112 18Q120.5 12 129 18V104L120.5 112L112 104Z" fill="#cfd4da" stroke="#6b7280" stroke-width="1.6"/><path d="M116 92H125L120.5 84Z" fill="#444"/><path d="M130 28Q138.0 22 146 28V104L138.0 112L130 104Z" fill="#cfd4da" stroke="#6b7280" stroke-width="1.6"/><path d="M134 92H142L138.0 84Z" fill="#444"/><path d="M147 40Q155.0 34 163 40V104L155.0 112L147 104Z" fill="#cfd4da" stroke="#6b7280" stroke-width="1.6"/><path d="M151 92H159L155.0 84Z" fill="#444"/><path d="M164 52Q172.0 46 180 52V104L172.0 112L164 104Z" fill="#cfd4da" stroke="#6b7280" stroke-width="1.6"/><path d="M168 92H176L172.0 84Z" fill="#444"/><rect x="46" y="116" width="108" height="44" fill="#3a2514"/><rect x="50" y="120" width="100.0" height="16" fill="#fff" stroke="#333" stroke-width="1.5"/><path d="M57.1 120V136M64.3 120V136M71.4 120V136M78.6 120V136M85.7 120V136M92.8 120V136M100.0 120V136M107.1 120V136M114.3 120V136M121.4 120V136M128.5 120V136M135.7 120V136M142.8 120V136" stroke="#555" stroke-width="1"/><rect x="55.0" y="120" width="4.3" height="9.6" fill="#222"/><rect x="62.1" y="120" width="4.3" height="9.6" fill="#222"/><rect x="76.4" y="120" width="4.3" height="9.6" fill="#222"/><rect x="83.6" y="120" width="4.3" height="9.6" fill="#222"/><rect x="90.7" y="120" width="4.3" height="9.6" fill="#222"/><rect x="105.0" y="120" width="4.3" height="9.6" fill="#222"/><rect x="112.1" y="120" width="4.3" height="9.6" fill="#222"/><rect x="126.4" y="120" width="4.3" height="9.6" fill="#222"/><rect x="133.5" y="120" width="4.3" height="9.6" fill="#222"/><rect x="140.7" y="120" width="4.3" height="9.6" fill="#222"/><rect x="50" y="140" width="100.0" height="16" fill="#fff" stroke="#333" stroke-width="1.5"/><path d="M57.1 140V156M64.3 140V156M71.4 140V156M78.6 140V156M85.7 140V156M92.8 140V156M100.0 140V156M107.1 140V156M114.3 140V156M121.4 140V156M128.5 140V156M135.7 140V156M142.8 140V156" stroke="#555" stroke-width="1"/><rect x="55.0" y="140" width="4.3" height="9.6" fill="#222"/><rect x="62.1" y="140" width="4.3" height="9.6" fill="#222"/><rect x="76.4" y="140" width="4.3" height="9.6" fill="#222"/><rect x="83.6" y="140" width="4.3" height="9.6" fill="#222"/><rect x="90.7" y="140" width="4.3" height="9.6" fill="#222"/><rect x="105.0" y="140" width="4.3" height="9.6" fill="#222"/><rect x="112.1" y="140" width="4.3" height="9.6" fill="#222"/><rect x="126.4" y="140" width="4.3" height="9.6" fill="#222"/><rect x="133.5" y="140" width="4.3" height="9.6" fill="#222"/><rect x="140.7" y="140" width="4.3" height="9.6" fill="#222"/><path d="M58 170V184M70 170V184M82 170V184M94 170V184M106 170V184M118 170V184M130 170V184M142 170V184" stroke="#e8c48e" stroke-width="6"/>',
+  akordeon: '<path d="M72 50L76.5 40L81 50V156L76.5 166L72 156Z" fill="#c8372d" stroke="#5c1712" stroke-width="1.5"/><path d="M81 50L85.5 40L90 50V156L85.5 166L81 156Z" fill="#a32a22" stroke="#5c1712" stroke-width="1.5"/><path d="M90 50L94.5 40L99 50V156L94.5 166L90 156Z" fill="#c8372d" stroke="#5c1712" stroke-width="1.5"/><path d="M99 50L103.5 40L108 50V156L103.5 166L99 156Z" fill="#a32a22" stroke="#5c1712" stroke-width="1.5"/><path d="M108 50L112.5 40L117 50V156L112.5 166L108 156Z" fill="#c8372d" stroke="#5c1712" stroke-width="1.5"/><path d="M117 50L121.5 40L126 50V156L121.5 166L117 156Z" fill="#a32a22" stroke="#5c1712" stroke-width="1.5"/><rect x="24" y="36" width="48" height="134" rx="9" fill="#c8372d" stroke="#5c1712" stroke-width="3"/><circle cx="36" cy="52" r="4" fill="#fff" stroke="#777"/><circle cx="36" cy="65" r="4" fill="#fff" stroke="#777"/><circle cx="36" cy="78" r="4" fill="#fff" stroke="#777"/><circle cx="36" cy="91" r="4" fill="#fff" stroke="#777"/><circle cx="36" cy="104" r="4" fill="#fff" stroke="#777"/><circle cx="36" cy="117" r="4" fill="#fff" stroke="#777"/><circle cx="36" cy="130" r="4" fill="#fff" stroke="#777"/><circle cx="36" cy="143" r="4" fill="#fff" stroke="#777"/><circle cx="36" cy="156" r="4" fill="#fff" stroke="#777"/><circle cx="48" cy="52" r="4" fill="#fff" stroke="#777"/><circle cx="48" cy="65" r="4" fill="#fff" stroke="#777"/><circle cx="48" cy="78" r="4" fill="#fff" stroke="#777"/><circle cx="48" cy="91" r="4" fill="#fff" stroke="#777"/><circle cx="48" cy="104" r="4" fill="#fff" stroke="#777"/><circle cx="48" cy="117" r="4" fill="#fff" stroke="#777"/><circle cx="48" cy="130" r="4" fill="#fff" stroke="#777"/><circle cx="48" cy="143" r="4" fill="#fff" stroke="#777"/><circle cx="48" cy="156" r="4" fill="#fff" stroke="#777"/><circle cx="60" cy="52" r="4" fill="#fff" stroke="#777"/><circle cx="60" cy="65" r="4" fill="#fff" stroke="#777"/><circle cx="60" cy="78" r="4" fill="#fff" stroke="#777"/><circle cx="60" cy="91" r="4" fill="#fff" stroke="#777"/><circle cx="60" cy="104" r="4" fill="#fff" stroke="#777"/><circle cx="60" cy="117" r="4" fill="#fff" stroke="#777"/><circle cx="60" cy="130" r="4" fill="#fff" stroke="#777"/><circle cx="60" cy="143" r="4" fill="#fff" stroke="#777"/><circle cx="60" cy="156" r="4" fill="#fff" stroke="#777"/><path d="M126 36H146V170H126Z" fill="#c8372d" stroke="#5c1712" stroke-width="3"/><path d="M132 58H140M132 70H140M132 82H140M132 94H140M132 106H140M132 118H140M132 130H140M132 142H140" stroke="#f3d9a4" stroke-width="4" stroke-linecap="round"/><rect x="146" y="42" width="8" height="122" fill="#222"/><rect x="152" y="48" width="30" height="112" fill="#fff" stroke="#333" stroke-width="1.5"/><path d="M152 56H182M152 64H182M152 72H182M152 80H182M152 88H182M152 96H182M152 104H182M152 112H182M152 120H182M152 128H182M152 136H182M152 144H182M152 152H182" stroke="#555"/><rect x="152" y="53.4" width="17" height="5.2" fill="#222"/><rect x="152" y="61.4" width="17" height="5.2" fill="#222"/><rect x="152" y="77.4" width="17" height="5.2" fill="#222"/><rect x="152" y="85.4" width="17" height="5.2" fill="#222"/><rect x="152" y="93.4" width="17" height="5.2" fill="#222"/><rect x="152" y="109.4" width="17" height="5.2" fill="#222"/><rect x="152" y="117.4" width="17" height="5.2" fill="#222"/><rect x="152" y="133.4" width="17" height="5.2" fill="#222"/><rect x="152" y="141.4" width="17" height="5.2" fill="#222"/><rect x="152" y="149.4" width="17" height="5.2" fill="#222"/><path d="M34 36C40 10 116 10 134 36" fill="none" stroke="#3a2514" stroke-width="5"/>',
+  fletna: '<g transform="rotate(42 100 100)"><path d="M94 -8C100 -14 105 -8 106 2L110 24H90L92 2Z" fill="#e8c48e" stroke="#7a4a22" stroke-width="2.5"/><path d="M90 24H110L108 152H92Z" fill="#e0b070" stroke="#7a4a22" stroke-width="2.5"/><path d="M88 152H112L115 168L109 176L113 208H87L91 176L85 168Z" fill="#e8c48e" stroke="#7a4a22" stroke-width="2.5"/><rect x="87" y="20" width="26" height="9" rx="3" fill="#e8c48e" stroke="#7a4a22" stroke-width="2"/><path d="M94 34H106V42L100 46L94 42Z" fill="#3a2514"/><circle cx="100" cy="64" r="4.3" fill="#3a2514"/><circle cx="100" cy="78" r="4.3" fill="#3a2514"/><circle cx="100" cy="92" r="4.3" fill="#3a2514"/><circle cx="100" cy="108" r="4.3" fill="#3a2514"/><circle cx="100" cy="122" r="4.3" fill="#3a2514"/><circle cx="100" cy="136" r="4.3" fill="#3a2514"/><circle cx="103" cy="164" r="3.6" fill="#3a2514"/></g>',
+  klarinet: '<g transform="translate(4 5) scale(.93) rotate(-42 100 100)"><path d="M95 -14C98 -18 104 -14 106 4H94Z" fill="#1e1e22"/><rect x="92" y="4" width="16" height="16" rx="3" fill="#2f2f36"/><path d="M92 20H108V170C108 188 116 200 126 210H74C84 200 92 188 92 170Z" fill="#2f2f36" stroke="#111" stroke-width="2"/><path d="M91 4H109M91 20H109M91 92H109M90 172H110M74 210H126" stroke="#dfe3e8" stroke-width="4.5" stroke-linecap="round"/><circle cx="100" cy="44" r="5" fill="#111" stroke="#dfe3e8" stroke-width="2.4"/><circle cx="100" cy="58" r="5" fill="#111" stroke="#dfe3e8" stroke-width="2.4"/><circle cx="100" cy="72" r="5" fill="#111" stroke="#dfe3e8" stroke-width="2.4"/><circle cx="100" cy="108" r="5" fill="#111" stroke="#dfe3e8" stroke-width="2.4"/><circle cx="100" cy="122" r="5" fill="#111" stroke="#dfe3e8" stroke-width="2.4"/><circle cx="100" cy="136" r="5" fill="#111" stroke="#dfe3e8" stroke-width="2.4"/><path d="M112 34V88M112 100V160M88 112V164" stroke="#dfe3e8" stroke-width="3" stroke-linecap="round"/><path d="M108 38H118M108 60H118M108 104H118M108 150H120M92 146H80M92 160H80" stroke="#dfe3e8" stroke-width="5" stroke-linecap="round"/></g>',
+  trubka: '<path d="M20 74H132C152 74 152 122 132 122H62C42 122 42 86 62 86H128" fill="none" stroke="#7a5510" stroke-width="11" stroke-linejoin="round"/><path d="M20 74H132C152 74 152 122 132 122H62C42 122 42 86 62 86H128" fill="none" stroke="#e9b93a" stroke-width="8" stroke-linejoin="round"/><path d="M126 81C156 81 172 72 188 48V124C172 100 156 91 126 91Z" fill="#e9b93a" stroke="#7a5510" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="188" cy="86" rx="6" ry="38" fill="#c9952a" stroke="#7a5510" stroke-width="2"/><path d="M8 66L22 70V78L8 82Z" fill="#dfe3e8" stroke="#6b7280" stroke-width="2"/><rect x="76" y="64" width="13" height="68" rx="3" fill="#f3d27a" stroke="#7a5510" stroke-width="2"/><path d="M82.5 64V50" stroke="#6b7280" stroke-width="4"/><rect x="76" y="44" width="13" height="7" rx="3" fill="#f7f3e6" stroke="#6b7280" stroke-width="1.5"/><rect x="92" y="64" width="13" height="68" rx="3" fill="#f3d27a" stroke="#7a5510" stroke-width="2"/><path d="M98.5 64V50" stroke="#6b7280" stroke-width="4"/><rect x="92" y="44" width="13" height="7" rx="3" fill="#f7f3e6" stroke="#6b7280" stroke-width="1.5"/><rect x="108" y="64" width="13" height="68" rx="3" fill="#f3d27a" stroke="#7a5510" stroke-width="2"/><path d="M114.5 64V50" stroke="#6b7280" stroke-width="4"/><rect x="108" y="44" width="13" height="7" rx="3" fill="#f7f3e6" stroke="#6b7280" stroke-width="1.5"/>',
+  buben: '<path d="M30 84V142C30 162 62 176 100 176C138 176 170 162 170 142V84Z" fill="#c8372d" stroke="#5c1712" stroke-width="3"/><path d="M30 96L52 164L74 112L100 178L126 112L148 164L170 96" fill="none" stroke="#f7f3e6" stroke-width="4" stroke-linejoin="round"/><path d="M30 142C30 162 62 176 100 176C138 176 170 162 170 142" fill="none" stroke="#e9b93a" stroke-width="9"/><ellipse cx="100" cy="84" rx="70" ry="28" fill="#fbf6e8" stroke="#e9b93a" stroke-width="8"/><path d="M24 26L88 78M176 26L112 78" stroke="#a9713a" stroke-width="7" stroke-linecap="round"/><circle cx="89" cy="79" r="7.5" fill="#c98a3b" stroke="#5b3a1e" stroke-width="2"/><circle cx="111" cy="79" r="7.5" fill="#c98a3b" stroke="#5b3a1e" stroke-width="2"/>',
+  triangl: '<path d="M96 40V8M96 8C92 2 102 2 100 8" fill="none" stroke="#c8372d" stroke-width="4" stroke-linecap="round"/><path d="M146 168H28L96 42L152 146" fill="none" stroke="#6b7280" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M146 168H28L96 42L152 146" fill="none" stroke="#cfd4da" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M188 66L112 126" stroke="#6b7280" stroke-width="8" stroke-linecap="round"/><path d="M188 66L112 126" stroke="#e6e9ed" stroke-width="4" stroke-linecap="round"/>',
+  xylofon: '<path d="M12 78L188 98M12 160L188 136" stroke="#8a5a34" stroke-width="10" stroke-linecap="round"/><rect x="14" y="56.0" width="18" height="124.0" rx="4" fill="#c8372d" stroke="#3a2514" stroke-width="1.5"/><circle cx="23" cy="80.0" r="2.4" fill="#fff"/><circle cx="23" cy="158.0" r="2.4" fill="#fff"/><rect x="36" y="60.5" width="18" height="113.5" rx="4" fill="#e07b2a" stroke="#3a2514" stroke-width="1.5"/><circle cx="45" cy="82.6" r="2.4" fill="#fff"/><circle cx="45" cy="154.8" r="2.4" fill="#fff"/><rect x="58" y="65.0" width="18" height="103.0" rx="4" fill="#e9b93a" stroke="#3a2514" stroke-width="1.5"/><circle cx="67" cy="85.2" r="2.4" fill="#fff"/><circle cx="67" cy="151.6" r="2.4" fill="#fff"/><rect x="80" y="69.5" width="18" height="92.5" rx="4" fill="#6aa84f" stroke="#3a2514" stroke-width="1.5"/><circle cx="89" cy="87.8" r="2.4" fill="#fff"/><circle cx="89" cy="148.4" r="2.4" fill="#fff"/><rect x="102" y="74.0" width="18" height="82.0" rx="4" fill="#2f9e8f" stroke="#3a2514" stroke-width="1.5"/><circle cx="111" cy="90.4" r="2.4" fill="#fff"/><circle cx="111" cy="145.2" r="2.4" fill="#fff"/><rect x="124" y="78.5" width="18" height="71.5" rx="4" fill="#3b78c4" stroke="#3a2514" stroke-width="1.5"/><circle cx="133" cy="93.0" r="2.4" fill="#fff"/><circle cx="133" cy="142.0" r="2.4" fill="#fff"/><rect x="146" y="83.0" width="18" height="61.0" rx="4" fill="#5a55b5" stroke="#3a2514" stroke-width="1.5"/><circle cx="155" cy="95.6" r="2.4" fill="#fff"/><circle cx="155" cy="138.8" r="2.4" fill="#fff"/><rect x="168" y="87.5" width="18" height="50.5" rx="4" fill="#9a4aa8" stroke="#3a2514" stroke-width="1.5"/><circle cx="177" cy="98.2" r="2.4" fill="#fff"/><circle cx="177" cy="135.6" r="2.4" fill="#fff"/><path d="M36 12L88 96M184 22L126 104" stroke="#a9713a" stroke-width="5" stroke-linecap="round"/><circle cx="89" cy="98" r="10" fill="#b8322a" stroke="#5c1712" stroke-width="2"/><circle cx="125" cy="106" r="10" fill="#b8322a" stroke="#5c1712" stroke-width="2"/>',
+  cinely: '<g transform="translate(62 108) rotate(-14)"><ellipse cx="0" cy="0" rx="24" ry="72" fill="#e9b93a" stroke="#7a5510" stroke-width="3"/><ellipse cx="0" cy="0" rx="17" ry="54" fill="none" stroke="#b9862a" stroke-width="1.6"/><ellipse cx="0" cy="0" rx="11" ry="35" fill="none" stroke="#b9862a" stroke-width="1.6"/><ellipse cx="0" cy="0" rx="7" ry="19" fill="#f3d27a" stroke="#7a5510" stroke-width="2"/></g><g transform="translate(138 108) rotate(14)"><ellipse cx="0" cy="0" rx="24" ry="72" fill="#e9b93a" stroke="#7a5510" stroke-width="3"/><ellipse cx="0" cy="0" rx="17" ry="54" fill="none" stroke="#b9862a" stroke-width="1.6"/><ellipse cx="0" cy="0" rx="11" ry="35" fill="none" stroke="#b9862a" stroke-width="1.6"/><ellipse cx="0" cy="0" rx="7" ry="19" fill="#f3d27a" stroke="#7a5510" stroke-width="2"/></g><path d="M58 108C34 92 22 122 50 118M142 108C166 92 178 122 150 118" fill="none" stroke="#7d4f2e" stroke-width="7" stroke-linecap="round"/><path d="M100 24V6M84 28L74 12M116 28L126 12" stroke="#c8372d" stroke-width="4" stroke-linecap="round"/>',
+  tamburina: '<circle cx="100" cy="100" r="80" fill="#fbf6e8" stroke="#5b3a1e" stroke-width="24"/><circle cx="100" cy="100" r="80" fill="none" stroke="#c98a3b" stroke-width="19"/><g transform="rotate(0 100 100)"><rect x="86" y="14" width="28" height="13" rx="3" fill="#3a2514"/><ellipse cx="100" cy="17" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/><ellipse cx="100" cy="24" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/></g><g transform="rotate(45 100 100)"><rect x="86" y="14" width="28" height="13" rx="3" fill="#3a2514"/><ellipse cx="100" cy="17" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/><ellipse cx="100" cy="24" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/></g><g transform="rotate(90 100 100)"><rect x="86" y="14" width="28" height="13" rx="3" fill="#3a2514"/><ellipse cx="100" cy="17" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/><ellipse cx="100" cy="24" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/></g><g transform="rotate(135 100 100)"><rect x="86" y="14" width="28" height="13" rx="3" fill="#3a2514"/><ellipse cx="100" cy="17" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/><ellipse cx="100" cy="24" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/></g><g transform="rotate(180 100 100)"><rect x="86" y="14" width="28" height="13" rx="3" fill="#3a2514"/><ellipse cx="100" cy="17" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/><ellipse cx="100" cy="24" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/></g><g transform="rotate(225 100 100)"><rect x="86" y="14" width="28" height="13" rx="3" fill="#3a2514"/><ellipse cx="100" cy="17" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/><ellipse cx="100" cy="24" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/></g><g transform="rotate(270 100 100)"><rect x="86" y="14" width="28" height="13" rx="3" fill="#3a2514"/><ellipse cx="100" cy="17" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/><ellipse cx="100" cy="24" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/></g><g transform="rotate(315 100 100)"><rect x="86" y="14" width="28" height="13" rx="3" fill="#3a2514"/><ellipse cx="100" cy="17" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/><ellipse cx="100" cy="24" rx="12" ry="4.6" fill="#e9b93a" stroke="#7a5510" stroke-width="1.6"/></g>',
+};
+/* n název, a 4. pád, r rodina, popis pro toho, kdo kresbu nevidí, jak = čím se hraje, take = co by šlo také uznat */
+const NASTROJE = {
+  housle:      { n: 'housle', a: 'housle', r: 'strunne', popis: 'Malý dřevěný nástroj. Hráč ho drží pod bradou.', jak: 'smycec', take: ['brnk'], proc: 'Smyčec přejíždí po strunách. Občas hráč i brnkne prstem.' },
+  violoncello: { n: 'violoncello', a: 'violoncello', r: 'strunne', popis: 'Velký dřevěný nástroj. Stojí na bodci a hráč u něj sedí.', jak: 'smycec', take: ['brnk'], proc: 'Smyčec přejíždí po strunách. Občas hráč i brnkne prstem.' },
+  kytara:      { n: 'kytara', a: 'kytaru', r: 'strunne', popis: 'Má šest strun, dlouhý krk a kulatý otvor.', jak: 'brnk', take: [], proc: 'Prsty brnkají na struny. Někdy pomůže malé trsátko.' },
+  harfa:       { n: 'harfa', a: 'harfu', r: 'strunne', popis: 'Má mnoho strun v rámu. Struny jsou krátké i dlouhé.', jak: 'brnk', take: [], proc: 'Prsty obou rukou brnkají na struny.' },
+  fletna:      { n: 'zobcová flétna', a: 'zobcovou flétnu', r: 'dechove', popis: 'Rovná dřevěná trubička s dírkami. Nahoře má zobák.', jak: 'fouk', take: [], proc: 'Hráč fouká do zobáku a prsty zakrývá dírky.' },
+  klarinet:    { n: 'klarinet', a: 'klarinet', r: 'dechove', popis: 'Černá trubka s lesklými klapkami. Dole se rozšiřuje.', jak: 'fouk', take: [], proc: 'Hráč fouká a prsty mačká klapky.' },
+  trubka:      { n: 'trubka', a: 'trubku', r: 'dechove', popis: 'Zlatá, kovová a zatočená. Nahoře má tři knoflíky.', jak: 'fouk', take: [], proc: 'Hráč fouká do nátrubku a prsty mačká tři knoflíky.' },
+  buben:       { n: 'buben', a: 'buben', r: 'bici', popis: 'Kulatý, nahoře má napnutou blánu.', jak: 'palic', take: ['ruka'], proc: 'Paličky bubnují na blánu. Na některé bubny se hraje i rukama.' },
+  triangl:     { n: 'triangl', a: 'triangl', r: 'bici', popis: 'Kovová tyčka ohnutá do tří rohů. Visí na šňůrce.', jak: 'palic', take: [], proc: 'Hráč do něj ťuká kovovou paličkou.' },
+  xylofon:     { n: 'xylofon', a: 'xylofon', r: 'bici', popis: 'Řada destiček. Krátké znějí vysoko, dlouhé hluboko.', jak: 'palic', take: [], proc: 'Paličky ťukají do destiček.' },
+  cinely:      { n: 'činely', a: 'činely', r: 'bici', popis: 'Dva velké kovové talíře.', jak: 'osebe', take: ['palic'], proc: 'Hráč udeří jedním talířem o druhý.' },
+  tamburina:   { n: 'tamburína', a: 'tamburínu', r: 'bici', popis: 'Kruh, který má kolem dokola malé plíšky.', jak: 'ruka', take: ['palic'], proc: 'Hráč do ní udeří rukou, nebo s ní zatřese.' },
+  klavir:      { n: 'klavír', a: 'klavír', r: 'klavesove', popis: 'Velká dřevěná skříň s bílými a černými klávesami. Dole má pedály.', jak: 'klavesy', take: [], proc: 'Prsty mačkají klávesy. Kladívka uvnitř pak udeří do strun.' },
+  varhany:     { n: 'varhany', a: 'varhany', r: 'klavesove', popis: 'Obrovský nástroj s píšťalami. Najdeš ho v kostele.', jak: 'klavesy', take: [], proc: 'Prsty mačkají klávesy a nohy hrají na pedály. Vzduch rozezní píšťaly.' },
+  akordeon:    { n: 'akordeon', a: 'akordeon', r: 'klavesove', popis: 'Nosí se na ramenou. Uprostřed má měch, který se roztahuje.', jak: 'klavesy', take: [], proc: 'Pravá ruka mačká klávesy, levá knoflíky a ruce roztahují měch.' },
+};
+const KLICE = Object.keys(NASTROJE);
+const RODINY = { strunne: 'strunné', dechove: 'dechové', bici: 'bicí', klavesove: 'klávesové' };
+const ZNAK_RODINY = { strunne: 'Strunné nástroje mají struny, na které hráč hraje smyčcem nebo prsty.', dechove: 'Do dechových nástrojů hráč fouká.', bici: 'Do bicích nástrojů hráč ťuká, nebo jimi třese.', klavesove: 'Klávesové nástroje mají klávesy, které hráč mačká.' };
+const velke = t => t.charAt(0).toLocaleUpperCase('cs') + t.slice(1);
+const kresba = (k, popisek) => `<svg class="nastroj" viewBox="0 0 200 200" ${popisek ? `role="img" aria-label="${popisek}"` : 'aria-hidden="true"'}>${KRESBY[k]}</svg>`;
+
+/* ---- Poznej nástroj ------------------------------------------------------------------------- */
+// housle a violoncello mají stejný tvar, proto se jako možnosti nepotkají
+const DVOJNICI = { housle: 'violoncello', violoncello: 'housle' };
+function poznej() {
+  const k = lizni('poznej', KLICE), q = NASTROJE[k];
+  const jine = zamichej(KLICE.filter(x => x !== k && x !== DVOJNICI[k]));
+  // aspoň jeden soused ze stejné rodiny
+  const volby = [jine.find(x => NASTROJE[x].r === q.r)];
+  for (const x of jine) if (volby.length < 3 && !volby.includes(x) && !volby.includes(DVOJNICI[x])) volby.push(x);
+  const chyby = {};
+  volby.forEach(x => { chyby[x] = `${velke(NASTROJE[x].n)} vypadá jinak: ${NASTROJE[x].popis}`; });
+  return {
+    zadani: 'Jak se nástroj jmenuje?', karta: kresba(k, 'Kresba hudebního nástroje') + `<div class="hint">${q.popis}</div>`,
+    moznosti: zamichej([k, ...volby]).map(x => ({ klic: x, popis: NASTROJE[x].n })),
+    spravny: k, ok: `✅ Ano: ${q.n}. Rodina: ${RODINY[q.r]} nástroje.`, chyby,
+  };
+}
+
+/* ---- Zařaď do rodiny ------------------------------------------------------------------------- */
+const JINAK = {
+  klavir: { strunne: 'Struny má klavír uvnitř. Hráč se jich ale nedotýká. Na co sahají jeho prsty?' },
+  varhany: { dechove: 'Vzduch v píšťalách je, ale hráč do varhan nefouká. Na co sahají jeho prsty?' },
+  akordeon: { dechove: 'Vzduch žene měch, hráč do akordeonu nefouká. Na co sahají prsty pravé ruky?' },
+  xylofon: { klavesove: 'Destičky klávesy jen připomínají. Hráč je nemačká, ťuká do nich.' },
+  klarinet: { klavesove: 'Klarinet má klapky, ne klávesy. Důležité je, že do něj hráč fouká.' },
+  trubka: { klavesove: 'Trubka má tři knoflíky, ne klávesy. Zvuk vznikne jinak.' },
+};
+function zarad() {
+  const k = lizni('zarad', KLICE), q = NASTROJE[k];
+  const chyby = {};
+  Object.keys(RODINY).filter(r => r !== q.r).forEach(r => { chyby[r] = JINAK[k]?.[r] || `${ZNAK_RODINY[r]} ${velke(q.n)} ne.`; });
+  return {
+    zadani: 'Do které rodiny patří?', karta: kresba(k) + `<div class="napis">${q.n}</div>`,
+    moznosti: Object.entries(RODINY).map(([klic, popis]) => ({ klic, popis })),
+    spravny: q.r, ok: `✅ ${velke(RODINY[q.r])} nástroj${['housle', 'varhany', 'cinely'].includes(k) ? 'e' : ''}. ${q.proc}`, chyby,
+  };
+}
+
+/* ---- Čím se hraje ------------------------------------------------------------------------------- */
+const JAK = {
+  smycec: ['smyčcem po strunách', 'Smyčcem hrajeme na housle nebo violoncello.'],
+  brnk: ['prsty na struny', 'Takhle brnkáme na kytaru nebo harfu.'],
+  fouk: ['foukáním', 'Foukáme do flétny, klarinetu nebo trubky.'],
+  palic: ['paličkou', 'Paličky patří k bubnu, trianglu nebo xylofonu.'],
+  klavesy: ['prsty na klávesy', 'Klávesy má klavír, varhany a akordeon.'],
+  osebe: ['údery dvou talířů', 'Dva talíře o sebe narážejí jen u činelů.'],
+  ruka: ['úderem ruky', 'Rukou udeříme třeba do tamburíny.'],
+};
+function cim() {
+  const k = lizni('cim', KLICE), q = NASTROJE[k];
+  const volby = zamichej(Object.keys(JAK).filter(j => j !== q.jak && !q.take.includes(j))).slice(0, 3);
+  return {
+    zadani: `Jak se hraje na <b>${q.a}</b>?`, karta: kresba(k),
+    moznosti: zamichej([q.jak, ...volby]).map(j => ({ klic: j, popis: JAK[j][0] })),
+    spravny: q.jak, ok: `✅ Ano. ${q.proc}`, chyby: Object.fromEntries(volby.map(j => [j, `${JAK[j][1]} ${velke(q.n)} se tak nerozezní.`])),
+  };
+}
+
+/* ---- Vetřelec: tři z jedné rodiny, jeden odjinud ----------------------------------------------------- */
+// Klávesové se míchají s bicími, k dechovým jde jen klavír: klavír má struny a varhany s akordeonem zní
+// vzduchem, takže v jiné sestavě by se dal vetřelec obhájit dvěma způsoby.
+const SESTAVY = [['strunne', 'dechove'], ['strunne', 'bici'], ['dechove', 'strunne'], ['dechove', 'bici'], ['dechove', 'klavir'], ['bici', 'strunne'], ['bici', 'dechove'], ['bici', 'klavesove'], ['klavesove', 'bici']];
+let minule = '';
+function vetrelec() {
+  let tri, v, podpis;
+  do {
+    const [r, j] = nahodne(SESTAVY);
+    const z = x => KLICE.filter(k => NASTROJE[k].r === x);
+    tri = zamichej(z(r)).slice(0, 3);
+    v = j === 'klavir' ? 'klavir' : nahodne(z(j));
+    podpis = v + tri.slice().sort().join();
+  } while (podpis === minule);
+  minule = podpis;
+  const r = NASTROJE[tri[0]].r;
+  const chyby = {};
+  tri.forEach(k => { chyby[k] = `${velke(NASTROJE[k].n)} sem patří. ${NASTROJE[k].proc} Podobně jsou na tom ještě dva další.`; });
+  return {
+    zadani: 'Který nástroj nepatří mezi ostatní?', trida: 'obrazkove',
+    moznosti: zamichej([v, ...tri]).map(k => ({ klic: k, popis: kresba(k) + `<span class="jmeno">${NASTROJE[k].n}</span>` })),
+    spravny: v, ok: `✅ Ano. Ostatní jsou ${RODINY[r]}, ${NASTROJE[v].n} patří mezi ${RODINY[NASTROJE[v].r]} nástroje.`, chyby,
+  };
+}
+
+/* ---- Orchestr a hráči ------------------------------------------------------------------------------------ */
+const OTAZKY = [
+  ['Kdo řídí orchestr?', 'dirigent', { houslista: 'Houslista hraje na housle.', zpěvák: 'Zpěvák zpívá.' }, 'Dirigent ukazuje, kdy a jak rychle hrát.'],
+  ['Co drží dirigent v ruce?', 'taktovku', { smyčec: 'Smyčec drží houslista.', paličku: 'Paličku drží bubeník.' }, 'Taktovkou ukazuje hudebníkům takt.'],
+  ['Kde stojí dirigent?', 'před orchestrem', { 'za orchestrem': 'Tam by ho hráči neviděli.', 'uprostřed mezi bubny': 'Bubny jsou vzadu a všichni by na něj neviděli.' }, 'Stojí vpředu, aby na něj všichni viděli.'],
+  ['Jak se říká velké skupině hráčů, kteří hrají spolu?', 'orchestr', { sbor: 'Sbor je skupina zpěváků.', sólo: 'Sólo hraje nebo zpívá jen jeden.' }, 'V orchestru hrají spolu desítky hráčů.'],
+  ['Jak se říká skupině lidí, kteří spolu zpívají?', 'sbor', { orchestr: 'V orchestru se hraje na nástroje.', publikum: 'Publikum poslouchá.' }, 'Ve sboru zpívá mnoho lidí spolu.'],
+  ['Když hraje jen jeden hráč, je to…', 'sólo', { duo: 'Duo jsou dva hráči.', trio: 'Trio jsou tři hráči.' }, 'Sólo znamená, že je slyšet jeden hráč.'],
+  ['Kolik hráčů hraje v duu?', 'dva', { jeden: 'Jeden hráč hraje sólo.', tři: 'Tři hráči jsou trio.' }, 'Duo jsou dva hráči.'],
+  ['Kolik hráčů hraje v triu?', 'tři', { dva: 'Dva hráči jsou duo.', čtyři: 'Čtyři hráči jsou kvarteto.' }, 'Trio jsou tři hráči.'],
+  ['Z čeho hráči čtou, co mají hrát?', 'z not', { 'z mapy': 'Mapa ukazuje cestu.', 'z jízdního řádu': 'V jízdním řádu jsou vlaky a autobusy.' }, 'Noty ukazují, jaké tóny hrát a jak dlouho.'],
+  ['Kterých nástrojů je v symfonickém orchestru nejvíc?', 'houslí', { harf: 'Harfa bývá v orchestru jedna nebo dvě.', trianglů: 'Triangl stačí jeden.' }, 'Houslí jsou v orchestru desítky.'],
+  ['Kde v orchestru najdeš bicí nástroje?', 'vzadu', { 'úplně vpředu': 'Vpředu sedí houslisté a další hráči na strunné nástroje.', 'vedle dirigenta': 'Vedle dirigenta sedí hráči na strunné nástroje.' }, 'Bicí jsou hlasité, proto stojí vzadu.'],
+  ['Kdo hraje na housle?', 'houslista', { klavírista: 'Klavírista hraje na klavír.', kytarista: 'Kytarista hraje na kytaru.' }, 'Houslista hraje na housle.'],
+  ['Kdo hraje na klavír?', 'klavírista', { flétnista: 'Flétnista hraje na flétnu.', houslista: 'Houslista hraje na housle.' }, 'Klavírista hraje na klavír.'],
+  ['Kdo hraje na bubny?', 'bubeník', { kytarista: 'Kytarista hraje na kytaru.', dirigent: 'Dirigent nehraje, řídí orchestr.' }, 'Bubeník hraje na bubny.'],
+  ['Kdo hraje na flétnu?', 'flétnista', { bubeník: 'Bubeník hraje na bubny.', varhaník: 'Varhaník hraje na varhany.' }, 'Flétnista hraje na flétnu.'],
+  ['Kdo hraje na varhany?', 'varhaník', { houslista: 'Houslista hraje na housle.', trumpetista: 'Trumpetista hraje na trubku.' }, 'Varhaník hraje na varhany, často v kostele.'],
+  ['Kdy v orchestru začnou hráči hrát?', 'když dirigent dá znamení', { 'až když lidé zatleskají': 'Lidé tleskají, když dirigent přijde a když skladba skončí.', 'každý, kdy chce sám': 'To by nehráli spolu.' }, 'Hráči sledují dirigenta a začnou společně.'],
+];
+function orchestr() {
+  const [t, s, jine, proc] = lizni('orchestr', OTAZKY);
+  return {
+    zadani: 'Orchestr a hudebníci', karta: `<div class="otazka">${t}</div>`,
+    moznosti: zamichej([s, ...Object.keys(jine)]).map(x => ({ klic: x, popis: x })),
+    spravny: s, ok: `✅ Ano. ${proc}`, chyby: { ...jine },
+  };
+}
+
+const REZIMY = { poznej, zarad, cim, vetrelec, orchestr };
+
+/* ---- Zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  const p = $('plocha');
+  Uloha.zrusPosun();
+  p.innerHTML = `<div class="zadani">${q.zadani}</div>${q.karta ? `<div class="karta">${q.karta}</div>` : ''}`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  const prodleva = napoprve => (napoprve ? 1800 : 3400) + (q.navic || 0);
+  Uloha.vyber({
+    kam: p, odezva, trida: q.trida || '',
+    moznosti: q.moznosti, spravnyKlic: q.spravny,
+    zpravaOk: q.ok, zpravaChyba: k => q.chyby[k] || 'Ještě ne – zkus jinou možnost.',
+    poSpravne: skore.vyhodnot, dalsi: novaUloha, prodleva,
+  });
+  p.appendChild(odezva);
+}
+let uloha = null;
+function novaUloha() { uloha = REZIMY[rezim](); poloz(uloha); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

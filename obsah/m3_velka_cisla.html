@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velká čísla do milionu</title>
+  <meta name="description" data-kat content="Velká čísla do milionu: Řády, rozklad, zápis a čtení, porovnávání, zaokrouhlování a číselná osa. Vyber si čísla do 1 000, 10 000, nebo do milionu. Interaktivní lekce – Matematika, 3.–5. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Velká čísla do milionu – Metodus">
+  <meta property="og:description" content="Velká čísla do milionu: Řády, rozklad, zápis a čtení, porovnávání, zaokrouhlování a číselná osa. Vyber si čísla do 1 000, 10 000, nebo do milionu. Interaktivní lekce – Matematika, 3.–5. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+
+    .obor-volby { display: flex; flex-wrap: wrap; align-items: center; gap: var(--m2); margin-bottom: var(--m3); }
+    .obor-volby > span { font-size: var(--pismo-s); font-weight: 600; color: var(--text-muted); }
+    .obor-volby > button { min-height: 44px; }
+    .zadani { font-size: var(--pismo-xl); color: var(--text); }
+    .zadani b { font-size: inherit; }
+    .napis { font-size: clamp(1.7rem, 7vw, 2.8rem); font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; }
+    .slovy { font-size: clamp(1.25rem, 5vw, 1.8rem); font-weight: 700; line-height: 1.4; max-width: 560px; }
+    .dvojice { display: flex; flex-wrap: wrap; gap: var(--m2) var(--m4); align-items: center; justify-content: center; }
+    .otaznik { min-width: 1.5em; border: 3px dashed var(--accent); border-radius: var(--radius); color: var(--accent); }
+    .osa { width: 600px; max-width: 100%; height: auto; }
+    .osa .cara { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
+    .osa .sipka { fill: var(--accent); }
+    .osa text { font-family: var(--font); font-size: 28px; font-weight: 700; fill: var(--text); }
+    .osa .co { fill: var(--accent); font-size: 34px; text-anchor: middle; }
+    .moznosti button { max-width: 100%; justify-content: center; }
+    .moznosti.velke button { font-size: clamp(1.35rem, 5.5vw, 1.9rem); }
+    .moznosti.dlouhe button { font-size: var(--pismo-l); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Velká čísla do milionu</h1>
+  <p class="podtitul">Řády, rozklad, zápis a čtení, porovnávání, zaokrouhlování a číselná osa. Vyber si čísla do 1 000, 10 000, nebo do milionu.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak jsou velká čísla poskládaná</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Každá číslice má v čísle své <b>místo</b>. Tomu místu říkáme <b>řád</b>. Zprava jdou jednotky, desítky, stovky, tisíce, desetitisíce, statisíce a miliony. Číslice o jedno místo vlevo má desetkrát větší hodnotu.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Číslo 4 072 v tabulce řádů: 4 tisíce, 0 stovek, 7 desítek, 2 jednotky. Rozklad 4 000 + 70 + 2."><rect class="a" x="20" y="44" width="74" height="62" rx="6"/><text class="tm" x="57" y="32">tisíce</text><text class="tv" x="57" y="87">4</text><rect class="bez" x="102" y="44" width="74" height="62" rx="6"/><text class="tm" x="139" y="32">stovky</text><text class="tv" x="139" y="87">0</text><rect class="bez" x="184" y="44" width="74" height="62" rx="6"/><text class="tm" x="221" y="32">desítky</text><text class="tv" x="221" y="87">7</text><rect class="bez" x="266" y="44" width="74" height="62" rx="6"/><text class="tm" x="303" y="32">jednotky</text><text class="tv" x="303" y="87">2</text><text x="57" y="132">4&#160;000</text><text x="139" y="132">0</text><text x="221" y="132">70</text><text x="303" y="132">2</text><text x="180" y="170" style="font-size:17px">4&#160;072 = 4&#160;000 + 70 + 2</text><text class="tm" x="180" y="197">čtyři tisíce sedmdesát dva</text></svg>
+          <figcaption>Nula na místě stovek říká: žádné stovky tu nejsou. Vynechat ji ale nesmíš.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Zápis</h3><p>Číslice píšeme po trojicích zprava a mezi nimi necháme mezeru: <b>25&nbsp;300</b>, <b>1&nbsp;000&nbsp;000</b>.</p></article>
+        <article class="vyklad-karta"><h3>Čtení</h3><p>Nejdřív přečteme tisíce, potom zbytek: 25&nbsp;300 je <b>dvacet pět tisíc tři sta</b>.</p></article>
+        <article class="vyklad-karta"><h3>Porovnávání</h3><p>Větší je číslo, které má <b>víc číslic</b>. Když jich mají stejně, porovnávej řády <b>zleva</b>. Rozhodne první rozdíl.</p></article>
+        <article class="vyklad-karta"><h3>Zaokrouhlování</h3><p>Podívej se na číslici <b>hned vpravo</b> od řádu, na který zaokrouhluješ. <b>0–4</b> dolů, <b>5–9</b> nahoru.</p></article>
+      </div>
+      <p>Na <b>číselné ose</b> si nejdřív zjisti, kolik měří jeden dílek. Když je od 3&nbsp;000 do 4&nbsp;000 deset stejných dílků, má každý 100. Třetí čárka za číslem 3&nbsp;000 je tedy 3&nbsp;300.</p>
+      <p>Tisíc má deset stovek, deset tisíc má deset tisícovek a milion je tisíc tisíců. Pořád stejné pravidlo: deset kusů jednoho řádu dá jeden kus řádu vyššího.</p>
+      <aside class="zapamatuj">Číslice na svém místě rozhoduje o hodnotě. Chybějící řád drží nula.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: číslo z rozkladu a jeho zaokrouhlení</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Které číslo je 30&nbsp;000 + 6&nbsp;000 + 500 + 4? Zaokrouhli ho na tisíce.</p>
+      <ol class="kroky">
+        <li>Napíšu si řády: 3 desetitisíce, 6 tisíců, 5 stovek, 4 jednotky.</li>
+        <li><b>Desítky chybějí</b>, na jejich místo dám nulu: <b>36&nbsp;504</b>.</li>
+        <li>Zaokrouhluji na tisíce. Dívám se vpravo od tisíců, na <b>stovky</b>. Je tam 5.</li>
+        <li>Pětka znamená <b>nahoru</b>: 36 tisíc se změní na 37 tisíc a zbytek jsou nuly.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Číslo je 36&nbsp;504, zaokrouhleně na tisíce 37&nbsp;000.</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="rady" class="active">Řády</button>
+    <button data-rezim="rozklad">Rozklad</button>
+    <button data-rezim="slovne">Čtení a zápis</button>
+    <button data-rezim="porovnej">Porovnej</button>
+    <button data-rezim="zaokrouhli">Zaokrouhli</button>
+    <button data-rezim="osa">Číselná osa</button>
+  </div>
+
+  <div class="obor-volby" id="obor" role="group" aria-label="Obor čísel">
+    <span>Čísla do</span>
+    <button type="button" data-obor="1000">1&nbsp;000 (3. ročník)</button>
+    <button type="button" data-obor="10000">10&nbsp;000 (4. ročník)</button>
+    <button type="button" data-obor="1000000">milionu (4.–5. ročník)</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Řády zprava:</b> jednotky, desítky, stovky, tisíce, desetitisíce, statisíce, miliony. Chybějící řád drží <b>nula</b>.
+    <b>Zápis:</b> po trojicích s mezerou, 25&nbsp;300. <b>Porovnávej</b> nejdřív počet číslic, potom řády zleva.
+    <b>Zaokrouhluj</b> podle číslice vpravo: 0–4 dolů, 5–9 nahoru.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_m3_velka_cisla', $('skore'));
+let rezim = 'rady';
+const { zamichej, nahodne, nahodneCislo } = Uloha;
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = zamichej(pole);
+    // nový balíček nesmí začít položkou, kterou ten minulý skončil
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* ---- Obor čísel ------------------------------------------------------------------------ */
+const OBORY = {
+  1000: { od: 101, do_: 999, radu: 3 },
+  10000: { od: 1001, do_: 9999, radu: 4 },
+  1000000: { od: 10001, do_: 999999, radu: 6 },
+};
+const KLIC_OBOR = 'metodus_m3_velka_cisla_obor';
+let obor = 1000;
+try { const u = +localStorage.getItem(KLIC_OBOR); if (OBORY[u]) obor = u; } catch { /* bez paměti */ }
+
+// pevná mezera po tisících vždy, i u čtyřciferných čísel
+const tis = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+// [hodnota, 2. pád, množné číslo ve 4. pádě]
+const RADY = [[1, 'jednotek', 'jednotky'], [10, 'desítek', 'desítky'], [100, 'stovek', 'stovky'], [1000, 'tisíců', 'tisíce'], [10000, 'desetitisíců', 'desetitisíce'], [100000, 'statisíců', 'statisíce'], [1000000, 'milionů', 'miliony']];
+const cislice = (n, i) => Math.floor(n / 10 ** i) % 10;
+const scitance = n => [...String(n)].map((c, k, a) => +c * 10 ** (a.length - 1 - k)).filter(x => x);
+const soucet = n => scitance(n).map(tis).join(' + ');
+
+/* náhodné číslo z oboru; v největším oboru se střídá pěti- a šesticiferné */
+function cislo() {
+  const o = OBORY[obor];
+  if (obor === 1000000 && Math.random() < .5) return nahodneCislo(10001, 99999);
+  return nahodneCislo(o.od, o.do_);
+}
+/* číslo s nulou uvnitř a aspoň dvěma nenulovými číslicemi – na nulách se nejvíc chybuje */
+function cisloSNulou() {
+  for (;;) {
+    const s = [...String(cislo())];
+    if (Math.random() < .75) s[nahodneCislo(1, s.length - 1)] = '0';
+    const n = +s.join('');
+    if (scitance(n).length >= 2) return n;
+  }
+}
+
+/* ---- Čtení čísla slovy ------------------------------------------------------------------- */
+const JEDN = ['', 'jedna', 'dva', 'tři', 'čtyři', 'pět', 'šest', 'sedm', 'osm', 'devět', 'deset', 'jedenáct', 'dvanáct', 'třináct', 'čtrnáct', 'patnáct', 'šestnáct', 'sedmnáct', 'osmnáct', 'devatenáct'];
+const DES = ['', '', 'dvacet', 'třicet', 'čtyřicet', 'padesát', 'šedesát', 'sedmdesát', 'osmdesát', 'devadesát'];
+const STA = ['', 'sto', 'dvě stě', 'tři sta', 'čtyři sta', 'pět set', 'šest set', 'sedm set', 'osm set', 'devět set'];
+function doTisice(n) {
+  const z = n % 100;
+  return [STA[Math.floor(n / 100)], z < 20 ? JEDN[z] : DES[Math.floor(z / 10)] + (z % 10 ? ' ' + JEDN[z % 10] : '')].filter(Boolean).join(' ');
+}
+// 21–24 tisíc apod. má v češtině víc správných tvarů (dvacet dva tisíc i tisíce), taková čísla se slovy nezadávají
+function slovyJde(n) {
+  const T = Math.floor(n / 1000), d = T % 100;
+  return T <= 20 || (d >= 5 && d <= 20) || d % 10 === 0 || d % 10 >= 5;
+}
+function slovy(n) {
+  const T = Math.floor(n / 1000), z = n % 1000;
+  const t = !T ? '' : T === 1 ? 'tisíc' : T <= 4 ? JEDN[T] + ' tisíce' : doTisice(T) + ' tisíc';
+  return [t, doTisice(z)].filter(Boolean).join(' ');
+}
+
+/* podobná čísla: prohozené číslice, vynechaná nebo přidaná nula, jiná číslice */
+function podobna(n, podminka = () => true) {
+  const s = [...String(n)], prvni = [], dalsi = [];
+  for (let i = 0; i < s.length - 1; i++) {
+    const p = [...s]; [p[i], p[i + 1]] = [p[i + 1], p[i]]; prvni.push(p.join(''));
+    if (s[i + 1] === '0') prvni.push(s.filter((_, k) => k !== i + 1).join(''));
+    dalsi.push([...s.slice(0, i + 1), '0', ...s.slice(i + 1)].join(''));
+  }
+  for (let i = 0; i < s.length; i++) { const p = [...s]; p[i] = String((+p[i] + nahodne([1, 9])) % 10); dalsi.push(p.join('')); }
+  const ven = [];
+  for (const x of [...zamichej(prvni), ...zamichej(dalsi)]) {
+    const v = +x;
+    if (x[0] !== '0' && v !== n && v >= 11 && v < obor && !ven.includes(v) && podminka(v)) ven.push(v);
+  }
+  // dvě „chytré“ záměny a jedna další, ať nabídka není pokaždé stejná
+  return ven.slice(0, 3);
+}
+const napis = t => `<div class="napis">${t}</div>`;
+const volba = (v, popis = tis(v)) => ({ klic: String(v), popis });
+
+/* ---- Řády --------------------------------------------------------------------------------------- */
+function rady() {
+  let n;
+  do n = cislo(); while (new Set(String(n)).size < String(n).length);   // každá číslice jen jednou
+  const delka = String(n).length;
+  const chyby = {};
+  if (Math.random() < .5) {
+    const i = nahodneCislo(0, delka - 1), s = cislice(n, i);
+    const jine = zamichej([...Array(delka).keys()].filter(k => k !== i)).slice(0, 3);
+    jine.forEach(k => { chyby[cislice(n, k)] = `Číslice ${cislice(n, k)} je na místě ${RADY[k][1]}. Počítej řády zprava.`; });
+    return {
+      zadani: `Která číslice je na místě <b>${RADY[i][1]}</b>?`, karta: napis(tis(n)), trida: 'velke',
+      moznosti: zamichej([i, ...jine]).map(k => volba(cislice(n, k))),
+      spravny: String(s), ok: `✅ Ano. Na místě ${RADY[i][1]} je ${s}.`, chyby,
+    };
+  }
+  let i;
+  do i = nahodneCislo(0, delka - 1); while (!cislice(n, i));
+  const c = cislice(n, i);
+  const jine = [...Array(Math.max(delka, 4)).keys()].filter(k => k !== i).sort((a, b) => Math.abs(a - i) - Math.abs(b - i)).slice(0, 3);
+  jine.forEach(k => { chyby[c * 10 ** k] = `${tis(c * 10 ** k)} by platilo, kdyby ${c} stála na místě ${RADY[k][1]}.`; });
+  return {
+    zadani: `Jakou hodnotu má v tomto čísle číslice <b>${c}</b>?`, karta: napis(tis(n)), trida: 'velke',
+    moznosti: zamichej([i, ...jine]).map(k => volba(c * 10 ** k)),
+    spravny: String(c * 10 ** i), ok: `✅ Ano. ${c} je na místě ${RADY[i][1]}, má hodnotu ${tis(c * 10 ** i)}.`, chyby,
+  };
+}
+
+/* ---- Rozklad --------------------------------------------------------------------------------------- */
+function rozklad() {
+  let n, jine;
+  do { n = cisloSNulou(); jine = podobna(n); } while (jine.length < 3);
+  const sloz = Math.random() < .5;
+  const nula = /0./.test(String(n)) || String(n).endsWith('0');
+  const chyby = {};
+  jine.forEach(x => {
+    chyby[x] = sloz ? `${tis(x)} je ${soucet(x)}.${nula ? ' Kde řád chybí, patří nula.' : ' Porovnej to se zadáním po řádech.'}` : `Tohle dá dohromady ${tis(x)}. Porovnej řády jeden po druhém.`;
+  });
+  return sloz ? {
+    zadani: 'Které číslo je takhle rozložené?', karta: napis(soucet(n)), trida: 'velke',
+    moznosti: zamichej([n, ...jine]).map(x => volba(x)), spravny: String(n), ok: `✅ ${soucet(n)} = ${tis(n)}`, chyby,
+  } : {
+    zadani: 'Který rozklad patří k číslu?', karta: napis(tis(n)), trida: 'dlouhe',
+    moznosti: zamichej([n, ...jine]).map(x => volba(x, soucet(x))), spravny: String(n), ok: `✅ ${tis(n)} = ${soucet(n)}`, chyby,
+  };
+}
+
+/* ---- Slovy -------------------------------------------------------------------------------------------- */
+function slovne() {
+  let n, jine;
+  do { n = cisloSNulou(); jine = podobna(n, slovyJde); } while (!slovyJde(n) || jine.length < 3);
+  const cti = Math.random() < .5;
+  const chyby = {};
+  jine.forEach(x => { chyby[x] = cti ? `Takhle se čte ${tis(x)}.` : `${tis(x)} se čte „${slovy(x)}“.`; });
+  return cti ? {
+    zadani: 'Jak se číslo čte?', karta: napis(tis(n)), trida: 'dlouhe',
+    moznosti: zamichej([n, ...jine]).map(x => volba(x, slovy(x))), spravny: String(n), ok: `✅ ${tis(n)} – ${slovy(n)}`, chyby, navic: 500,
+  } : {
+    zadani: 'Zapiš číslo číslicemi.', karta: `<div class="slovy">${slovy(n)}</div>`, trida: 'velke',
+    moznosti: zamichej([n, ...jine]).map(x => volba(x)), spravny: String(n), ok: `✅ ${slovy(n)} = ${tis(n)}`, chyby, navic: 500,
+  };
+}
+
+/* ---- Porovnávání ------------------------------------------------------------------------------------------ */
+function porovnej() {
+  let a = cisloSNulou();
+  const stejne = Math.random() < .2;
+  let b = a;
+  if (!stejne) { const p = podobna(a); b = p.length ? nahodne(p) : a - 1; }
+  if (Math.random() < .5) [a, b] = [b, a];
+  // rovnost by u dvou stejných zápisů byla vidět hned, proto je jedna strana rozložená
+  const leva = stejne || Math.random() < .25 ? soucet(a) : tis(a);
+  const spravny = a === b ? '=' : a < b ? '<' : '>';
+  const A = String(a), B = String(b);
+  let duvod;
+  if (a === b) duvod = `${soucet(a)} je přesně ${tis(a)}.`;
+  else if (A.length !== B.length) duvod = `${tis(Math.max(a, b))} má víc číslic než ${tis(Math.min(a, b))}.`;
+  else { const i = [...A].findIndex((c, k) => c !== B[k]); duvod = `Zleva se ${tis(a)} a ${tis(b)} poprvé liší na místě ${RADY[A.length - 1 - i][1]}: ${A[i]} a ${B[i]}.`; }
+  const rika = { '<': 'Znaménko &lt; říká, že vlevo je menší číslo.', '>': 'Znaménko &gt; říká, že vlevo je větší číslo.', '=': 'Rovná se platí jen pro stejná čísla.' };
+  const chyby = {};
+  ['<', '>', '='].filter(z => z !== spravny).forEach(z => { chyby[z] = `${rika[z].replace('&lt;', '<').replace('&gt;', '>')} ${duvod}`; });
+  return {
+    zadani: 'Které znaménko patří mezi čísla?', karta: `<div class="napis dvojice"><span>${leva}</span><span class="otaznik" aria-label="chybí znaménko">?</span><span>${tis(b)}</span></div>`, trida: 'velke',
+    moznosti: [{ klic: '<', popis: '&lt;' }, { klic: '=', popis: '=' }, { klic: '>', popis: '&gt;' }],
+    spravny, ok: `✅ ${leva} ${spravny} ${tis(b)}. ${duvod}`, chyby,
+  };
+}
+
+/* ---- Zaokrouhlování ------------------------------------------------------------------------------------------- */
+const zaokr = (n, r) => Math.floor(n / r + .5) * r;
+function zaokrouhli() {
+  const nej = { 1000: 2, 10000: 3, 1000000: 5 }[obor];
+  let n, i, r;
+  do { n = cislo(); i = nahodneCislo(1, Math.min(nej, String(n).length - 1)); r = 10 ** i; } while (n % r === 0 || Math.floor(n / r) === 0);
+  const s = zaokr(n, r), dolu = Math.floor(n / r) * r, nahoru = dolu + r;
+  const c = cislice(n, i - 1), kam = c >= 5 ? 'nahoru' : 'dolů';
+  const vedle = s === dolu ? nahoru : dolu;
+  const m = new Map([[vedle, `Na místě ${RADY[i - 1][1]} je ${c}. Zaokrouhlujeme ${kam}.`]]);
+  const pridej = (v, t) => { if (v !== s && v > 0 && !m.has(v)) m.set(v, t); };
+  const jineRady = zamichej([1, 2, 3, 4, 5].filter(k => k !== i && k <= nej));
+  for (const k of jineRady) { const z = zaokr(n, 10 ** k); if (z % r !== 0 || k > i) pridej(z, `To je zaokrouhleno na ${RADY[k][2]}. Úkol chce ${RADY[i][2]}.`); if (m.size >= 3) break; }
+  pridej(s + (s === dolu ? -r : r), `${tis(s + (s === dolu ? -r : r))} už je od ${tis(n)} moc daleko. Hledej nejbližší ${RADY[i][2]}.`);
+  pridej(s + (s === dolu ? 2 * r : -2 * r), `${tis(s + (s === dolu ? 2 * r : -2 * r))} už je od ${tis(n)} moc daleko. Leží mezi ${tis(dolu)} a ${tis(nahoru)}.`);
+  const volby = [...m.keys()].slice(0, 3);
+  return {
+    zadani: `Zaokrouhli na <b>${RADY[i][2]}</b>.`, karta: napis(tis(n)), trida: 'velke',
+    moznosti: zamichej([s, ...volby]).map(x => volba(x)), spravny: String(s),
+    ok: `✅ ${tis(n)} ≐ ${tis(s)}. Na místě ${RADY[i - 1][1]} je ${c}, proto ${kam}.`, chyby: Object.fromEntries(volby.map(v => [String(v), m.get(v)])),
+  };
+}
+
+/* ---- Číselná osa --------------------------------------------------------------------------------------------------- */
+function osa() {
+  const krok = nahodne({ 1000: [10, 10, 100], 10000: [10, 100, 100, 1000], 1000000: [1000, 10000, 10000, 100000] }[obor]);
+  const cela = krok * 10;
+  const od = nahodneCislo(0, obor / cela - 1) * cela, do_ = od + cela;
+  const k = nahodneCislo(1, 9), s = od + k * krok;
+  const x = j => 30 + j * 54;
+  let car = '';
+  for (let j = 0; j <= 10; j++) car += `M${x(j)} ${j % 10 ? 84 : 76}V${j % 10 ? 104 : 112}`;
+  const svg = `<svg class="osa" viewBox="0 0 600 160" role="img" aria-label="Číselná osa od ${tis(od)} do ${tis(do_)} má deset stejných dílků. Šipka ukazuje na konec ${k}. dílku.">
+    <path class="cara" d="M14 94H586${car}"/><path class="sipka" d="M${x(k)} 78L${x(k) - 11} 56H${x(k) + 11}Z"/><text class="co" x="${x(k)}" y="44">?</text>
+    <text x="14" y="146" text-anchor="start">${tis(od)}</text><text x="586" y="146" text-anchor="end">${tis(do_)}</text></svg>`;
+  const m = new Map();
+  const pridej = (v, t) => { if (v !== s && v > 0 && v < do_ && !m.has(v)) m.set(v, t); };
+  const dilek = `Od ${tis(od)} do ${tis(do_)} je deset dílků, jeden má ${tis(krok)}.`;
+  pridej(od + k * krok / 10, `Jeden dílek není ${tis(krok / 10)}. ${dilek}`);
+  if (k !== 5) pridej(do_ - k * krok, `Počítáš od druhého konce. Začni vlevo u čísla ${tis(od)}.`);
+  zamichej([1, -1]).forEach(d => pridej(s + d * krok, `To je o jeden dílek ${d > 0 ? 'víc' : 'méně'}. ${dilek}`));
+  pridej(s + 2 * krok, `To je o dva dílky víc. ${dilek}`);
+  pridej(s - 2 * krok, `To je o dva dílky méně. ${dilek}`);
+  const volby = [...m.keys()].slice(0, 3);
+  return {
+    zadani: 'Na které číslo ukazuje šipka?', karta: svg, trida: 'velke',
+    moznosti: zamichej([s, ...volby]).map(v => volba(v)), spravny: String(s),
+    ok: `✅ ${dilek} Šipka je u ${k}. dílku: ${tis(s)}.`, chyby: Object.fromEntries(volby.map(v => [String(v), m.get(v)])),
+  };
+}
+
+function ukazObor() { document.querySelectorAll('#obor button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.obor === obor))); }
+document.querySelectorAll('#obor button').forEach(b => b.addEventListener('click', () => {
+  obor = +b.dataset.obor;
+  try { localStorage.setItem(KLIC_OBOR, obor); } catch { /* bez paměti */ }
+  ukazObor();
+  novaUloha();
+}));
+ukazObor();
+
+const REZIMY = { rady, rozklad, slovne, porovnej, zaokrouhli, osa };
+
+/* ---- Zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  const p = $('plocha');
+  Uloha.zrusPosun();
+  p.innerHTML = `<div class="zadani">${q.zadani}</div>${q.karta ? `<div class="karta">${q.karta}</div>` : ''}`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  const prodleva = napoprve => (napoprve ? 1800 : 3400) + (q.navic || 0);
+  Uloha.vyber({
+    kam: p, odezva, trida: q.trida || '',
+    moznosti: q.moznosti, spravnyKlic: q.spravny,
+    zpravaOk: q.ok, zpravaChyba: k => q.chyby[k] || 'Ještě ne – zkus jinou možnost.',
+    poSpravne: skore.vyhodnot, dalsi: novaUloha, prodleva,
+  });
+  p.appendChild(odezva);
+}
+let uloha = null;
+function novaUloha() { uloha = REZIMY[rezim](); poloz(uloha); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

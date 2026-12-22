@@ -114,57 +114,57 @@ const STATY = [
   {
     "klic": "sydney",
     "popis": "Sydney",
-    "lon": 151,
-    "lat": -34,
+    "lon": 151.2,
+    "lat": -33.87,
     "info": "největší město Austrálie, slavná budova opery"
   },
   {
     "klic": "canberra",
     "popis": "Canberra",
-    "lon": 149,
-    "lat": -35,
+    "lon": 149.1,
+    "lat": -35.3,
     "info": "hlavní město Austrálie, postavené jako kompromis mezi Sydney a Melbourne"
   },
   {
     "klic": "melbourne",
     "popis": "Melbourne",
-    "lon": 145,
-    "lat": -38,
+    "lon": 144.95,
+    "lat": -37.8,
     "info": "druhé největší město na jihovýchodě"
   },
   {
     "klic": "perth",
     "popis": "Perth",
-    "lon": 116,
-    "lat": -32,
+    "lon": 115.9,
+    "lat": -31.95,
     "info": "osamocené velkoměsto na západním pobřeží"
   },
   {
     "klic": "darwin",
     "popis": "Darwin",
-    "lon": 131,
-    "lat": -12,
+    "lon": 130.85,
+    "lat": -12.45,
     "info": "město na tropickém severu"
   },
   {
     "klic": "brisbane",
     "popis": "Brisbane",
     "lon": 153,
-    "lat": -27,
+    "lat": -27.47,
     "info": "přístav na východním pobřeží"
   },
   {
     "klic": "wellington",
     "popis": "Wellington",
-    "lon": 175,
-    "lat": -41,
+    "lon": 174.8,
+    "lat": -41.28,
     "info": "hlavní město Nového Zélandu"
   },
   {
     "klic": "hobart",
     "popis": "Hobart (Tasmánie)",
-    "lon": 147,
-    "lat": -43,
+    "lon": 147.3,
+    "lat": -42.88,
     "info": "hlavní město ostrovního státu Tasmánie"
   }
 ];
@@ -194,8 +194,8 @@ const PRIRODA = [
   {
     "klic": "predelove",
     "popis": "Velké předělové pohoří",
-    "lon": 148,
-    "lat": -30,
+    "lon": 151.5,
+    "lat": -30.5,
     "info": "pohoří podél východního pobřeží"
   },
   {
@@ -231,7 +231,7 @@ const PRIRODA = [
 /* Slepá mapa: na plochu se vloží šest značek a hledá se jedna z nich. */
 function mapaUloha(sada, zadaniText) {
   const p = $('plocha');
-  const body = Uloha.zamichej([...sada]).slice(0, 6);
+  const body = Mapy.vyber('australie', sada, 6);
   const cil = Uloha.nahodne(body);
   const stav = { chyboval: false, hotovo: false };
 

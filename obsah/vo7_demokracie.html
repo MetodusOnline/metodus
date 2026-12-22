@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demokracie a autokracie</title>
+  <meta name="description" data-kat content="Demokracie a autokracie: Čím se liší demokracie od autokracie, znaky demokracie, monarchie a republika, občanská společnost a pravidla hlasování. Interaktivní lekce – Výchova k občanství, 7.–8. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Demokracie a autokracie – Metodus">
+  <meta property="og:description" content="Demokracie a autokracie: Čím se liší demokracie od autokracie, znaky demokracie, monarchie a republika, občanská společnost a pravidla hlasování. Interaktivní lekce – Výchova k občanství, 7.–8. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.45; max-width: 640px; overflow-wrap: anywhere; }
+    .situace.kratka { font-size: var(--pismo-xl); }
+    .moznosti button { max-width: 100%; white-space: normal; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+    .napoveda a { color: var(--accent); }
+    .hlasy { display: grid; gap: var(--m1); width: min(420px, 100%); text-align: left; font-size: var(--pismo-m); }
+    .hlasy div { display: flex; justify-content: space-between; gap: var(--m3); padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .hlasy span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <h1>Demokracie a autokracie</h1>
+  <p class="podtitul">Čím se liší demokracie od autokracie, znaky demokracie, monarchie a republika, občanská společnost a pravidla hlasování.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Kdo vládne a kdo ho hlídá</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>V <b>demokracii</b> pochází moc od občanů: volí si zástupce na omezenou dobu a mohou je vyměnit.
+            V <b>autokracii</b> rozhoduje jeden člověk nebo malá skupina a lidé je pokojně vyměnit nemohou. Obě slova
+            pocházejí z řečtiny: <i>démos</i> je lid, <i>autos</i> sám a <i>kratos</i> moc.</p>
+          <p>Demokracii drží několik <b>znaků</b> najednou: svobodné volby, dělba moci, svobodná média, opozice, právní
+            stát a ochrana menšin. Samotné volby nestačí – když v nich smí kandidovat jen jedna strana, občané si nevybírají.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Vlevo demokracie: od občanů vede šipka vzhůru k moci zákonodárné, výkonné a soudní. Vpravo autokracie: od jednoho vládce vede šipka dolů k občanům."><path class="c ten" d="M180 14V206"/><text class="ta" x="90" y="26">DEMOKRACIE</text><text class="tb" x="270" y="26">AUTOKRACIE</text><rect class="a" x="10" y="48" width="50" height="40" rx="5"/><rect class="a" x="65" y="48" width="50" height="40" rx="5"/><rect class="a" x="120" y="48" width="50" height="40" rx="5"/><text class="tm" x="35" y="73">zákony</text><text class="tm" x="90" y="73">vláda</text><text class="tm" x="145" y="73">soudy</text><path class="la" d="M90 150V98M82 107l8-9l8 9"/><text class="tm l" x="102" y="128">volí a hlídají</text><rect class="g" x="10" y="156" width="160" height="38" rx="6"/><text x="90" y="180">občané</text><rect class="b" x="210" y="48" width="120" height="40" rx="6"/><text x="270" y="73">vládce</text><path class="lb" d="M270 98V148M262 140l8 9l8-9"/><text class="tm l" x="282" y="128">přikazuje</text><rect class="bez" x="190" y="156" width="160" height="38" rx="6"/><text x="270" y="180">občané</text></svg>
+          <figcaption>V demokracii jde moc od občanů a je rozdělená, v autokracii přichází shora z jednoho místa.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Přednosti a úskalí</h3><p>Demokracie umí chybu <b>pokojně opravit</b> dalšími volbami, ale rozhoduje <b>pomaleji</b> a potřebuje lidi, kteří se zajímají. Autokracie rozhodne rychle, jenže nikdo vládce nekontroluje a za kritiku hrozí trest.</p></article>
+        <article class="vyklad-karta"><h3>Monarchie, nebo republika</h3><p>V čele <b>monarchie</b> stojí panovník (obvykle dědičně), v čele <b>republiky</b> volený prezident. O demokracii to samo nerozhoduje: <b>konstituční monarchie</b> může být demokratická a republika nemusí.</p></article>
+        <article class="vyklad-karta"><h3>Občanská společnost</h3><p>Lidé se sami sdružují a řeší věci kolem sebe: <b>spolky</b>, dobrovolníci, petice, pokojná shromáždění. Nečekají, až je k tomu někdo vyzve.</p></article>
+        <article class="vyklad-karta"><h3>Jak se hlasuje</h3><p><b>Relativní většina:</b> vyhrává nejvíc hlasů. <b>Nadpoloviční většina:</b> víc než polovina. <b>Třípětinová:</b> aspoň 3/5, pro zvlášť důležité věci. Menšina ani po prohře neztrácí svá práva.</p></article>
+      </div>
+      <p>Příklady z dějin: v antických Athénách hlasovali občané <b>přímo</b>, ale ženy, otroci a cizinci hlasovat nesměli.
+        Francouzský král Ludvík XIV. vládl jako <b>absolutní monarcha</b>. Dnešní demokracie jsou hlavně <b>zastupitelské</b>:
+        občané si volí ty, kdo rozhodují za ně.</p>
+      <aside class="zapamatuj">Demokracie = moc od lidu, rozdělená, na omezenou dobu a pod kontrolou. Autokracie = moc v rukou jednoho nebo malé skupiny bez kontroly. Monarchie × republika říká jen to, kdo je hlavou státu.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: Je Modrozemí demokracie?</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Vymyšlený stát Modrozemí má prezidenta, parlament a každé čtyři roky volby. Kandidovat v nich ale smí jen vládní strana, noviny schvaluje úřad a soudce může prezident kdykoli odvolat. Je to demokracie?</p>
+      <ol class="kroky">
+        <li><b>Forma státu:</b> v čele je prezident, jde tedy o republiku. To ale o demokracii ještě nic neříká.</li>
+        <li><b>Volby:</b> konají se, ale kandiduje jen jedna strana. Občané nemají z čeho vybírat, volby nejsou svobodné.</li>
+        <li><b>Opozice a média:</b> opozice chybí a noviny podléhají cenzuře. Nikdo nesmí vládu veřejně kritizovat.</li>
+        <li><b>Dělba moci:</b> prezident může soudce kdykoli odvolat, takže soudy nejsou nezávislé.</li>
+        <li><b>Závěr:</b> chybí svobodné volby, opozice, svobodná média i nezávislé soudy.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Modrozemí je republika, ale není demokracie. Je to autokracie, která jen používá demokratické názvy.</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="rezimstatu" class="active">Demokracie, nebo autokracie</button>
+    <button data-rezim="znak">Znaky demokracie</button>
+    <button data-rezim="klady">Přednosti a úskalí</button>
+    <button data-rezim="forma">Monarchie a republika</button>
+    <button data-rezim="obcan">Občanská společnost</button>
+    <button data-rezim="hlasovani">Hlasování</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Znaky demokracie:</b> svobodné volby · dělba moci · svobodná média · opozice · právní stát · ochrana práv menšin.
+    <b>Autokracie:</b> moc má jeden člověk nebo malá skupina, chybí kontrola i možnost je pokojně vyměnit.
+    <b>Monarchie</b> – v čele panovník: absolutní (vládne sám), nebo konstituční (moc omezuje ústava). <b>Republika</b> – v čele volený prezident.
+    <b>Přímá</b> demokracie: občané hlasují o věci sami (referendum). <b>Zastupitelská</b>: volí si zástupce.
+    <b>Nadpoloviční většina</b> ze 30 je 16 (víc než polovina), <b>třípětinová</b> 18.
+    Navazuje na <a href="vo7_lidska_prava.html">Lidská práva</a>, pokračuje v lekci <a href="vo8_ustava_volby.html">Ústava, dělba moci a volby</a>.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_vo7_demokracie', $('skore'));
+let rezim = 'rezimstatu';
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+// čísla se nesmějí zalomit uprostřed ani odtrhnout od jednotky
+const pevne = t => t.replace(/(\d) (?=\d{3}(?!\d)|Kč|%|let|ks)/g, '$1\u00a0');
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    // nový balíček nesmí začít položkou, kterou ten minulý skončil
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* Zařazení do skupiny: položka { t: text, k: skupina, p: proč, ne: vlastní vysvětlení k záměně }.
+   Skupina { popis, dela } – „dela“ říká, co do ní patří, a skládá se z ní vysvětlení chyby. */
+function zarad(jmeno, banka, skupiny, druh, trida) {
+  const q = lizni(jmeno, banka);
+  const chyby = {};
+  for (const k of Object.keys(skupiny)) {
+    if (k !== q.k) chyby[k] = (q.ne && q.ne[k]) || `Ne. ${skupiny[k].dela} ${q.p}`;
+  }
+  return {
+    druh, text: q.t, trida,
+    moznosti: Object.keys(skupiny).map(k => ({ klic: k, popis: skupiny[k].popis })),
+    spravny: q.k, ok: `✅ ${velke(skupiny[q.k].nazev || skupiny[q.k].popis)}. ${q.p}`, chyby,
+  };
+}
+
+/* ---- Demokracie, nebo autokracie ------------------------------------------------------ */
+const REZIMY = {
+  dem: { popis: 'demokracie', dela: 'V demokracii mají občané skutečný výběr, moc je rozdělená a dá se kontrolovat.' },
+  aut: { popis: 'autokracie', dela: 'V autokracii rozhoduje jeden člověk nebo malá skupina a nikdo je nekontroluje.' },
+};
+const POPISY = [
+  { k: 'dem', t: 'Vláda prohrála volby a v klidu předala moc vítězům.', p: 'Pokojné předání moci je znakem fungující demokracie.' },
+  { k: 'dem', t: 'Noviny otiskly kritiku ministra a nikomu se nic nestalo.', p: 'Svoboda tisku patří k demokracii.' },
+  { k: 'dem', t: 'Soud rozhodl proti vládě a vláda rozsudek respektovala.', p: 'Soudy jsou nezávislé a zákon platí i pro vládu.' },
+  { k: 'dem', t: 'Ve volbách kandiduje devět různých stran a hlasuje se tajně.', p: 'Voliči si mohou opravdu vybrat a nikdo nezjistí, komu dali hlas.' },
+  { k: 'dem', t: 'Lidé se sešli na náměstí, aby pokojně vyjádřili nesouhlas s novým zákonem.', p: 'Pokojně se shromažďovat a nesouhlasit je v demokracii právo.' },
+  { k: 'dem', t: 'Opozice v parlamentu veřejně kritizuje vládu a navrhuje vlastní řešení.', p: 'Opozice vládu hlídá a nabízí voličům jinou možnost.' },
+  { k: 'dem', t: 'Prezident smí být ve funkci jen omezenou dobu, kterou stanoví ústava.', p: 'Moc na omezenou dobu brání tomu, aby si ji někdo nechal navždy.' },
+  { k: 'dem', t: 'Menšina má svůj spolek, časopis i školu a zákon ji chrání stejně jako ostatní.', p: 'Demokracie chrání i ty, kdo nejsou ve většině.' },
+  { k: 'dem', t: 'Občané si mohou vyžádat informaci, za co úřad utratil peníze.', p: 'Úřady se občanům zodpovídají a veřejnost je může kontrolovat.' },
+  { k: 'dem', t: 'Každý si sám vybere, jestli vstoupí do některé strany, nebo do žádné.', p: 'Sdružování je svobodné a dobrovolné.' },
+  { k: 'aut', t: 'Ve volbách smí kandidovat jediná strana.', p: 'Bez výběru nejsou volby svobodné, i když se konají.' },
+  { k: 'aut', t: 'Každý článek musí před vydáním schválit státní úřad.', p: 'Tomu se říká cenzura a slouží k umlčení kritiky.' },
+  { k: 'aut', t: 'Vládce sám vydává zákony, řídí vládu a rozhoduje i soudní spory.', p: 'Všechna moc je v jedněch rukou.' },
+  { k: 'aut', t: 'Za vtip o vůdci hrozí vězení.', p: 'Trest za názor je znakem nesvobody.' },
+  { k: 'aut', t: 'Vůdce se prohlásil hlavou státu na doživotí a volby zrušil.', p: 'Občané ho nemohou pokojně vyměnit.' },
+  { k: 'aut', t: 'Tajná policie sleduje, s kým se lidé scházejí a co říkají.', p: 'Vláda se bojí vlastních občanů a drží je ve strachu.' },
+  { k: 'aut', t: 'Úředník volá soudci, jak má rozhodnout, a soudce poslechne.', p: 'Soud, který dostává pokyny, není nezávislý.' },
+  { k: 'aut', t: 'Všechny opoziční strany jsou zakázané.', p: 'Když nikdo nesmí nabídnout jinou možnost, chybí kontrola i výběr.' },
+  { k: 'aut', t: 'Lidé nesmějí bez povolení vycestovat, aby neutekli.', p: 'Svobodné státy své občany nezavírají za hranicemi.' },
+  { k: 'aut', t: 'Úřad předem oznámil, že vůdce získá 99 % hlasů, a tak to také vyhlásil.', p: 'Když je výsledek daný předem, o volby vůbec nejde.' },
+];
+const rezimstatu = () => zarad('rezimstatu', POPISY, REZIMY, 'Pro co je to typické?', 'dve');
+
+/* ---- Znaky demokracie ------------------------------------------------------------------- */
+const ZNAKY = {
+  volby: { popis: 'svobodné volby', dela: 'Svobodné volby znamenají, že si volič tajně a bez nátlaku vybírá z více možností.' },
+  delba: { popis: 'dělba moci', dela: 'Dělba moci znamená, že zákony tvoří, provádí a soudí někdo jiný.' },
+  media: { popis: 'svobodná média', dela: 'Svobodná média mohou psát o politice bez cenzury a zveřejnit i to, co se vládě nelíbí.' },
+  opozice: { popis: 'opozice', dela: 'Opozice jsou strany, které nejsou ve vládě, kontrolují ji a nabízejí jiné řešení.' },
+  pravo: { popis: 'právní stát', dela: 'Právní stát znamená, že zákony platí stejně pro všechny, i pro mocné.' },
+  mensiny: { popis: 'ochrana menšin', dela: 'Ochrana menšin znamená, že většina nesmí přehlasováním vzít práva těm, kterých je méně.' },
+};
+const SITUACE = [
+  { k: 'volby', t: 'Volič si za plentou vybere jeden z několika lístků a nikdo nevidí který.', p: 'Jde o tajné hlasování a skutečný výběr.' },
+  { k: 'volby', t: 'Šéf vyhrožuje zaměstnancům, že kdo nedá hlas jeho straně, přijde o místo.', p: 'Porušuje se svoboda voliče rozhodnout se bez nátlaku.' },
+  { k: 'volby', t: 'Hlasy sčítá komise, ve které sedí zástupci různých kandidujících stran.', p: 'Kontrola při sčítání chrání poctivost voleb.' },
+  { k: 'delba', t: 'Parlament zákon schválí, vláda ho provádí a soud rozhoduje, když ho někdo poruší.', p: 'Tři úkoly mají tři různé orgány.' },
+  { k: 'delba', t: 'Ministr by chtěl sám rozsuzovat spory, ale nesmí – to patří soudu.', p: 'Moc výkonná nesmí nahrazovat moc soudní.' },
+  { k: 'delba', t: 'Vláda chtěla sama měnit zákony bez parlamentu. Taková změna by porušila ústavu.', p: 'Zákony tvoří parlament, ne vláda.' },
+  { k: 'media', t: 'Reportérka zveřejnila, že úřad draze nakoupil nábytek, a úřad to musel vysvětlit.', p: 'Novináři upozornili veřejnost na problém.' },
+  { k: 'media', t: 'Televize smí odvysílat rozhovor, i když se ministrovi jeho obsah nelíbí.', p: 'O vysílání rozhoduje redakce, ne ministr.' },
+  { k: 'media', t: 'Stát zavřel redakci novin, protože psaly o chybách vlády.', p: 'Tady se porušuje svoboda tisku.' },
+  { k: 'opozice', t: 'Strana, která není ve vládě, předložila vlastní návrh rozpočtu.', p: 'Nabídla jinou možnost než vláda.' },
+  { k: 'opozice', t: 'Poslanci mimo vládu se ptají ministra, proč se stavba zpozdila.', p: 'Poslanci mimo vládu kontrolují, jak vláda pracuje.' },
+  { k: 'opozice', t: 'Poražená strana zůstala v parlamentu a připravuje se na příští volby.', p: 'I kdo volby prohrál, má v demokracii své místo.' },
+  { k: 'pravo', t: 'Starosta jel příliš rychle a dostal pokutu jako kdokoli jiný.', p: 'Funkce ho před zákonem nechrání.' },
+  { k: 'pravo', t: 'Policie smí prohledat byt jen tehdy, když jí to dovoluje zákon.', p: 'I státní moc se musí držet zákona.' },
+  { k: 'pravo', t: 'Nikdo nemůže být potrestán za čin, který v té době žádný zákon nezakazoval.', p: 'Pravidla musí být známá předem.' },
+  { k: 'mensiny', t: 'Obec nesmí odhlasovat, že lidé jiné víry nebudou smět bydlet na náměstí.', p: 'Základní práva nejde většinovým hlasováním zrušit.' },
+  { k: 'mensiny', t: 'Děti z národnostní menšiny se mohou učit i ve svém jazyce.', p: 'Menšina má právo udržet si svůj jazyk a kulturu.' },
+  { k: 'mensiny', t: 'Třída odhlasovala, že jediná vegetariánka nedostane na výletě oběd. Učitel to zrušil.', p: 'Ani většina hlasů nedává právo někomu ublížit.' },
+];
+function znak() {
+  const q = zarad('znak', SITUACE, ZNAKY, 'Kterého znaku demokracie se to týká nejvíc?', '');
+  const jine = Uloha.zamichej(q.moznosti.filter(m => m.klic !== q.spravny)).slice(0, 3);
+  q.moznosti = Uloha.zamichej([q.moznosti.find(m => m.klic === q.spravny), ...jine]);
+  return q;
+}
+
+/* ---- Přednosti a úskalí -------------------------------------------------------------------- */
+const HODNOCENI = {
+  demplus: { nazev: 'přednost demokracie', popis: 'přednost demokracie', dela: 'Přednost demokracie je něco, čím občanům opravdu prospívá.' },
+  demminus: { nazev: 'úskalí demokracie', popis: 'úskalí demokracie', dela: 'Úskalí demokracie je potíž, která vzniká právě tím, že rozhoduje a mluví hodně lidí.' },
+  autplus: { nazev: 'čím se autokracie obhajuje', popis: 'čím se autokracie obhajuje', dela: 'Autokracie se obhajuje hlavně rychlostí a pořádkem.' },
+  autminus: { nazev: 'úskalí autokracie', popis: 'úskalí autokracie', dela: 'Úskalí autokracie plyne z toho, že vládce nikdo nekontroluje.' },
+};
+const KLADY = [
+  { k: 'demplus', t: 'Špatnou vládu mohou občané za pár let pokojně vyměnit.', p: 'Bez násilí to jde jen tam, kde jsou svobodné volby.' },
+  { k: 'demplus', t: 'Na chyby vlády smí kdokoli veřejně upozornit.', p: 'Kritika pomáhá chyby najít a opravit.' },
+  { k: 'demplus', t: 'O svá práva se člověk může přít i se státem, a to u nezávislého soudu.', p: 'Soud chrání jednotlivce i proti mocným.' },
+  { k: 'demplus', t: 'Do rozhodování se mohou zapojit lidé s různými názory a zkušenostmi.', p: 'Víc pohledů pomáhá najít řešení přijatelné pro většinu.' },
+  { k: 'demplus', t: 'Kdo se uchází o moc, musí lidem předem vysvětlit, co chce dělat.', p: 'Voliči pak mohou porovnat sliby se skutečností.' },
+  { k: 'demminus', t: 'Než se strany dohodnou na zákonu, může to trvat měsíce.', p: 'Vyjednávání chrání před ukvapeností, ale stojí čas.' },
+  { k: 'demminus', t: 'Politik může voliče zlákat líbivým slibem, který se nedá splnit.', p: 'Uchází se o hlasy, a proto je pokušení slibovat velké. Pomáhá ověřovat si fakta.' },
+  { k: 'demminus', t: 'Když lidé k volbám nechodí, rozhodne za všechny jen malá část.', p: 'Účast ve volbách je na každém, a proto výsledek záleží na zájmu lidí.' },
+  { k: 'demminus', t: 'Žádná strana nezíská většinu a vláda se dlouho nedaří sestavit.', p: 'Více stran znamená více možností, ale také složitější dohodu.' },
+  { k: 'autplus', t: 'Vládce rozhodne během jednoho dne, nikoho se ptát nemusí.', p: 'Rychlost vypadá lákavě, jenže rychle se dá prosadit i omyl.' },
+  { k: 'autplus', t: '„V zemi je klid, nikdo se nehádá,“ tvrdí vládce, který hlasitý nesouhlas trestá.', p: 'Zdánlivý klid tu vzniká ze strachu, ne ze spokojenosti.' },
+  { k: 'autplus', t: 'Vládce může začít velkou stavbu bez dlouhého projednávání s občany.', p: 'Stavba začne brzy, ale lidé, kterým zbourají dům, se nemají jak bránit.' },
+  { k: 'autplus', t: '„Pevná ruka udrží pořádek lépe než věčné debaty,“ říká zastánce vlády jednoho člověka.', p: 'Slib pořádku je častý argument. Neříká ale, kdo ohlídá toho, kdo má „pevnou ruku“.' },
+  { k: 'autminus', t: 'Vládce se obklopí lidmi, kteří mu ze strachu nehlásí špatné zprávy.', p: 'Bez pravdivých informací pak dělá horší rozhodnutí.' },
+  { k: 'autminus', t: 'Vládce přidělí nejlepší místa své rodině a nikdo se nesmí ptát proč.', p: 'Chybí kontrola, a tak je snadné moc zneužít.' },
+  { k: 'autminus', t: 'Když vládce udělá chybu, není nikdo, kdo by ho mohl odvolat.', p: 'Omyl jednoho člověka pak nesou všichni.' },
+  { k: 'autminus', t: 'Kdo veřejně nesouhlasí s vládcem, může přijít o práci nebo o svobodu.', p: 'Lidé se bojí říct svůj názor a chyby zůstávají skryté.' },
+];
+const klady = () => zarad('klady', KLADY, HODNOCENI, 'Co věta popisuje?', '');
+
+/* ---- Monarchie a republika -------------------------------------------------------------------- */
+const FORMY = {
+  absolutni: { popis: 'absolutní monarchie', dela: 'V absolutní monarchii vládne panovník sám a žádná ústava ani parlament ho neomezují.' },
+  konstitucni: { popis: 'konstituční monarchie', dela: 'V konstituční monarchii je hlavou státu panovník, ale jeho moc omezuje ústava a zákony tvoří parlament.' },
+  republika: { popis: 'republika', dela: 'V republice není panovník: hlavou státu je prezident zvolený na určitou dobu.' },
+};
+const STATY = [
+  { k: 'absolutni', t: 'Král sám vydává zákony, vybírá daně, jak chce, a rozhoduje i jako soudce.', p: 'Veškerou moc má král.' },
+  { k: 'absolutni', t: 'Francouzský král Ludvík XIV. vládl bez parlamentu, který by ho mohl omezit.', p: 'Právě jeho vláda bývá v dějepise vzorovým příkladem.' },
+  { k: 'absolutni', t: 'Císař zdědil trůn, ústavu země nemá a ministři jen plní jeho příkazy.', p: 'Panovníka nic neomezuje.' },
+  { k: 'absolutni', t: 'Královna rozpustila radu šlechty a prohlásila, že odteď rozhoduje jen ona.', p: 'Zůstala jediným zdrojem moci.' },
+  { k: 'konstitucni', t: 'Král slavnostně otevírá parlament, ale zákony schvalují zvolení poslanci.', p: 'Panovník zemi zastupuje, rozhoduje parlament.' },
+  { k: 'konstitucni', t: 'Trůn se dědí, zemi však řídí vláda, která odpovídá parlamentu.', p: 'Dědičná hlava státu a volený parlament tu fungují vedle sebe.' },
+  { k: 'konstitucni', t: 'Královna podepisuje zákony, ale podle ústavy je sama měnit nesmí.', p: 'Její moc omezuje ústava.' },
+  { k: 'konstitucni', t: 'Panovník přísahá, že bude dodržovat ústavu, a předsedu vlády určí výsledek voleb.', p: 'Panovník je vázaný ústavou.' },
+  { k: 'republika', t: 'Hlavu státu volí na pět let přímo občané.', p: 'Hlava státu nedědí trůn, ale získá funkci ve volbách.' },
+  { k: 'republika', t: 'Prezidenta volí parlament a po skončení období nastoupí někdo jiný.', p: 'I když nevolí přímo občané, jde o volenou hlavu státu na omezenou dobu.' },
+  { k: 'republika', t: 'Československo si v roce 1918 zvolilo do čela prezidenta T. G. Masaryka.', p: 'Po vzniku samostatného státu už v jeho čele nestál císař.' },
+  { k: 'republika', t: 'Po odchodu krále ze země vznikla nová ústava a do čela státu byl zvolen prezident.', p: 'Panovníka nahradila volená hlava státu.' },
+];
+const PRAVDY = [
+  { v: true, t: 'Konstituční monarchie může být demokratická.', p: 'Hlava státu se sice dědí, ale rozhodují zvolení zástupci a platí ústava.' },
+  { v: false, t: 'Každá republika je demokracie.', p: 'Republika znamená jen to, že v čele není panovník. I diktátor si může říkat prezident.' },
+  { v: false, t: 'Monarchie je totéž co autokracie.', p: 'Záleží na moci panovníka. V konstituční monarchii ho omezuje ústava a parlament.' },
+  { v: true, t: 'V antických Athénách hlasovali občané o důležitých věcech přímo.', p: 'Byla to přímá demokracie, ale jen pro svobodné muže s občanstvím.' },
+  { v: false, t: 'V antických Athénách směli hlasovat všichni obyvatelé města.', p: 'Ženy, otroci a cizinci hlasovat nesměli.' },
+  { v: true, t: 'Referendum je příklad přímé demokracie.', p: 'Občané v něm rozhodují o konkrétní otázce sami, ne přes zástupce.' },
+  { v: false, t: 'V zastupitelské demokracii hlasují občané sami o každém zákonu.', p: 'O zákonech hlasují zástupci, které si občané zvolili.' },
+  { v: true, t: 'V konstituční monarchii je panovník vázaný ústavou.', p: 'Právě podle toho se jmenuje: konstituce je jiné slovo pro ústavu.' },
+];
+function forma() {
+  if (Math.random() < 0.6) return zarad('forma', STATY, FORMY, 'Jaká je to forma státu?', '');
+  const q = lizni('pravdy', PRAVDY);
+  return {
+    druh: 'Pravda, nebo ne?', text: q.t, trida: 'dve',
+    moznosti: [{ klic: 'ano', popis: 'pravda' }, { klic: 'ne', popis: 'nepravda' }],
+    spravny: q.v ? 'ano' : 'ne', ok: `✅ ${q.v ? 'Pravda' : 'Nepravda'}. ${q.p}`,
+    chyby: { [q.v ? 'ne' : 'ano']: `Ne, tvrzení je ${q.v ? 'pravdivé' : 'nepravdivé'}. ${q.p}` },
+  };
+}
+
+/* ---- Občanská společnost ------------------------------------------------------------------------ */
+const SFERY = {
+  obcane: { popis: 'občanská společnost', dela: 'Občanská společnost jsou lidé, kteří se dobrovolně spojí kvůli společnému zájmu, ne kvůli zisku.' },
+  stat: { popis: 'stát a samospráva', dela: 'Stát a samospráva jednají prostřednictvím úřadů a volených orgánů podle zákona.' },
+  trh: { popis: 'podnikání', dela: 'Podnikání má za cíl zisk: někdo prodává zboží nebo službu.' },
+};
+const CINNOSTI = [
+  { k: 'obcane', t: 'Sousedé založili spolek a sami vysadili stromořadí.', p: 'Spojili se dobrovolně kvůli společné věci.' },
+  { k: 'obcane', t: 'Studenti sbírají podpisy pod petici za bezpečný přechod u školy.', p: 'Petici může podat kdokoli, kdo chce něco změnit.' },
+  { k: 'obcane', t: 'Dobrovolní hasiči pořádají pro vesnici dětský den.', p: 'Spolek pořádá akci ve volném čase a pro ostatní.' },
+  { k: 'obcane', t: 'Dobrovolnice chodí předčítat pacientům v nemocnici.', p: 'Pomáhá z vlastní vůle a bez nároku na mzdu.' },
+  { k: 'obcane', t: 'Turistický oddíl každé jaro uklízí okolí potoka.', p: 'Členy oddílu nikdo nenutí ani neplatí.' },
+  { k: 'obcane', t: 'Lidé uspořádali veřejnou sbírku pro rodinu, které vyhořel dům.', p: 'Lidé pomáhají druhým z vlastního popudu.' },
+  { k: 'obcane', t: 'Rodiče žáků založili spolek, který pomáhá škole s jarmarkem.', p: 'Spolek rodičů je dobrovolné sdružení.' },
+  { k: 'stat', t: 'Zastupitelstvo obce schválilo nový územní plán.', p: 'Zastupitelstvo je volený orgán obce.' },
+  { k: 'stat', t: 'Úřad vydal paní Novotné nový občanský průkaz.', p: 'Doklady smí vydávat jen úřad.' },
+  { k: 'stat', t: 'Policie řídí provoz u nehody.', p: 'Policie je státní sbor a jedná podle zákona.' },
+  { k: 'stat', t: 'Ministerstvo zveřejnilo pravidla přijímacích zkoušek.', p: 'Ministerstvo je součástí státní správy.' },
+  { k: 'stat', t: 'Finanční úřad vybírá daně.', p: 'Daně ukládá zákon a vybírá je státní úřad.' },
+  { k: 'stat', t: 'Krajský úřad vyhlásil uzavírku silnice kvůli opravě mostu.', p: 'O uzavírce rozhoduje úřad podle zákona.' },
+  { k: 'trh', t: 'Pekárna otevřela v sousední ulici druhou prodejnu.', p: 'Pekárna chce prodávat víc a vydělat.' },
+  { k: 'trh', t: 'Firma pronajímá lyže a účtuje si za den půjčovné.', p: 'Za službu se platí a firma má zisk.' },
+  { k: 'trh', t: 'Grafička vytvořila kavárně logo a poslala jí fakturu.', p: 'Jde o placenou práci na zakázku.' },
+  { k: 'trh', t: 'Kino zdražilo vstupné na večerní promítání.', p: 'Kino si ceny určuje jako podnikatel.' },
+  { k: 'trh', t: 'Obchod vyhlásil výprodej zimních bund.', p: 'Obchod se zbavuje zásob, aby získal peníze.' },
+];
+const obcan = () => zarad('obcan', CINNOSTI, SFERY, 'Kam tahle činnost patří?', '');
+
+/* ---- Hlasování -------------------------------------------------------------------------------------- */
+// „ze“ před čísly, která se čtou od s, š nebo č (ze sta, ze šestnácti, ze čtyřiceti)
+const zeCisla = (n, t = n) => (/^(4|6|7|1[467]$|1\d\d$)/.test(String(n)) ? 'ze ' : 'z ') + t;
+const hlasu = n => Uloha.tvar(n, 'hlas', 'hlasy', 'hlasů');
+const KOHO = ['zastupitelů', 'členů spolku', 'žáků', 'členů oddílu', 'poslanců vymyšleného státu'];
+const VEC = ['návrh na nové hřiště', 'změnu pravidel spolku', 'návrh na společný výlet', 'návrh rozpočtu', 'návrh na sázení stromů'];
+const tabulka = r => `<div class="hlasy">${r.map(([a, b]) => `<div><span>${a}</span><span>${b}</span></div>`).join('')}</div>`;
+
+// kolik hlasů je nejméně potřeba
+function kolikHlasu() {
+  const n = 5 * Uloha.nahodneCislo(3, 20);            // násobek pěti, aby tři pětiny vyšly celé
+  const tri = Math.random() < 0.5;
+  const pul = Math.floor(n / 2) + 1, petiny = n * 3 / 5;
+  const s = tri ? petiny : pul;
+  const kdo = Uloha.nahodne(KOHO);
+  const kand = tri
+    ? [[pul, `Ne. ${pul} je nejmenší nadpoloviční většina. Tři pětiny jsou víc: ${n} : 5 × 3.`],
+      [petiny + 1, `Ne, o jeden hlas míň stačí. Tři pětiny ${zeCisla(n)} jsou přesně ${petiny} a pravidlo říká „aspoň“.`],
+      [n, 'Ne. To by museli hlasovat pro úplně všichni – byla by to jednomyslnost.'],
+      [n / 5, `Ne. ${n / 5} je jen jedna pětina. Tu ještě vynásob třemi.`]]
+    : [[petiny, `Ne. ${petiny} jsou tři pětiny ${zeCisla(n)}. K nadpoloviční většině stačí míň.`],
+      [pul - 1, n % 2 === 0 ? `Ne. ${pul - 1} je přesně polovina. Je potřeba víc než polovina.` : `Ne. ${pul - 1} je míň než polovina ${zeCisla(n)}, druhá strana by měla víc.`],
+      [n, 'Ne. To by museli hlasovat pro úplně všichni – byla by to jednomyslnost.'],
+      [pul + 1, `Ne, o jeden hlas míň stačí. Víc než polovina ${zeCisla(n)} je už ${pul}.`]];
+  const videno = new Set([s]);
+  const jine = Uloha.zamichej(kand).filter(([x]) => !videno.has(x) && videno.add(x)).slice(0, 3);
+  const chyby = {};
+  jine.forEach(([x, proc]) => { chyby[String(x)] = proc; });
+  return {
+    druh: 'Kolik hlasů je nejméně potřeba?',
+    text: `Hlasuje všech ${n} ${kdo}. Návrh projde, když pro něj zvedne ruku ${tri ? 'aspoň třípětinová' : 'nadpoloviční'} většina všech. Kolik hlasů nejméně stačí?`,
+    trida: 'velke', moznosti: [s, ...jine.map(j => j[0])].sort((a, b) => a - b).map(x => ({ klic: String(x), popis: String(x) })),
+    spravny: String(s), chyby,
+    ok: tri ? `✅ ${n} : 5 = ${n / 5} a ${n / 5} × 3 = ${petiny}. Stačí ${hlasu(petiny)}.`
+      : `✅ Polovina ${zeCisla(n)} je ${Uloha.cislo(n / 2)}, víc než polovina je tedy nejméně ${hlasu(pul)}.`,
+  };
+}
+
+// prošel návrh?
+function proslo() {
+  const n = 5 * Uloha.nahodneCislo(4, 20);
+  const tri = Math.random() < 0.5;
+  const s = tri ? n * 3 / 5 : Math.floor(n / 2) + 1;
+  const ano = Math.random() < 0.5;
+  const pro = ano ? s + Uloha.nahodneCislo(0, 3) : s - Uloha.nahodneCislo(1, 3);
+  const zdrzelo = Uloha.nahodneCislo(0, Math.min(4, n - pro));
+  const proc = `${velke(zeCisla(n))} je ${tri ? 'třípětinová' : 'nadpoloviční'} většina nejméně ${s}, pro hlasovalo ${pro}.`;
+  return {
+    druh: 'Prošel návrh?',
+    text: `Hlasuje se o věci: ${Uloha.nahodne(VEC)}. Potřeba je ${tri ? 'aspoň třípětinová' : 'nadpoloviční'} většina všech.`,
+    extra: tabulka([['všech hlasujících', n], ['pro', pro], ['proti', n - pro - zdrzelo], ['zdrželo se', zdrzelo]]),
+    trida: 'dve', moznosti: [{ klic: 'ano', popis: 'návrh prošel' }, { klic: 'ne', popis: 'návrh neprošel' }],
+    spravny: ano ? 'ano' : 'ne', ok: `✅ ${proc} Návrh ${ano ? 'prošel' : 'neprošel'}.`,
+    chyby: { [ano ? 'ne' : 'ano']: ano ? `Ne, hlasů bylo dost. ${proc}`
+      : `Ne, hlasů bylo málo. ${proc}${pro > n - pro - zdrzelo ? ' Nestačí mít víc hlasů než „proti“, počítá se ze všech.' : ''}` },
+  };
+}
+
+// tři kandidáti: relativní × nadpoloviční většina
+function kandidati() {
+  const jmena = Uloha.zamichej(['Adéla', 'Marek', 'Tereza', 'Jakub', 'Nikola', 'Štěpán']).slice(0, 3);
+  const nad = Math.random() < 0.5;
+  let a, b, c;
+  do {
+    a = Uloha.nahodneCislo(9, 18); b = Uloha.nahodneCislo(5, a - 1); c = Uloha.nahodneCislo(2, b);
+  } while ((a > b + c) !== nad || a === b + c);
+  const n = a + b + c;
+  const radky = Uloha.zamichej([[jmena[0], a], [jmena[1], b], [jmena[2], c]]);
+  const pul = Math.floor(n / 2) + 1;
+  const druhe = Math.random() < 0.5;       // druhé kolo se koná, když nikdo nemá nadpoloviční většinu
+  if (druhe) {
+    return {
+      druh: 'Volba předsedy třídy', text: 'Zvolen je v prvním kole jen ten, kdo získá víc než polovinu hlasů. Jak volba dopadla?',
+      extra: tabulka(radky.map(([j, h]) => [j, hlasu(h)])), trida: '',
+      moznosti: Uloha.zamichej([{ klic: 'ano', popis: `vyhrává ${jmena[0]}` }, { klic: 'ne', popis: 'je potřeba druhé kolo' }, { klic: 'druhy', popis: `vyhrává ${jmena[1]}` }]),
+      spravny: nad ? 'ano' : 'ne',
+      ok: nad ? `✅ Hlasů je celkem ${n}, víc než polovina je ${pul}. ${jmena[0]} má ${hlasu(a)}, a tak vítězí hned.`
+        : `✅ Hlasů je celkem ${n}, víc než polovina je ${pul}. ${jmena[0]} má jen ${hlasu(a)}, rozhodne druhé kolo.`,
+      chyby: {
+        ano: `Ne. ${jmena[0]} má sice nejvíc hlasů, ale jen ${a} ${zeCisla(n)}. K nadpoloviční většině je potřeba ${pul}.`,
+        ne: `Ne, druhé kolo netřeba. ${jmena[0]} má ${a} ${zeCisla(n)} hlasů, a to je víc než polovina.`,
+        druhy: `Ne. ${jmena[1]} má jen ${hlasu(b)}, ${jmena[0]} má víc.`,
+      },
+    };
+  }
+  return {
+    druh: 'Volba předsedy třídy', text: 'Vyhrává ten, kdo má nejvíc hlasů (relativní většina). Jak volba dopadla?',
+    extra: tabulka(radky.map(([j, h]) => [j, hlasu(h)])), trida: '',
+    moznosti: [...radky.map(([j]) => ({ klic: j, popis: `vyhrává ${j}` })), { klic: 'nikdo', popis: 'není zvolen nikdo' }],
+    spravny: jmena[0], ok: `✅ ${jmena[0]} má nejvíc hlasů (${a} ${zeCisla(n)}). U relativní většiny nemusí jít o víc než polovinu.`,
+    chyby: {
+      [jmena[1]]: `Ne. ${jmena[1]} má ${hlasu(b)}, ale ${jmena[0]} jich má ${a}.`,
+      [jmena[2]]: `Ne. ${jmena[2]} má ${hlasu(c)}, ale ${jmena[0]} jich má ${a}.`,
+      nikdo: `Ne. Víc než polovina hlasů se tu nevyžaduje, stačí mít nejvíc: ${jmena[0]} má ${a}.`,
+    },
+  };
+}
+const hlasovani = () => Uloha.nahodne([kolikHlasu, proslo, kandidati])();
+
+const GENERATORY = { rezimstatu, znak, klady, forma, obcan, hlasovani };
+
+/* ---- zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span>
+    <div class="situace${q.kratka ? ' kratka' : ''}">${pevne(q.text)}</div>${q.extra || ''}</div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti.map(m => ({ ...m, popis: pevne(m.popis) })), spravnyKlic: q.spravny,
+    zpravaOk: pevne(q.ok), zpravaChyba: k => pevne(q.chyby[k] || 'Ještě ne – zkus jinou možnost.'),
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => napoprve ? 2600 : 4200,
+  });
+  p.appendChild(odezva);
+}
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

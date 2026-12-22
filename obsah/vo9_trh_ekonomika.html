@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trh a ekonomika</title>
+  <meta name="description" data-kat content="Trh a ekonomika: Potřeby a vzácnost, nabídka a poptávka, konkurence a monopol, inflace, daně, mzda, nezaměstnanost a HDP. Interaktivní lekce – Výchova k občanství, 9. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Trh a ekonomika – Metodus">
+  <meta property="og:description" content="Trh a ekonomika: Potřeby a vzácnost, nabídka a poptávka, konkurence a monopol, inflace, daně, mzda, nezaměstnanost a HDP. Interaktivní lekce – Výchova k občanství, 9. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.45; max-width: 640px; overflow-wrap: anywhere; }
+    .situace.kratka { font-size: var(--pismo-xl); }
+    .moznosti button { max-width: 100%; white-space: normal; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
+    .moznosti.dlouhe button { max-width: none; }
+    .napoveda a { color: var(--accent); }
+    .plocha .graf { display: block; width: 440px; max-width: 100%; height: auto; }
+    .graf .mrizka { stroke: var(--border); stroke-width: 1; fill: none; }
+    .graf .stupen { font-size: 13px; font-weight: 500; fill: var(--text-muted); }
+    .graf .vpravo { text-anchor: end; }
+    .trh { margin: var(--m4) 0; padding-top: var(--m3); border-top: 1px solid var(--border); }
+    .trh h3 { font-size: var(--pismo-l); margin: 0 0 var(--m1); }
+    .trh-dvoj { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: var(--m5); align-items: center; }
+    .trh-dvoj .graf { width: 100%; }
+    .trh-ovl { display: grid; gap: var(--m1); }
+    .trh-ovl label { font-weight: 600; font-size: var(--pismo-m); }
+    .trh-ovl output { font-weight: 500; color: var(--text-muted); }
+    .trh-ovl input[type="range"] { width: 100%; min-height: 40px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+    .trh-stav { min-height: 5.2em; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elevated); font-size: var(--pismo-s); }
+    .trh-tl { display: flex; flex-wrap: wrap; gap: var(--m2); }
+    .trh-tl button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg-panel); color: var(--text); font: inherit; font-size: var(--pismo-s); font-weight: 600; cursor: pointer; }
+    .trh-tl button:hover { border-color: var(--accent); }
+    .trh-tl button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 820px) { .trh-dvoj { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Trh a ekonomika</h1>
+  <p class="podtitul">Potřeby a vzácnost, nabídka a poptávka, konkurence a monopol, inflace, daně, mzda, nezaměstnanost a HDP.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak funguje trh a co do něj vnáší stát</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Lidé mají <b>potřeby</b>, ale peněz, času i surovin je omezeně. Té omezenosti se říká <b>vzácnost</b> a kvůli ní
+            si musíme vybírat. <b>Trh</b> je místo (i na internetu), kde se potkávají kupující a prodávající.</p>
+          <p><b>Poptávka</b> ukazuje, kolik zboží chtějí lidé při různých cenách koupit: když cena roste, chtějí ho méně.
+            <b>Nabídka</b> ukazuje, kolik ho chtějí firmy prodat: při vyšší ceně víc. Tam, kde se obě množství rovnají,
+            vzniká <b>rovnovážná cena</b>.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Schéma: domácnosti dávají firmám práci a peníze za zboží, firmy dávají domácnostem mzdy a zboží. Domácnosti i firmy platí daně státu a stát jim poskytuje veřejné služby."><rect class="a" x="8" y="22" width="104" height="66" rx="8"/><text x="60" y="60">domácnosti</text><rect class="b" x="248" y="22" width="104" height="66" rx="8"/><text x="300" y="60">firmy</text><rect class="g" x="128" y="164" width="104" height="44" rx="8"/><text x="180" y="191">stát</text><path class="la" d="M118 42H240M232 35l9 7l-9 7"/><text class="tm" x="180" y="32">práce, platby</text><path class="lb" d="M242 70H120M128 63l-9 7l9 7"/><text class="tm" x="180" y="86">mzdy, zboží</text><path class="c" d="M60 94V186H122M114 179l8 7l-8 7M300 94V186H238M246 179l-8 7l8 7"/><text class="tm l" x="68" y="142">daně</text><text class="tm" x="276" y="142">daně</text><path class="c d" d="M180 158V130"/><path class="c" d="M173 138l7-8l7 8"/><text class="tm" x="180" y="122">veřejné služby</text></svg>
+          <figcaption>Peníze v ekonomice obíhají mezi domácnostmi, firmami a státem.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Konkurence a monopol</h3><p>Když prodává víc firem, musí se o zákazníka snažit cenou i kvalitou. <b>Monopol</b> má jediný prodávající: zákazník nemá kam odejít. Tajná dohoda firem o cenách (<b>kartel</b>) je zakázaná.</p></article>
+        <article class="vyklad-karta"><h3>Inflace</h3><p>Celkový růst cen. Za stejné peníze koupíš méně, klesá jejich <b>kupní síla</b>. Zdražení jediné věci ještě inflace není.</p></article>
+        <article class="vyklad-karta"><h3>Mzda a daně</h3><p>Z <b>hrubé mzdy</b> se odečte sociální a zdravotní pojištění a daň z příjmu. Na účet přijde <b>čistá mzda</b>. Z daní se platí třeba školy, silnice nebo policie.</p></article>
+        <article class="vyklad-karta"><h3>Nezaměstnanost a HDP</h3><p><b>Nezaměstnaný</b> je ten, kdo práci nemá, ale hledá ji a může nastoupit. <b>HDP</b> je hodnota všech konečných výrobků a služeb, které v zemi vzniknou za určité období, obvykle za rok.</p></article>
+      </div>
+      <section class="trh" aria-labelledby="trhNadpis">
+        <h3 id="trhNadpis">Zkus si to: limonáda na školním jarmarku</h3>
+        <p>Posuň cenu a sleduj, kdy limonáda zbývá a kdy se na někoho nedostane. Potom změň poptávku (třeba horko) nebo nabídku (třeba víc stánků).</p>
+        <div class="trh-dvoj">
+          <div id="trhGraf"></div>
+          <div class="trh-ovl">
+            <label for="trhCena">Cena: <output id="trhCenaV"></output></label>
+            <input type="range" id="trhCena" min="4" max="56" step="1" value="40">
+            <label for="trhPopt">Poptávka: <output id="trhPoptV"></output></label>
+            <input type="range" id="trhPopt" min="-40" max="40" step="4" value="0">
+            <label for="trhNab">Nabídka: <output id="trhNabV"></output></label>
+            <input type="range" id="trhNab" min="-40" max="40" step="4" value="0">
+            <p class="trh-stav" id="trhStav" role="status"></p>
+            <div class="trh-tl"><button type="button" id="trhRovn">Nastavit rovnovážnou cenu</button><button type="button" id="trhZnovu">Od začátku</button></div>
+          </div>
+        </div>
+      </section>
+      <aside class="zapamatuj">Cena je nad rovnováhou → zboží zbývá (přebytek). Pod rovnováhou → zboží chybí (nedostatek). Větší poptávka cenu zvedá, větší nabídka ji sráží.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: kolik si koupíš po inflaci</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Máš našetřeno 1&nbsp;000&nbsp;Kč a sešit stojí 20&nbsp;Kč. Za několik let ceny vzrostly o 25&nbsp;%, tvoje peníze ležely celou dobu v šuplíku. Kolik sešitů koupíš teď?</p>
+      <ol class="kroky">
+        <li><b>Dřív:</b> 1&nbsp;000 : 20 = <b>50 sešitů</b>.</li>
+        <li><b>O kolik sešit zdražil:</b> 25&nbsp;% z 20&nbsp;Kč je 5&nbsp;Kč.</li>
+        <li><b>Nová cena:</b> 20 + 5 = <b>25&nbsp;Kč</b>.</li>
+        <li><b>Teď:</b> 1&nbsp;000 : 25 = <b>40 sešitů</b>.</li>
+        <li><b>Porovnám:</b> v šuplíku je pořád tisícovka, ale koupím o 10 sešitů méně. Kupní síla klesla o pětinu, tedy o 20&nbsp;% – ne o 25&nbsp;%.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Koupíš 40 sešitů místo 50. Částka se nezměnila, ale její kupní síla klesla.</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="graf" class="active">Graf trhu</button>
+    <button data-rezim="cena">Co se stane s cenou</button>
+    <button data-rezim="soutez">Konkurence a monopol</button>
+    <button data-rezim="inflace">Inflace</button>
+    <button data-rezim="dane">Daně, mzda a práce</button>
+    <button data-rezim="pojmy">Pojmy</button>
+  </div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Poptávka</b> – kolik chtějí lidé koupit (vyšší cena → méně). <b>Nabídka</b> – kolik chtějí firmy prodat (vyšší cena → víc).
+    <b>Rovnovážná cena:</b> obě množství se rovnají. Cena nad ní → <b>přebytek</b>, pod ní → <b>nedostatek</b>.
+    <b>Poptávka roste</b> → cena roste; <b>nabídka roste</b> → cena klesá.
+    <b>Inflace</b> snižuje kupní sílu peněz: nová cena = stará cena + procenta z ní.
+    <b>Čistá mzda</b> = hrubá mzda − sociální a zdravotní pojištění − daň z příjmu.
+    <b>HDP</b> – hodnota konečných výrobků a služeb vzniklých v zemi za určité období.
+    Navazuje na <a href="vo9_penize_spotrebitel.html">Peníze, hospodaření a spotřebitel</a> a <a href="vo8_pravo_smlouvy.html">Právo, smlouvy a odpovědnost</a>.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_vo9_trh_ekonomika', $('skore'));
+let rezim = 'graf';
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+// čísla se nesmějí zalomit uprostřed ani odtrhnout od jednotky
+const pevne = t => t.replace(/(\d) (?=\d{3}(?!\d)|Kč|%|let|ks)/g, '$1\u00a0');
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    // nový balíček nesmí začít položkou, kterou ten minulý skončil
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* Zařazení do skupiny: položka { t: text, k: skupina, p: proč, ne: vlastní vysvětlení k záměně }.
+   Skupina { popis, dela } – „dela“ říká, co do ní patří, a skládá se z ní vysvětlení chyby. */
+function zarad(jmeno, banka, skupiny, druh, trida) {
+  const q = lizni(jmeno, banka);
+  const chyby = {};
+  for (const k of Object.keys(skupiny)) {
+    if (k !== q.k) chyby[k] = (q.ne && q.ne[k]) || `Ne. ${skupiny[k].dela} ${q.p}`;
+  }
+  return {
+    druh, text: q.t, trida,
+    moznosti: Object.keys(skupiny).map(k => ({ klic: k, popis: skupiny[k].popis })),
+    spravny: q.k, ok: `✅ ${velke(skupiny[q.k].nazev || skupiny[q.k].popis)}. ${q.p}`, chyby,
+  };
+}
+
+/* Pojmy oběma směry: { p: pojem, v: význam }. Dvojice v zákazu se nesmějí potkat v jedné nabídce. */
+function pojem(jmeno, banka, zakaz) {
+  const q = lizni(jmeno, banka);
+  const smi = x => !zakaz.some(([a, b]) => (a === q.p && b === x.p) || (b === q.p && a === x.p));
+  const jine = Uloha.zamichej(banka.filter(x => x !== q && smi(x))).slice(0, 3);
+  const naVyznam = Math.random() < 0.6;
+  const chyby = {};
+  jine.forEach(x => { chyby[x.p] = naVyznam ? `Ne – tak se popisuje pojem „${x.p}“.` : `Ne – ${x.p}: ${x.v}.`; });
+  return {
+    druh: naVyznam ? 'Co znamená tento pojem?' : 'Který pojem odpovídá popisu?',
+    text: naVyznam ? velke(q.p) : velke(q.v) + '.', kratka: naVyznam, trida: naVyznam ? 'dlouhe' : '',
+    moznosti: Uloha.zamichej([q, ...jine]).map(x => ({ klic: x.p, popis: naVyznam ? x.v : x.p })),
+    spravny: q.p, ok: `✅ ${velke(q.p)}: ${q.v}.`, chyby,
+  };
+}
+
+/* ---- model trhu: poptávka = D − 2 × cena, nabídka = S + 2 × cena --------------------------- */
+// tisíce s pevnou mezerou jako ve výkladu (1 000)
+const tis = n => Number.isInteger(n) ? String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0') : Uloha.cislo(n);
+const kc = n => tis(n) + '\u00a0Kč';
+// „ze“ před čísly, která se čtou od s, š nebo č (ze sta, ze šestnácti, ze čtyřiceti)
+const zeCisla = (n, t = n) => (/^(4|6|7|1[467]$|1\d\d$)/.test(String(n)) ? 'ze ' : 'z ') + t;
+const kusy = n => Uloha.tvar(n, 'kus', 'kusy', 'kusů');
+const chteji = (m, cena) => Math.max(0, m.D - 2 * cena);
+const nabizeji = (m, cena) => Math.max(0, m.S + 2 * cena);
+const rovnovaha = m => (m.D - m.S) / 4;
+
+/* Graf: vodorovně množství 0–120 kusů, svisle cena 0–60 Kč. */
+function nakresli(m, cena, popis) {
+  const x = q => 50 + 2.4 * q, y = p => 222 - 3 * p;
+  let s = `<svg class="schema graf" viewBox="0 0 360 272" role="img" aria-label="${popis}">`;
+  for (let q = 0; q <= 120; q += 10) s += `<path class="mrizka" d="M${x(q)} ${y(0)}V${y(60)}"/>`;
+  for (let p = 0; p <= 60; p += 5) s += `<path class="mrizka" d="M${x(0)} ${y(p)}H${x(120)}"/>`;
+  for (let q = 0; q <= 120; q += 20) s += `<text class="stupen" x="${x(q)}" y="240">${q}</text>`;
+  for (let p = 0; p <= 60; p += 10) s += `<text class="stupen vpravo" x="43" y="${y(p) + 4.5}">${p}</text>`;
+  s += `<path class="c" d="M${x(0)} ${y(60)}V${y(0)}H${x(120)}"/><text class="stupen" x="194" y="261">množství (kusy)</text>`;
+  // úsečky oříznuté na rozsah grafu
+  const usek = f => {
+    const body = [];
+    for (let p = 0; p <= 60; p += 1) { const q = f(p); if (q >= 0 && q <= 120) body.push([q, p]); }
+    const [a, b] = [body[0], body[body.length - 1]];
+    return `M${x(a[0])} ${y(a[1])}L${x(b[0])} ${y(b[1])}`;
+  };
+  s += `<path class="la" d="${usek(p => m.D - 2 * p)}"/><path class="lb" d="${usek(p => m.S + 2 * p)}"/>`;
+  if (cena !== null) {
+    s += `<path class="c d" d="M${x(0)} ${y(cena)}H${x(120)}"/>`;
+    for (const q of new Set([chteji(m, cena), nabizeji(m, cena)])) if (q <= 120) s += `<circle class="p" cx="${x(q)}" cy="${y(cena)}" r="5"/>`;
+  }
+  s += '<text class="stupen l" x="8" y="21">cena (Kč)</text><path class="la" d="M98 17H122"/><text class="l" x="128" y="21">poptávka</text>'
+    + '<path class="lb" d="M212 17H236"/><text class="l" x="242" y="21">nabídka</text>';
+  return s + '</svg>';
+}
+
+/* ---- pokus s posuvníky ve výkladu ------------------------------------------------------------- */
+function prekresliTrh() {
+  const cena = +$('trhCena').value, dp = +$('trhPopt').value, dn = +$('trhNab').value;
+  const m = { D: 120 + dp, S: dn };
+  const r = rovnovaha(m), q = chteji(m, r), d = chteji(m, cena), n = nabizeji(m, cena);
+  const slovy = v => v === 0 ? 'běžná' : v > 0 ? 'větší než obvykle' : 'menší než obvykle';
+  $('trhCenaV').textContent = kc(cena);
+  $('trhPoptV').textContent = slovy(dp);
+  $('trhNabV').textContent = slovy(dn);
+  const zaver = d === n ? 'Obě množství se rovnají, trh je v rovnováze.'
+    : d < n ? `Přebytek: ${kusy(n - d)} zbude neprodaných. Prodávající budou cenu nejspíš snižovat.`
+      : `Nedostatek: ${kusy(d - n)} chybí. Cena bude mít sklon růst.`;
+  $('trhStav').textContent = `Kupující chtějí ${kusy(d)}, prodávající nabízejí ${kusy(n)}. ${zaver} (Rovnovážná cena je teď ${kc(r)} a prodá se ${kusy(q)}.)`;
+  $('trhGraf').innerHTML = nakresli(m, cena, `Graf nabídky a poptávky. Rovnovážná cena ${r} Kč, zvolená cena ${cena} Kč.`);
+}
+for (const id of ['trhCena', 'trhPopt', 'trhNab']) $(id).addEventListener('input', prekresliTrh);
+$('trhRovn').addEventListener('click', () => {
+  $('trhCena').value = rovnovaha({ D: 120 + +$('trhPopt').value, S: +$('trhNab').value });
+  prekresliTrh();
+});
+$('trhZnovu').addEventListener('click', () => {
+  $('trhCena').value = 40; $('trhPopt').value = 0; $('trhNab').value = 0;
+  prekresliTrh();
+});
+prekresliTrh();
+
+/* ---- Graf trhu ----------------------------------------------------------------------------------- */
+const ZBOZI = ['limonáda na jarmarku', 'domácí koláče', 'ručně dělané náramky', 'jahody v košíčku', 'vánoční ozdoby', 'popcorn v kině'];
+// možnosti z čísel: vyřadí opakování i hodnotu rovnou správné odpovědi
+function cisla(s, kandidati, popis) {
+  const videno = new Set([s]);
+  const jine = kandidati.filter(([x]) => x > 0 && !videno.has(x) && videno.add(x)).slice(0, 3);
+  const chyby = {};
+  jine.forEach(([x, proc]) => { chyby[String(x)] = `Ne. ${proc}`; });
+  return { moznosti: [s, ...jine.map(j => j[0])].sort((a, b) => a - b).map(x => ({ klic: String(x), popis: popis(x) })), spravny: String(s), chyby };
+}
+function graf() {
+  let r, m, q;
+  do {
+    r = 5 * Uloha.nahodneCislo(4, 8);
+    const D = 10 * Uloha.nahodneCislo(10, 16);
+    m = { D, S: D - 4 * r }; q = D - 2 * r;
+  } while (q < 40 || q > 90);
+  const zbozi = velke(Uloha.nahodne(ZBOZI));
+  const typ = Uloha.nahodne(['cena', 'stav', 'stav', 'rozdil', 'prodej']);
+  if (typ === 'cena') {
+    const veta = p => {
+      const d = chteji(m, p), n = nabizeji(m, p);
+      return `Při ceně ${kc(p)} chtějí lidé ${kusy(d)}, ale nabízí se ${kusy(n)}. Hledej průsečík obou čar.`;
+    };
+    return {
+      druh: zbozi, text: 'Jaká je rovnovážná cena?', trida: 'velke',
+      extra: nakresli(m, null, `Graf: čára poptávky klesá, čára nabídky roste. Při ceně ${r - 10} Kč lidé chtějí ${chteji(m, r - 10)} kusů a nabízí se ${nabizeji(m, r - 10)}, při ceně ${r + 10} Kč chtějí ${chteji(m, r + 10)} a nabízí se ${nabizeji(m, r + 10)}.`),
+      ...cisla(r, Uloha.zamichej([r - 10, r + 10, r - 5, r + 5, r + 15]).map(p => [p, veta(p)]), kc),
+      ok: `✅ Čáry se protínají při ceně ${kc(r)}. Lidé tu chtějí koupit přesně tolik, kolik se nabízí: ${kusy(q)}.`,
+    };
+  }
+  const posun = typ === 'stav' ? Uloha.nahodne([-10, -5, 0, 5, 10]) : Uloha.nahodne([-10, -5, 5, 10]);
+  const p = r + posun, d = chteji(m, p), n = nabizeji(m, p);
+  const extra = nakresli(m, p, `Graf nabídky a poptávky s vyznačenou cenou ${p} Kč. Poptávané množství je ${d} kusů, nabízené ${n} kusů.`);
+  const fakta = `Při ceně ${kc(p)} chtějí lidé ${kusy(d)} a nabízí se ${kusy(n)}.`;
+  if (typ === 'stav') {
+    const s = d === n ? 'rovnovaha' : d < n ? 'prebytek' : 'nedostatek';
+    const chyby = {
+      prebytek: `Ne. Přebytek nastane, když se nabízí víc, než lidé chtějí. ${fakta}`,
+      nedostatek: `Ne. Nedostatek nastane, když lidé chtějí víc, než se nabízí. ${fakta}`,
+      rovnovaha: `Ne. V rovnováze by se obě množství rovnala. ${fakta}`,
+    };
+    delete chyby[s];
+    return {
+      druh: zbozi, text: `Prodejci nastavili cenu ${kc(p)} (čárkovaně). Co na trhu nastane?`, extra, trida: '', spravny: s, chyby,
+      moznosti: [{ klic: 'nedostatek', popis: 'nedostatek zboží' }, { klic: 'rovnovaha', popis: 'rovnováha' }, { klic: 'prebytek', popis: 'přebytek zboží' }],
+      ok: `✅ ${fakta} ${s === 'rovnovaha' ? 'Trh je v rovnováze.' : s === 'prebytek' ? `Zbude ${kusy(n - d)} a cena bude mít sklon klesat.` : `Chybí ${kusy(d - n)} a cena bude mít sklon růst.`}`,
+    };
+  }
+  if (typ === 'rozdil') {
+    const rozdil = Math.abs(d - n);
+    return {
+      druh: zbozi, text: `Cena je ${kc(p)} (čárkovaně). Kolik kusů ${d < n ? 'zbude neprodaných' : 'bude chybět'}?`, extra, trida: 'velke',
+      ...cisla(rozdil, [[d, `${d} je množství, které lidé chtějí koupit. Odečti od sebe obě množství.`], [n, `${n} je množství, které se nabízí. Odečti od sebe obě množství.`],
+        [d + n, 'Množství se nesčítají. Rozdíl ukáže, kolik zbude nebo chybí.'], [rozdil * 2, `To je dvakrát víc. Odečti menší množství od většího: ${Math.max(d, n)} − ${Math.min(d, n)}.`]], String),
+      ok: `✅ ${fakta} Rozdíl je ${Math.max(d, n)} − ${Math.min(d, n)} = ${rozdil}.`,
+    };
+  }
+  const prodano = Math.min(d, n);
+  return {
+    druh: zbozi, text: `Cena je ${kc(p)} (čárkovaně). Kolik kusů se opravdu prodá?`, extra, trida: 'velke',
+    ...cisla(prodano, [[Math.max(d, n), d < n ? `${n} kusů se sice nabízí, ale lidé jich při této ceně tolik nechtějí.` : `${d} kusů lidé sice chtějí, ale tolik se jich nenabízí.`],
+      [Math.abs(d - n), `To je rozdíl, tedy kolik kusů ${d < n ? 'zbude' : 'chybí'}, ne kolik se prodá.`],
+      [q, `${q} kusů by se prodalo při rovnovážné ceně ${kc(r)}. Tady je cena jiná.`],
+      [d + n, 'Množství se nesčítají. Každý prodaný kus potřebuje kupujícího i prodávajícího.']], String),
+    ok: `✅ ${fakta} Prodá se jen menší z obou množství: ${prodano}.`,
+  };
+}
+
+/* ---- Co se stane s cenou ------------------------------------------------------------------------------ */
+const POSUNY = {
+  dp: { popis: 'poptávka vzroste → cena poroste', dela: 'Poptávka roste, když víc lidí chce kupovat.' },
+  dm: { popis: 'poptávka klesne → cena klesne', dela: 'Poptávka klesá, když lidé přestávají mít o zboží zájem nebo na ně nemají peníze.' },
+  np: { popis: 'nabídka vzroste → cena klesne', dela: 'Nabídka roste, když se zboží vyrobí nebo doveze víc.' },
+  nm: { popis: 'nabídka klesne → cena poroste', dela: 'Nabídka klesá, když je zboží těžší nebo dražší vyrobit či dovézt.' },
+};
+const UDALOSTI = [
+  { k: 'dp', t: 'Přišla vlna veder a všichni shánějí ventilátory.', p: 'Zájem kupujících prudce stoupl.' },
+  { k: 'dp', t: 'Seriál proslavil jednu deskovou hru a najednou ji chce každý.', p: 'Výrobci zatím vyrábějí stejně, změnil se zájem lidí.' },
+  { k: 'dp', t: 'Do města se přistěhovaly stovky studentů a hledají pokoj k pronájmu.', p: 'Přibylo zájemců o stejný počet pokojů.' },
+  { k: 'dp', t: 'Lidem vzrostly příjmy a víc jich chce jet na dovolenou k moři.', p: 'Vyšší příjem znamená víc lidí, kteří si zájezd mohou dovolit.' },
+  { k: 'dp', t: 'Blíží se Valentýn a kupuje se hodně řezaných růží.', p: 'Na svátek je zájem o květiny mnohem větší než jindy.' },
+  { k: 'dm', t: 'Skončila zima a lyže už skoro nikdo nechce.', p: 'Zájem klesl, a proto obchody nabízejí slevy.' },
+  { k: 'dm', t: 'Vyšel nový model telefonu a lidé ztratili zájem o ten loňský.', p: 'Loňských telefonů je stejně, jen je chce méně lidí.' },
+  { k: 'dm', t: 'Z městečka se odstěhovala spousta rodin a málokdo tu hledá byt.', p: 'Bytů je pořád stejně, ale ubylo zájemců.' },
+  { k: 'dm', t: 'Lidé začali jezdit do práce na kole a kupují méně benzinu.', p: 'Změnily se zvyky kupujících.' },
+  { k: 'dm', t: 'Hračka, po které loni všichni toužili, letos vyšla z módy.', p: 'Hračky se vyrábějí dál, jen o ně není zájem.' },
+  { k: 'np', t: 'Letos se mimořádně urodily švestky.', p: 'Na trh se dostalo mnohem víc ovoce než obvykle.' },
+  { k: 'np', t: 'Do ulice s jedinou pizzerií přibyly další tři.', p: 'Pizzu teď nabízí víc podniků.' },
+  { k: 'np', t: 'Nový stroj vyrobí za hodinu dvakrát víc tužek a levněji.', p: 'Výroba je levnější, a tak se tužek nabízí víc.' },
+  { k: 'np', t: 'Obchodníci dovezli do země velké množství levných bund.', p: 'Dovoz rozšířil to, z čeho si zákazníci vybírají.' },
+  { k: 'np', t: 'Pěstitelé postavili nové skleníky a prodávají rajčata i v zimě.', p: 'V zimě je teď rajčat na trhu víc.' },
+  { k: 'nm', t: 'Jarní mráz zničil většinu úrody meruněk.', p: 'Na trh se dostane méně ovoce, i když lidé o ně mají stejný zájem.' },
+  { k: 'nm', t: 'Zdražila mouka i energie a několik pekáren zavřelo.', p: 'Pečiva se nabízí méně a jeho výroba je dražší.' },
+  { k: 'nm', t: 'Továrna na čipy vyhořela a výrobci počítačů nemají součástky.', p: 'Počítačů se nedá vyrobit tolik jako dřív.' },
+  { k: 'nm', t: 'Kvůli bouřím nemohly rybářské lodě týden vyplout.', p: 'Čerstvých ryb se na trh dostane méně.' },
+  { k: 'nm', t: 'Nemoc snížila počet slepic a farmy prodávají méně vajec.', p: 'Vajec je k prodeji méně než dřív.' },
+];
+const cena = () => zarad('cena', UDALOSTI, POSUNY, 'Co se nejspíš stane na trhu s tímto zbožím?', 'dlouhe');
+
+/* ---- Konkurence a monopol ---------------------------------------------------------------------------------- */
+const TRHY = {
+  konkurence: { popis: 'konkurence', dela: 'Konkurence znamená, že o zákazníka soutěží víc prodávajících a každý rozhoduje sám za sebe.' },
+  monopol: { popis: 'monopol', dela: 'Monopol znamená, že na trhu je jediný prodávající a zákazník nemá jinou možnost.' },
+  kartel: { popis: 'kartel (zakázaná dohoda)', dela: 'Kartel je tajná dohoda více firem, které spolu mají soutěžit.' },
+};
+const SITUACE_TRHU = [
+  { k: 'konkurence', t: 'Na náměstí jsou čtyři zmrzlináři a každý láká na jinou příchuť a cenu.', p: 'Zákazník si může vybrat, a tak se všichni snaží.' },
+  { k: 'konkurence', t: 'Pekárna zlevnila koláče, protože naproti otevřela druhá.', p: 'Soupeř ji donutil nabídnout lepší cenu.' },
+  { k: 'konkurence', t: 'E-shop zavedl dopravu zdarma, aby mu zákazníci neodešli jinam.', p: 'Firmy spolu nesoutěží jen cenou, ale i službami.' },
+  { k: 'konkurence', t: 'Zákaznice porovná na internetu ceny deseti prodejců a vybere si.', p: 'Prodejců je víc a každý si cenu stanovil sám.' },
+  { k: 'konkurence', t: 'Kadeřnictví prodloužilo otevírací dobu, protože lidé začali chodit k sousednímu.', p: 'Snaží se získat zákazníky zpět lepší službou.' },
+  { k: 'konkurence', t: 'Výrobce zlepšil baterii telefonu, aby předběhl ostatní značky.', p: 'Soutěž firem často vede k lepším výrobkům.' },
+  { k: 'monopol', t: 'Do odlehlého údolí vozí lidi jediný dopravce a jízdné si určuje, jak chce.', p: 'Cestující nemají jinou možnost dopravy.' },
+  { k: 'monopol', t: 'V celém vymyšleném státě smí sůl prodávat jen jedna firma.', p: 'Jediný prodejce může žádat vysokou cenu a nemusí se snažit.' },
+  { k: 'monopol', t: 'Velká firma skoupila všechny soupeře a zůstala na trhu sama.', p: 'Zákazníkům už nezbyl nikdo jiný.' },
+  { k: 'monopol', t: 'Vodu do domů v obci přivádí jediné potrubí jediné vodárny.', p: 'Stavět druhé potrubí by se nevyplatilo. Proto na takové firmy dohlíží stát nebo obec.' },
+  { k: 'monopol', t: 'Na ostrově je jediný obchod a nejbližší další je den plavby daleko.', p: 'Obyvatelé nemají kde jinde nakoupit.' },
+  { k: 'kartel', t: 'Tři pekárny se tajně domluvily, že žádná neprodá chleba pod určitou cenu.', p: 'Zákazník si jen myslí, že má na výběr. Takové dohody zákon zakazuje.' },
+  { k: 'kartel', t: 'Dvě stavební firmy si předem rozdělily, která vyhraje kterou obecní zakázku.', p: 'Soutěž je pak jen naoko a obec zaplatí víc.' },
+  { k: 'kartel', t: 'Majitelé všech benzinek ve městě se u oběda dohodli na společném zdražení.', p: 'Firem je víc, ale místo soutěže se domluvily.' },
+  { k: 'kartel', t: 'Výrobci si rozdělili kraje: každý prodává jen ve svém a ostatním se tam neplete.', p: 'Dohodou zrušili soutěž, a proto je zakázaná.' },
+  { k: 'kartel', t: 'Prodejci se domluvili, že budou společně vyrábět méně, aby cena stoupla.', p: 'Uměle vyvolali nedostatek a poškodili zákazníky.' },
+];
+const soutez = () => zarad('soutez', SITUACE_TRHU, TRHY, 'Jaká je to situace na trhu?', '');
+
+/* ---- Inflace ------------------------------------------------------------------------------------------------------ */
+const nsn = (a, b) => { let x = a, y = b; while (y) [x, y] = [y, x % y]; return a * b / x; };
+const VECI = [
+  ['sešit', 'sešitů', [20, 40]], ['lístek do bazénu', 'lístků do bazénu', [80, 100, 120, 160]], ['oběd', 'obědů', [100, 120, 140, 160]],
+  ['kniha', 'knih', [200, 300, 400]], ['čokoláda', 'čokolád', [40, 60]], ['lístek do kina', 'lístků do kina', [160, 200, 240]],
+];
+function novaCena(c, p) {
+  const s = c * (100 + p) / 100;
+  return {
+    ...cisla(s, [[c * (100 - p) / 100, `O ${p} % levnější by to bylo při poklesu cen. Inflace ceny zvyšuje.`],
+      [c + p, `${p} % není ${p} Kč. Nejdřív spočítej ${p} % ${zeCisla(c, kc(c))}.`],
+      [c * p / 100, `To je jen zdražení. Ještě ho přičti k původní ceně ${kc(c)}.`],
+      [c * (100 + 2 * p) / 100, `To je zdražení o ${2 * p} %. Procenta přičti jen jednou.`]], kc),
+    ok: `✅ ${p} % ${zeCisla(c, kc(c))} je ${kc(c * p / 100)}. Nová cena: ${tis(c)} + ${tis(c * p / 100)} = ${kc(s)}.`,
+  };
+}
+function inflace() {
+  const typ = Uloha.nahodne(['cena', 'sila', 'sila', 'mzda', 'mzda']);
+  if (typ === 'mzda') {
+    const [a, b] = Uloha.nahodne([0, 1, 2]) === 0 ? (x => [x, x])(Uloha.nahodneCislo(2, 9)) : [Uloha.nahodneCislo(1, 10), Uloha.nahodneCislo(1, 10)];
+    const s = a > b ? 'vic' : a < b ? 'min' : 'stejne';
+    const [kdo, cim] = Uloha.nahodne([['Paní Hájkové vzrostla čistá mzda', 'mzda'], ['Panu Kolářovi vzrostl důchod', 'důchod'], ['Úspory v bance díky úroku vzrostly', 'úspory'], ['Kapesné se Lence zvýšilo', 'kapesné']]);
+    const veta = a === b ? `Obojí vzrostlo o ${a} %.` : `${velke(cim)}: plus ${a} %, ceny: plus ${b} %.`;
+    const chyby = {
+      vic: `Ne. Víc by se dalo koupit, jen kdyby peníze rostly rychleji než ceny. ${veta}`,
+      min: `Ne. Méně by se dalo koupit, jen kdyby ceny rostly rychleji než peníze. ${veta}`,
+      stejne: `Ne. Stejně by se dalo koupit, jen kdyby peníze i ceny vzrostly stejně. ${veta}`,
+    };
+    delete chyby[s];
+    return {
+      druh: 'Peníze a ceny', text: `${kdo} za rok o ${a} %. Ceny za tu dobu stouply o ${b} %. Kolik se za ty peníze dá koupit?`, trida: '',
+      moznosti: [{ klic: 'vic', popis: 'víc než před rokem' }, { klic: 'stejne', popis: 'stejně jako před rokem' }, { klic: 'min', popis: 'méně než před rokem' }],
+      spravny: s, chyby,
+      ok: `✅ ${veta} ${s === 'vic' ? 'Peníze rostly rychleji než ceny, kupní síla stoupla.' : s === 'min' ? 'Ceny rostly rychleji, kupní síla klesla.' : 'Kupní síla se nezměnila, i když je číslo na papíře vyšší.'}`,
+    };
+  }
+  const [jeden, mnoho, ceny] = Uloha.nahodne(VECI);
+  const c = Uloha.nahodne(ceny), p = Uloha.nahodne([5, 10, 20, 25, 50]);
+  if (typ === 'cena') return { druh: 'Nová cena', text: `${velke(jeden)} stojí ${kc(c)}. Kolik to bude, když cena vzroste o ${p} %?`, trida: 'velke', ...novaCena(c, p) };
+  // částka, za kterou vyjde celý počet kusů před zdražením i po něm
+  const proc = [10, 20, 25, 50].filter(x => nsn(c, c * (100 + x) / 100) / c <= 12);
+  const pp = Uloha.nahodne(proc), nova = c * (100 + pp) / 100;
+  const zaklad = nsn(c, nova), castka = zaklad * Uloha.nahodneCislo(1, Math.max(1, Math.floor(24 * c / zaklad)));
+  const drive = castka / c, ted = castka / nova;
+  return {
+    druh: 'Kupní síla', text: `V šuplíku leží ${kc(castka)}. ${velke(jeden)} dnes stojí ${kc(c)}, za rok bude cena o ${pp} % vyšší. Kolik ${mnoho} se za ty peníze dá koupit po zdražení?`,
+    trida: 'velke',
+    ...cisla(ted, [[drive, `Tolik se dalo koupit před zdražením. Nová cena je ${kc(nova)}.`],
+      [castka * (100 + pp) / 100 / c, 'Zdražením se nedá koupit víc. Počet kusů musí klesnout.'],
+      [drive - ted, `To je rozdíl – o tolik kusů méně se dá koupit.`],
+      [ted - 1, `Zkus to přepočítat: ${ted - 1} × ${kc(nova)} je ${kc((ted - 1) * nova)} a ještě by zbylo na další kus.`],
+      [ted + 1, `Na tolik peníze nestačí: ${ted + 1} × ${kc(nova)} je ${kc((ted + 1) * nova)}.`]].filter(([x]) => Number.isInteger(x)), String),
+    ok: `✅ Nová cena je ${kc(nova)}. ${tis(castka)} : ${tis(nova)} = ${ted}. Před zdražením to bylo ${drive}, kupní síla klesla.`,
+  };
+}
+
+/* ---- Daně, mzda a práce ----------------------------------------------------------------------------------------------- */
+const PLATI = {
+  dane: { nazev: 'veřejná služba z daní', popis: 'hradí se hlavně z daní', dela: 'Z daní se hradí služby, které slouží všem a které zajišťuje stát, kraj nebo obec.' },
+  sam: { nazev: 'soukromý výdaj', popis: 'zaplatí si to každý sám', dela: 'Sám si člověk platí zboží a služby pro vlastní potřebu.' },
+};
+const SLUZBY = [
+  { k: 'dane', t: 'výuka na veřejné základní škole', p: 'Povinné vzdělání na státních a obecních školách je bezplatné, platí se z veřejných peněz.' },
+  { k: 'dane', t: 'oprava silnice mezi městy', p: 'Silnice patří kraji nebo státu a slouží všem.' },
+  { k: 'dane', t: 'výjezd policie k dopravní nehodě', p: 'Bezpečnost zajišťuje stát pro všechny.' },
+  { k: 'dane', t: 'zásah hasičů při požáru lesa', p: 'Hasiči vyjedou bez ohledu na to, kdo má kolik peněz.' },
+  { k: 'dane', t: 'provoz armády', p: 'Obrana země chrání všechny obyvatele najednou.' },
+  { k: 'dane', t: 'pouliční osvětlení', p: 'Platí ho obec ze svého rozpočtu, do kterého jde i část daní.' },
+  { k: 'dane', t: 'platy soudců', p: 'Soudy jsou součástí státní moci.' },
+  { k: 'sam', t: 'nové tenisky', p: 'Je to osobní nákup.' },
+  { k: 'sam', t: 'předplatné hudební aplikace', p: 'Služba slouží jen tomu, kdo si ji objedná.' },
+  { k: 'sam', t: 'zmrzlina na koupališti', p: 'Kupuje si ji zákazník pro sebe.' },
+  { k: 'sam', t: 'střih u kadeřníka', p: 'Kadeřnictví je soukromá služba a platí ji zákazník.' },
+  { k: 'sam', t: 'oprava vlastního kola v servisu', p: 'O svůj majetek se stará vlastník.' },
+];
+const MZDA = [
+  { v: true, t: 'Čistá mzda bývá nižší než hrubá.', p: 'Z hrubé mzdy se odečítá sociální a zdravotní pojištění a daň z příjmu.' },
+  { v: false, t: 'Na účet zaměstnanci přijde hrubá mzda.', p: 'Na účet přijde čistá mzda, srážky odvede zaměstnavatel.' },
+  { v: false, t: 'Nezaměstnaný je každý, kdo nechodí do práce, tedy i žák nebo důchodce.', p: 'Mezi nezaměstnané patří jen ten, kdo práci hledá a může nastoupit.' },
+  { v: true, t: 'Kdo práci hledá a může hned nastoupit, ale žádnou nemá, je nezaměstnaný.', p: 'Přesně tak se nezaměstnanost chápe.' },
+  { v: true, t: 'Daň z přidané hodnoty platíš i při nákupu v obchodě, protože je součástí ceny.', p: 'Zákazník ji zaplatí v ceně a prodejce ji odvede státu.' },
+  { v: false, t: 'Placení daní je dobrovolný příspěvek státu.', p: 'Daň je povinná platba, kterou ukládá zákon.' },
+  { v: false, t: 'HDP ukazuje, kolik peněz má stát v pokladně.', p: 'HDP měří hodnotu toho, co se v zemi za určité období vyrobí a poskytne.' },
+  { v: true, t: 'Vysoké HDP samo neříká, jestli jsou lidé v zemi spokojení a zdraví.', p: 'HDP měří výrobu a služby, ne štěstí, zdraví ani čistý vzduch.' },
+  { v: true, t: 'Když firmy propouštějí, může klesnout i zájem o zboží v obchodech.', p: 'Lidé bez výplaty utrácejí méně, a tím klesá poptávka.' },
+  { v: false, t: 'Sociální pojištění slouží k opravě aut po nehodě.', p: 'Ze sociálního pojištění se platí hlavně důchody a nemocenská. Auto kryje jiné pojištění.' },
+];
+const DANE_VSE = [...SLUZBY.map(x => ({ sluzba: x })), ...MZDA];
+function dane() {
+  const q = lizni('dane', DANE_VSE);
+  if (q.sluzba) {
+    const x = q.sluzba, jiny = x.k === 'dane' ? 'sam' : 'dane';
+    return {
+      druh: 'Kdo to platí?', text: velke(x.t), trida: 'dve',
+      moznosti: Object.keys(PLATI).map(k => ({ klic: k, popis: PLATI[k].popis })), spravny: x.k,
+      ok: `✅ ${velke(PLATI[x.k].nazev)}. ${x.p}`, chyby: { [jiny]: `Ne. ${PLATI[jiny].dela} ${x.p}` },
+    };
+  }
+  return {
+    druh: 'Pravda, nebo ne?', text: q.t, trida: 'dve',
+    moznosti: [{ klic: 'ano', popis: 'pravda' }, { klic: 'ne', popis: 'nepravda' }],
+    spravny: q.v ? 'ano' : 'ne', ok: `✅ ${q.v ? 'Pravda' : 'Nepravda'}. ${q.p}`,
+    chyby: { [q.v ? 'ne' : 'ano']: `Ne, tvrzení je ${q.v ? 'pravdivé' : 'nepravdivé'}. ${q.p}` },
+  };
+}
+
+/* ---- Pojmy ---------------------------------------------------------------------------------------------------------------- */
+const POJMY = [
+  { p: 'potřeba', v: 'pocit, že člověku něco chybí a chce to získat, třeba jídlo, bezpečí nebo zábava' },
+  { p: 'vzácnost', v: 'stav, kdy zdrojů je méně, než kolik by jich lidé chtěli využít' },
+  { p: 'statek', v: 'věc, která uspokojuje nějakou potřebu, například chleba nebo kolo' },
+  { p: 'služba', v: 'činnost, kterou někdo dělá pro druhého, například stříhání vlasů nebo doprava' },
+  { p: 'trh', v: 'místo nebo prostředí, kde se setkávají kupující s prodávajícími' },
+  { p: 'poptávka', v: 'množství zboží, které chtějí lidé při různých cenách koupit' },
+  { p: 'nabídka', v: 'množství zboží, které chtějí firmy při různých cenách prodat' },
+  { p: 'rovnovážná cena', v: 'cena, při které chtějí lidé koupit přesně tolik, kolik se nabízí' },
+  { p: 'přebytek zboží', v: 'stav, kdy se při dané ceně nabízí víc zboží, než lidé chtějí koupit' },
+  { p: 'nedostatek zboží', v: 'stav, kdy při dané ceně chtějí lidé víc zboží, než se nabízí' },
+  { p: 'konkurence', v: 'soutěž více prodávajících o stejné zákazníky' },
+  { p: 'monopol', v: 'postavení jediného prodávajícího, který na trhu nemá soupeře' },
+  { p: 'inflace', v: 'celkový růst cen, při kterém klesá kupní síla peněz' },
+  { p: 'deflace', v: 'celkový pokles cen, při kterém kupní síla peněz roste' },
+  { p: 'kupní síla', v: 'množství zboží a služeb, které si lze za určitou částku pořídit' },
+  { p: 'zisk', v: 'částka, která firmě zbude, když od výnosů odečte náklady' },
+  { p: 'ztráta', v: 'výsledek hospodaření firmy, jejíž náklady převýšily výnosy' },
+  { p: 'náklady', v: 'peníze, které firma vydá na výrobu, například za materiál, energii a mzdy' },
+  { p: 'hrubá mzda', v: 'mzda sjednaná se zaměstnavatelem před odečtením daně a pojištění' },
+  { p: 'čistá mzda', v: 'částka, kterou zaměstnanec opravdu dostane po odečtení daně a pojištění' },
+  { p: 'daň', v: 'povinná platba do veřejného rozpočtu, kterou ukládá zákon' },
+  { p: 'nezaměstnanost', v: 'jev, kdy část lidí práci hledá a mohla by nastoupit, ale místo nemá' },
+  { p: 'HDP', v: 'hodnota všech konečných výrobků a služeb vzniklých v zemi za určité období' },
+];
+const pojmy = () => pojem('pojmy', POJMY, [['trh', 'konkurence'], ['statek', 'potřeba']]);
+
+const GENERATORY = { graf, cena, soutez, inflace, dane, pojmy };
+
+/* ---- zobrazení ------------------------------------------------------------------ */
+function poloz(q) {
+  const p = $('plocha');
+  p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span>
+    <div class="situace${q.kratka ? ' kratka' : ''}">${pevne(q.text)}</div>${q.extra || ''}</div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  Uloha.vyber({
+    kam: p, odezva, trida: q.trida,
+    moznosti: q.moznosti.map(m => ({ ...m, popis: pevne(m.popis) })), spravnyKlic: q.spravny,
+    zpravaOk: pevne(q.ok), zpravaChyba: k => pevne(q.chyby[k] || 'Ještě ne – zkus jinou možnost.'),
+    poSpravne: skore.vyhodnot, dalsi: novaUloha,
+    prodleva: napoprve => napoprve ? 2600 : 4200,
+  });
+  p.appendChild(odezva);
+}
+function novaUloha() { poloz(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+</script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angličtina – čtení s porozuměním</title>
+  <meta name="description" data-kat content="Čtení s porozuměním: Krátké anglické texty ve třech úrovních: najdi informaci, poznej, co v textu není, a uhodni slovo z kontextu. Interaktivní lekce – Anglický jazyk, 5.–9. ročník.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Angličtina – čtení s porozuměním – Metodus">
+  <meta property="og:description" content="Čtení s porozuměním: Krátké anglické texty ve třech úrovních: najdi informaci, poznej, co v textu není, a uhodni slovo z kontextu. Interaktivní lekce – Anglický jazyk, 5.–9. ročník.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../uloha.js"></script>
+  <style>
+    .plocha .karta { max-width: 100%; }
+    .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .druh span[lang] { text-transform: none; }
+    .veta-en { font-size: var(--pismo-xl); font-weight: 700; line-height: 1.5; max-width: 640px; overflow-wrap: anywhere; }
+    .veta-en .mezera { color: var(--accent); border-bottom: 3px solid var(--accent); }
+    .preklad { color: var(--text-muted); font-size: var(--pismo-m); }
+    .moznosti button { max-width: 100%; }
+    .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(560px, 100%); }
+    :is(.vyklad, .ukazka-kroky) .obsah :is(p, li) span[lang], .napoveda span[lang] { font-style: italic; }
+    .volba-textu { display: flex; flex-wrap: wrap; align-items: center; gap: var(--m2); max-width: var(--sirka-obsahu, 1120px); margin: 0 0 var(--m3); font-size: var(--pismo-s); color: var(--text-muted); }
+    .volba-textu select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg-panel); color: var(--text); font: inherit; }
+    .volba-textu select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .cteni { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--m5); align-items: start; align-self: stretch; }
+    .clanek { text-align: left; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-karta); padding: var(--m4) var(--m5); line-height: 1.65; }
+    .clanek h2 { font-size: var(--pismo-l); margin: 0 0 var(--m2); color: var(--text); }
+    .clanek p { margin: 0 0 var(--m2); }
+    .clanek .tab { overflow-x: auto; }
+    .clanek table { border-collapse: collapse; width: 100%; margin: var(--m2) 0 var(--m3); font-size: var(--pismo-s); }
+    .clanek th, .clanek td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    .clanek th { color: var(--text-muted); font-weight: 600; }
+    .clanek mark, .clanek tr.dukaz td, .clanek tr.dukaz th { background: color-mix(in srgb, var(--warn) 30%, transparent); color: var(--text); border-radius: 3px; }
+    .clanek mark { padding: 1px 2px; }
+    .slovnicek { margin-top: var(--m3); border-top: 1px solid var(--border); padding-top: var(--m2); font-size: var(--pismo-s); }
+    .slovnicek summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; font-weight: 600; color: var(--text-muted); }
+    .slovnicek summary::after { content: '▾'; margin-left: auto; }
+    .slovnicek:not([open]) summary::after { transform: rotate(-90deg); }
+    .slovnicek summary:focus-visible { outline: 2px solid var(--accent); }
+    .slovnicek ul { list-style: none; margin: 0; padding: 0; columns: 2 150px; }
+    .slovnicek li { break-inside: avoid; padding: 2px 0; }
+    .otazka { display: flex; flex-direction: column; align-items: center; gap: var(--m4); }
+    .otazka .veta-en { font-size: var(--pismo-l); }
+    .kontext { font-size: var(--pismo-l); line-height: 1.55; max-width: 640px; }
+    .kontext b { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+    @media (min-width: 821px) { .otazka { position: sticky; top: var(--m4); } }
+    @media (max-width: 820px) { .cteni { grid-template-columns: minmax(0, 1fr); } .clanek { padding: var(--m3) var(--m4); } }
+  </style>
+</head>
+<body>
+  <h1>Čtení s porozuměním</h1>
+  <p class="podtitul">Krátké anglické texty ve třech úrovních: najdi informaci, poznej, co v textu není, a uhodni slovo z kontextu.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: jak číst anglický text</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Nemusíš rozumět každému slovu. Důležité je najít v textu to, co potřebuješ, a umět ukázat <b>důkaz</b> – větu, ze které to víš.</p>
+          <p><b>1. Přeleť text</b> očima: nadpis, čísla, jména. O čem asi je a kdo ho komu píše?<br><b>2. Přečti si otázku</b> a najdi v ní klíčové slovo.<br><b>3. Vrať se do textu</b>, najdi to místo a přečti celou větu.</p>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Otázka When does it start? vede k řádku v textu It starts at five, který je důkazem odpovědi."><rect class="bez" x="14" y="16" width="170" height="188" rx="6"/><path class="c ten" d="M30 42H168M30 62H150M30 82H162M30 150H168M30 170H140M30 186H160"/><rect class="b" x="24" y="100" width="150" height="30" rx="5"/><text x="99" y="120" lang="en">It starts at five.</text><rect class="a" x="214" y="28" width="134" height="46" rx="8"/><text class="tm" x="281" y="22">otázka</text><text x="281" y="56" lang="en">When does it start?</text><path class="la" d="M281 80V115H188M196 109L188 115L196 121"/><text class="tb" x="270" y="142">důkaz v textu</text><rect class="g" x="214" y="162" width="134" height="36" rx="8"/><text x="281" y="185">odpověď: v pět</text></svg>
+          <figcaption>Od otázky jdi zpátky do textu. Teprve věta v textu potvrdí odpověď.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Pravda, nepravda, není v textu</h3><p><b>Nepravda:</b> text říká opak. <b>Není v textu:</b> text o tom mlčí – i kdyby to mohla být pravda. Neodpovídej podle toho, co si myslíš ty.</p></article>
+        <article class="vyklad-karta"><h3>Neznámé slovo</h3><p>Přečti větu před ním i za ním. <span lang="en">He sleeps all day. He is <b>lazy</b>.</span> Kdo spí celý den, je nejspíš líný.</p></article>
+        <article class="vyklad-karta"><h3>Zrádná slova</h3><p>Některá slova klamou: <span lang="en">trainers</span> nejsou jen trenéři, ale i sportovní boty, <span lang="en">receipt</span> není recept, ale účtenka.</p></article>
+        <article class="vyklad-karta"><h3>Hlavní myšlenka</h3><p>Zeptej se: proč to autor napsal? Hlavní myšlenka se týká <b>celého</b> textu, ne jedné podrobnosti.</p></article>
+      </div>
+      <p>Pozor na chytáky: číslo nebo slovo z možnosti sice v textu je, ale patří k něčemu jinému. Proto vždy přečti celou větu.</p>
+      <aside class="zapamatuj">Odpověď platí, jen když k ní najdeš důkaz v textu.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: pravda, nepravda, nebo není v textu</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Text: <span lang="en">Tom has got a new bike. It is blue. He rides it to school every day.</span> Rozhodni o větách: a) <span lang="en">The bike is old.</span> b) <span lang="en">Tom goes to school by bike.</span> c) <span lang="en">The bike was expensive.</span></p>
+      <ol class="kroky">
+        <li>a) Hledám, jestli je kolo staré. V textu stojí <span lang="en">a new bike</span> – to je opak → <b>nepravda</b>.</li>
+        <li>b) <span lang="en">He rides it to school every day.</span> Slovo <span lang="en">it</span> je to kolo → <b>pravda</b>, i když text používá jiná slova.</li>
+        <li>c) Hledám cenu. O penězích text nic neříká. Nové kolo možná drahé bylo, ale důkaz chybí → <b>není v textu</b>.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ a) nepravda, b) pravda, c) není v textu</p>
+    </div>
+  </details>
+
+  <div class="rezimy" id="rezimy">
+    <button data-rezim="a1" class="active">Texty pro 5. ročník</button>
+    <button data-rezim="a2">Texty pro 6.–7. ročník</button>
+    <button data-rezim="b1">Texty pro 8.–9. ročník</button>
+    <button data-rezim="slovicka">Slovíčka z textů</button>
+  </div>
+
+  <div class="volba-textu" id="volbaTextu"><label for="vyberTextu">Text:</label> <select id="vyberTextu"></select></div>
+
+  <div class="plocha" id="plocha"></div>
+
+  <div class="ovladani">
+    <button class="hlavni" id="btnDalsi">Přeskočit →</button>
+    <span class="skore" id="skore"></span>
+  </div>
+
+  <p class="napoveda">
+    <b>Postup:</b> přeleť text → přečti otázku → najdi místo → přečti celou větu → odpověz.
+    <b>Pravda</b> = text to říká (klidně jinými slovy), <b>nepravda</b> = text říká opak, <b>není v textu</b> = důkaz chybí.
+    <b>Neznámé slovo:</b> napoví věta před ním a za ním. <b>Hlavní myšlenka:</b> proč text vznikl, ne jedna podrobnost.
+  </p>
+
+<script>
+const $ = id => document.getElementById(id);
+const skore = Uloha.skore('metodus_aj5_cteni', $('skore'));
+let rezim = document.querySelector('#rezimy .active').dataset.rezim;
+// {anglicky} → span s jazykem; čtečka obrazovky pak čte anglicky
+const en = s => String(s).replace(/\{([^}]*)\}/g, '<span lang="en">$1</span>');
+const holy = s => String(s).replace(/[{}]/g, '').replace(/<[^>]*>/g, '');
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
+const doplnit = '<span class="mezera" aria-label="vynechané místo">&nbsp;?&nbsp;</span>';
+
+/* Balíček: položky banky se vystřídají všechny, než se některá zopakuje. */
+const balicky = {};
+function lizni(jmeno, pole) {
+  let b = balicky[jmeno];
+  if (!b || !b.length) {
+    b = Uloha.zamichej(pole);
+    if (b.length > 1 && b[b.length - 1] === balicky[jmeno + '_posledni']) [b[0], b[b.length - 1]] = [b[b.length - 1], b[0]];
+    balicky[jmeno] = b;
+  }
+  const x = b.pop();
+  balicky[jmeno + '_posledni'] = x;
+  return x;
+}
+
+/* ---- zobrazení úlohy ------------------------------------------------------------- */
+// uloha.js píše zpětnou vazbu jako prostý text; hned po něm ji nahradí verze s vyznačenou angličtinou
+function odezvaHtml(prvek, html) { queueMicrotask(() => { prvek.innerHTML = en(html); }); return holy(html); }
+
+function kartaUlohy(q) {
+  return `<div class="karta"><span class="druh">${en(q.druh)}</span>${q.obraz || ''}
+    ${q.text ? `<div class="veta-en">${en(q.text).replace('___', doplnit)}</div>` : ''}
+    ${q.cs ? `<div class="preklad">${en(q.cs)}</div>` : ''}</div>`;
+}
+
+
+/* ---- Texty --------------------------------------------------------------------------
+   obsah: 'řetězec' = odstavec, 'Jméno: …' = řádek rozhovoru, { tab: [[řádek], …] } = tabulka (první řádek je záhlaví)
+   slov:  [slovo přesně jak stojí v textu, význam]
+   ot:    druh i = najdi informaci, p = pravda / nepravda / není v textu, s = slovo z kontextu, h = hlavní myšlenka
+          m: možnosti, první je správná, u ostatních [možnost, proč ne]; d: doklad (věta z textu nebo řádek tabulky s | )
+          u druhu p: je = P / N / X a pr = vysvětlení zbylých dvou voleb */
+const TEXTY = {
+  a1: [
+    { nazev: 'E-mail od Daniela', titul: 'Hi from Brno!', obsah: [
+      'Hi Emma,',
+      'My name is Daniel and I am eleven. I live in Brno with my mum, my dad and my little sister Klára. She is six.',
+      'We have got a dog. His name is Bobík and he is very lazy. He sleeps all day!',
+      'My favourite sport is floorball. I play it on Tuesdays and Thursdays. What about you? Have you got a pet? What do you like?',
+      'Please write soon.', 'Daniel'],
+      slov: [['little sister', 'mladší sestra'], ['favourite', 'oblíbený'], ['pet', 'domácí mazlíček'], ['soon', 'brzy']],
+      ot: [
+        { d: 'She is six.', k: 'i', q: 'Kolik let je Kláře?', m: ['šest', ['jedenáct', 'Jedenáct je Danielovi: {I am eleven.}'], ['sedm', 'Číslo {seven} v textu vůbec není.']] },
+        { d: 'my little sister Klára', k: 'p', q: '{Daniel has got a sister.}', je: 'P', pr: { N: 'Daniel píše, s kým bydlí – najdi slovo {sister}.', X: 'V textu to je: Daniel vyjmenovává celou rodinu.' } },
+        { d: 'I play it on Tuesdays and Thursdays.', k: 'i', q: 'Kdy hraje Daniel florbal?', m: ['v úterý a ve čtvrtek', ['v úterý a v pátek', 'Úterý sedí, ale {Thursday} je čtvrtek, ne pátek.'], ['v pondělí a ve čtvrtek', 'Čtvrtek sedí, ale {Tuesday} je úterý. Pondělí je {Monday}.']] },
+        { d: 'We have got a dog.', k: 'p', q: '{Daniel has got two dogs.}', je: 'N', pr: { P: 'Text mluví jen o jednom psovi: {a dog}.', X: 'V textu to je – přečti si odstavec o Bobíkovi.' } },
+        { d: null, k: 'p', q: '{Daniel’s mum is a teacher.}', je: 'X', pr: { P: 'O tom, co dělá máma, text nic neříká. Víme jen, že bydlí s Danielem.', N: 'Text neříká ani opak. O mámině práci mlčí.' } },
+        { d: 'He sleeps all day!', k: 's', q: 'Co asi znamená slovo {lazy}?', m: ['líný', ['hlučný', 'Kdo celý den spí, moc hluku nenadělá.'], ['hladový', 'O jídle tu nic není. Další věta říká, že Bobík celý den spí.']] },
+        { d: ['My name is Daniel and I am eleven.', 'What about you?'], k: 'h', q: 'Proč Daniel píše?', m: ['Představuje se a chce poznat Emmu.', ['Zve Emmu na florbalový zápas.', 'O florbalu sice píše, ale nikam Emmu nezve.'], ['Hledá nový domov pro svého psa.', 'Psa Daniel má, ale nikomu ho nenabízí.']] },
+      ] },
+    { nazev: 'Rozvrh 5. B', titul: 'Class 5B – our mornings', obsah: [
+      { tab: [['Day', '8:00', '9:00', '10:00'], ['Monday', 'English', 'Maths', 'PE'], ['Tuesday', 'Maths', 'Science', 'Art'], ['Wednesday', 'Czech', 'English', 'Maths'], ['Thursday', 'Maths', 'Czech', 'IT'], ['Friday', 'English', 'Czech', 'Music']] },
+      'Lunch is at twelve o’clock.', 'On Monday, bring your trainers and a T-shirt. On Tuesday, bring your paints and brushes.',
+      'On Thursday, we go to the computer room. The computers are new, so no food and no drinks, please!'],
+      slov: [['PE', 'tělocvik'], ['Science', 'přírodní vědy'], ['IT', 'informatika'], ['bring', 'přines'], ['brushes', 'štětce']],
+      ot: [
+        { d: 'Tuesday | Maths | Science | Art', k: 'i', q: 'Který den mají výtvarnou výchovu?', m: ['v úterý', ['ve čtvrtek', 'Ve čtvrtek v 10:00 je {IT}, informatika.'], ['v pátek', 'V pátek v 10:00 je {Music}, hudební výchova.']] },
+        { d: ['Monday | English | Maths | PE', 'Wednesday | Czech | English | Maths', 'Friday | English | Czech | Music'], k: 'i', q: 'Kolikrát v týdnu mají dopoledne angličtinu?', m: ['třikrát', ['dvakrát', 'V 8:00 je dvakrát, ale nezapomeň na středu v 9:00.'], ['čtyřikrát', 'Čtyřikrát mají matematiku ({Maths}). Angličtina je {English}.']] },
+        { d: 'Friday | English | Czech | Music', k: 'p', q: '{The class has got Maths on Friday morning.}', je: 'N', pr: { P: 'Podívej se do řádku {Friday}: matematika tam není.', X: 'V tabulce to zjistíš – přečti řádek {Friday}.' } },
+        { d: 'no food and no drinks, please!', k: 'p', q: '{You can’t eat in the computer room.}', je: 'P', pr: { N: '{No food} znamená, že se tam jíst nesmí. Věta říká totéž jinými slovy.', X: 'V textu to je – najdi větu o nových počítačích.' } },
+        { d: null, k: 'p', q: '{The English teacher is from London.}', je: 'X', pr: { P: 'O učitelích text nic neříká, jen o předmětech.', N: 'Text neříká ani opak. O učitelích mlčí.' } },
+        { d: ['On Monday, bring your trainers and a T-shirt.', 'Monday | English | Maths | PE'], k: 's', q: 'Co jsou tady {trainers}?', m: ['sportovní boty', ['trenéři', '{Trainer} může být i trenér, ale trenéra si s tričkem na tělocvik nepřineseš.'], ['učebnice', 'V pondělí je tělocvik a s tričkem se nosí něco jiného než knihy.']] },
+        { d: ['Lunch is at twelve o’clock.', 'On Tuesday, bring your paints and brushes.'], k: 'h', q: 'K čemu text slouží?', m: ['Říká, co se kdy učí a co si přinést.', ['Zve rodiče na návštěvu školy.', 'Rodičů se text vůbec netýká a na nic nezve.'], ['Vysvětluje, jak se pracuje s počítačem.', 'Počítače text zmiňuje jen u čtvrtka, je to podrobnost.']] },
+      ] },
+    { nazev: 'Školní jídelníček', titul: 'School lunch menu', obsah: [
+      { tab: [['Day', 'Soup', 'Main dish'], ['Monday', 'tomato', 'chicken and rice'], ['Tuesday', 'vegetable', 'pasta with cheese'], ['Wednesday', 'potato', 'fish and chips'], ['Thursday', 'chicken', 'pancakes with jam'], ['Friday', 'onion', 'beef and potatoes']] },
+      'There is water and tea every day. On Wednesday, there is also apple juice.', 'A salad is free with every lunch. You don’t pay for it.',
+      'Do you want a different lunch? Tell the cook before nine o’clock.'],
+      slov: [['Main dish', 'hlavní jídlo'], ['pancakes', 'lívance, palačinky'], ['beef', 'hovězí maso'], ['onion', 'cibule'], ['the cook', 'kuchař, kuchařka']],
+      ot: [
+        { d: 'On Wednesday, there is also apple juice.', k: 'i', q: 'Který den je k pití i jablečný džus?', m: ['ve středu', ['každý den', 'Každý den je voda a čaj, džus jen jednou.'], ['v úterý', '{Wednesday} je středa. Úterý je {Tuesday}.']] },
+        { d: 'Tuesday | vegetable | pasta with cheese', k: 'i', q: 'Petr nejí maso ani ryby. Které hlavní jídlo si dá?', m: ['{pasta with cheese}', ['{chicken and rice}', '{Chicken} je kuře, tedy maso.'], ['{fish and chips}', '{Fish} je ryba a tu Petr nejí.']] },
+        { d: 'You don’t pay for it.', k: 'p', q: '{You must pay extra for a salad.}', je: 'N', pr: { P: 'Text říká opak: za salát neplatíš ({You don’t pay for it}).', X: 'V textu to je – najdi větu se slovem {salad}.' } },
+        { d: null, k: 'p', q: '{The best lunch is on Friday.}', je: 'X', pr: { P: 'Text jen vypisuje jídla. Které je nejlepší, neříká.', N: 'Text neříká ani opak – jídla vůbec nehodnotí.' } },
+        { d: 'You don’t pay for it.', k: 's', q: 'Co tady znamená slovo {free}?', m: ['zadarmo', ['volný', '{Free} může znamenat i volný (třeba {free time}), ale tady jde o placení.'], ['čerstvý', 'Čerstvý je {fresh}. Další věta vysvětluje, že za salát neplatíš.']] },
+        { d: 'There is water and tea every day.', k: 'p', q: '{You can drink tea on Monday.}', je: 'P', pr: { N: '{Every day} = každý den, tedy i v pondělí.', X: 'V textu to je – čaj je každý den, pondělí mezi ně patří.' } },
+        { d: 'Tell the cook before nine o’clock.', k: 'i', q: 'Chceš jiný oběd. Do kdy to musíš říct?', m: ['do devíti hodin', ['do dvanácti hodin', 'Dvanáctka v tomhle textu vůbec není.'], ['den předem', 'O předchozím dni text nemluví, udává jen hodinu.']] },
+      ] },
+    { nazev: 'Ztracená kočka', titul: 'LOST CAT!', obsah: [
+      'Our cat Micka is not at home and we are very sad.', 'She is small and grey, and she has got white paws. She has got a red collar with her name on it.',
+      'She likes fish, but she doesn’t like dogs.', 'Is she in your garden? Please look in your garage, too.',
+      'Can you help? Call Mrs Green after four o’clock. There is a reward for you: a big chocolate cake!'],
+      slov: [['LOST', 'ztracený'], ['paws', 'tlapky'], ['collar', 'obojek'], ['garage', 'garáž']],
+      ot: [
+        { d: 'She is small and grey, and she has got white paws.', k: 'i', q: 'Jak Micka vypadá?', m: ['Je malá a šedá, tlapky má bílé.', ['Je malá a bílá, tlapky má šedé.', 'Barvy jsou prohozené: {grey} je celá kočka, {white} jen tlapky.'], ['Je velká a šedá, tlapky má bílé.', 'Barvy sedí, ale {small} znamená malá.']] },
+        { d: 'Call Mrs Green after four o’clock.', k: 'i', q: 'Kdy máš paní Greenové zavolat?', m: ['po čtvrté hodině', ['před čtvrtou hodinou', '{After} znamená po, „před“ je {before}.'], ['kdykoli během dne', 'Text udává přesnější čas – najdi číslovku.']] },
+        { d: 'There is a reward for you: a big chocolate cake!', k: 'p', q: '{You get a cake for your help.}', je: 'P', pr: { N: 'Přečti si poslední větu: za pomoc dort opravdu dostaneš.', X: 'V textu to je – najdi slovo {cake}.' } },
+        { d: 'She likes fish, but she doesn’t like dogs.', k: 'p', q: '{Micka likes dogs.}', je: 'N', pr: { P: 'Pozor na {doesn’t like} = nemá ráda. Ráda má ryby.', X: 'V textu to je – najdi slovo {dogs}.' } },
+        { d: null, k: 'p', q: '{Micka is five years old.}', je: 'X', pr: { P: 'Kolik je Micce let, text neříká.', N: 'Text neříká ani jiný věk. O tom, jak je stará, mlčí.' } },
+        { d: 'There is a reward for you: a big chocolate cake!', k: 's', q: 'Co asi znamená slovo {reward}?', m: ['odměna', ['trest', 'Čokoládový dort za pomoc by byl zvláštní trest.'], ['recept', 'Dort dostaneš hotový, text neříká, jak ho upéct.']] },
+        { d: ['Our cat Micka is not at home and we are very sad.', 'Can you help?'], k: 'h', q: 'Proč někdo tohle oznámení napsal?', m: ['Hledá svou kočku.', ['Chce kočku prodat.', 'O prodeji ani o ceně tu nic není.'], ['Našel cizí kočku.', 'Naopak: {our cat} = naše kočka, a ta doma není.']] },
+      ] },
+    { nazev: 'Příběh: Zvuk pod postelí', titul: 'The noise under the bed', obsah: [
+      'It is night. Tom is in bed, but he can’t sleep. There is a strange noise in his room. Crunch, crunch!',
+      'Is it a monster? Tom is scared. His hands are cold and his heart goes boom, boom.', 'He takes his torch. It is dark, but now he can see. He looks under the bed. Two big eyes look at him!',
+      'But it isn’t a monster. It is Rocky, the family dog. He has got a box of biscuits and he is very happy.',
+      '“Rocky, you are a bad dog!” says Tom. Then he laughs and takes a biscuit, too.'],
+      slov: [['strange noise', 'divný zvuk'], ['monster', 'příšera'], ['heart', 'srdce'], ['biscuits', 'sušenky'], ['laughs', 'směje se']],
+      ot: [
+        { d: ['He looks under the bed.', 'It is Rocky, the family dog.'], k: 'i', q: 'Kde je Rocky?', m: ['pod postelí', ['v krabici', 'V krabici ({box}) jsou sušenky, ne pes.'], ['na posteli', 'Na posteli leží Tom. {Under} znamená pod.']] },
+        { d: 'But it isn’t a monster.', k: 'p', q: '{There is a monster in Tom’s room.}', je: 'N', pr: { P: 'Tom se toho bojí, ale pak zjistí něco jiného: {it isn’t a monster}.', X: 'V textu to je – přečti si, co Tom pod postelí našel.' } },
+        { d: null, k: 'p', q: '{Rocky is three years old.}', je: 'X', pr: { P: 'Rockyho věk text neudává.', N: 'Text neudává ani jiný věk. O tom, jak je Rocky starý, mlčí.' } },
+        { d: 'It is dark, but now he can see.', k: 's', q: 'Co je asi {torch}?', m: ['baterka', ['deka', 'S dekou by Tom ve tmě lépe neviděl.'], ['budík', 'Budík by mu ve tmě pod postel neposvítil.']] },
+        { d: 'Then he laughs and takes a biscuit, too.', k: 'p', q: '{Tom eats a biscuit.}', je: 'P', pr: { N: 'Sušenky nejí jen Rocky. Přečti si, co dělá Tom na konci.', X: 'V textu to je – přečti si poslední větu.' } },
+        { d: 'His hands are cold and his heart goes boom, boom.', k: 's', q: 'Co asi znamená {Tom is scared}?', m: ['Tom se bojí.', ['Tom má radost.', 'Kdo se ptá, jestli má v pokoji příšeru, radost nemá. Šťastný je až Rocky.'], ['Tom je unavený.', 'Studené ruce a bušící srdce nejsou znaky únavy.']] },
+        { d: ['It is Rocky, the family dog.', 'Then he laughs and takes a biscuit, too.'], k: 'h', q: 'Jak příběh dopadne?', m: ['Strašidelný zvuk měl obyčejné vysvětlení.', ['Tom ze strachu uteče z domu.', 'Tom nikam neutíká, na konci se směje.'], ['Rocky zažene příšeru z pokoje.', 'Žádná příšera tam není, zvuk dělal sám Rocky.']] },
+      ] },
+  ],
+  a2: [
+    { nazev: 'Chat o kině', titul: 'Cinema on Saturday?', obsah: [
+      'Ben: Hi Lucy! Do you want to go to the cinema on Saturday?', 'Lucy: Maybe. What’s on?', 'Ben: Space Cats 2. It starts at half past five.',
+      'Lucy: Oh no, I have a piano lesson at five. It finishes at six.', 'Ben: No problem. They show it again at quarter past seven.', 'Lucy: Perfect! Where shall we meet?',
+      'Ben: In front of the cinema at seven. I can buy the tickets online tonight.', 'Lucy: Great! How much are they?', 'Ben: Six pounds each. I’ll pay for both now and you can pay me back on Saturday.', 'Lucy: OK, see you then!'],
+      slov: [['finishes', 'končí'], ['shall we meet', 'sejdeme se'], ['In front of', 'před'], ['tonight', 'dnes večer'], ['each', 'každý, za kus']],
+      ot: [
+        { d: 'They show it again at quarter past seven.', k: 'i', q: '{What time does their film start?}', m: ['{at 7:15}', ['{at 5:30}', '{Half past five} se Lucy nehodí, proto vybrali pozdější začátek.'], ['{at 7:00}', 'V sedm se sejdou před kinem, film začíná až potom.']] },
+        { d: 'In front of the cinema at seven.', k: 'p', q: '{They want to meet outside the cinema.}', je: 'P', pr: { N: '{In front of the cinema} je před kinem, tedy venku ({outside}).', X: 'V chatu to je – najdi otázku {Where shall we meet?}' } },
+        { d: 'I have a piano lesson at five.', k: 'i', q: '{Why can’t Lucy go at half past five?}', m: ['{She has a lesson.}', ['{She has no money.}', 'Na cenu se Lucy jen ptá. Že peníze nemá, neříká.'], ['{She must work.}', 'O práci Lucy nepíše. V pět má něco jiného.']] },
+        { d: 'I’ll pay for both now', k: 'p', q: '{Lucy buys the tickets online.}', je: 'N', pr: { P: 'Lístky kupuje Ben, Lucy se jen ptá na cenu.', X: 'V chatu to je – najdi slovo {tickets}.' } },
+        { d: null, k: 'p', q: '{Ben has already seen the first Space Cats film.}', je: 'X', pr: { P: 'Film je druhý díl, ale jestli Ben viděl první, nikdo nepíše.', N: 'Text neříká ani, že ho neviděl. Prostě o tom mlčí.' } },
+        { d: 'I’ll pay for both now and you can pay me back on Saturday.', k: 's', q: 'Co asi znamená {pay me back}?', m: ['vrátit mi peníze', ['přidat mi peníze', 'Ben nechce nic navíc, jen cenu jejího lístku.'], ['poslat mi lístek', 'Lístky má Ben. Lucy mu dluží něco jiného.']] },
+        { d: ['Do you want to go to the cinema on Saturday?', 'Where shall we meet?'], k: 'h', q: '{What is the chat about?}', m: ['{making a plan together}', ['{learning the piano}', 'Hodina klavíru je jen důvod, proč se nehodí první čas.'], ['{choosing the best film}', 'Film navrhl Ben hned. Řeší se hlavně čas, místo a lístky.']] },
+      ] },
+    { nazev: 'Recept na lívanečky', titul: 'Banana pancakes', obsah: [
+      'You need: one banana, two eggs, three spoons of flour and a little oil.', '1. Peel the banana. Put it in a bowl and mash it with a fork until it is soft.', '2. Add the eggs and the flour. Mix everything well.',
+      '3. Put the oil in a pan and heat it. The pan is hot, so ask an adult to help you.', '4. Put small spoons of the mixture in the pan. Cook the pancakes for two minutes.', '5. Turn them over and cook the other side for one minute.',
+      'Eat the pancakes warm, with honey or fruit. The recipe makes eight small pancakes.'],
+      slov: [['spoons', 'lžíce'], ['flour', 'mouka'], ['Peel', 'oloupej'], ['pan', 'pánev'], ['Turn them over', 'obrať je'], ['honey', 'med']],
+      ot: [
+        { d: 'Turn them over and cook the other side for one minute.', k: 'i', q: '{How long do you cook the other side?}', m: ['{one minute}', ['{two minutes}', 'Dvě minuty se peče první strana (krok 4).'], ['{three minutes}', 'Tři minuty trvají obě strany dohromady.']] },
+        { d: 'Add the eggs and the flour.', k: 'i', q: '{What do you do right after step 1?}', m: ['{add eggs and flour}', ['{heat the oil in a pan}', 'Olej se zahřívá až v kroku 3.'], ['{turn the pancakes over}', 'Obracíš až v kroku 5, teď ještě není co péct.']] },
+        { d: 'The pan is hot, so ask an adult to help you.', k: 'p', q: '{Children should do step 3 alone.}', je: 'N', pr: { P: 'Text radí opak: požádej o pomoc dospělého ({an adult}).', X: 'V textu to je – přečti si celý krok 3.' } },
+        { d: 'one banana, two eggs', k: 'p', q: '{You need more eggs than bananas.}', je: 'P', pr: { N: 'Spočítej to: banán je jeden, vejce jsou dvě.', X: 'V textu to je – porovnej čísla v seznamu surovin.' } },
+        { d: null, k: 'p', q: '{You can use milk and not eggs.}', je: 'X', pr: { P: 'O mléku ani o náhradě vajec recept nic neříká.', N: 'Recept vejce chce, ale jestli je jde nahradit, neříká.' } },
+        { d: 'mash it with a fork until it is soft', k: 's', q: 'Co asi znamená {mash}?', m: ['rozmačkat', ['oloupat', 'Loupání už proběhlo: {peel the banana}.'], ['upéct', 'Peče se až v kroku 4, a vidličkou to nejde.']] },
+        { d: ['You need: one banana, two eggs, three spoons of flour and a little oil.', 'The recipe makes eight small pancakes.'], k: 'h', q: '{Why did somebody write this text?}', m: ['{to teach you to make a dish}', ['{to sell you cheap bananas}', 'Banán je jen jedna ze surovin, nic se tu neprodává.'], ['{to say sweet food is bad}', 'Text jídlo nehodnotí. Naopak nabízí med a ovoce.']] },
+      ] },
+    { nazev: 'Článek: Školní zahrada', titul: 'A garden behind the school', obsah: [
+      'Two years ago there was only grass behind our school. Now there is a garden!', 'Students from Year 7 had the idea. They wanted to grow vegetables for the school kitchen. In spring they planted carrots, lettuce and tomatoes. Every day two students water the plants before lessons.',
+      'Last month the cooks made soup from the first carrots, and everybody loved it.', 'The garden is also home to a hedgehog. The students call him Spike. He eats slugs, the small slow animals that damage the lettuce, so he is a great helper.', 'Next year the students want to plant apple trees.'],
+      slov: [['grass', 'tráva'], ['grow', 'pěstovat'], ['lettuce', 'hlávkový salát'], ['hedgehog', 'ježek'], ['damage', 'ničí, poškozují'], ['plant apple trees', 'zasadit jabloně']],
+      ot: [
+        { d: 'Students from Year 7 had the idea.', k: 'i', q: '{Who had the idea?}', m: ['{the students}', ['{the cooks}', 'Kuchaři z první mrkve uvařili polévku, nápad nebyl jejich.'], ['{the teachers}', 'O učitelích článek vůbec nemluví.']] },
+        { d: 'Every day two students water the plants before lessons.', k: 'i', q: '{When do they water the plants?}', m: ['{in the morning before school starts}', ['{every day after the last lesson}', 'Každý den ano, ale {before} znamená před, ne po.'], ['{once a week in the lunch break}', 'V textu stojí {every day}, tedy každý den.']] },
+        { d: 'so he is a great helper', k: 'p', q: '{Spike is bad for the garden.}', je: 'N', pr: { P: 'Naopak: {a great helper} = velký pomocník.', X: 'V textu to je – přečti si odstavec o ježkovi.' } },
+        { d: null, k: 'p', q: '{The students sell their tomatoes.}', je: 'X', pr: { P: 'Rajčata sice pěstují, ale o prodeji článek nepíše.', N: 'Článek neříká ani, že je neprodávají. Víme jen, že chtěli pěstovat pro kuchyni.' } },
+        { d: 'He eats slugs, the small slow animals that damage the lettuce', k: 's', q: 'Co jsou asi {slugs}?', m: ['slimáci', ['včely', 'Včely nejsou pomalé a salát neničí.'], ['mrkve', '{Slugs} jsou podle textu zvířata ({animals}), ne zelenina.']] },
+        { d: 'everybody loved it', k: 'p', q: '{People liked the carrot soup.}', je: 'P', pr: { N: '{Everybody loved it} = všem moc chutnala.', X: 'V textu to je – najdi slovo {soup}.' } },
+        { d: ['Two years ago there was only grass behind our school.', 'Now there is a garden!'], k: 'h', q: '{What is the main idea?}', m: ['{Students changed an empty place into a useful garden.}', ['{School lunches are better with home-made carrot soup.}', 'Polévka je jen jedna podrobnost, ne to hlavní.'], ['{Hedgehogs are the best pets for a city school.}', 'Ježek na zahradě žije, ale není mazlíček a článek je o zahradě.']] },
+      ] },
+    { nazev: 'Inzerát: Letní tábor', titul: 'ADVENTURE CAMP by the lake', obsah: [
+      'For children aged 10 to 14, from 12 to 19 July.', 'Every day: swimming, climbing and games in the forest. In the evening we sit around the fire, sing and tell stories.',
+      'You sleep in tents, so bring a warm sleeping bag. Mobile phones stay at home! Do you need to call your parents? Use the phone in the office.', 'Price: £180. All meals are included, so you don’t need money for food. A second child from the same family pays only £150.', 'Book your place before 31 May!'],
+      slov: [['aged', 've věku'], ['climbing', 'lezení'], ['tents', 'stany'], ['sleeping bag', 'spací pytel'], ['Book your place', 'zamluv si místo'], ['the same family', 'stejná rodina']],
+      ot: [
+        { d: 'For children aged 10 to 14', k: 'i', q: '{Who can go to the camp?}', m: ['{Sam, who is twelve}', ['{Amy, who is nine}', 'Tábor je až od deseti let.'], ['{Leo, who is fifteen}', 'Horní hranice je čtrnáct let.']] },
+        { d: ['Price: £180.', 'A second child from the same family pays only £150.'], k: 'i', q: '{How much do a brother and a sister pay together?}', m: ['£330', ['£360', 'To by byla dvakrát plná cena. Druhé dítě má slevu.'], ['£300', 'Nižší cenu platí jen druhé dítě, první platí £180.']] },
+        { d: 'Use the phone in the office.', k: 'p', q: '{Children can call home from the office.}', je: 'P', pr: { N: 'Vlastní telefon nechávají doma, ale v kanceláři jeden je.', X: 'V textu to je – najdi otázku o volání rodičům.' } },
+        { d: 'All meals are included, so you don’t need money for food.', k: 'p', q: '{Children must pay extra for their meals.}', je: 'N', pr: { P: 'Text říká opak: na jídlo peníze nepotřebuješ.', X: 'V textu to je – přečti si odstavec o ceně.' } },
+        { d: null, k: 'p', q: '{There is a football pitch at the camp.}', je: 'X', pr: { P: 'Text mluví o plavání, lezení a hrách v lese. O hřišti nic nepíše.', N: 'Text neříká, že tam hřiště není. Prostě ho nezmiňuje.' } },
+        { d: 'All meals are included, so you don’t need money for food.', k: 's', q: 'Co asi znamená {included}?', m: ['zahrnutý v ceně', ['placený zvlášť', 'Pak by na jídlo byly peníze potřeba, ale text říká opak.'], ['uvařený předem', 'Věta mluví o penězích, ne o vaření.']] },
+        { d: ['Every day: swimming, climbing and games in the forest.', 'Book your place before 31 May!'], k: 'h', q: '{What does the author want?}', m: ['{children to join the camp}', ['{people to buy new tents}', 'Stany text zmiňuje jen proto, že se v nich spí.'], ['{parents to visit the lake}', 'Rodiče mohou dostat telefonát, ale nikdo je k jezeru nezve.']] },
+      ] },
+    { nazev: 'E-mail z prázdnin', titul: 'Back from Wales', obsah: [
+      'Hi Grandma,', 'We are back from Wales! We stayed in a small cottage near the sea.', 'The weather was awful on the first two days. It was cold and it rained from morning to night, so we played cards and read books. On the third day the sun finally came out and we went to the beach. I found a beautiful shell for you.',
+      'On Friday we visited an old castle. Dad wanted to take a photo of a seagull, but the seagull stole his sandwich! We laughed all day.', 'Can we visit you next weekend? I want to show you all our photos.', 'Love, Amy'],
+      slov: [['cottage', 'chalupa'], ['finally', 'konečně'], ['shell', 'mušle'], ['castle', 'hrad'], ['seagull', 'racek'], ['stole', 'ukradl']],
+      ot: [
+        { d: 'so we played cards and read books', k: 'i', q: '{What did they do on the first day?}', m: ['{They played cards.}', ['{They went to the beach.}', 'Na pláž šli až třetí den, kdy vysvitlo slunce.'], ['{They visited a castle.}', 'Na hradě byli v pátek a předtím už stihli i pláž.']] },
+        { d: 'but the seagull stole his sandwich!', k: 'i', q: '{What did the seagull take?}', m: ['{Dad’s sandwich}', ['{Dad’s camera}', 'Táta chtěl racka fotit, ale racek mu vzal něco jiného.'], ['{Amy’s shell}', 'Mušli Amy našla na pláži a veze ji babičce.']] },
+        { d: 'On the third day the sun finally came out', k: 'p', q: '{It rained every day of their holiday.}', je: 'N', pr: { P: 'Pršelo jen první dva dny, pak vyšlo slunce.', X: 'V textu to je – najdi věty o počasí.' } },
+        { d: null, k: 'p', q: '{They travelled to Wales by train.}', je: 'X', pr: { P: 'Jak se do Walesu dostali, Amy nepíše.', N: 'Amy nepíše ani o jiném dopravním prostředku.' } },
+        { d: 'Can we visit you next weekend?', k: 'p', q: '{Amy wants to see Grandma soon.}', je: 'P', pr: { N: 'Amy se ptá, jestli může přijet už příští víkend.', X: 'V textu to je – přečti si konec e-mailu.' } },
+        { d: 'It was cold and it rained from morning to night', k: 's', q: 'Co asi znamená {awful}?', m: ['hrozný', ['nádherný', 'Zima a déšť od rána do večera asi nádhera není.'], ['proměnlivý', 'Počasí se neměnilo, pršelo od rána do noci.']] },
+        { d: ['We are back from Wales!', 'Can we visit you next weekend?'], k: 'h', q: '{Why does Amy write?}', m: ['{to tell Grandma about the trip and plan a visit}', ['{to ask Grandma for a new camera and some money}', 'O nic takového Amy neprosí. Chce jen přijet a ukázat fotky.'], ['{to invite Grandma to a cottage in Wales in May}', 'Z Walesu už jsou zpátky a květen v textu není.']] },
+      ] },
+  ],
+  b1: [
+    { nazev: 'Článek: Týden bez telefonu', titul: 'One week without a phone', obsah: [
+      'Could you live without your phone for a week? Class 9A decided to try it. On Monday morning, twenty-two students put their phones in a box and the teacher locked it.',
+      'The first day was the hardest. “I kept touching my empty pocket,” says Nela. Some students were bored on the bus, and one boy got lost because he had no map.',
+      'By Wednesday, however, things had changed. Students talked more during breaks, and a few of them started playing chess. “I finished a whole book. I hadn’t done that for years,” says Filip.',
+      'Not everyone managed it, though. Three students gave up before Friday and asked for their phones back.', 'On the following Monday, the class discussed the experiment. Nobody wanted to live without a phone for ever, but they agreed on one new rule: no phones at lunch.'],
+      slov: [['locked', 'zamkl'], ['pocket', 'kapsa'], ['however', 'však, ale'], ['managed it', 'zvládl to'], ['agreed on', 'shodli se na'], ['rule', 'pravidlo']],
+      ot: [
+        { d: ['twenty-two students put their phones in a box', 'Three students gave up before Friday'], k: 'i', q: '{How many students finished the experiment?}', m: ['{nineteen}', ['{twenty-two}', 'Tolik jich začalo. Tři to ale do pátku vzdali.'], ['{three}', 'Tři jsou ti, kdo to nedokončili.']] },
+        { d: 'they agreed on one new rule: no phones at lunch', k: 'p', q: '{The class made a rule about lunchtime.}', je: 'P', pr: { N: 'Přečti si konec článku: na pravidle se opravdu shodli.', X: 'V textu to je – najdi slovo {rule}.' } },
+        { d: 'one boy got lost because he had no map', k: 'i', q: '{Why did one boy get lost?}', m: ['{He had no map with him.}', ['{He missed his school bus.}', 'V autobusu se jiní nudili, ale o zmeškání nic není.'], ['{He was reading a book.}', 'Knihu dočetl Filip a s blouděním nesouvisí.']] },
+        { d: 'I hadn’t done that for years', k: 'p', q: '{Filip often reads whole books.}', je: 'N', pr: { P: 'Filip říká opak: celou knihu nepřečetl celé roky.', X: 'V textu to je – přečti si, co říká Filip.' } },
+        { d: null, k: 'p', q: '{The teacher lived without a phone that week, too.}', je: 'X', pr: { P: '{The teacher locked it} mluví jen o zamčené krabici, ne o učitelově telefonu.', N: 'Text neříká ani opak. O učitelově telefonu mlčí.' } },
+        { d: 'Three students gave up before Friday and asked for their phones back.', k: 's', q: 'Co asi znamená {gave up}?', m: ['vzdali to', ['dostali dárek', '{Give} je sice dát, ale {give up} má jiný význam. Ti tři chtěli telefony zpátky.'], ['přidali se', 'Kdo se přidá, nežádá před koncem o vrácení telefonu.']] },
+        { d: ['Nobody wanted to live without a phone for ever', 'they agreed on one new rule: no phones at lunch'], k: 'h', q: '{What did the class learn?}', m: ['{Phones are useful, but a break from them can be good.}', ['{Phones are dangerous and schools should ban them all.}', 'Nikdo ve třídě zákaz nechtěl, domluvili se jen na obědech.'], ['{Life without phones is easy from the very first day.}', 'Naopak: {The first day was the hardest.}']] },
+      ] },
+    { nazev: 'Povídka: Poslední autobus', titul: 'The last bus', obsah: [
+      'The last bus was late. Marta stood alone at the stop and pulled her hood over her head. It had been raining since noon. At last, two yellow lights appeared in the fog.',
+      '“Where to?” asked the driver, an old man in a uniform with shiny buttons.', '“Hill Road, please.” Marta reached for her purse, but he shook his head. “Keep your money. Nobody pays on this bus.”',
+      'There were no other passengers. The seats were made of wood, and a small lamp swung from side to side at every turn.', 'When she got off, Marta turned round to say thank you. The road was empty. There weren’t even any tracks in the mud.',
+      'The next morning she told her grandfather about it. He went quiet, opened a drawer in his desk and took out an old photograph. It showed a wooden bus and a driver with shiny buttons.', '“That’s my father,” he said. “He drove the last bus to Hill Road. Eighty years ago.”'],
+      slov: [['hood', 'kapuce'], ['fog', 'mlha'], ['shiny buttons', 'lesklé knoflíky'], ['purse', 'peněženka'], ['passengers', 'cestující'], ['tracks', 'stopy'], ['drawer', 'zásuvka']],
+      ot: [
+        { d: ['“That’s my father,” he said.', 'she told her grandfather about it'], k: 'i', q: '{Who was the driver?}', m: ['{the father of Marta’s grandfather}', ['{the brother of Marta’s grandfather}', 'Dědeček říká {my father}, ne {my brother}.'], ['{an old friend of Marta’s father}', 'O Martině otci povídka nemluví. Slovo {father} říká dědeček.']] },
+        { d: ['The road was empty.', 'There weren’t even any tracks in the mud.'], k: 'i', q: '{What was strange when Marta got off?}', m: ['{The bus left no tracks.}', ['{The bus had no lights.}', 'Světla autobus měl: {two yellow lights}.'], ['{The rain turned to snow.}', 'O sněhu text nemluví, na cestě bylo bláto.']] },
+        { d: 'Keep your money.', k: 'p', q: '{Marta paid for her ticket.}', je: 'N', pr: { P: 'Marta chtěla platit, ale řidič peníze odmítl.', X: 'V textu to je – přečti si rozhovor s řidičem.' } },
+        { d: 'There were no other passengers.', k: 'p', q: '{Marta was the only passenger.}', je: 'P', pr: { N: '{No other passengers} = žádní další cestující, jela tedy sama.', X: 'V textu to je – přečti si popis autobusu.' } },
+        { d: null, k: 'p', q: '{Marta was coming home from school.}', je: 'X', pr: { P: 'Víme, kam jede, ale odkud, povídka neprozradí.', N: 'Text neříká ani, že jela odjinud. Mlčí o tom.' } },
+        { d: 'a small lamp swung from side to side at every turn', k: 's', q: 'Co asi dělala lampa, když {swung}?', m: ['houpala se', ['zhasínala', '{From side to side} popisuje pohyb ze strany na stranu, ne světlo.'], ['spadla', 'Kdyby spadla, nemohla by se pohybovat v každé zatáčce ({at every turn}).']] },
+        { d: ['There weren’t even any tracks in the mud.', 'Eighty years ago.'], k: 'h', q: '{What kind of story is it?}', m: ['{a mystery about a ghost bus}', ['{a report about bad weather}', 'Déšť a mlha jen dokreslují náladu.'], ['{an advert for a bus company}', 'Nic se tu nenabízí. Řidič navíc jezdil před osmdesáti lety.']] },
+      ] },
+    { nazev: 'Návod: Bezpečný účet', titul: 'Five steps to a safer account', obsah: [
+      '1. Make your password long. A short one is easy to guess, even if it contains numbers and symbols. Four random words together are better, and easier to remember.', '2. Use a different password for every account. If somebody steals one, the others will stay safe.',
+      '3. Let a password manager help you. It is an app which stores all your passwords, so you only need to remember one.', '4. Turn on two-step verification. When you log in, you will also have to confirm it on your phone.',
+      '5. Never share a code that comes to your phone. If someone asks you for it, it is probably a scam. They only want to steal your account, even if they say they are from your bank.', 'Do you think that somebody knows your password? Change it immediately and tell an adult you trust.'],
+      slov: [['guess', 'uhodnout'], ['random', 'náhodný'], ['stores', 'ukládá'], ['two-step verification', 'dvoufázové ověření'], ['confirm', 'potvrdit'], ['immediately', 'okamžitě'], ['trust', 'věřit, důvěřovat']],
+      ot: [
+        { d: 'If somebody steals one, the others will stay safe.', k: 'i', q: '{Why should you have more than one password?}', m: ['{One stolen password won’t open the others.}', ['{Many short passwords are easy to remember.}', 'O pamatování mluví krok 1, a to u jednoho dlouhého hesla.'], ['{Your phone changes them every single day.}', 'Telefon slouží k potvrzení přihlášení, hesla sám nemění.']] },
+        { d: 'It is an app which stores all your passwords', k: 'i', q: '{What does a password manager do?}', m: ['{It keeps your passwords.}', ['{It guesses your passwords.}', 'Hádat hesla se snaží útočník. {Stores} znamená ukládá.'], ['{It sends them to your bank.}', 'O posílání do banky text nic neříká.']] },
+        { d: 'A short one is easy to guess, even if it contains numbers and symbols.', k: 'p', q: '{A short password with symbols is a good choice.}', je: 'N', pr: { P: 'Text říká, že krátké heslo se dá snadno uhodnout, i když obsahuje symboly.', X: 'V textu to je – přečti si krok 1.' } },
+        { d: null, k: 'p', q: '{You should change your password every month.}', je: 'X', pr: { P: 'Text radí změnit heslo jen tehdy, když ho někdo zná. Pravidelnou výměnu nezmiňuje.', N: 'Text proti pravidelné výměně nic neříká. Jen o ní nemluví.' } },
+        { d: 'They only want to steal your account', k: 's', q: 'Co asi znamená {scam}?', m: ['podvod', ['výhra', 'Výhra není, když ti někdo chce ukrást účet.'], ['omyl', 'Ti lidé to dělají schválně: chtějí ti ukrást účet.']] },
+        { d: 'Four random words together are better', k: 'p', q: '{You can make a password from four words.}', je: 'P', pr: { N: 'Text čtyři náhodná slova naopak doporučuje.', X: 'V textu to je – přečti si krok 1.' } },
+        { d: ['Make your password long.', 'Never share a code that comes to your phone.'], k: 'h', q: '{What is the text for?}', m: ['{It helps you protect your accounts.}', ['{It explains how banks lend money.}', 'Banku text zmiňuje jen jako výmluvu podvodníků.'], ['{It tells you to use fewer apps.}', 'Naopak jednu aplikaci doporučuje – správce hesel.']] },
+      ] },
+    { nazev: 'E-mail: Reklamace', titul: 'Problem with my order', obsah: [
+      'Dear Sir or Madam,', 'I am writing about a backpack that I ordered from your online shop on 3 March. According to your website, delivery takes five days. However, the parcel did not arrive until 20 March.',
+      'When I opened it, I found two problems. First, the backpack is green, although I ordered a blue one. Second, one of the zips is broken, so I cannot close the front pocket.',
+      'I would like to exchange the backpack for a new one in the right colour. If you do not have one, please send me my money back.', 'I have attached a photo of the broken zip and the receipt, which shows the date and the price.', 'I look forward to hearing from you.', 'Yours faithfully,', 'Jakub Malý'],
+      slov: [['According to', 'podle'], ['delivery', 'doručení'], ['parcel', 'balík'], ['although', 'ačkoli, i když'], ['exchange', 'vyměnit'], ['attached', 'přiložil']],
+      ot: [
+        { d: 'the parcel did not arrive until 20 March', k: 'i', q: '{When did the parcel arrive?}', m: ['{on 20 March}', ['{on 3 March}', 'Třetího března Jakub batoh teprve objednal.'], ['{on 8 March}', 'To by odpovídalo slíbeným pěti dnům, ale balík se zpozdil.']] },
+        { d: 'I would like to exchange the backpack for a new one in the right colour.', k: 'i', q: '{What does Jakub want first of all?}', m: ['{a new blue backpack}', ['{his money back}', 'Peníze chce až tehdy, když obchod nemá náhradu: {If you do not have one…}'], ['{a new green backpack}', 'Zelený mu omylem přišel, objednal si modrý.']] },
+        { d: 'However, the parcel did not arrive until 20 March.', k: 'p', q: '{The parcel came later than promised.}', je: 'P', pr: { N: 'Slíbených bylo pět dnů od 3. března, balík přišel až dvacátého.', X: 'Přímo to napsané není, ale z dat v prvním odstavci to jasně plyne.' } },
+        { d: 'First, the backpack is green, although I ordered a blue one.', k: 'p', q: '{The shop sent the right colour.}', je: 'N', pr: { P: 'Přišel zelený, ale objednaný byl modrý.', X: 'V textu to je – přečti si, jaké dva problémy Jakub našel.' } },
+        { d: null, k: 'p', q: '{Jakub has bought things from this shop before.}', je: 'X', pr: { P: 'O dřívějších nákupech Jakub nepíše.', N: 'Nepíše ani, že je to jeho první nákup.' } },
+        { d: 'the receipt, which shows the date and the price', k: 's', q: 'Co je asi {receipt}?', m: ['účtenka', ['recept', 'Recept na vaření je {recipe}. Tady jde o doklad s datem a cenou.'], ['návod', 'Návod k batohu neukazuje datum a cenu nákupu.']] },
+        { d: ['When I opened it, I found two problems.', 'I would like to exchange the backpack'], k: 'h', q: '{Why did Jakub write the e-mail?}', m: ['{to complain and ask for help}', ['{to thank the shop for its help}', 'Jakub nemá za co děkovat, píše o dvou problémech.'], ['{to order one more backpack}', 'Další batoh si neobjednává, chce výměnu.']] },
+      ] },
+    { nazev: 'Rozhovor: V útulku', titul: 'Saturdays at the shelter', obsah: [
+      'Reporter: Sofia, you are fifteen and you help at an animal shelter. How did you start?', 'Sofia: Two years ago I found an injured bird. The people at the shelter saved it, and I wanted to give something back.',
+      'Reporter: What do you do there?', 'Sofia: I come every Saturday. I feed the cats, clean their cages and walk the small dogs. I’m not allowed to walk the big ones until I’m eighteen.',
+      'Reporter: What is the hardest part?', 'Sofia: Saying goodbye. When a dog finds a new family, I’m glad, but I miss him.',
+      'Reporter: Would you like to be a vet?', 'Sofia: I used to dream about it, but I can’t stand blood. I feel sick when I see it. I’d rather train guide dogs for blind people.',
+      'Reporter: Any advice for our readers?', 'Sofia: Don’t get a pet just because it looks cute. It needs your time every single day, even when it’s raining.'],
+      slov: [['shelter', 'útulek'], ['injured', 'zraněný'], ['cages', 'klece'], ['I’m not allowed to', 'nesmím'], ['I miss him', 'chybí mi'], ['blind', 'nevidomý'], ['advice', 'rada']],
+      ot: [
+        { d: 'The people at the shelter saved it, and I wanted to give something back.', k: 'i', q: '{Why did Sofia start helping?}', m: ['{The shelter saved a bird she found.}', ['{Her teacher asked her to help there.}', 'O učitelích v rozhovoru nic není.'], ['{She wanted to get a dog for free.}', 'Psy venčí, ale žádného si domů nebere.']] },
+        { d: 'I’m not allowed to walk the big ones until I’m eighteen.', k: 'i', q: '{Which dogs does Sofia walk?}', m: ['{only the small ones}', ['{only the big ones}', 'Velké venčit nesmí, dokud jí nebude osmnáct.'], ['{all of them}', 'U velkých psů platí zákaz: {I’m not allowed to}.']] },
+        { d: 'I used to dream about it, but I can’t stand blood.', k: 'p', q: '{Sofia still wants to be a vet.}', je: 'N', pr: { P: '{I used to dream} = kdysi jsem snila. Teď už chce něco jiného.', X: 'V textu to je – najdi slovo {vet}.' } },
+        { d: null, k: 'p', q: '{Sofia has got two cats at home.}', je: 'X', pr: { P: 'Kočky krmí v útulku. O zvířatech doma nemluví.', N: 'Sofia neříká ani, že doma kočky nemá. Mlčí o tom.' } },
+        { d: 'I’m glad, but I miss him', k: 'p', q: '{Sofia feels sad when a dog leaves.}', je: 'P', pr: { N: 'Sofia je sice ráda, ale zároveň říká {I miss him} = chybí mi.', X: 'V textu to je – najdi odpověď na otázku o nejtěžší části.' } },
+        { d: 'I feel sick when I see it.', k: 's', q: 'Co asi znamená {I can’t stand blood}?', m: ['Nesnesu pohled na krev.', ['Nemůžu darovat krev.', 'O dárcovství řeč není. Další věta: udělá se jí špatně, když krev vidí.'], ['Nemůžu vstát z postele.', '{Stand} je sice stát, ale {can’t stand} něco má jiný význam – je to o krvi.']] },
+        { d: ['It needs your time every single day, even when it’s raining.', 'Don’t get a pet just because it looks cute.'], k: 'h', q: '{What does Sofia want readers to remember?}', m: ['{An animal is work every day, not a toy.}', ['{Big dogs are always better than cats.}', 'Zvířata mezi sebou Sofia neporovnává.'], ['{Everybody should have a pet at home.}', 'Sofia spíš varuje: nepořizuj si zvíře jen proto, že je roztomilé.']] },
+      ] },
+  ],
+};
+
+/* ---- zobrazení textu ----------------------------------------------------------------- */
+const UROVNE = { a1: 'pro 5. ročník', a2: 'pro 6.–7. ročník', b1: 'pro 8.–9. ročník' };
+const DRUHY = { i: 'Najdi informaci', p: 'Pravda, nepravda, nebo není v textu?', s: 'Slovo z kontextu', h: 'Hlavní myšlenka' };
+const pole = x => x == null ? [] : Array.isArray(x) ? x : [x];
+const jeRozhovor = o => /^[A-Z][a-z]+: /.test(o);
+function clanekHtml(t) {
+  const rozhovor = typeof t.obsah[0] === 'string' && jeRozhovor(t.obsah[0]);
+  const casti = t.obsah.map(o => {
+    if (typeof o === 'string') return `<p>${rozhovor && jeRozhovor(o) ? o.replace(/^([A-Z][a-z]+:)/, '<b>$1</b>') : o}</p>`;
+    const [hlava, ...radky] = o.tab;
+    return `<div class="tab"><table><thead><tr>${hlava.map(b => `<th scope="col">${b}</th>`).join('')}</tr></thead><tbody>${radky.map(r =>
+      `<tr data-radek="${r.join(' | ')}">${r.map((b, i) => i ? `<td>${b}</td>` : `<th scope="row">${b}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }).join('');
+  return `<article class="clanek" data-list-spolecne="text"><div lang="en"><h2>${t.titul}</h2>${casti}</div>
+    <details class="slovnicek"><summary>Slovníček k textu</summary><ul>${t.slov.map(([a, c]) => `<li><b lang="en">${a}</b> – ${c}</li>`).join('')}</ul></details></article>`;
+}
+/* po odpovědi vyznačí v textu větu (nebo řádek tabulky), která odpověď dokládá */
+function vyznac(koren, doklad) {
+  let n = 0;
+  pole(doklad).forEach(d => {
+    const radek = [...koren.querySelectorAll('tr[data-radek]')].find(r => r.dataset.radek === d);
+    if (radek) { radek.classList.add('dukaz'); n++; return; }
+    const p = [...koren.querySelectorAll('p')].find(x => x.innerHTML.includes(d));
+    if (p) { p.innerHTML = p.innerHTML.replace(d, () => `<mark>${d}</mark>`); n++; }
+  });
+  return n;
+}
+
+/* ---- otázky k textu ------------------------------------------------------------------ */
+const pozice = { a1: { t: 0, o: -1 }, a2: { t: 0, o: -1 }, b1: { t: 0, o: -1 } };
+const VOLBY_P = [['P', 'pravda'], ['N', 'nepravda'], ['X', 'není v textu']];
+function cteni(uroven) {
+  const z = pozice[uroven];
+  if (++z.o >= TEXTY[uroven][z.t].ot.length) { z.o = 0; z.t = (z.t + 1) % TEXTY[uroven].length; }
+  const t = TEXTY[uroven][z.t], q = t.ot[z.o];
+  naplnVyber(uroven);
+  const chyby = {};
+  let moznosti, spravny;
+  if (q.k === 'p') {
+    moznosti = VOLBY_P.map(([klic, popis]) => ({ klic, popis })); spravny = q.je;
+    Object.assign(chyby, q.pr);
+  } else {
+    spravny = q.m[0];
+    moznosti = Uloha.zamichej(q.m.map(x => typeof x === 'string' ? { klic: x, popis: x } : { klic: x[0], popis: x[0] }));
+    q.m.slice(1).forEach(([k, proc]) => { chyby[k] = proc; });
+  }
+  const doklad = pole(q.d);
+  const ok = doklad.length ? `✅ Doklad v textu: ${doklad.map(d => `„{${d.replace(/ \| /g, ' – ')}}“`).join(' a ')}`
+    : '✅ Správně, text o tom nic neříká, a proto v něm žádný doklad není.';
+  return { t, uroven, druh: `Otázka ${z.o + 1} z ${t.ot.length}: ${DRUHY[q.k]}`, text: q.q, moznosti, spravny, chyby, ok, doklad, trida: q.k === 'p' ? '' : 'dlouhe' };
+}
+
+/* ---- slovíčka ze slovníčků ------------------------------------------------------------- */
+let urovenSlov = 'a1';
+const SLOVNIK = {};
+Object.keys(TEXTY).forEach(u => { SLOVNIK[u] = TEXTY[u].flatMap(t => t.slov.map(([a, c]) => ({ a, c, t }))); });
+// věta textu, ve které slovo stojí
+function vetaSe(t, slovo) {
+  for (const o of t.obsah) {
+    const casti = typeof o === 'string' ? o.replace(/^[A-Z][a-z]+: /, '').split(/(?<=[.!?]) (?=[A-Z“])/) : o.tab.map(r => r.join(' – '));
+    const v = casti.find(x => x.includes(slovo));
+    if (v) return v;
+  }
+  return t.titul;
+}
+function slovicka() {
+  naplnVyber('slovicka');
+  const q = lizni('slov_' + urovenSlov, SLOVNIK[urovenSlov]);
+  const jine = Uloha.zamichej(SLOVNIK[urovenSlov].filter(x => x !== q)).slice(0, 3), chyby = {};
+  jine.forEach(x => { chyby[x.c] = `${velke(x.c)} je anglicky {${x.a}}. Přečti si znovu celou větu.`; });
+  return {
+    druh: `Co znamená podtržené slovo? (${q.t.nazev})`, kontext: `{${vetaSe(q.t, q.a).replace(q.a, () => `<b>${q.a}</b>`)}}`,
+    moznosti: Uloha.zamichej([q, ...jine]).map(x => ({ klic: x.c, popis: x.c })), spravny: q.c, chyby, ok: `✅ {${q.a}} = ${q.c}`,
+  };
+}
+
+const GENERATORY = { a1: () => cteni('a1'), a2: () => cteni('a2'), b1: () => cteni('b1'), slovicka };
+
+/* ---- výběr textu nad plochou ----------------------------------------------------------- */
+const vyberTextu = $('vyberTextu');
+function naplnVyber(ceho) {
+  const seznam = ceho === 'slovicka' ? Object.keys(UROVNE).map(u => [u, 'texty ' + UROVNE[u]]) : TEXTY[ceho].map((t, i) => [i, t.nazev]);
+  if (vyberTextu.dataset.ceho !== ceho) {
+    vyberTextu.dataset.ceho = ceho;
+    vyberTextu.innerHTML = seznam.map(([h, n]) => `<option value="${h}">${n}</option>`).join('');
+    document.querySelector('#volbaTextu label').textContent = ceho === 'slovicka' ? 'Slovíčka:' : 'Text:';
+  }
+  vyberTextu.value = ceho === 'slovicka' ? urovenSlov : pozice[ceho].t;
+}
+vyberTextu.addEventListener('change', () => {
+  if (rezim === 'slovicka') urovenSlov = vyberTextu.value;
+  else Object.assign(pozice[rezim], { t: +vyberTextu.value, o: -1 });
+  novaUloha();
+});
+
+/* Text zůstává na ploše i při další otázce; slovníček proto drží stav otevření. */
+let otevrenySlovnicek = false;
+function polozCteni(q) {
+  const p = $('plocha');
+  const cil = document.createElement('div');
+  if (q.t) {
+    p.innerHTML = `<div class="cteni">${clanekHtml(q.t)}</div>`;
+    const s = p.querySelector('.slovnicek');
+    s.open = otevrenySlovnicek;
+    s.addEventListener('toggle', () => { otevrenySlovnicek = s.open; });
+    cil.className = 'otazka';
+    p.firstChild.append(cil);
+  } else { p.innerHTML = ''; cil.className = 'otazka'; p.append(cil); }
+  cil.innerHTML = q.t ? kartaUlohy(q) : `<div class="karta"><span class="druh">${en(q.druh)}</span><div class="kontext">${en(q.kontext)}</div></div>`;
+  const odezva = document.createElement('div');
+  odezva.className = 'odezva';
+  Uloha.vyber({
+    kam: cil, odezva, trida: q.trida || '',
+    moznosti: q.moznosti.map(m => ({ klic: m.klic, popis: en(m.popis) })), spravnyKlic: q.spravny,
+    zpravaOk: holy(q.ok), zpravaChyba: k => odezvaHtml(odezva, q.chyby[k]),
+    poSpravne: napoprve => {
+      odezvaHtml(odezva, q.ok);
+      if (q.t) vyznac(p.querySelector('.clanek'), q.doklad);
+      skore.vyhodnot(napoprve);
+    },
+    dalsi: novaUloha, prodleva: q.t ? 5000 : (napoprve => napoprve ? 2200 : 3800),
+  });
+  cil.appendChild(odezva);
+}
+
+function novaUloha() { polozCteni(GENERATORY[rezim]()); }
+
+document.querySelectorAll('#rezimy button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rezimy button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  rezim = b.dataset.rezim;
+  novaUloha();
+}));
+$('btnDalsi').addEventListener('click', novaUloha);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight') return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, summary, .ovladani-kroku')) return;
+  e.preventDefault();
+  novaUloha();
+});
+novaUloha();
+
+</script>
+</body>
+</html>
