@@ -213,9 +213,25 @@
     const za = Math.max(0, 200 - (performance.now() - posledni));
     setTimeout(() => requestAnimationFrame(() => { ceka = false; posledni = performance.now(); projdi(); }), za);
   }
+  /* Tlačítko, kterému skript právě přepsal popisek („⏸ Pauza“), se upraví hned, ještě před vykreslením.
+     Čekat na projdi() by znamenalo, že se do té doby ukáže emoji – a kde se popisek přepisuje často, tlačítko bliká. */
+  function hned(zaznamy) {
+    const cile = new Set();
+    for (const z of zaznamy) {
+      const t = z.target.nodeType === 1 ? z.target : z.target.parentElement;
+      const e = t && t.closest(OVLADANI + ', ' + BEZ);
+      if (e) cile.add(e);
+    }
+    if (cile.size > 40) return;                            // hromadná přestavba stránky počká na projdi()
+    cile.forEach(e => {
+      if (e.closest(NECHAT)) return;
+      const karta = !!e.closest(KARTA);
+      if (e.matches(BEZ)) { if (!karta) uprav(e, true); } else uprav(e, false, null, karta);
+    });
+  }
   function start() {
     projdi();
-    new MutationObserver(naplanuj).observe(document.body, { childList: true, subtree: true, characterData: true });
+    new MutationObserver(z => { hned(z); naplanuj(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   window.MetodusIk = { svg, prvek, text, IKONY, MAPA, BARVY, projdi };
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);

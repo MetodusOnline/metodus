@@ -18,6 +18,7 @@
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
   <script src="../uloha.js"></script>
+  <script src="../situace.js"></script>
   <style>
     .druh { display: block; font-size: var(--pismo-s); font-weight: 600; color: var(--text-muted); }
     .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.5; max-width: 640px; overflow-wrap: anywhere; }
@@ -64,6 +65,7 @@
             Dej pozor na malá slova: <span lang="de">ab 17 Uhr</span> = od pěti, <span lang="de">bis 17 Uhr</span> = do pěti, <span lang="de">nur</span> = jen, <span lang="de">geschlossen</span> = zavřeno.</p>
           <p>Když si něco objednáváš nebo kupuješ, řekneš <span lang="de">Ich möchte …</span> a věc dáš do <b>4. pádu</b>. Mění se v něm jen
             <b>mužský rod</b>: <span lang="de">der → den</span>, <span lang="de">ein → einen</span>.</p>
+          <figure class="vyklad-siroky"><img src="img/dcj/de9-situace-siroky.webp" alt="Kluk s babičkou stojí před zavřenými dveřmi pekárny." width="1200" height="372" loading="lazy" decoding="async"><figcaption>Otevřeno, nebo zavřeno? Hledej jen to, co potřebuješ vědět.</figcaption></figure>
         </div>
         <figure>
           <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Členy v 1. a 4. pádě: ein Apfel se mění na einen Apfel, eine Suppe a ein Eis zůstávají stejné."><text class="tm" x="66" y="26">rod mužský</text><text class="tm" x="180" y="26">rod ženský</text><text class="tm" x="294" y="26">rod střední</text><text class="tm" x="180" y="48">1. pád – kdo, co?</text><rect class="bez" x="14" y="58" width="104" height="40" rx="6"/><rect class="bez" x="128" y="58" width="104" height="40" rx="6"/><rect class="bez" x="242" y="58" width="104" height="40" rx="6"/><text lang="de" x="66" y="83">ein Apfel</text><text lang="de" x="180" y="83">eine Suppe</text><text lang="de" x="294" y="83">ein Eis</text><path class="lb" d="M66 104 V132 M59 125 L66 133 L73 125"/><path class="c" d="M180 104 V132 M173 125 L180 133 L187 125 M294 104 V132 M287 125 L294 133 L301 125"/><rect class="b" x="14" y="140" width="104" height="40" rx="6"/><rect class="bez" x="128" y="140" width="104" height="40" rx="6"/><rect class="bez" x="242" y="140" width="104" height="40" rx="6"/><text lang="de" x="66" y="165">einen Apfel</text><text lang="de" x="180" y="165">eine Suppe</text><text lang="de" x="294" y="165">ein Eis</text><text class="tm" x="180" y="204">4. pád – koho, co? (po „ich möchte“)</text></svg>
@@ -262,7 +264,7 @@ const HOVORY = [
 function rozhovory() {
   const h = lizni('hovory', HOVORY);
   const radky = h.r.map(([kdo, v]) => `<p class="${kdo === TY ? 'ty' : ''}"><small>${kdo}</small>${v ? `{${v}}` : '<b>?</b>'}</p>`).join('');
-  return { druh: `${h.m}: doplň repliku`, extra: `<div class="hovor">${radky}</div>`, nemecky: true, s: h.s, ok: h.ok, ne: h.ne };
+  return { druh: `${h.m}: doplň repliku`, extra: Situace.obal(h.m, `<div class="hovor">${radky}</div>`), nemecky: true, s: h.s, ok: h.ok, ne: h.ne };
 }
 
 /* ---- 4. pád ----------------------------------------------------------------------- */

@@ -18,6 +18,7 @@
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
   <script src="../uloha.js"></script>
+  <script src="../situace.js"></script>
   <style>
     .plocha .karta { max-width: 100%; }
     .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
@@ -74,6 +75,7 @@
             jiným jazykům.</p>
           <p>Pozor na malá slova, která mění smysl: <span lang="fr">sauf</span> = kromě, <span lang="fr">jusqu’à</span> = až do, <span lang="fr">à partir de</span> = od,
             <span lang="fr">fermé</span> = zavřeno, <span lang="fr">interdit</span> = zakázáno.</p>
+          <figure class="vyklad-siroky"><img src="img/dcj/fr9-situace-siroky.webp" alt="Francouzská pekárna s bagetami ve výloze, vedle stojí žena s kolem." width="1200" height="382" loading="lazy" decoding="async"><figcaption>V pekárně si řekneš: Une baguette, s’il vous plaît.</figcaption></figure>
         </div>
         <figure>
           <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Cedule pekárny: Boulangerie, lundi fermé, mardi až samedi 7 h až 19 h. Šipky ukazují, že cedule odpovídá na otázky co, kdy ne a kdy ano."><rect class="bez" x="14" y="20" width="212" height="180" rx="10"/><rect class="a" x="26" y="34" width="188" height="38" rx="6"/><g lang="fr"><text class="ta" x="120" y="58">BOULANGERIE</text><text class="l" x="30" y="112">lundi</text><text class="l" x="120" y="112">fermé</text><text class="l" x="30" y="162">mardi – samedi</text><text class="l" x="140" y="162">7 h – 19 h</text></g><path class="c ten" d="M26 86H214M26 134H214"/><path class="la" d="M290 53H234M242 47L234 53L242 59"/><path class="lb" d="M290 107H234M242 101L234 107L242 113"/><path class="la" d="M290 157H234M242 151L234 157L242 163"/><text class="l" x="298" y="58">co?</text><text class="l" x="298" y="112">kdy ne?</text><text class="l" x="298" y="162">kdy?</text></svg>
@@ -309,7 +311,7 @@ const ROZHOVORY = [
 function rozhovor() {
   const q = lizni('rozhovor', ROZHOVORY);
   return {
-    druh: `${q.m} – ${q.u}`, extra: `<div class="rozhovor">${q.r.map(x => `<p${x.includes('___') ? ' class="ja"' : ''}>${F(`{${x}}`)}</p>`).join('')}</div>`,
+    druh: `${q.m} – ${q.u}`, extra: Situace.obal(q.m, `<div class="rozhovor">${q.r.map(x => `<p${x.includes('___') ? ' class="ja"' : ''}>${F(`{${x}}`)}</p>`).join('')}</div>`, q.m === 'V obchodě'),
     text: '', o: q.o, ok: q.ok, n: q.n, trida: 'dlouhe',
   };
 }

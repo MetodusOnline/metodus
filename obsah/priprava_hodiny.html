@@ -1,17 +1,48 @@
-<!doctype html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Příprava hodiny · pH</title>
-<meta name="description" data-kat content="Ukázková příprava vyučovací hodiny s lekcí Metodusu: cíl, průběh a ověření.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Metodus">
-<meta property="og:title" content="Příprava hodiny · pH – Metodus">
-<meta property="og:description" content="Ukázková příprava vyučovací hodiny s lekcí Metodusu: cíl, průběh a ověření.">
-<meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg"><link rel="stylesheet" href="../common.css"><link rel="stylesheet" href="../vyuka.css"><link rel="stylesheet" href="../propojeni.css"><script src="../theme.js"></script>
-  <script src="../ik.js"></script><script src="../podpis.js" defer></script></head>
-<body><h1>Jedna hodina: porovnáváme pH</h1><p>9. ročník · 45 minut · předpoklad: roztoky a jejich složení.</p>
-<main class="propojeni"><h2>Cíl a ověření</h2><p>Žák porovná dvě hodnoty pH, vysvětlí jejich vztah ke koncentraci H₃O⁺ v modelu zředěných roztoků a zdůvodní koeficienty neutralizační rovnice.</p>
-<ol><li><b>0–8 minut · lekce.</b> Připomeňte rozlišení kyselého, neutrálního a zásaditého prostředí při 25 °C. <a href="ch9_ph.html">Otevřít lekci pH</a>.</li>
-<li><b>8–20 minut · aktivita na tabuli.</b> Nastavte pH 3 a 5. Každý nejprve předpoví nižší pH a poměr koncentrací; teprve pak společně ověřte. Zkuste také stejné hodnoty a pH 7. <a href="ch9_ph.html?tabule=1#vedena-aktivita">Otevřít aktivitu pro tabuli</a>.</li>
-<li><b>20–37 minut · samostatná práce.</b> Žáci vyplní tři úlohy a vysvětlí postup ve dvojici. <a href="pracovni_listy.html?lekce=ch9_ph">Otevřít pracovní list a klíč</a>.</li>
-<li><b>37–45 minut · závěrečná otázka.</b> Odpověď nejprve každý napíše sám. <a href="#zaver">Přejít na závěrečnou otázku</a>.</li></ol>
-<section id="zaver"><h2>Závěrečná otázka</h2><p>Roztok A má pH 4, roztok B pH 6. Který má v modelu zředěných roztoků vyšší koncentraci H₃O⁺ a kolikrát? Znamená pH 6 neutrální prostředí při 25 °C? Zdůvodni.</p><details><summary>Očekávaná odpověď a další krok</summary><p>A má přibližně 100× vyšší koncentraci H₃O⁺. Oba roztoky jsou kyselé; neutrální je při 25 °C pH 7. Při záměně rozdílu 2 za dvojnásobek se vraťte k modelu; při chybné hranici k porovnání se sedmičkou. Správná odpověď na jednu otázku sama nedokládá zvládnutí celého tématu.</p></details></section>
-<p><a href="ucitel.html">Zpět do kabinetu</a> · <a href="edu_progress.html">Studijní deník</a></p></main></body></html>
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Příprava hodiny</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Příprava hodiny – Metodus">
+  <meta property="og:description" content="Příprava vyučovací hodiny ke kterékoli lekci Metodusu: cíl, výstupy RVP, minutový průběh, závěrečné otázky s řešením, tisk a vedení hodiny s odpočtem.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <meta name="description" content="Příprava vyučovací hodiny ke kterékoli lekci Metodusu: cíl, výstupy RVP, minutový průběh, závěrečné otázky s řešením, tisk a vedení hodiny s odpočtem.">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="priprava_hodiny.css">
+  <script src="../theme.js"></script>
+  <script src="../podpis.js" defer></script>
+  <script src="../kostra.js" defer></script>
+  <script src="../dialog.js" defer></script>
+  <script src="../apps.js" defer></script>
+  <script src="priprava_hodiny.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Příprava hodiny</h1>
+
+  <section class="ph-karta ph-zadani" aria-labelledby="zadaniNadpis">
+    <h2 id="zadaniNadpis">Jakou hodinu připravuješ?</h2>
+    <div class="ph-pole">
+      <label class="ph-lekce">Lekce
+        <input type="search" id="hledat" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="nabidka" placeholder="Napiš téma, třeba zlomky nebo pravěk">
+        <div id="nabidka" role="listbox" hidden></div></label>
+      <label>Typ hodiny
+        <select id="typ"><option value="nova">Nové učivo</option><option value="procvic">Procvičování</option><option value="opakovani">Opakování a prověření</option></select></label>
+      <label>Délka
+        <select id="delka"><option value="20">20 minut</option><option value="45" selected>45 minut</option><option value="60">60 minut</option><option value="90">90 minut</option></select></label>
+      <label>Vybavení
+        <select id="zarizeni"><option value="zaci">Počítače pro žáky</option><option value="projektor">Projektor a papír</option></select></label>
+      <button class="ph-hlavni" id="sestavit" type="button">Sestavit přípravu</button>
+    </div>
+    <div id="moje"></div>
+  </section>
+
+  <article id="priprava" hidden></article>
+</div>
+
+<div id="vedeni" hidden></div>
+</body>
+</html>

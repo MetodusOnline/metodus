@@ -18,6 +18,7 @@
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
   <script src="../uloha.js"></script>
+  <script src="../situace.js"></script>
   <style>
     .plocha .karta { max-width: 100%; }
     .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
@@ -58,6 +59,7 @@
           <p>Rozhovory v obchodě, v restauraci nebo na nádraží mají podobnou stavbu: <b>oslovíš</b> (<span lang="en">Excuse me…</span>),
             <b>řekneš, co potřebuješ</b>, <b>zareaguješ</b> na odpověď a <b>poděkuješ</b>. Když tuhle kostru znáš,
             stačí do ní dosadit slovíčka. Neboj se zeptat znovu: <span lang="en">Sorry, could you say that again, please?</span></p>
+          <figure class="vyklad-siroky"><img src="img/aj/aj6-rozhovory-siroky.webp" alt="Dívka si v kavárně u pultu objednává u mladého muže v zástěře." width="1200" height="376" loading="lazy" decoding="async"><figcaption><span lang="en">I’d like a piece of cake, please.</span></figcaption></figure>
         </div>
         <figure>
           <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Čtyři kroky rozhovoru pod sebou: oslovení Excuse me, prosba Could I have, reakce Here you are a poděkování Thank you."><path class="c" d="M112 44V60M112 92V108M112 140V156"/><rect class="a" x="14" y="12" width="196" height="32" rx="8"/><rect class="a" x="14" y="60" width="196" height="32" rx="8"/><rect class="b" x="14" y="108" width="196" height="32" rx="8"/><rect class="a" x="14" y="156" width="196" height="32" rx="8"/><g lang="en"><text x="112" y="33">Excuse me…</text><text x="112" y="81">Could I have a map?</text><text x="112" y="129">Yes, here you are.</text><text x="112" y="177">Thank you. Goodbye.</text></g><text class="tm l" x="222" y="33">oslovení</text><text class="tm l" x="222" y="81">prosba</text><text class="tm l" x="222" y="129">reakce druhého</text><text class="tm l" x="222" y="177">poděkování</text><text class="tm" x="180" y="210">modře mluvíš ty, okrově druhý člověk</text></svg>
@@ -306,7 +308,7 @@ const DOPLN = [
 ];
 function dopln() {
   const [misto, rozhovor, ...zbytek] = lizni('dopln', DOPLN);
-  return zPolozky(['', ...zbytek], misto + ' – co patří na prázdné místo?', { obraz: dialog(rozhovor) });
+  return zPolozky(['', ...zbytek], misto + ' – co patří na prázdné místo?', { obraz: Situace.obal(misto, dialog(rozhovor)) });
 }
 
 /* ---- Co odpovíš? ---- */

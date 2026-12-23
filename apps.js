@@ -5999,6 +5999,22 @@ const KATALOG_SEKCE = [
         ]
       },
       {
+        "soubor": "obsah/priprava_hodiny.html",
+        "nazev": "📋 Příprava hodiny",
+        "tagy": [
+          "příprava na hodinu",
+          "plán hodiny",
+          "scénář hodiny",
+          "průběh hodiny",
+          "učitel",
+          "rvp",
+          "závěrečné otázky",
+          "exit ticket",
+          "odpočet",
+          "tisk"
+        ]
+      },
+      {
         "soubor": "obsah/pracovni_listy.html",
         "nazev": "🖨️ Generátor pracovních listů",
         "tagy": [
@@ -6431,10 +6447,11 @@ const KATALOG_CILE = {
   "obsah/typing_trainer.html": "Píšu na klávesnici všemi deseti a sleduji svou rychlost a přesnost.",
   "obsah/flashcards.html": "Opakuji si pojmy na kartičkách v rozložených intervalech.",
   "obsah/edu_progress.html": "Vidím, co už mám procvičené a co si mám zopakovat.",
-  "obsah/knihovna_sad.html": "Najdu hotovou sadu kartiček k tématu, které se učím.",
+  "obsah/knihovna_sad.html": "Najdu hotovou sadu kartiček k tématu, které se učím, a procvičím si ji na obrazovce i na papíře.",
   "obsah/music_theory.html": "Sestavím stupnici a akord a poslechnu si je.",
   "obsah/notes_reading.html": "Přečtu noty v houslovém klíči.",
   "obsah/ucitel.html": "Mám na jednom místě přípravu hodiny i nástroje pro její průběh.",
+  "obsah/priprava_hodiny.html": "Sestavím přípravu ke kterékoli lekci a v hodině mě povede krok za krokem.",
   "obsah/prezentace.html": "Připravím a promítnu výklad se slidy a vloženými aplikacemi.",
   "obsah/citation_generator.html": "Správně ocituji knihu, článek i webovou stránku.",
   "obsah/pracovni_listy.html": "Připravím a vytisknu pracovní list k tématu ve více variantách s řešením.",

@@ -63,7 +63,7 @@ const Procvic = (function () {
   /* Výsledek pro žáka česky: desetinná čárka, mezery v tisících, znak −. */
   function cesky(v) {
     if (typeof v !== 'number' || !Number.isFinite(v)) return String(v);
-    return v.toLocaleString('cs-CZ', { maximumFractionDigits: 6 }).replace('-', '−');
+    return v.toLocaleString('cs-CZ', { maximumFractionDigits: 6, useGrouping: Math.abs(v) >= 10000 }).replace('-', '−');
   }
   // odpověď sedí na hlavní tvar nebo na některou uznávanou variantu
   // (presne: true = záleží na velikosti písmen, třeba u chemických vzorců CO × Co)

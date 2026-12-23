@@ -115,6 +115,15 @@ h1 { font-size: var(--pismo-h1); line-height: 1.15; letter-spacing: -.012em; mar
 :where(.karta) > :where(*) { max-width: 100%; }
 @keyframes prilet { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
+/* Rozhovor s obrázkem místa (situace.js): scéna vlevo, repliky vpravo, na telefonu pod sebou */
+.situace-s-obrazem { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--m5); align-items: center; width: 660px; max-width: 100%; }
+.situace-obr { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.situace-s-obrazem > :not(img) { width: auto; min-width: 0; max-width: 100%; }
+@media (max-width: 620px) {
+  .situace-s-obrazem { grid-template-columns: minmax(0, 1fr); gap: var(--m3); }
+  .situace-obr { height: 150px; object-fit: cover; object-position: 50% 22%; }
+}
+
 /* Výběr z možností */
 .moznosti { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .moznosti button {

@@ -884,6 +884,12 @@
       if (faze.tahak) krok('Na doma.', 'Tahák shrnuje lekci na jednu stránku a dá se vytisknout.');
       if (ul.childElementCount) obsah.append(el('h3', null, 'Jak lekci použít v hodině'), ul);
     }
+    if (polozka.predmet) {
+      const pr = el('p', 'kostra-ucitel-navaznost'), a = el('a', 'kostra-lekce', 'Připravit hodinu s touto lekcí');
+      a.href = new URL('obsah/priprava_hodiny.html?lekce=' + SOUBOR.replace(/^obsah\/|\.html$/g, ''), KOREN).href;
+      pr.append(a, ': minutový průběh, závěrečné otázky, tisk a odpočet do hodiny.');
+      obsah.append(pr);
+    }
     // 2) návaznost
     if (rodina) {
       const i = rodina.cesta.indexOf(SOUBOR);
@@ -1122,6 +1128,7 @@
   /* ---- veřejné rozhraní pro stránky bez uloha.js ---------------------- */
   const odpovedi = new WeakMap();
   window.Kostra = {
+    ulohy: (pocet, rezim) => Overeni.sadaUloh(rezim || '', pocet),   // [{prvek, reseni}] pro závěrečné otázky v Přípravě hodiny
     /* Stránka bez uloha.js ohlásí odpověď: Kostra.odpoved(spravne, otazka),
        kde `otazka` je libovolný objekt jedné otázky (první volání = první pokus). */
     odpoved(spravne, otazka) {

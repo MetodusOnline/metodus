@@ -47,6 +47,11 @@
 .vyklad-stitek { font-weight: 700; letter-spacing: .045em; text-transform: uppercase; color: var(--text); }
 @media (max-width: 820px) { .vyklad-dvoj { grid-template-columns: 1fr; } }
 
+/* široká ilustrace pod úvodním textem, vedle schématu (tools/vyklad-panoramata.py) */
+.vyklad-siroky { margin: var(--m4) 0 0; }
+.vyklad-siroky img { display: block; width: 100%; height: auto; border-radius: var(--radius); background: var(--papir); }
+.vyklad-siroky figcaption { margin-top: 8px; font-size: var(--pismo-xs); line-height: 1.45; color: var(--text-muted); }
+
 /* ilustrace ve výkladu: plave vpravo, text a karty ji obtékají */
 .vyklad .obsah { display: flow-root; }
 .vyklad-obr { float: right; width: min(36%, 330px); margin: 2px 0 var(--m3) var(--m5); }
@@ -100,7 +105,7 @@
 @media print {
   /* výklad bývá delší než stránka: nesmí se odsouvat vcelku na další list, zalomit se smí jen mezi bloky */
   .vyklad, .ukazka-kroky { break-inside: auto; border-color: #999; box-shadow: none !important; margin-bottom: 10pt; }
-  .vyklad-karta, .vyklad-dvoj > figure, .vyklad-obr, .zapamatuj, .ukazka-kroky ol.kroky li { break-inside: avoid; }
+  .vyklad-karta, .vyklad-dvoj > figure, .vyklad-obr, .vyklad-siroky, .zapamatuj, .ukazka-kroky ol.kroky li { break-inside: avoid; }
   .vyklad > summary::after, .ukazka-kroky > summary::after, .vyklad > summary::marker, .ukazka-kroky > summary::marker { content: ''; }
   .ukazka-kroky ol.kroky li.skryty, .ukazka-kroky .vysledek-ukazky.skryty { display: list-item; }
   .ukazka-kroky .ovladani-kroku { display: none; }

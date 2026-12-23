@@ -129,6 +129,8 @@ const ANT = [
   ['začátek', 'konec'], ['přítel', 'nepřítel'], ['vpředu', 'vzadu'], ['radost', 'smutek'],
 ];
 
+/* Slova blízká napříč dvojicemi: v jedné otázce se nesmějí sejít jako nabídka. */
+const BLIZKA = [['krásný', 'nádherný', 'pěkný', 'hezký'], ['velký', 'obrovský', 'silný', 'mohutný'], ['veselí', 'radost', 'veselý'], ['smutek', 'žal', 'smutný']];
 const TYPY = {
   syn: { tabulka: SYN, nazev: 'synonymum', mn: 'synonyma', znak: '=', trida: 'syn',
          popis: 'slovo stejného nebo blízkého významu' },
@@ -194,7 +196,8 @@ function hledani(typ) {
   const jina = new Set();
   for (const d of Uloha.zamichej(t.tabulka.filter(x => x !== dvojice))) {
     const slovo = Math.random() < 0.5 ? d[0] : d[1];
-    if (slovo !== zadane && slovo !== hledane) jina.add(slovo);
+    // „krásný“ by u slova „hezký“ byla druhá správná odpověď
+    if (slovo !== zadane && slovo !== hledane && !BLIZKA.some(b => b.includes(slovo) && (b.includes(zadane) || b.includes(hledane)))) jina.add(slovo);
     if (jina.size === 3) break;
   }
 

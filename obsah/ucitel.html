@@ -39,7 +39,17 @@ h1{font-size:1.5rem;font-weight:600;text-align:center}
 .casti button.on{background:var(--accent);color: var(--na-akcentu, #fff);font-weight:600}
 .cast{display:none}
 .cast.on{display:block}
-.radek-vpravo{display:flex;justify-content:flex-end;gap:6px;margin:0 0 8px}
+.volba{max-width:100%;flex-wrap:wrap}
+.volba input,.volba select{max-width:100%;min-width:0}
+.horni>.btn{margin-bottom:10px}
+.horni{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;justify-content:space-between}
+.podradek{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;justify-content:space-between}
+/* běžící časovač je vidět i nad jiným nástrojem; klik vede zpátky k němu */
+.cas-cip{display:none;align-items:center;gap:6px;background:var(--accent-soft);border:1px solid var(--accent);color:var(--text);
+  border-radius:999px;padding:6px 14px;font:600 .95rem var(--font);font-variant-numeric:tabular-nums;cursor:pointer;margin-bottom:12px}
+.cas-cip.on{display:inline-flex}
+.cas-cip.dochazi{border-color:var(--warn)}
+.cas-cip.konec{border-color:var(--danger);color:var(--danger)}
 
 /* ---------- nástroje: dvě úrovně záložek ---------- */
 .zalozky{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
@@ -95,7 +105,7 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .nastroj.zvetseno{position:fixed;inset:0;z-index:60}
 .nastroj:fullscreen .velke,.nastroj.zvetseno .velke{font-size:clamp(4rem,19vw,20rem)}
 .nastroj:fullscreen .velke.malo,.nastroj.zvetseno .velke.malo{font-size:clamp(2.6rem,11vw,11rem)}
-.nastroj:fullscreen .cas-plocha,.nastroj.zvetseno .cas-plocha{width:min(70vmin,760px)}
+.nastroj:fullscreen .cas-plocha,.nastroj.zvetseno .cas-plocha{width:min(56vh,80vw,760px)}
 .nastroj:fullscreen .drobne,.nastroj.zvetseno .drobne{display:none}
 
 /* ---------- časovač ---------- */
@@ -117,6 +127,13 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-
 }
 .btn.puls{animation:pulsovani 1.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.btn.puls{animation:none;outline:2px solid var(--accent);outline-offset:2px}}
+
+.cas-ukol{text-align:center;font-size:clamp(1.05rem,2.6vw,1.6rem);font-weight:600;overflow-wrap:anywhere}
+.cas-ukol:empty{display:none}
+.nastroj:fullscreen .cas-ukol,.nastroj.zvetseno .cas-ukol,#tabule .cas-ukol{font-size:clamp(1.6rem,5vmin,4rem);margin-bottom:1vmin}
+.nastroj:fullscreen .cas-popis,.nastroj.zvetseno .cas-popis,#tabule .cas-popis{font-size:clamp(1rem,2.6vmin,1.8rem);color:var(--text-muted)}
+@keyframes vyprselo{0%,100%{background:var(--bg-elevated)}50%{background:color-mix(in srgb,var(--danger) 28%,var(--bg-elevated))}}
+.nastroj.vyprselo{animation:vyprselo .7s ease-in-out 4}
 
 /* ---------- kostka ---------- */
 .kostky{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:6px 0 2px;min-height:96px}
@@ -153,20 +170,32 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .pamet-pruh i.pryc{background:var(--bg-control);color:var(--text-faint);opacity:.4;text-decoration:line-through}
 
 /* ---------- mince ---------- */
-.mince{font-size:clamp(4rem,18vmin,10rem);text-align:center;line-height:1.1}
-.mince.hazi{animation:trhnuti .35s}
+.mince{width:clamp(120px,26vmin,260px);aspect-ratio:1;margin:6px auto 10px;border-radius:50%;display:grid;place-items:center;
+  font-size:clamp(3rem,13vmin,8rem);font-weight:800;line-height:1;color:#6b4a0c;user-select:none;
+  background:radial-gradient(circle at 35% 30%,#fff0b8,#edc14d 55%,#c8932a);border:6px double #a87416;box-shadow:var(--shadow)}
+.mince.orel{color:#3f474f;background:radial-gradient(circle at 35% 30%,#fff,#ccd3d9 55%,#98a2ab);border-color:#74808a}
+.mince.ceka{color:#a87416}
+@keyframes otocka{0%{transform:perspective(700px) translateY(0) rotateX(0)}50%{transform:perspective(700px) translateY(-30px) rotateX(720deg)}100%{transform:perspective(700px) translateY(0) rotateX(1440deg)}}
+.mince.hazi{animation:otocka .7s ease-out}
+.nastroj:fullscreen .mince,.nastroj.zvetseno .mince,#tabule .mince{width:min(36vmin,420px);font-size:18vmin}
+@media (prefers-reduced-motion:reduce){.mince.hazi,.nastroj.vyprselo{animation:none}}
 .mince-stav{text-align:center;color:var(--text-muted);font-size:.9rem;margin-top:6px}
 
 /* ---------- třída ---------- */
 .trida-radek{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:14px}
 .zbyva{font-size:.8rem;color:var(--text-faint);text-align:center;margin-top:8px}
 .jmena{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
-.jmeno{background:var(--bg-control);border:1px solid var(--border-strong);border-radius:999px;padding:5px 11px;font-size:.82rem;color:var(--text-muted)}
+.jmeno{font-family:inherit;min-height:34px;background:var(--bg-control);border:1px solid var(--border-strong);border-radius:999px;padding:5px 11px;font-size:.82rem;color:var(--text-muted)}
 .jmeno{cursor:pointer}
 .jmeno.tazeny{opacity:.35;text-decoration:line-through}
 .jmeno.chybi{opacity:.5;border-style:dashed;border-color:var(--danger);color:var(--danger);text-decoration:none}
 .jmeno.chybi::before{content:'✖ '}
 .jmeno.ted{background:var(--accent);border-color:var(--accent);color: var(--na-akcentu, #fff);font-weight:600;opacity:1;text-decoration:none}
+
+.editor{max-width:620px;margin:0 auto 16px;padding:14px;background:var(--bg-panel);border:1px solid var(--accent);border-radius:8px;display:grid;gap:10px}
+.editor textarea{min-height:230px}
+.editor input{width:100%}
+.editor .ovl{margin-top:0}
 
 /* ---------- skupiny ---------- */
 .skupiny-vysledek{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:16px}
@@ -174,6 +203,17 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .skupina h4{font-size:.95rem;color:var(--accent);margin-bottom:8px}
 .skupina li{list-style:none;font-size:1rem;padding:3px 0;border-bottom:1px dashed var(--border)}
 .skupina li:last-child{border-bottom:none}
+.skupina li button{all:unset;cursor:pointer;border-radius:4px;padding:2px 4px;margin:-2px -4px}
+.skupina li button:hover{background:var(--bg-hover)}
+.skupina li button:focus-visible{outline:2px solid var(--accent)}
+.skupina li button[aria-pressed=true]{background:var(--accent);color:var(--na-akcentu,#fff)}
+.skupina h4 button{all:unset;cursor:pointer}
+.skupina h4 button:focus-visible{outline:2px solid var(--accent)}
+.skupiny-vysledek.presun .skupina{border-style:dashed;border-color:var(--accent)}
+.nastroj:fullscreen .skupina li,.nastroj.zvetseno .skupina li,#tabule .skupina li{font-size:clamp(1.3rem,3.6vmin,2.6rem)}
+.nastroj:fullscreen .skupiny-vysledek,.nastroj.zvetseno .skupiny-vysledek{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));width:100%}
+.nastroj:fullscreen .skupina h4,.nastroj.zvetseno .skupina h4{font-size:clamp(1rem,2.6vmin,1.8rem)}
+.hlava-akce{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .skupina li .role{font-size:var(--pismo-xs, .8125rem);color:var(--text-faint);margin-left:6px}
 #jmenovky{display:none}
 .jmenovka{border:1px dashed #999;border-radius:8px;padding:18px;text-align:center;break-inside:avoid}
@@ -183,7 +223,15 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-
 /* ---------- skóre ---------- */
 .tymy{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:6px}
 .tym{background:var(--bg-panel);border:2px solid var(--border);border-radius:10px;padding:14px;text-align:center}
-.tym.vede{border-color:var(--ok)}
+.tym{border-top:8px solid var(--t,var(--border))}
+.tym.vede{border-color:var(--ok);border-top-color:var(--t,var(--ok))}
+.tym button.nm{display:block;width:100%;background:none;border:none;color:var(--text);font-family:inherit;border-radius:4px}
+.stupne{display:grid;gap:10px;width:min(720px,100%);margin:14px auto 0}
+.stupen{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:12px 20px;border:2px solid var(--border);
+  border-radius:10px;background:var(--bg-panel);text-align:left;font-size:clamp(1.1rem,3vmin,2rem);font-weight:600;overflow-wrap:anywhere}
+.stupen.p1{border-color:#d9a520;background:color-mix(in srgb,#d9a520 18%,var(--bg-panel));font-size:clamp(1.5rem,4.6vmin,3.2rem);padding-block:20px}
+.stupen.p2{border-color:#9aa4ad}
+.stupen.p3{border-color:#b87a46}
 .tym .nm{font-size:1rem;font-weight:600;margin-bottom:6px;word-break:break-word;cursor:text}
 .tym .nm:hover{color:var(--accent)}
 .tym .bod{font-size:clamp(2.4rem,7vw,4rem);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.05}
@@ -195,16 +243,35 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .tym .x:hover{color:var(--danger)}
 
 /* ---------- semafor ---------- */
-.semafor{display:flex;flex-direction:column;gap:14px;align-items:center;background:#1b1b1b;border:2px solid #444;
-  border-radius:22px;padding:20px;width:max-content;margin:0 auto}
-.svetlo{width:clamp(70px,16vw,120px);aspect-ratio:1;border-radius:50%;background:#2a2a2a;border:2px solid #000;
-  cursor:pointer;transition:box-shadow .2s ease,background .2s ease}
-.nastroj:fullscreen .svetlo,.nastroj.zvetseno .svetlo{width:clamp(90px,22vmin,240px)}
-.svetlo[data-b=cervena].sviti{background:#e03b3b;box-shadow:0 0 40px #e03b3b}
-.svetlo[data-b=oranzova].sviti{background:#e8a33d;box-shadow:0 0 40px #e8a33d}
-.svetlo[data-b=zelena].sviti{background:#3fbf6b;box-shadow:0 0 40px #3fbf6b}
-.semafor-popis{font-size:clamp(1.1rem,3.4vw,2rem);font-weight:600;text-align:center;margin-top:14px}
-
+.semafor{display:grid;gap:12px;width:min(640px,100%);margin:0 auto}
+.svetlo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;text-align:left;width:100%;
+  background:var(--bg-panel);border:2px solid var(--border);border-radius:999px;padding:10px 26px 10px 10px;cursor:pointer;
+  color:var(--text-muted);font:600 clamp(1.05rem,3vw,1.7rem) var(--font);overflow-wrap:anywhere;transition:border-color .2s ease,color .2s ease}
+.svetlo i{display:block;width:clamp(60px,12vmin,104px);aspect-ratio:1;border-radius:50%;background:var(--bg-control);border:2px solid var(--border-strong);transition:background .2s ease,box-shadow .2s ease}
+.svetlo:hover{color:var(--text)}
+.svetlo:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.svetlo.sviti{color:var(--text);border-color:var(--sv)}
+.svetlo.sviti i{background:var(--sv);border-color:var(--sv);box-shadow:0 0 34px var(--sv)}
+.svetlo[data-b=cervena]{--sv:#e03b3b}
+.svetlo[data-b=oranzova]{--sv:#e8a33d}
+.svetlo[data-b=zelena]{--sv:#3fbf6b}
+.nastroj:fullscreen .semafor,.nastroj.zvetseno .semafor,#tabule .semafor{width:min(1100px,90vw);gap:2.4vmin}
+.nastroj:fullscreen .svetlo,.nastroj.zvetseno .svetlo,#tabule .svetlo{font-size:clamp(1.4rem,5vmin,3.6rem)}
+.nastroj:fullscreen .svetlo i,.nastroj.zvetseno .svetlo i,#tabule .svetlo i{width:19vmin}
+/* hlukoměr: kolik hluku je proti tomu, co povoluje rozsvícené světlo */
+.hlukomer{width:min(640px,100%);margin:16px auto 0}
+.hlukomer[hidden]{display:none}
+.hluk-draha{position:relative;height:26px;border-radius:999px;background:var(--bg-control);border:1px solid var(--border-strong);overflow:hidden}
+.hluk-draha b{position:absolute;inset:0 auto 0 0;width:0;background:var(--ok);transition:width .15s linear}
+.hluk-draha u{position:absolute;top:0;bottom:0;width:3px;background:var(--text)}
+.hlukomer.moc .hluk-draha b{background:var(--danger)}
+.hluk-text{text-align:center;font-weight:600;margin-top:6px;font-size:clamp(1rem,2.6vmin,1.7rem)}
+.hlukomer.moc .hluk-text{color:var(--danger)}
+#tabule .hlukomer{width:min(1100px,90vw)}
+.popisy{display:grid;gap:8px;width:min(640px,100%);margin:12px auto 0}
+.popisy label{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:10px;font-size:.85rem;color:var(--text-muted);text-align:left}
+details.vic{margin-top:14px;text-align:center}
+details.vic summary{cursor:pointer;color:var(--text-muted);font-size:.85rem;display:inline-block;padding:6px 10px}
 /* ---------- okno pro třídu (druhá obrazovka) ---------- */
 body.tabule-rezim .wrap{display:none}
 body.tabule-rezim{padding:0;overflow:hidden}
@@ -217,7 +284,14 @@ body.tabule-rezim #tabule{display:flex;align-items:center;justify-content:center
 #tabule .cas-plocha .velke{font-size:clamp(3rem,17vmin,14rem)}
 #tabule .kostka{width:clamp(96px,20vmin,240px);font-size:clamp(2.6rem,10vmin,8rem)}
 #tabule .puntiky span{width:min(62%,44px)}
-#tabule .svetlo{width:clamp(90px,20vmin,220px)}
+#tabule .svetlo{cursor:default}
+#tabuleCas{display:none}
+body.tabule-rezim:has(#tabuleCas.on) #tabule{padding-top:14vmin}
+body.tabule-rezim:has(#tabuleCas.on) .svetlo i{width:16vmin}
+body.tabule-rezim #tabuleCas.on{display:block;position:fixed;right:3vmin;top:3vmin;padding:1vmin 3vmin;border-radius:999px;
+  border:2px solid var(--accent);background:var(--bg-elevated);font-size:clamp(1.4rem,5vmin,3.4rem);font-weight:700;font-variant-numeric:tabular-nums}
+#tabuleCas.dochazi{border-color:var(--warn)!important}
+#tabuleCas.konec{border-color:var(--danger)!important;color:var(--danger)}
 #tabule .tabule-cekam{color:var(--text-faint);font-size:1.1rem}
 #tabule .tymy{width:min(1200px,92vw)}
 
@@ -251,17 +325,21 @@ body.tabule-rezim #tabule{display:flex;align-items:center;justify-content:center
   </section>
 
   <section class="cast" id="cast-nastroje">
-    <div class="radek-vpravo">
-      <button class="btn sec mini" id="tabuleOtevri" title="Otevře druhé okno jen s tím, co má vidět třída">🖵 Okno pro třídu</button>
+    <div class="horni">
+      <div class="zalozky" id="zalozky"></div>
+      <button class="btn sec mini" id="tabuleOtevri" title="Otevře druhé okno jen s tím, co má vidět třída – přetáhni ho na projektor"><span data-ik="ukazka"></span> Okno pro třídu</button>
     </div>
-    <div class="zalozky" id="zalozky"></div>
-    <div class="podzalozky" id="podzalozky"></div>
+    <div class="podradek" id="podradek">
+      <div class="podzalozky" id="podzalozky"></div>
+      <button class="cas-cip" id="casCip" title="Přejít na časovač"><span data-ik="cas"></span><span id="casCipText"></span></button>
+    </div>
 
   <section class="nastroj" id="n-casovac">
     <div class="hlava">
       <span class="nm">⏱️ Časovač</span>
       <button class="btn sec mini" data-celo="n-casovac">⛶ Na celou obrazovku</button>
     </div>
+    <div class="cas-ukol" id="casUkolText"></div>
     <div class="cas-plocha">
       <svg class="prstenec" id="casPrstenec" viewBox="0 0 100 100" aria-hidden="true">
         <circle class="drah" cx="50" cy="50" r="45"></circle>
@@ -270,7 +348,7 @@ body.tabule-rezim #tabule{display:flex;align-items:center;justify-content:center
       <div class="velke" id="cas">05:00</div>
     </div>
     <div class="ovl" style="margin-top:8px">
-      <button class="btn velky" id="casStart">▶ Spustit</button>
+      <button class="btn velky" id="casStart"></button>
     </div>
     <div class="cas-popis" id="casPopis">Odpočet 5 minut</div>
     <div class="ovl drobne">
@@ -283,22 +361,28 @@ body.tabule-rezim #tabule{display:flex;align-items:center;justify-content:center
       <button class="btn sec mini" data-min="15">15 min</button>
       <button class="btn sec mini" data-min="20">20 min</button>
       <button class="btn sec mini" data-min="45">45 min</button>
+      <label class="volba">vlastní
+        <input type="text" inputmode="decimal" id="casVlastni" placeholder="7 nebo 1:30" style="width:104px"></label>
+      <button class="btn sec mini" id="casNastav">Nastavit</button>
     </div>
     <div class="ovl">
       <button class="btn sec" id="casReset">↺ Nastavit znovu</button>
-      <button class="btn sec mini" id="casPlus">+1 min</button>
+      <button class="btn sec" id="casMinus">−1 min</button>
+      <button class="btn sec" id="casPlus">+1 min</button>
     </div>
     <div class="ovl drobne">
-      <label class="volba"><span class="lbl" style="margin:0">Vlastní</span>
-        <input type="number" id="casVlastni" min="1" max="600" step="1" placeholder="min" style="width:82px">
-        <button class="btn sec mini" id="casNastav">Nastavit</button></label>
-      <label class="volba"><input type="checkbox" id="casZvuk" checked> Pípnout na konci</label>
+      <label class="volba">Co se teď dělá
+        <input type="text" id="casUkol" maxlength="80" placeholder="např. samostatná práce, str. 42" style="width:270px;max-width:100%"></label>
+    </div>
+    <div class="ovl drobne">
+      <label class="volba">Zvuk na konci
+        <select id="casDruh"><option value="pipnuti">pípnutí</option><option value="gong">gong</option><option value="zvonek">zvonek</option><option value="">žádný</option></select></label>
+      <button class="btn sec mini" id="casZkus"><span data-ik="zvuk"></span> Vyzkoušet</button>
       <label class="volba"><input type="checkbox" id="casTiky" checked> Tikat posledních 5 s</label>
       <label class="volba"><input type="checkbox" id="casNahoru"> Stopky (počítat nahoru)</label>
     </div>
-    <div class="hint drobne">Výběr délky časovač jen nastaví – rozpulsované tlačítko čeká, až ho spustíš.
-      Prstenec ukazuje, kolik času zbývá; poslední minuta zežloutne, po vypršení zčervená.
-      Mezerníkem se časovač spustí i zastaví, klávesou <kbd>F</kbd> se přepne celá obrazovka.</div>
+    <div class="hint drobne">Výběr délky časovač jen nastaví, spustí se tlačítkem nebo mezerníkem. Poslední minuta zežloutne, po vypršení
+      prstenec zčervená. Časovač běží dál, i když přejdeš na jiný nástroj nebo stránku zavřeš. <kbd>F</kbd> přepne celou obrazovku.</div>
   </section>
 
   <section class="nastroj" id="n-semafor">
@@ -306,13 +390,30 @@ body.tabule-rezim #tabule{display:flex;align-items:center;justify-content:center
       <span class="nm">🚦 Semafor hluku</span>
       <button class="btn sec mini" data-celo="n-semafor">⛶ Na celou obrazovku</button>
     </div>
-    <div class="semafor">
-      <div class="svetlo" data-b="cervena" title="Ticho – samostatná práce"></div>
-      <div class="svetlo" data-b="oranzova" title="Šeptem – práce ve dvojici"></div>
-      <div class="svetlo" data-b="zelena" title="Normální hlas – skupinová práce"></div>
+    <div class="semafor" role="group" aria-label="Povolená hlasitost">
+      <button type="button" class="svetlo" data-b="cervena" aria-pressed="false"><i></i><span></span></button>
+      <button type="button" class="svetlo" data-b="oranzova" aria-pressed="false"><i></i><span></span></button>
+      <button type="button" class="svetlo" data-b="zelena" aria-pressed="false"><i></i><span></span></button>
     </div>
-    <div class="semafor-popis" id="semaforPopis">Klikni na světlo</div>
-    <div class="hint drobne">Klávesy <kbd>1</kbd> ticho, <kbd>2</kbd> šeptem, <kbd>3</kbd> normální hlas, <kbd>0</kbd> zhasnout.</div>
+    <div class="hlukomer" id="hlukomer" hidden>
+      <div class="hluk-draha"><b></b><u></u></div>
+      <div class="hluk-text" role="status"></div>
+    </div>
+    <div class="ovl drobne">
+      <button class="btn sec" id="hlukPrepni">Zapnout hlukoměr</button>
+      <label class="volba">citlivost <input type="range" id="hlukCit" min="0" max="100" value="50" style="width:150px"></label>
+    </div>
+    <details class="vic drobne"><summary>Upravit texty u světel</summary>
+      <div class="popisy">
+        <label>červená <input type="text" data-popis="cervena" maxlength="60"></label>
+        <label>oranžová <input type="text" data-popis="oranzova" maxlength="60"></label>
+        <label>zelená <input type="text" data-popis="zelena" maxlength="60"></label>
+      </div>
+      <div class="ovl"><button class="btn sec mini" id="popisyVychozi">Vrátit původní texty</button></div>
+    </details>
+    <div class="hint drobne">Klávesy <kbd>1</kbd> červená, <kbd>2</kbd> oranžová, <kbd>3</kbd> zelená, <kbd>0</kbd> zhasnout.
+      Hlukoměr poslouchá mikrofonem a porovnává hluk s tím, co povoluje rozsvícené světlo. Zvuk se nenahrává ani nikam neposílá, měří se jen jeho síla.
+      Citlivost nastav podle třídy: při povolené hlasitosti má pruh končit před čárkou.</div>
   </section>
 
   <section class="nastroj" id="n-kostka">
@@ -323,9 +424,10 @@ body.tabule-rezim #tabule{display:flex;align-items:center;justify-content:center
     <div class="kostky" id="kostky"></div>
     <div class="soucet" id="kostkaSoucet"></div>
     <div class="ovl">
-      <button class="btn" id="kostkaHod">🎲 Hodit</button>
+      <button class="btn velky" id="kostkaHod">🎲 Hodit</button>
       <label class="volba">kostek
         <input type="number" id="kostkaPocet" value="1" min="1" max="10" style="width:70px"></label>
+      <button class="btn sec drobne" id="kostkaSto" title="Sto hodů naráz do grafu četností">Hodit 100×</button>
     </div>
     <div class="ovl drobne" id="kostkaSady"></div>
     <div class="ovl drobne">
@@ -334,7 +436,7 @@ body.tabule-rezim #tabule{display:flex;align-items:center;justify-content:center
       <button class="btn sec mini" id="kostkaPouzij">Použít</button>
     </div>
     <div class="ovl drobne">
-      <label class="volba"><input type="checkbox" id="kostkaPamet"> 🧠 Pamatovat hozená čísla (bez opakování)</label>
+      <label class="volba"><input type="checkbox" id="kostkaPamet"> Bez opakování (každé číslo v kole jednou)</label>
       <button class="btn sec mini" id="kostkaZapomen">↺ Zapomenout</button>
     </div>
     <div class="zbyva" id="kostkaZbyva"></div>
@@ -342,8 +444,8 @@ body.tabule-rezim #tabule{display:flex;align-items:center;justify-content:center
     <div class="historie" id="kostkaHistorie"></div>
     <div class="cetnosti" id="kostkaCetnosti"></div>
     <div class="cetnosti-hlava" id="kostkaCetnostiPopis"></div>
-    <div class="hint drobne">Hodí se i mezerníkem. Sady k4–k100 nastaví rozsah jedním klikem, vlastní rozsah zvládne i 1–30 z třídnice.
-      S pamatováním padne každé číslo v kole jen jednou – hodí se na losování úloh nebo pořadí.</div>
+    <div class="hint drobne">Hází se i mezerníkem. k6 je běžná šestka, k20 dvacetistěnka. Volba bez opakování se hodí na losování úloh nebo pořadí.
+      Tlačítko Hodit 100× rychle naplní graf: s jednou kostkou se sloupce vyrovnávají, se dvěma vyroste kopec kolem prostředních součtů.</div>
   </section>
 
   <section class="nastroj" id="n-mince">
@@ -351,17 +453,18 @@ body.tabule-rezim #tabule{display:flex;align-items:center;justify-content:center
       <span class="nm">🪙 Mince</span>
       <button class="btn sec mini" data-celo="n-mince">⛶ Na celou obrazovku</button>
     </div>
-    <div class="mince" id="minceObr">🪙</div>
-    <div class="velke malo" id="minceText">—</div>
+    <div class="mince ceka" id="minceObr" aria-hidden="true">?</div>
+    <div class="velke malo" id="minceText" role="status">—</div>
     <div class="ovl">
-      <button class="btn" id="minceHod">🪙 Hodit</button>
+      <button class="btn velky" id="minceHod">Hodit</button>
       <button class="btn sec" id="minceDeset">Hodit 10×</button>
+      <button class="btn sec" id="minceSto">Hodit 100×</button>
       <button class="btn sec mini" id="minceNula">↺ Vynulovat statistiku</button>
     </div>
     <div class="mince-stav" id="minceStav">Panna 0 · Orel 0</div>
     <div class="historie" id="minceHistorie"></div>
     <div class="cetnosti" id="minceCetnosti"></div>
-    <div class="hint drobne">Na rozhodnutí, kdo začíná, i na pokus s pravděpodobností – po dvaceti hodech je vidět, že poměr kolísá.</div>
+    <div class="hint drobne">Na rozhodnutí, kdo začíná, i na pokus s pravděpodobností – po deseti hodech poměr hodně kolísá, po několika stovkách se drží blízko 50 %. Hází se i mezerníkem.</div>
   </section>
 
   <section class="nastroj" id="n-losovani">
@@ -370,10 +473,12 @@ body.tabule-rezim #tabule{display:flex;align-items:center;justify-content:center
       <button class="btn sec mini" data-celo="n-losovani">⛶ Na celou obrazovku</button>
     </div>
     <div class="trida-radek drobne" id="tridaLosovani"></div>
-    <div class="velke malo" id="losJmeno">—</div>
+    <div class="drobne" id="editorLosovani"></div>
+    <div class="velke malo" id="losJmeno" role="status">—</div>
     <div class="ovl">
-      <button class="btn" id="losTahni">🎯 Vylosovat</button>
-      <button class="btn sec" id="losZnovu">↺ Vrátit všechny zpět</button>
+      <button class="btn velky" id="losTahni">🎯 Vylosovat</button>
+      <button class="btn sec" id="losZpet" disabled title="Vylosovaný žák se vrátí mezi ostatní, jako by losován nebyl">↩ Vrátit posledního</button>
+      <button class="btn sec" id="losZnovu">↺ Nové kolo</button>
       <label class="volba drobne">naráz
         <input type="number" id="losPocet" value="1" min="1" max="6" style="width:66px"></label>
       <label class="volba drobne"><input type="checkbox" id="losBezOpak" checked>
@@ -382,16 +487,18 @@ body.tabule-rezim #tabule{display:flex;align-items:center;justify-content:center
     <div class="zbyva" id="losZbyva"></div>
     <div class="jmena drobne" id="losJmena"></div>
     <div class="hint drobne">Klik na jméno označí, že žák dnes chybí – z losování i skupin vypadne
-      a zítra se sám vrátí.</div>
+      a zítra se sám vrátí. Rozlosované kolo zůstává uložené i do příští hodiny. Losuje se i mezerníkem.</div>
   </section>
 
   <section class="nastroj" id="n-skupiny">
     <div class="hlava">
       <span class="nm">👥 Skupiny</span>
-      <button class="btn sec mini" id="skupTisk">🖨 Vytisknout</button>
+      <span class="hlava-akce"><button class="btn sec mini" id="skupTisk">🖨 Vytisknout</button>
+      <button class="btn sec mini" data-celo="n-skupiny">⛶ Na celou obrazovku</button></span>
     </div>
-    <div class="trida-radek" id="tridaSkupiny"></div>
-    <div class="ovl">
+    <div class="trida-radek drobne" id="tridaSkupiny"></div>
+    <div class="drobne" id="editorSkupiny"></div>
+    <div class="ovl drobne">
       <label class="lbl" style="margin:0">Rozdělit na</label>
       <select id="skupRezim">
         <option value="poctem">počet skupin</option>
@@ -399,12 +506,18 @@ body.tabule-rezim #tabule{display:flex;align-items:center;justify-content:center
       </select>
       <input type="number" id="skupN" value="4" min="2" max="20" style="width:80px">
       <button class="btn" id="skupTvor">🔀 Rozdělit</button>
-      <button class="btn sec mini" id="skupKopiruj">⧉ Zkopírovat</button>
+      <button class="btn sec mini" id="skupKopiruj">📋 Zkopírovat</button>
       <button class="btn sec mini" id="skupJmenovky">🏷 Jmenovky na lavice</button>
       <label class="volba"><input type="checkbox" id="skupRole"> Přidělit role</label>
     </div>
+    <div class="ovl drobne">
+      <label class="volba">Nedávat spolu
+        <input type="text" id="skupSpolu" placeholder="např. Adam + Bára, Cyril + Dana" style="width:330px;max-width:100%"></label>
+    </div>
+    <div class="zbyva drobne" id="skupStav" role="status"></div>
     <div class="skupiny-vysledek" id="skupVysledek"></div>
-    <div class="hint drobne">Rozdělení je pokaždé jiné – losuje se z aktuálního seznamu třídy.</div>
+    <div class="hint drobne">Klikni na jméno a pak na jiné: žáci se vymění. Klikneš-li místo druhého jména na název skupiny, žák se do ní přesune.
+      Rozdělení zůstává uložené. Dvojice, které nemají být spolu, se na plátně nikde neukážou.</div>
   </section>
 
   <section class="nastroj" id="n-skore">
@@ -412,16 +525,18 @@ body.tabule-rezim #tabule{display:flex;align-items:center;justify-content:center
       <span class="nm">🏆 Skóre týmů</span>
       <button class="btn sec mini" data-celo="n-skore">⛶ Na celou obrazovku</button>
     </div>
-    <div class="ovl" style="margin-top:0">
+    <div class="ovl drobne" style="margin-top:0">
       <input type="text" id="tymNazev" placeholder="Název týmu" style="width:190px">
-      <button class="btn" id="tymPridej">＋ Přidat tým</button>
+      <button class="btn" id="tymPridej">➕ Přidat tým</button>
       <button class="btn sec mini" id="tymZeSkupin">👥 Ze skupin</button>
-      <button class="btn sec mini" id="tymZpet" disabled>↶ Vrátit bod</button>
+      <button class="btn sec mini" id="tymZpet" disabled>↩ Vrátit bod</button>
       <button class="btn sec mini" id="tymNula">↺ Vynulovat</button>
       <button class="btn sec mini" id="tymSmazVse">🗑 Smazat týmy</button>
       <label class="volba drobne"><input type="checkbox" id="tymRadit"> Řadit podle bodů</label>
     </div>
     <div class="tymy" id="tymy"></div>
+    <div class="stupne" id="stupne" hidden></div>
+    <div class="ovl"><button class="btn" id="tymVitez" disabled>🏆 Vyhlásit výsledky</button></div>
     <div class="hint drobne">Skóre zůstává uložené i po zavření stránky – soutěž může běžet celý týden.
       Klikem na název se tým přejmenuje.</div>
   </section>
@@ -429,6 +544,7 @@ body.tabule-rezim #tabule{display:flex;align-items:center;justify-content:center
 </div>
 
 <div id="tabule"><div class="tabule-cekam">Okno pro třídu – čeká na kabinet učitele…</div></div>
+<div id="tabuleCas" role="timer"></div>
 <div id="jmenovky"></div>
 
 <script>
@@ -452,6 +568,10 @@ const KLIC_ZALOZKA = 'metodus_ucitel_zalozka';
 const KLIC_CAST = 'metodus_ucitel_cast';
 const KLIC_KOSTKA = 'metodus_kostka_v1';
 const KLIC_ABSENCE = 'metodus_absence_v1';
+const KLIC_CASOVAC = 'metodus_casovac_v1';
+const KLIC_LOSOVANI = 'metodus_losovani_v1';
+const KLIC_SKUPINY = 'metodus_skupiny_v1';
+const KLIC_SEMAFOR = 'metodus_semafor_v1';
 
 function uloz(klic, hodnota) {
   try { localStorage.setItem(klic, JSON.stringify(hodnota)); }
@@ -486,7 +606,21 @@ function posli(nastroj, zprava) {
   stavy[nastroj] = zprava;
   if (nastroj === aktivni) odesli(zprava);
 }
-function posliStav() { odesli(stavy[aktivni] || { typ: 'prazdno' }); }
+function posliStav() { odesli(stavy[aktivni] || { typ: 'prazdno' }); posliCip(); }
+/* Zprávy navíc (běžící čas v rohu, hluk) nepřekreslují celé okno a neukládají se jako stav nástroje. */
+function posliNavic(zprava) {
+  if (TABULE || !kanal) return;
+  try { kanal.postMessage(zprava); } catch { /* okno se zavřelo */ }
+}
+/* Text se přepíše jen při změně. Popisek přepisovaný každý snímek by blikal a zbytečně budil hlídače ikon. */
+function nastavText(el, text) { if (el.textContent !== text) el.textContent = text; }
+function tlacitkoIkona(el, ikona, text) {
+  if (el.dataset.stav === text) return;
+  el.dataset.stav = text;
+  // ik.js se může načíst až po téhle stránce; prázdný span s data-ik si pak doplní sám
+  if (window.MetodusIk) MetodusIk.text(el, ikona, text); else el.innerHTML = `<span data-ik="${ikona}"></span> ${text}`;
+}
+const mnoz = (n, jeden, dva, pet) => `${n} ${n === 1 ? jeden : n >= 2 && n <= 4 ? dva : pet}`;
 
 if (kanal) {
   kanal.addEventListener('message', e => {
@@ -505,14 +639,14 @@ const ODKAZY = [
   { ik: '🖥️', nm: 'Tvorba slidů a prezentace', ce: 'prezentace.html',
     po: 'Výklad na plátno – text, obrázky, kvíz s vyhodnocením, časovač i živá aplikace Metodusu ve slidu. '
       + 'Poznámky vidí jen učitel ve svém okně, z téže sady se tisknou podklady pro žáky.' },
-  { ik: '🧪', nm: 'Příprava hodiny (pH, 9. ročník)', ce: 'priprava_hodiny.html',
-    po: 'Ověřený průchod celou hodinou: aktivita na tabuli, pracovní list k tisku a závěrečná otázka.' },
+  { ik: '📋', nm: 'Příprava hodiny', ce: 'priprava_hodiny.html',
+    po: 'Ke kterékoli lekci sestaví minutový průběh, cíl, výstupy RVP a závěrečné otázky. Přípravu upravíš, vytiskneš a v hodině tě povede s odpočtem.' },
   { ik: '🗺️', nm: 'Osnova učiva', ce: 'osnova.html',
     po: 'Mřížka ročníků a předmětů – co web k danému učivu nabízí.' },
   { ik: '◈', nm: 'Živé ukázky', ce: 'predstaveni.html',
     po: 'Stránka na ukázání kolegům nebo rodičům: zkrácené, ale funkční verze aplikací na jedné stránce.' },
   { ik: '🗂️', nm: 'Knihovna sad kartiček', ce: 'knihovna_sad.html',
-    po: 'Hotové sady k procvičování – vyjmenovaná slova, slovíčka, letopočty.' },
+    po: 'Přes 60 hotových sad: vyjmenovaná slova, násobilka, slovíčka, značky prvků, hlavní města, letopočty. I k vytištění a rozstříhání.' },
   { ik: '🎴', nm: 'Kartičky', ce: 'flashcards.html',
     po: 'Vlastní aplikace kartiček – sem se sady z knihovny načtou a hned se dají projít. '
       + 'Na rychlé ověření na začátku hodiny i na opakování před písemkou.' },
@@ -605,13 +739,15 @@ const VSE = SKUPINY.flatMap(s => s.deti.map(d => ({ ...d, skupina: s.id })));
 
 let aktivni = 'casovac';
 try { aktivni = localStorage.getItem(KLIC_ZALOZKA) || 'casovac'; } catch { /* úložiště blokované */ }
+const ZADANY = (new URLSearchParams(location.search).get('nastroj') || '').replace(/\W/g, '');   // odkaz z Přípravy hodiny: ?nastroj=skupiny
+if (ZADANY && $('n-' + ZADANY)) aktivni = ZADANY;
 if (!VSE.some(n => n.id === aktivni)) aktivni = 'casovac';
 
 $('zalozky').innerHTML = SKUPINY.map(s => `<button data-s="${s.id}">${s.nm}</button>`).join('');
 
 // Podzáložky se ve fullscreenu stěhují dovnitř zvětšeného nástroje,
 // aby se dal přepnout nástroj bez opuštění celé obrazovky.
-const podzalozkyEl = () => $('podzalozky');
+const podzalozkyEl = () => $('podradek');
 let podzRodic = null, podzDalsi = null;
 
 function prepni(id) {
@@ -641,6 +777,7 @@ function prepni(id) {
 
   oznacZalozky($('zalozky'), b => b.dataset.s === skupina.id);
   oznacZalozky($('podzalozky'), b => b.dataset.n === aktivni);
+  ukazCip();
   posliStav();
 }
 
@@ -710,27 +847,26 @@ let zvukNaplanovan = false;
 let casOtisk = '';
 let casKotva = 0;        // čas, ke kterému se stav dopočítává
 let casPripraven = false;   // čas je nastavený a čeká se na spuštění
+let casUkol = '';
+let casVyprsel = 0;         // kdy odpočet skončil (Date.now), 0 = neskončil
 
 function tonAudio() {
   try { return new (window.AudioContext || window.webkitAudioContext)(); }
   catch { return null; }
 }
 // Zvuk se skládá z tónů rovnou v prohlížeči – žádný soubor navíc a funguje offline.
-function pipni(krat = 3, frekvence = 880) {
-  if (!$('casZvuk').checked) return;
-  const ac = tonAudio();
+const DOZNENI = { pipnuti: 1, gong: 3.6, zvonek: 2.2 };   // jak dlouho zvuk doznívá (s)
+function zvukKonce(ac, kdy) {
+  const druh = $('casDruh').value;
+  if (druh === 'pipnuti') for (let i = 0; i < 3; i++) tonDo(ac, kdy + i * 0.25, 880);
+  else if (druh === 'gong') [[196, .3, 3.4], [294, .16, 2.6], [466, .1, 1.8], [588, .06, 1.2]].forEach(([f, sila, delka]) => tonDo(ac, kdy, f, sila, delka));
+  else if (druh === 'zvonek') for (let i = 0; i < 14; i++) { tonDo(ac, kdy + i * 0.1, 1480, .14, .16); tonDo(ac, kdy + i * 0.1 + .05, 1865, .1, .16); }
+}
+function prehraj() {
+  const druh = $('casDruh').value, ac = druh && tonAudio();
   if (!ac) return;
-  for (let i = 0; i < krat; i++) {
-    const t = i * 0.25;
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.frequency.value = frekvence;
-    g.gain.setValueAtTime(0.0001, ac.currentTime + t);
-    g.gain.exponentialRampToValueAtTime(0.25, ac.currentTime + t + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + t + 0.18);
-    o.connect(g); g.connect(ac.destination);
-    o.start(ac.currentTime + t); o.stop(ac.currentTime + t + 0.2);
-  }
-  setTimeout(() => ac.close(), 400 + krat * 260);
+  zvukKonce(ac, 0.05);
+  setTimeout(() => ac.close(), DOZNENI[druh] * 1000 + 500);
 }
 
 /* Zvuk konce se plánuje dopředu do AudioContextu.
@@ -743,18 +879,25 @@ function zrusGong() {
   gongAc = null;
   zvukNaplanovan = false;
 }
-function tonDo(ac, kdy, frekvence) {
+/* Čas vypršel: naplánovaný zvuk se nechá doznít a teprve pak se zavře. */
+function dohrajGong() {
+  const ac = gongAc;
+  gongAc = null;
+  zvukNaplanovan = false;
+  if (ac) setTimeout(() => { try { ac.close(); } catch { /* už zavřený */ } }, (DOZNENI[$('casDruh').value] || 0) * 1000 + 1500);
+}
+function tonDo(ac, kdy, frekvence, sila = 0.25, delka = 0.18) {
   const o = ac.createOscillator(), g = ac.createGain();
   o.frequency.value = frekvence;
   g.gain.setValueAtTime(0.0001, ac.currentTime + kdy);
-  g.gain.exponentialRampToValueAtTime(0.25, ac.currentTime + kdy + 0.02);
-  g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + kdy + 0.18);
+  g.gain.exponentialRampToValueAtTime(sila, ac.currentTime + kdy + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + kdy + delka);
   o.connect(g); g.connect(ac.destination);
-  o.start(ac.currentTime + kdy); o.stop(ac.currentTime + kdy + 0.2);
+  o.start(ac.currentTime + kdy); o.stop(ac.currentTime + kdy + delka + 0.02);
 }
 function naplanujGong(zaSekund) {
   zrusGong();
-  if (casNahoru || !$('casZvuk').checked || zaSekund <= 0) return;
+  if (casNahoru || !$('casDruh').value || zaSekund <= 0) return;
   const ac = tonAudio();
   if (!ac) return;
   gongAc = ac;
@@ -762,12 +905,12 @@ function naplanujGong(zaSekund) {
   if ($('casTiky').checked) {
     for (let i = 5; i >= 1; i--) if (zaSekund - i > 0) tonDo(ac, zaSekund - i, 660);
   }
-  for (let i = 0; i < 3; i++) tonDo(ac, zaSekund + i * 0.25, 880);
+  zvukKonce(ac, zaSekund);
 }
 
 /* Displej nesmí zhasnout, když na plátně visí odpočet nebo semafor. */
 let zamek = null;
-function chceZamek() { return casBezi || !!document.querySelector('.svetlo.sviti'); }
+function chceZamek() { return casBezi || !!document.querySelector('.svetlo.sviti') || !!hluk; }
 async function resZamek() {
   try {
     if (chceZamek() && !zamek && navigator.wakeLock && document.visibilityState === 'visible') {
@@ -791,7 +934,7 @@ function formatCasu(s) {
 function zobrazCas() {
   const el = $('cas'), prst = $('casPrstenec');
   const s = Math.max(0, casNahoru ? Math.floor(casZbyva) : Math.ceil(casZbyva - 0.0001));
-  el.textContent = formatCasu(s);
+  nastavText(el, formatCasu(s));
 
   const dochazi = !casNahoru && casZbyva > 0 && casZbyva <= 60;
   const konec = !casNahoru && casZbyva <= 0;
@@ -807,17 +950,62 @@ function zobrazCas() {
   $('casKruh').style.strokeDashoffset = (OBVOD * (1 - podil)).toFixed(2);
   // Do okna pro třídu se posílá jen změněná sekunda, ne každý snímek.
   const text = el.textContent;
-  const otisk = text + '|' + (konec ? 'k' : dochazi ? 'd' : '');
+  const otisk = text + '|' + (konec ? 'k' : dochazi ? 'd' : '') + casBezi + casNahoru + casUkol;
   if (otisk !== casOtisk) {
     casOtisk = otisk;
-    posli('casovac', { typ: 'cas', text, podil, stav: konec ? 'konec' : (dochazi ? 'dochazi' : ''),
-      popis: casNahoru ? 'Stopky' : (konec ? 'Čas vypršel' : 'Zbývá') });
+    posli('casovac', { typ: 'cas', text, podil, ukol: casUkol, stav: konec ? 'konec' : (dochazi ? 'dochazi' : ''),
+      popis: casNahoru ? 'Stopky' : (konec ? 'Čas vypršel' : casBezi ? 'Konec v ' + hodiny(casZbyva) : 'Zbývá') });
+    ukazCip();
   }
-  $('casStart').textContent = casBezi ? '⏸ Zastavit' : '▶ Spustit';
+  tlacitkoIkona($('casStart'), casBezi ? 'pauza' : konec ? 'otocit' : 'hrat', casBezi ? 'Pozastavit' : konec ? 'Spustit znovu' : 'Spustit');
   $('casStart').classList.toggle('puls', casPripraven && !casBezi);
-  $('casPopis').textContent = casNahoru
+  $('casMinus').disabled = casNahoru || casZbyva <= 60;
+  $('casPlus').disabled = casNahoru;
+  nastavText($('casPopis'), casNahoru
     ? 'Stopky' + (casBezi ? ' běží' : '')
-    : 'Odpočet ' + formatCasu(casCelkem).replace(/^0/, '') + (konec ? ' – čas vypršel' : '');
+    : 'Odpočet ' + formatCasu(casCelkem).replace(/^0/, '')
+      + (konec ? ' – čas vypršel' + (casVyprsel && Date.now() - casVyprsel >= 60000 ? ' před ' + Math.floor((Date.now() - casVyprsel) / 60000) + ' min' : '')
+        : casBezi ? ' · konec v ' + hodiny(casZbyva) + (gongAc && gongAc.state === 'suspended' ? ' · zvuk zapneš kliknutím do stránky' : '') : ''));
+}
+/* V kolik hodin odpočet skončí. */
+function hodiny(zaSekund) {
+  const d = new Date(Date.now() + zaSekund * 1000);
+  return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+/* Běžící čas nad jiným nástrojem a v rohu okna pro třídu. */
+function cip() {
+  const konec = !casNahoru && casZbyva <= 0;
+  const videt = aktivni !== 'casovac' && (casBezi || (konec && casVyprsel && Date.now() - casVyprsel < 300000));
+  return { videt, text: $('cas').textContent, stav: konec ? 'konec' : !casNahoru && casZbyva <= 60 ? 'dochazi' : '' };
+}
+function ukazCip() {
+  const c = cip();
+  nastavText($('casCipText'), c.text);
+  $('casCip').className = 'cas-cip' + (c.videt ? ' on ' + c.stav : '');
+  $('casCip').setAttribute('aria-label', 'Časovač ' + c.text + ', přejít');
+  posliCip();
+}
+function posliCip() { const c = cip(); posliNavic({ typ: 'cip', ...c }); }
+/* Stav se ukládá se skutečnými hodinami, takže odpočet přežije zavření i obnovení stránky. */
+function ulozCas() {
+  if (TABULE) return;
+  uloz(KLIC_CASOVAC, { celkem: casCelkem, zbyva: casZbyva, nahoru: casNahoru, bezi: casBezi, kdy: Date.now(), vyprsel: casVyprsel,
+    ukol: casUkol, druh: $('casDruh').value, tiky: $('casTiky').checked });
+}
+function obnovCas() {
+  const u = nactiJson(KLIC_CASOVAC, null);
+  if (!u || typeof u !== 'object' || !(u.celkem > 0) || !(u.zbyva >= 0)) return;
+  casCelkem = u.celkem; casNahoru = !!u.nahoru; casZbyva = u.zbyva; casUkol = String(u.ukol || ''); casVyprsel = u.vyprsel || 0;
+  if ([...$('casDruh').options].some(o => o.value === u.druh)) $('casDruh').value = u.druh;
+  $('casTiky').checked = u.tiky !== false;
+  $('casNahoru').checked = casNahoru;
+  $('casUkol').value = casUkol;
+  nastavText($('casUkolText'), casUkol);
+  if (!u.bezi) return;
+  const od = Math.max(0, (Date.now() - u.kdy) / 1000);
+  if (casNahoru) { if (od < 6 * 3600) { casZbyva += od; startCas(); } }
+  else if (od < casZbyva) { casZbyva -= od; startCas(); }
+  else { casVyprsel = u.kdy + casZbyva * 1000; casZbyva = 0; ulozCas(); }   // vypršel, když byla stránka zavřená
 }
 
 function krok() {
@@ -829,9 +1017,13 @@ function krok() {
     casZbyva = Math.max(0, casCelkem - ubehlo);
     if (casZbyva <= 0) {
       const bylNaplanovan = zvukNaplanovan;
+      if (bylNaplanovan) dohrajGong();   // stopCas() zavírá zvuk hned, konec by nebyl slyšet
+      casVyprsel = Date.now();
       stopCas();
-      if (!bylNaplanovan) pipni(3);   // zvuk nešel naplánovat, aspoň pípni teď
-      zobrazCas();
+      if (!bylNaplanovan) prehraj();   // zvuk nešel naplánovat, aspoň zahraj teď
+      $('n-casovac').classList.remove('vyprselo');
+      void $('n-casovac').offsetWidth;
+      $('n-casovac').classList.add('vyprselo');
       return;
     }
   }
@@ -848,12 +1040,14 @@ function startCas() {
   if (casBezi) return;
   if (!casNahoru && casZbyva <= 0) casZbyva = casCelkem;   // po vypršení start znamená znovu
   casBezi = true;
+  casVyprsel = 0;
   casPripraven = false;
   casKotva = performance.now() - (casNahoru ? casZbyva * 1000 : (casCelkem - casZbyva) * 1000);
   naplanujGong(casZbyva);
   zobrazCas();
   casRaf = requestAnimationFrame(smycka);
   casInterval = setInterval(krok, 500);
+  ulozCas();
   resZamek();
 }
 function stopCas() {
@@ -862,6 +1056,7 @@ function stopCas() {
   clearInterval(casInterval);
   zrusGong();
   zobrazCas();
+  ulozCas();
   resZamek();
 }
 // Výběr délky časovač nespouští – učitel ho pustí, až bude třída připravená.
@@ -872,47 +1067,80 @@ function nastavCas(sekund) {
   $('casNahoru').checked = false;
   stopCas();
   casZbyva = casCelkem;
+  casVyprsel = 0;
   casPripraven = true;
   zobrazCas();
+  ulozCas();
 }
 
 $('casStart').addEventListener('click', () => casBezi ? stopCas() : startCas());
 $('casReset').addEventListener('click', () => {
   stopCas();
   casZbyva = casNahoru ? 0 : casCelkem;
+  casVyprsel = 0;
   casPripraven = !casNahoru;
   zobrazCas();
+  ulozCas();
 });
-$('casPlus').addEventListener('click', () => {
-  // Přidaná minuta se počítá i do celku, jinak by prstenec přetekl.
-  if (casNahoru) return;
-  casCelkem += 60;
-  casZbyva += 60;
+function pridejCas(sekund) {
+  if (casNahoru || casZbyva + sekund <= 0) return;
+  // Mění se i celek, jinak by prstenec přetekl.
+  const poKonci = casZbyva <= 0;
+  casCelkem = Math.max(1, casCelkem + sekund);
+  casZbyva += sekund;
+  casVyprsel = 0;
+  if (poKonci) { casCelkem = casZbyva; startCas(); return; }   // „ještě minutu“ po zazvonění rovnou běží
   if (casBezi) {
     casKotva = performance.now() - (casCelkem - casZbyva) * 1000;
     naplanujGong(casZbyva);
   }
   zobrazCas();
+  ulozCas();
+}
+$('casPlus').addEventListener('click', () => pridejCas(60));
+$('casMinus').addEventListener('click', () => pridejCas(-60));
+for (const id of ['casDruh', 'casTiky']) {
+  $(id).addEventListener('change', () => { if (casBezi) naplanujGong(casZbyva); ulozCas(); });
+}
+$('casZkus').addEventListener('click', prehraj);
+/* Po obnovení stránky prohlížeč zvuk nepustí, dokud uživatel něco nestiskne. Pak se konec naplánuje znovu. */
+for (const u of ['pointerdown', 'keydown']) {
+  document.addEventListener(u, () => { if (casBezi && gongAc && gongAc.state === 'suspended') { naplanujGong(casZbyva); setTimeout(zobrazCas, 200); } }, true);
+}
+$('casUkol').addEventListener('input', () => {
+  casUkol = $('casUkol').value.trim();
+  nastavText($('casUkolText'), casUkol);
+  zobrazCas();
+  ulozCas();
 });
-for (const id of ['casZvuk', 'casTiky']) {
-  $(id).addEventListener('change', () => { if (casBezi) naplanujGong(casZbyva); });
+$('casCip').addEventListener('click', () => prepni('casovac'));
+/* „7“, „2,5“ = minuty; „1:30“ = minuty a sekundy; „1:05:00“ = i hodiny. Vrací sekundy, nebo 0. */
+function prectiDelku(t) {
+  t = t.trim().replace(',', '.');
+  if (/^\d+(\.\d+)?$/.test(t)) return Math.round(Number(t) * 60);
+  const m = t.match(/^(?:(\d+):)?(\d+):([0-5]\d)$/);
+  return m ? (Number(m[1] || 0) * 60 + Number(m[2])) * 60 + Number(m[3]) : 0;
 }
 $('casNastav').addEventListener('click', () => {
-  const m = Number($('casVlastni').value);
-  if (!isFinite(m) || m <= 0) return;
-  nastavCas(Math.min(600, m) * 60);
+  const s = prectiDelku($('casVlastni').value);
+  if (s <= 0) { Dialog.info('Napiš minuty (7) nebo minuty a sekundy (1:30).'); return; }
+  nastavCas(Math.min(36000, s));
 });
 $('casVlastni').addEventListener('keydown', e => { if (e.key === 'Enter') $('casNastav').click(); });
 $('casNahoru').addEventListener('change', e => {
   casNahoru = e.target.checked;
   stopCas();
   casZbyva = casNahoru ? 0 : casCelkem;
+  casVyprsel = 0;
   casPripraven = false;
   zobrazCas();
+  ulozCas();
 });
 $('n-casovac').querySelectorAll('[data-min],[data-sek]').forEach(b => b.addEventListener('click', () =>
   nastavCas(b.dataset.sek ? Number(b.dataset.sek) : Number(b.dataset.min) * 60)));
+if (!TABULE) obnovCas();
 zobrazCas();
+setInterval(() => { if (!casBezi && casVyprsel) { zobrazCas(); ukazCip(); } }, 15000);
 
 /* ============================================================
    Třída – společný seznam pro losování, skupiny i skóre
@@ -924,6 +1152,8 @@ if (!tridy || !Array.isArray(tridy.seznam) || !tridy.seznam.length) {
 const trida = () => tridy.seznam[tridy.aktivni] || tridy.seznam[0];
 
 function ulozTridy() { uloz(KLIC_TRIDY, tridy); }
+/* Po každé změně třídy se překreslí všechno, co na ní závisí. */
+function zmenaTridy() { ulozTridy(); zavriEditor(); losNacti(); skupNacti(); vykresliTridu(); vykresliJmena(); }
 
 // Ovládání třídy je na dvou místech (losování, skupiny) a musí být obojí živé,
 // jinak by po přidání žáka jedna ze záložek ukazovala starý seznam.
@@ -941,42 +1171,43 @@ function vykresliTridu() {
     sel.value = String(tridy.aktivni);
     sel.addEventListener('change', () => {
       tridy.aktivni = Number(sel.value);
-      ulozTridy(); losReset(); vykresliTridu(); vykresliJmena();
+      zmenaTridy();
     });
     const bUprav = document.createElement('button');
     bUprav.className = 'btn sec mini';
-    bUprav.textContent = '✎ Upravit žáky';
-    bUprav.addEventListener('click', upravZaky);
+    bUprav.textContent = '✏️ Upravit žáky';
+    bUprav.addEventListener('click', () => upravZaky(misto));
     const bNova = document.createElement('button');
     bNova.className = 'btn sec mini';
-    bNova.textContent = '＋ Nová třída';
+    bNova.textContent = '➕ Nová třída';
     bNova.addEventListener('click', async () => {
       const n = await Dialog.zeptej('Název třídy', 'Nová třída');
       if (n === null) return;
-      tridy.seznam.push({ nazev: n.trim() || 'Nová třída', zaci: [] });
+      tridy.seznam.push({ nazev: volnyNazev(n.trim() || 'Nová třída'), zaci: [] });
       tridy.aktivni = tridy.seznam.length - 1;
-      ulozTridy(); losReset(); vykresliTridu(); vykresliJmena();
-      upravZaky();
+      zmenaTridy();
+      upravZaky(misto);
     });
     const bSmaz = document.createElement('button');
     bSmaz.className = 'btn sec mini';
     bSmaz.textContent = '🗑';
     bSmaz.title = 'Smazat třídu';
+    bSmaz.setAttribute('aria-label', 'Smazat třídu');
     bSmaz.addEventListener('click', async () => {
       if (tridy.seznam.length < 2) { Dialog.chyba('Poslední třída se smazat nedá.'); return; }
       if (!await Dialog.potvrd(`Smazat třídu „${trida().nazev}“?`)) return;
       tridy.seznam.splice(tridy.aktivni, 1);
       tridy.aktivni = 0;
-      ulozTridy(); losReset(); vykresliTridu(); vykresliJmena();
+      zmenaTridy();
     });
     const bZaloha = document.createElement('button');
     bZaloha.className = 'btn sec mini';
-    bZaloha.textContent = '⤓ Záloha';
+    bZaloha.textContent = '⬇ Záloha';
     bZaloha.title = 'Uložit třídy a týmy do souboru';
     bZaloha.addEventListener('click', zaloha);
     const bObnov = document.createElement('button');
     bObnov.className = 'btn sec mini';
-    bObnov.textContent = '⤒ Obnovit';
+    bObnov.textContent = '⬆ Obnovit';
     bObnov.title = 'Načíst třídy ze zálohy';
     bObnov.addEventListener('click', obnovZeSouboru);
     el.append(sel, bUprav, bNova, bSmaz, bZaloha, bObnov);
@@ -1005,8 +1236,7 @@ function prepniAbsenci(jmeno) {
   if (i >= 0) s.splice(i, 1); else s.push(jmeno);
   absence.dle[trida().nazev] = s;
   uloz(KLIC_ABSENCE, absence);
-  losReset();
-  vykresliJmena();
+  vykresliJmena();   // rozlosované kolo zůstává, jen se z něj dnes vynechá, kdo chybí
 }
 
 /* ---------- záloha do souboru ----------
@@ -1038,20 +1268,59 @@ function obnovZeSouboru() {
       tridy.aktivni = Math.min(tridy.aktivni || 0, tridy.seznam.length - 1);
       if (Array.isArray(d.tymy)) { tymy = d.tymy; uloz(KLIC_TYMY, tymy); vykresliTymy(); }
       zmenyTymu = [];
-      ulozTridy(); losReset(); vykresliTridu(); vykresliJmena();
+      zmenaTridy();
       Dialog.info('Třídy jsou obnovené ze souboru.');
     } catch { Dialog.chyba('Tenhle soubor není záloha Kabinetu učitele.'); }
   });
   vstup.click();
 }
 
-async function upravZaky() {
-  const t = trida();
-  const text = await Dialog.zeptej(
-    `Žáci třídy „${t.nazev}“ – jména odděl čárkou nebo novým řádkem`, t.zaci.join(', '));
-  if (text === null) return;
-  t.zaci = text.split(/[,\n;]+/).map(s => s.trim()).filter(Boolean);
-  ulozTridy(); losReset(); vykresliTridu(); vykresliJmena();
+/* Dvě třídy stejného jména by sdílely docházku i losování. */
+function volnyNazev(nazev, krome) {
+  let n = nazev, i = 2;
+  while (tridy.seznam.some(t => t !== krome && t.nazev === n)) n = `${nazev} (${i++})`;
+  return n;
+}
+function zavriEditor() { $('editorLosovani').replaceChildren(); $('editorSkupiny').replaceChildren(); }
+/* Úprava třídy přímo na stránce: jeden žák na řádek, takže jde vložit i sloupec z Excelu. */
+function upravZaky(misto) {
+  zavriEditor();
+  const t = trida(), f = document.createElement('form');
+  f.className = 'editor';
+  f.innerHTML = `<label><span class="lbl">Název třídy</span><input type="text" name="nazev" maxlength="40"></label>
+    <label><span class="lbl">Žáci – každý na svém řádku (jde vložit i sloupec z tabulky)</span><textarea name="zaci" spellcheck="false"></textarea></label>
+    <div class="zbyva" style="margin:0"></div>
+    <div class="ovl"><button class="btn" type="submit">Uložit</button><button class="btn sec" type="button">Zrušit</button></div>`;
+  const [nazev, zaci] = [f.elements.nazev, f.elements.zaci];
+  // Starší seznamy se psaly s čárkou; „Novák, Jan“ na vlastním řádku je ale jeden žák.
+  const jmena = () => {
+    const radky = zaci.value.split(/\n/).map(r => r.replace(/\t+/g, ' ').trim()).filter(Boolean);
+    return radky.length === 1 ? radky[0].split(/[,;]+/).map(x => x.trim()).filter(Boolean) : radky;
+  };
+  const pocet = () => { f.querySelector('.zbyva').textContent = mnoz(jmena().length, 'žák', 'žáci', 'žáků'); };
+  nazev.value = t.nazev;
+  zaci.value = t.zaci.join('\n');
+  zaci.addEventListener('input', pocet);
+  pocet();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const novy = volnyNazev(nazev.value.trim() || t.nazev, t), stary = t.nazev;
+    if (novy !== stary) {
+      absence.dle[novy] = absence.dle[stary]; delete absence.dle[stary]; uloz(KLIC_ABSENCE, absence);
+      for (const k of [KLIC_LOSOVANI, KLIC_SKUPINY]) { const d = nactiJson(k, {}); if (d[stary]) { d[novy] = d[stary]; delete d[stary]; uloz(k, d); } }
+    }
+    t.nazev = novy;
+    t.zaci = odlis(jmena());
+    zmenaTridy();
+  });
+  f.querySelector('[type=button]').addEventListener('click', zavriEditor);
+  $(misto === 'tridaSkupiny' ? 'editorSkupiny' : 'editorLosovani').replaceChildren(f);
+  zaci.focus();
+}
+/* Dva žáci stejného jména se musí dát rozeznat – druhý dostane číslo. */
+function odlis(jmena) {
+  const bylo = {};
+  return jmena.map(j => { bylo[j] = (bylo[j] || 0) + 1; return bylo[j] > 1 ? `${j} ${bylo[j]}` : j; });
 }
 
 function zamichej(pole) {
@@ -1071,64 +1340,100 @@ function trhni(el) {
 /* ============================================================
    Losování žáka
    ============================================================ */
-let tazeni = [];    // indexy už vylosovaných v aktuálním kole
-let posledni = [];  // indexy z posledního tahu
+let tazeni = [];    // jména už vylosovaných v aktuálním kole
+let posledni = [];  // jména z posledního tahu
+let losToci = 0;    // běžící „točení“ jmen
 
-function losReset() { tazeni = []; posledni = []; $('losJmeno').textContent = '—'; }
+/* Kolo se pamatuje zvlášť pro každou třídu a vydrží do příští hodiny. */
+function losUloz() {
+  const d = nactiJson(KLIC_LOSOVANI, {});
+  d[trida().nazev] = tazeni;
+  uloz(KLIC_LOSOVANI, d);
+}
+function losNacti() {
+  clearInterval(losToci); losToci = 0;
+  const d = nactiJson(KLIC_LOSOVANI, {})[trida().nazev];
+  tazeni = Array.isArray(d) ? d.filter(z => trida().zaci.includes(z)) : [];
+  posledni = [];
+  losUkaz();
+}
+function losUkaz() {
+  const text = posledni.join(' · ');
+  $('losJmeno').textContent = text || '—';
+  posli('losovani', text ? { typ: 'jmeno', text } : { typ: 'prazdno' });
+}
+function losReset() { clearInterval(losToci); losToci = 0; tazeni = []; posledni = []; losUloz(); losUkaz(); }
 
 function vykresliJmena() {
   const t = trida();
   const el = $('losJmena');
   el.innerHTML = '';
-  t.zaci.forEach((z, i) => {
-    const s = document.createElement('span');
+  t.zaci.forEach(z => {
+    const s = document.createElement('button');
+    s.type = 'button';
     s.className = 'jmeno' + (chybi(z) ? ' chybi' : '')
-      + (tazeni.includes(i) ? ' tazeny' : '') + (posledni.includes(i) ? ' ted' : '');
+      + (tazeni.includes(z) ? ' tazeny' : '') + (posledni.includes(z) && !losToci ? ' ted' : '');
     s.textContent = z;
+    s.setAttribute('aria-pressed', chybi(z) ? 'true' : 'false');
     s.title = chybi(z) ? 'Dnes chybí – klikem vrátit do losování' : 'Klikem označit, že dnes chybí';
-    s.addEventListener('click', () => prepniAbsenci(z));
+    s.addEventListener('click', () => {
+      prepniAbsenci(z);
+      [...$('losJmena').children].find(b => b.textContent === z)?.focus({ preventScroll: true });
+    });
     el.appendChild(s);
   });
   const pocet = pritomni().length;
   const chybejicich = t.zaci.length - pocet;
-  const zbyva = pocet - tazeni.length;
+  const zbyva = pritomni().filter(z => !tazeni.includes(z)).length;
   $('losZbyva').textContent = t.zaci.length
-    ? (($('losBezOpak').checked ? `Zbývá vylosovat: ${Math.max(0, zbyva)} z ${pocet}` : `Ve třídě dnes: ${pocet}`)
+    ? (($('losBezOpak').checked ? `Zbývá vylosovat: ${zbyva} z ${pocet}` : `Ve třídě dnes: ${pocet}`)
        + (chybejicich ? ` · chybí ${chybejicich}` : ''))
-    : 'Třída zatím nemá žádná jména – přidej je tlačítkem „Upravit žáky“.';
-  $('losTahni').disabled = !pocet;
+    : 'Třída zatím nemá žádná jména – zadej je tlačítkem „Upravit žáky“.';
+  $('losTahni').disabled = !pocet || !!losToci;
+  $('losZpet').disabled = !posledni.length || !!losToci;
   $('skupTvor').disabled = !pocet;
 }
 
-$('losTahni').addEventListener('click', () => {
-  const t = trida();
+function losuj() {
+  if (losToci) return;
   // Losuje se jen z přítomných – vyvolat nemocného žáka je trapné pro obě strany.
-  const vChode = t.zaci.map((z, i) => i).filter(i => !chybi(t.zaci[i]));
+  const vChode = pritomni();
   if (!vChode.length) return;
   const bezOpak = $('losBezOpak').checked;
-  const kolik = Math.max(1, Math.min(6, Number($('losPocet').value) || 1, vChode.length));
-  let mozne = vChode.slice();
+  const kolik = Math.max(1, Math.min(6, Math.round(Number($('losPocet').value)) || 1, vChode.length));
+  let novi;
   if (bezOpak) {
-    mozne = mozne.filter(i => !tazeni.includes(i));
-    if (mozne.length < kolik) {
-      // Kolo je uzavřené: začne se nové, aby losování nikdy nezůstalo stát.
+    // Nejdřív přijdou na řadu ti, kdo v kole ještě nebyli; když nestačí, začne nové kolo a doplní se z ostatních.
+    novi = zamichej(vChode.filter(z => !tazeni.includes(z))).slice(0, kolik);
+    if (novi.length < kolik) {
       tazeni = [];
-      mozne = vChode.slice();
+      novi = novi.concat(zamichej(vChode.filter(z => !novi.includes(z))).slice(0, kolik - novi.length));
       Dialog.info('Všichni už byli – kolo začíná znovu.');
     }
-  } else if (mozne.length > kolik) {
-    mozne = mozne.filter(i => !posledni.includes(i));   // dvakrát po sobě tentýž ne
+    tazeni.push(...novi);
+    losUloz();
+  } else {
+    const jini = vChode.filter(z => !posledni.includes(z));   // dvakrát po sobě tentýž ne
+    novi = zamichej(jini.length >= kolik ? jini : vChode).slice(0, kolik);
   }
-  posledni = zamichej(mozne).slice(0, kolik);
-  if (bezOpak) tazeni.push(...posledni);
-  const el = $('losJmeno');
-  el.textContent = posledni.map(i => t.zaci[i]).join(' · ');
-  posli('losovani', { typ: 'jmeno', text: el.textContent });
-  trhni(el);
+  posledni = novi;
+  const hotovo = () => { clearInterval(losToci); losToci = 0; losUkaz(); trhni($('losJmeno')); vykresliJmena(); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || vChode.length < 3) { hotovo(); return; }
+  let kroku = 10;
+  losToci = setInterval(() => {
+    if (--kroku <= 0) { hotovo(); return; }
+    $('losJmeno').textContent = zamichej(vChode).slice(0, kolik).join(' · ');
+  }, 70);
   vykresliJmena();
+}
+$('losTahni').addEventListener('click', losuj);
+$('losZpet').addEventListener('click', () => {
+  tazeni = tazeni.filter(z => !posledni.includes(z));
+  posledni = [];
+  losUloz(); losUkaz(); vykresliJmena();
 });
 $('losZnovu').addEventListener('click', () => { losReset(); vykresliJmena(); });
-$('losBezOpak').addEventListener('change', () => { losReset(); vykresliJmena(); });
+$('losBezOpak').addEventListener('change', vykresliJmena);
 
 /* ============================================================
    Rozdělení do skupin
@@ -1136,29 +1441,113 @@ $('losBezOpak').addEventListener('change', () => { losReset(); vykresliJmena(); 
 let skupinyPosledni = [];
 const ROLE = ['mluvčí', 'zapisovatel', 'časoměřič', 'materiály'];
 
-$('skupTvor').addEventListener('click', () => {
-  const zaci = zamichej(pritomni());
+let skupOznacen = null;   // jméno vybrané k výměně
+
+function skupUloz() {
+  const d = nactiJson(KLIC_SKUPINY, {});
+  d[trida().nazev] = { skupiny: skupinyPosledni, spolu: $('skupSpolu').value, role: $('skupRole').checked };
+  uloz(KLIC_SKUPINY, d);
+}
+function skupNacti() {
+  const d = nactiJson(KLIC_SKUPINY, {})[trida().nazev] || {};
+  // kdo ze seznamu mezitím zmizel, vypadne i z uložených skupin
+  skupinyPosledni = (Array.isArray(d.skupiny) ? d.skupiny : []).map(s => s.filter(z => trida().zaci.includes(z))).filter(s => s.length);
+  $('skupSpolu').value = d.spolu || '';
+  $('skupRole').checked = !!d.role;
+  skupOznacen = null;
+  $('skupStav').textContent = '';
+  vykresliSkupiny();
+}
+/* „Adam + Bára, Cyril + Dana“ → dvojice; tři jména spojená + znamenají, že nemá být spolu nikdo z nich. */
+function zakazaneDvojice() {
+  const maly = x => x.trim().toLocaleLowerCase('cs'), dvojice = [], neznama = [];
+  for (const cast of $('skupSpolu').value.split(/[,;\n]+/)) {
+    const jmena = cast.split('+').map(x => x.trim()).filter(Boolean).map(x => {
+      const z = trida().zaci.find(y => maly(y) === maly(x));
+      if (!z) neznama.push(x);
+      return z;
+    }).filter(Boolean);
+    for (let i = 0; i < jmena.length; i++) for (let j = i + 1; j < jmena.length; j++) dvojice.push([jmena[i], jmena[j]]);
+  }
+  return { dvojice, neznama };
+}
+const stretu = (skupiny, dvojice) => dvojice.filter(([a, b]) => skupiny.some(s => s.includes(a) && s.includes(b))).length;
+
+function rozdel() {
+  const zaci = pritomni();
   if (!zaci.length) return;
-  const n = Math.max(2, Math.min(20, Number($('skupN').value) || 2));
+  const n = Math.max(2, Math.min(20, Math.round(Number($('skupN').value)) || 2));
   // Počet skupin: buď zadaný přímo, nebo dopočítaný z velikosti skupiny.
   const pocet = $('skupRezim').value === 'poctem'
     ? Math.min(n, zaci.length)
     : Math.max(1, Math.ceil(zaci.length / n));
-  const skupiny = Array.from({ length: pocet }, () => []);
-  // Rozdává se po jednom dokola – skupiny se pak liší nejvýš o jednoho žáka.
-  zaci.forEach((z, i) => skupiny[i % pocet].push(z));
-  skupinyPosledni = skupiny;
+  const { dvojice, neznama } = zakazaneDvojice();
+  let nej = null, nejStretu = Infinity;
+  for (let pokus = 0; pokus < 400 && nejStretu > 0; pokus++) {
+    const skupiny = Array.from({ length: pocet }, () => []);
+    // Rozdává se po jednom dokola – skupiny se pak liší nejvýš o jednoho žáka.
+    zamichej(zaci).forEach((z, i) => skupiny[i % pocet].push(z));
+    let s = stretu(skupiny, dvojice);
+    // Pár výměn, které střety ubírají; samotné losování by u více dvojic nestačilo.
+    for (let k = 0; k < 60 && s > 0; k++) {
+      const [a] = zamichej(dvojice.filter(([x, y]) => skupiny.some(g => g.includes(x) && g.includes(y))))[0];
+      const b = zamichej(zaci)[0];
+      vymen(skupiny, a, b);
+      const t = stretu(skupiny, dvojice);
+      if (t > s) vymen(skupiny, a, b); else s = t;
+    }
+    if (s < nejStretu) { nejStretu = s; nej = skupiny; }
+  }
+  skupinyPosledni = nej;
+  skupOznacen = null;
+  $('skupStav').textContent = [
+    nejStretu ? 'Všechna přání „nedávat spolu“ najednou splnit nejde. Přidej skupiny, nebo někoho vyměň ručně.' : '',
+    neznama.length ? `Ve třídě není: ${neznama.join(', ')}.` : '',
+  ].filter(Boolean).join(' ');
+  vykresliSkupiny();
+  skupUloz();
+}
+function vymen(skupiny, a, b) {
+  const sa = skupiny.find(s => s.includes(a)), sb = skupiny.find(s => s.includes(b));
+  if (!sa || !sb || sa === sb) return;
+  sa[sa.indexOf(a)] = b;
+  sb[sb.indexOf(b)] = a;
+}
+function klikZak(z) {
+  if (skupOznacen === null) skupOznacen = z;
+  else { if (skupOznacen !== z) vymen(skupinyPosledni, skupOznacen, z); skupOznacen = null; skupUloz(); }
+  vykresliSkupiny(z);
+}
+function klikSkupina(i) {
+  if (skupOznacen === null) return;
+  const z = skupOznacen, odkud = skupinyPosledni.find(s => s.includes(z));
+  if (odkud !== skupinyPosledni[i]) { odkud.splice(odkud.indexOf(z), 1); skupinyPosledni[i].push(z); }
+  skupinyPosledni = skupinyPosledni.filter(s => s.length);
+  skupOznacen = null;
+  skupUloz();
+  vykresliSkupiny(z);
+}
+function vykresliSkupiny(zaostri) {
   const el = $('skupVysledek');
   el.innerHTML = '';
-  skupiny.forEach((s, i) => {
+  el.classList.toggle('presun', skupOznacen !== null);
+  skupinyPosledni.forEach((s, i) => {
     const d = document.createElement('div');
     d.className = 'skupina';
-    const h = document.createElement('h4');
-    h.textContent = `Skupina ${i + 1} (${s.length})`;
+    const h = document.createElement('h4'), hb = document.createElement('button');
+    hb.type = 'button';
+    hb.textContent = `Skupina ${i + 1} (${s.length})`;
+    hb.title = 'Přesunout sem vybraného žáka';
+    hb.addEventListener('click', () => klikSkupina(i));
+    h.appendChild(hb);
     const ul = document.createElement('ul');
     s.forEach((z, j) => {
-      const li = document.createElement('li');
-      li.textContent = z;
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = z;
+      b.setAttribute('aria-pressed', skupOznacen === z ? 'true' : 'false');
+      b.addEventListener('click', () => klikZak(z));
+      li.appendChild(b);
       // Role dostane prvních pár členů – kdo je ve skupině navíc, jen pracuje.
       if ($('skupRole').checked && ROLE[j]) {
         const r = document.createElement('span');
@@ -1167,14 +1556,17 @@ $('skupTvor').addEventListener('click', () => {
         li.appendChild(r);
       }
       ul.appendChild(li);
+      if (z === zaostri) queueMicrotask(() => b.focus({ preventScroll: true }));
     });
     d.append(h, ul);
     el.appendChild(d);
   });
-  posli('skupiny', { typ: 'skupiny', skupiny, role: $('skupRole').checked });
-});
+  posli('skupiny', skupinyPosledni.length ? { typ: 'skupiny', skupiny: skupinyPosledni, role: $('skupRole').checked } : { typ: 'prazdno' });
+}
+$('skupTvor').addEventListener('click', rozdel);
+$('skupSpolu').addEventListener('change', skupUloz);
 $('skupTisk').addEventListener('click', () => window.print());
-$('skupRole').addEventListener('change', () => { if (skupinyPosledni.length) $('skupTvor').click(); });
+$('skupRole').addEventListener('change', () => { vykresliSkupiny(); skupUloz(); });   // role se jen dopíšou, skupiny zůstanou
 
 /* Jmenovky na lavice – z posledního rozdělení, dvě na šířku stránky.
    Tisknou se místo panelu (třída .tisk-jmenovky), pak se stav vrátí zpět. */
@@ -1199,7 +1591,7 @@ $('skupJmenovky').addEventListener('click', () => {
   setTimeout(() => document.body.classList.remove('tisk-jmenovky'), 500);
 });
 $('skupKopiruj').addEventListener('click', async () => {
-  if (!skupinyPosledni.length) return;
+  if (!skupinyPosledni.length) { Dialog.info('Nejdřív třídu rozděl.'); return; }
   const text = skupinyPosledni
     .map((s, i) => `Skupina ${i + 1}: ` + s.join(', ')).join('\n');
   try {
@@ -1215,6 +1607,24 @@ let tymy = nactiJson(KLIC_TYMY, []);
 if (!Array.isArray(tymy)) tymy = [];
 // Překliknutí +5 místo +1 se stane každou hodinu – ať se dá vzít zpět.
 let zmenyTymu = [];
+const BARVY_TYMU = ['#4d8fe6', '#e0564f', '#4caf7d', '#ef8f3a', '#9a6fd0', '#d9b32c', '#3aa9b5', '#c65b94'];
+let vyhlaseno = false;
+
+/* Pořadí pro vyhlášení: stejný počet bodů = stejné místo (1., 2., 2., 4.). */
+function poradiTymu() {
+  const p = tymy.slice().sort((a, b) => b.body - a.body);
+  return p.map(t => ({ nazev: t.nazev, body: t.body, misto: 1 + p.filter(x => x.body > t.body).length }));
+}
+function stupne(poradi) {
+  const o = document.createDocumentFragment();
+  poradi.forEach(t => {
+    const d = document.createElement('div');
+    d.className = 'stupen p' + t.misto;
+    for (const x of [t.misto + '.', t.nazev, String(t.body)]) { const s = document.createElement('span'); s.textContent = x; d.appendChild(s); }
+    o.appendChild(d);
+  });
+  return o;
+}
 
 function vykresliTymy() {
   const el = $('tymy');
@@ -1226,7 +1636,9 @@ function vykresliTymy() {
   poradi.forEach(({ t, i }) => {
     const d = document.createElement('div');
     d.className = 'tym' + (t.body === max && max > 0 ? ' vede' : '');
-    const nm = document.createElement('div');
+    d.style.setProperty('--t', BARVY_TYMU[i % BARVY_TYMU.length]);
+    const nm = document.createElement('button');
+    nm.type = 'button';
     nm.className = 'nm';
     nm.textContent = t.nazev;
     nm.title = 'Klikem přejmenovat';
@@ -1245,6 +1657,7 @@ function vykresliTymy() {
     for (const [popis, zmena] of [['−1', -1], ['+1', 1], ['+3', 3], ['+5', 5]]) {
       const b = document.createElement('button');
       b.textContent = popis;
+      b.setAttribute('aria-label', `${t.nazev}: ${popis}`);
       b.addEventListener('click', () => {
         t.body += zmena;
         zmenyTymu.push({ tym: t, zmena });
@@ -1256,8 +1669,10 @@ function vykresliTymy() {
     const x = document.createElement('button');
     x.className = 'x';
     x.textContent = 'odebrat tým';
-    x.addEventListener('click', () => {
-      tymy.splice(i, 1);
+    x.addEventListener('click', async () => {
+      if (t.body && !await Dialog.potvrd(`Odebrat tým „${t.nazev}“ i s body (${t.body})?`)) return;
+      tymy.splice(tymy.indexOf(t), 1);
+      zmenyTymu = zmenyTymu.filter(z => z.tym !== t);
       uloz(KLIC_TYMY, tymy);
       vykresliTymy();
     });
@@ -1265,7 +1680,16 @@ function vykresliTymy() {
     el.appendChild(d);
   });
   $('tymZpet').disabled = !zmenyTymu.length;
-  posli('skore', { typ: 'skore', tymy: tymy.map(t => ({ nazev: t.nazev, body: t.body })) });
+  $('tymVitez').disabled = !tymy.length;
+  if (!tymy.length) vyhlaseno = false;
+  el.hidden = vyhlaseno;
+  el.style.display = vyhlaseno ? 'none' : '';
+  $('stupne').hidden = !vyhlaseno;
+  $('stupne').style.display = vyhlaseno ? '' : 'none';
+  $('stupne').replaceChildren(vyhlaseno ? stupne(poradiTymu()) : '');
+  $('tymVitez').textContent = vyhlaseno ? 'Zpět k bodování' : '🏆 Vyhlásit výsledky';
+  posli('skore', !tymy.length ? { typ: 'prazdno' } : { typ: 'skore', poradi: vyhlaseno ? poradiTymu() : null,
+    tymy: poradi.map(({ t, i }) => ({ nazev: t.nazev, body: t.body, barva: BARVY_TYMU[i % BARVY_TYMU.length] })) });
   if (!tymy.length) {
     const p = document.createElement('div');
     p.className = 'hint';
@@ -1283,8 +1707,13 @@ $('tymPridej').addEventListener('click', () => {
   vykresliTymy();
 });
 $('tymNazev').addEventListener('keydown', e => { if (e.key === 'Enter') $('tymPridej').click(); });
-$('tymZeSkupin').addEventListener('click', () => {
+$('tymVitez').addEventListener('click', () => { vyhlaseno = !vyhlaseno; vykresliTymy(); });
+$('tymZeSkupin').addEventListener('click', async () => {
   if (!skupinyPosledni.length) { Dialog.info('Nejdřív rozděl třídu v záložce Skupiny.'); return; }
+  if (tymy.length) {
+    if (!await Dialog.potvrd('Nahradit dosavadní týmy i s body skupinami z posledního rozdělení?')) return;
+    tymy = []; zmenyTymu = [];
+  }
   skupinyPosledni.forEach((s, i) => tymy.push({ nazev: `Skupina ${i + 1}`, body: 0 }));
   uloz(KLIC_TYMY, tymy);
   vykresliTymy();
@@ -1297,7 +1726,8 @@ $('tymZpet').addEventListener('click', () => {
   vykresliTymy();
 });
 $('tymRadit').addEventListener('change', vykresliTymy);
-$('tymNula').addEventListener('click', () => {
+$('tymNula').addEventListener('click', async () => {
+  if (!tymy.some(t => t.body) || !await Dialog.potvrd('Vynulovat body všem týmům?')) return;
   zmenyTymu = [];
   tymy.forEach(t => t.body = 0);
   uloz(KLIC_TYMY, tymy);
@@ -1347,7 +1777,7 @@ $('kostkaPamet').checked = !!kostkaStav.pamet;
 let kostkaTocise = false;
 
 $('kostkaSady').innerHTML = SADY.map(s =>
-  `<button class="btn sec mini" data-od="${s.od}" data-do="${s.do}">${s.nm}</button>`).join('');
+  `<button class="btn sec mini" data-od="${s.od}" data-do="${s.do}" title="Čísla ${s.od} až ${s.do}">${s.nm}</button>`).join('');
 
 function ulozKostku() {
   uloz(KLIC_KOSTKA, {
@@ -1465,8 +1895,8 @@ function vykresliCetnosti() {
     el.appendChild(sl);
   }
   popis.textContent = kolik > 1
-    ? `Součty ${kolik} kostek – ${hodu} hodů (prostřední součty padají častěji)`
-    : `${hodu} hodů – čím víc, tím rovnější sloupečky`;
+    ? `Součty ${kolik} kostek – ${mnoz(hodu, 'hod', 'hody', 'hodů')} (prostřední součty padají častěji)`
+    : `${mnoz(hodu, 'hod', 'hody', 'hodů')} – čím víc, tím rovnější sloupečky`;
 }
 
 function vykresliHistorii() {
@@ -1532,6 +1962,21 @@ function hod() {
 }
 
 $('kostkaHod').addEventListener('click', hod);
+/* Sto hodů jen do grafu: vždy s opakováním, jinak by to nebyl pokus s náhodou. */
+$('kostkaSto').addEventListener('click', () => {
+  if (kostkaTocise) return;
+  zmenRozsah();
+  const kolik = Math.max(1, Math.min(10, Math.round(Number($('kostkaPocet').value)) || 1));
+  if (velikostRozsahu() * kolik > MEZ_GRAFU) { Dialog.info(`Graf se vejde nejvýš do ${MEZ_GRAFU} sloupců – zmenši rozsah nebo počet kostek.`); return; }
+  let h = [];
+  for (let i = 0; i < 100; i++) {
+    h = Array.from({ length: kolik }, () => kOd + Math.floor(Math.random() * velikostRozsahu()));
+    zapisCetnost(h.reduce((a, b) => a + b, 0));
+  }
+  vykresliKostky(h, true);
+  vykresliCetnosti();
+  ulozKostku();
+});
 $('kostkaSady').addEventListener('click', e => {
   const b = e.target.closest('button[data-od]');
   if (!b) return;
@@ -1571,25 +2016,38 @@ vykresliCetnosti();
    Mince
    ============================================================ */
 let mincePanna = 0, minceOrel = 0, minceHist = [];
-function hodMinci(tise) {
-  const panna = Math.random() < 0.5;
-  if (panna) mincePanna++; else minceOrel++;
-  minceHist.unshift(panna ? 'P' : 'O');
+let minceToci = 0;
+/* kolik = 1 → točící se mince; víc hodů se rovnou započítá */
+function hodMinci(kolik = 1) {
+  if (minceToci) return;
+  let panna = true;
+  for (let i = 0; i < kolik; i++) {
+    panna = Math.random() < 0.5;
+    if (panna) mincePanna++; else minceOrel++;
+    minceHist.unshift(panna ? 'P' : 'O');
+  }
   minceHist = minceHist.slice(0, 20);
-  $('minceObr').textContent = panna ? '🪙' : '🦅';
-  $('minceText').textContent = panna ? 'Panna' : 'Orel';
-  posli('mince', { typ: 'mince', text: panna ? 'Panna' : 'Orel', obr: panna ? '🪙' : '🦅',
-    stav: `Panna ${mincePanna} · Orel ${minceOrel}` });
-  if (!tise) trhni($('minceObr'));
-  $('minceStav').textContent = `Panna ${mincePanna} · Orel ${minceOrel}`;
-  const el = $('minceHistorie');
-  el.innerHTML = '';
-  minceHist.forEach(h => {
-    const s = document.createElement('span');
-    s.textContent = h === 'P' ? 'panna' : 'orel';
-    el.appendChild(s);
-  });
-  vykresliMinciGraf();
+  const el = $('minceObr');
+  const ukaz = () => {
+    clearTimeout(minceToci); minceToci = 0;
+    el.classList.remove('hazi');
+    el.className = 'mince' + (panna ? '' : ' orel');
+    el.textContent = panna ? 'P' : 'O';
+    $('minceText').textContent = panna ? 'Panna' : 'Orel';
+    const stav = `Panna ${mincePanna} · Orel ${minceOrel}`;
+    $('minceStav').textContent = stav;
+    posli('mince', { typ: 'mince', text: panna ? 'Panna' : 'Orel', orel: !panna, stav });
+    $('minceHistorie').replaceChildren(...minceHist.map(h => {
+      const s = document.createElement('span');
+      s.textContent = h === 'P' ? 'panna' : 'orel';
+      return s;
+    }));
+    vykresliMinciGraf();
+  };
+  if (kolik > 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) { ukaz(); return; }
+  $('minceText').textContent = '…';
+  el.classList.add('hazi');
+  minceToci = setTimeout(ukaz, 700);
 }
 function vykresliMinciGraf() {
   const el = $('minceCetnosti');
@@ -1614,12 +2072,16 @@ function vykresliMinciGraf() {
     el.appendChild(sl);
   }
 }
-$('minceHod').addEventListener('click', () => hodMinci(false));
-$('minceDeset').addEventListener('click', () => { for (let i = 0; i < 10; i++) hodMinci(true); trhni($('minceObr')); });
+$('minceHod').addEventListener('click', () => hodMinci());
+$('minceDeset').addEventListener('click', () => hodMinci(10));
+$('minceSto').addEventListener('click', () => hodMinci(100));
 $('minceNula').addEventListener('click', () => {
   mincePanna = 0; minceOrel = 0; minceHist = [];
-  $('minceObr').textContent = '🪙';
+  clearTimeout(minceToci); minceToci = 0;
+  $('minceObr').className = 'mince ceka';
+  $('minceObr').textContent = '?';
   $('minceText').textContent = '—';
+  posli('mince', { typ: 'prazdno' });
   $('minceStav').textContent = 'Panna 0 · Orel 0';
   $('minceHistorie').innerHTML = '';
   vykresliMinciGraf();
@@ -1628,19 +2090,111 @@ $('minceNula').addEventListener('click', () => {
 /* ============================================================
    Semafor hluku
    ============================================================ */
-const POPISY = {
-  cervena: '🤫 Ticho – pracuji sám',
-  oranzova: '🤝 Šeptem – pracuji ve dvojici',
-  zelena: '🗣️ Normální hlas – pracujeme ve skupině',
+const POPISY_VYCHOZI = {
+  cervena: 'Ticho – pracuji sám',
+  oranzova: 'Šeptem – pracuji ve dvojici',
+  zelena: 'Normální hlas – pracujeme ve skupině',
 };
+const semUloz = nactiJson(KLIC_SEMAFOR, {}) || {};
+const popisy = { ...POPISY_VYCHOZI, ...(semUloz.popisy || {}) };
+let semBarva = '';
+const svetla = [...document.querySelectorAll('#n-semafor .svetlo')];
+const popisVstupy = [...document.querySelectorAll('[data-popis]')];
+
 function semafor(barva) {
-  document.querySelectorAll('#n-semafor .svetlo').forEach(s => s.classList.toggle('sviti', s.dataset.b === barva));
-  $('semaforPopis').textContent = POPISY[barva] || 'Klikni na světlo';
-  posli('semafor', { typ: 'semafor', barva: barva || '', popis: POPISY[barva] || '' });
+  if (barva !== undefined) semBarva = barva || '';
+  svetla.forEach(s => {
+    s.classList.toggle('sviti', s.dataset.b === semBarva);
+    s.setAttribute('aria-pressed', s.dataset.b === semBarva ? 'true' : 'false');
+    nastavText(s.lastElementChild, popisy[s.dataset.b]);
+  });
+  posli('semafor', { typ: 'semafor', barva: semBarva, popisy: { ...popisy } });
   resZamek();
 }
-document.querySelectorAll('#n-semafor .svetlo').forEach(s =>
-  s.addEventListener('click', () => semafor(s.classList.contains('sviti') ? null : s.dataset.b)));
+svetla.forEach(s => s.addEventListener('click', () => semafor(s.classList.contains('sviti') ? null : s.dataset.b)));
+function ulozSemafor() { uloz(KLIC_SEMAFOR, { popisy, citlivost: Number($('hlukCit').value) }); }
+popisVstupy.forEach(v => {
+  v.value = popisy[v.dataset.popis];
+  v.addEventListener('input', () => { popisy[v.dataset.popis] = v.value.trim() || POPISY_VYCHOZI[v.dataset.popis]; semafor(); ulozSemafor(); });
+});
+$('popisyVychozi').addEventListener('click', () => {
+  Object.assign(popisy, POPISY_VYCHOZI);
+  popisVstupy.forEach(v => { v.value = popisy[v.dataset.popis]; });
+  semafor(); ulozSemafor();
+});
+
+/* ---------- hlukoměr ----------
+   Mikrofon dává jen sílu zvuku (efektivní hodnotu), nic se nenahrává ani neukládá. Čárka na pruhu je mez
+   podle rozsvíceného světla; mikrofony se citlivostí hodně liší, proto si ji učitel doladí posuvníkem. */
+const MEZE_HLUKU = { cervena: 30, oranzova: 50, zelena: 75, '': 75 };
+let hluk = null;          // { ac, proud, cas }
+let hlukUroven = 0, hlukMoc = false, hlukNad = 0;
+if (Number.isFinite(semUloz.citlivost)) $('hlukCit').value = String(semUloz.citlivost);
+$('hlukCit').addEventListener('change', ulozSemafor);
+
+/* Efektivní hodnota (0–1) a citlivost (0–100) → 0–100 na pruhu, v decibelech, aby pruh odpovídal sluchu. */
+function urovenHluku(rms, citlivost) {
+  const db = 20 * Math.log10(Math.max(rms, 1e-6));      // −120 … 0
+  return Math.max(0, Math.min(100, (db + 65 + (citlivost - 50) * 0.6) * 1.8));
+}
+/* Krátké cinknutí nebo kýchnutí hlášku nespustí: mez musí být překročená přes sekundu. */
+function zapisHluk(uroven, ted) {
+  hlukUroven += (uroven - hlukUroven) * (uroven > hlukUroven ? 0.35 : 0.12);
+  const mez = MEZE_HLUKU[semBarva];
+  if (hlukUroven > mez) { if (!hlukNad) hlukNad = ted; } else hlukNad = 0;
+  hlukMoc = !!hlukNad && ted - hlukNad > 1000;
+  const z = { typ: 'hluk', zapnuto: true, uroven: Math.round(hlukUroven), mez, moc: hlukMoc };
+  ukazHluk($('hlukomer'), z);
+  return z;
+}
+function ukazHluk(el, z) {
+  el.hidden = !z.zapnuto;
+  if (!z.zapnuto) return;
+  el.classList.toggle('moc', z.moc);
+  el.querySelector('b').style.width = z.uroven + '%';
+  el.querySelector('u').style.left = z.mez + '%';
+  nastavText(el.querySelector('.hluk-text'), z.moc ? 'Moc nahlas, ztišme se' : 'V pořádku');
+}
+function vypniHluk() {
+  if (hluk) { clearInterval(hluk.cas); hluk.proud.getTracks().forEach(t => t.stop()); hluk.ac.close(); }
+  hluk = null; hlukUroven = 0; hlukNad = 0;
+  $('hlukPrepni').textContent = 'Zapnout hlukoměr';
+  ukazHluk($('hlukomer'), { zapnuto: false });
+  posliNavic({ typ: 'hluk', zapnuto: false });
+}
+async function zapniHluk() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { Dialog.chyba('Tenhle prohlížeč k mikrofonu přístup nedává.'); return; }
+  $('hlukPrepni').disabled = true;
+  try {
+    // Úpravy hlasu by hluk třídy potlačily, proto vypnout.
+    const proud = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const ac = tonAudio();
+    if (!ac) { proud.getTracks().forEach(t => t.stop()); throw new Error('bez zvuku'); }
+    const an = ac.createAnalyser();
+    an.fftSize = 2048;
+    ac.createMediaStreamSource(proud).connect(an);
+    ac.resume().catch(() => {});
+    const data = new Float32Array(an.fftSize);
+    const cas = setInterval(() => {
+      an.getFloatTimeDomainData(data);
+      let s = 0;
+      for (const x of data) s += x * x;
+      posliHluk(zapisHluk(urovenHluku(Math.sqrt(s / data.length), Number($('hlukCit').value)), performance.now()));
+    }, 100);
+    hluk = { ac, proud, cas };
+    proud.getAudioTracks()[0].addEventListener('ended', vypniHluk);   // mikrofon odpojený nebo zakázaný
+    $('hlukPrepni').textContent = 'Vypnout hlukoměr';
+  } catch { Dialog.chyba('Mikrofon není dostupný nebo k němu stránka nedostala povolení.'); }
+  $('hlukPrepni').disabled = false;
+}
+let hlukPoslan = 0;
+function posliHluk(z) {
+  if (aktivni !== 'semafor' || performance.now() - hlukPoslan < 190) return;
+  hlukPoslan = performance.now();
+  posliNavic(z);
+}
+$('hlukPrepni').addEventListener('click', () => hluk ? vypniHluk() : zapniHluk());
+semafor(null);
 
 /* ---------- okno pro třídu: otevření a vykreslení ---------- */
 if (!kanal) $('tabuleOtevri').disabled = true;
@@ -1671,6 +2225,17 @@ function svgPrstenec(podil, stav) {
 }
 
 function vykresliTabuli(z) {
+  if (z.typ === 'cip') {
+    const c = $('tabuleCas');
+    nastavText(c, z.text || '');
+    c.className = z.videt ? 'on ' + z.stav : '';
+    return;
+  }
+  if (z.typ === 'hluk') {
+    const h = document.querySelector('#tabule .hlukomer');
+    if (h) ukazHluk(h, z);
+    return;
+  }
   const el = $('tabule');
   el.innerHTML = '';
   const box = document.createElement('div');
@@ -1684,7 +2249,10 @@ function vykresliTabuli(z) {
     const popis = document.createElement('div');
     popis.className = 'cas-popis';
     popis.textContent = z.popis || '';
-    box.append(p, popis);
+    const ukol = document.createElement('div');
+    ukol.className = 'cas-ukol';
+    ukol.textContent = z.ukol || '';
+    box.append(ukol, p, popis);
   } else if (z.typ === 'jmeno') {
     const d = document.createElement('div');
     d.className = 'velke malo';
@@ -1697,12 +2265,15 @@ function vykresliTabuli(z) {
       const sv = document.createElement('div');
       sv.className = 'svetlo' + (b === z.barva ? ' sviti' : '');
       sv.dataset.b = b;
+      const t = document.createElement('span');
+      t.textContent = (z.popisy || {})[b] || '';
+      sv.append(document.createElement('i'), t);
       sem.appendChild(sv);
     }
-    const popis = document.createElement('div');
-    popis.className = 'semafor-popis';
-    popis.textContent = z.popis || '';
-    box.append(sem, popis);
+    const h = $('hlukomer').cloneNode(true);
+    h.removeAttribute('id');
+    h.hidden = true;
+    box.append(sem, h);
   } else if (z.typ === 'kostka') {
     const k = document.createElement('div');
     k.className = 'kostky';
@@ -1716,8 +2287,8 @@ function vykresliTabuli(z) {
     }
   } else if (z.typ === 'mince') {
     const o = document.createElement('div');
-    o.className = 'mince';
-    o.textContent = z.obr;
+    o.className = 'mince' + (z.orel ? ' orel' : '');
+    o.textContent = z.orel ? 'O' : 'P';
     const t = document.createElement('div');
     t.className = 'velke malo';
     t.textContent = z.text;
@@ -1750,6 +2321,12 @@ function vykresliTabuli(z) {
       g.appendChild(d);
     });
     box.appendChild(g);
+  } else if (z.typ === 'skore' && z.poradi) {
+    const g = document.createElement('div');
+    g.className = 'stupne';
+    g.style.width = 'min(1100px,90vw)';
+    g.appendChild(stupne(z.poradi));
+    box.appendChild(g);
   } else if (z.typ === 'skore') {
     const g = document.createElement('div');
     g.className = 'tymy';
@@ -1757,6 +2334,7 @@ function vykresliTabuli(z) {
     (z.tymy || []).forEach(t => {
       const d = document.createElement('div');
       d.className = 'tym' + (t.body === max && max > 0 ? ' vede' : '');
+      d.style.setProperty('--t', t.barva);
       const nm = document.createElement('div');
       nm.className = 'nm';
       nm.textContent = t.nazev;
@@ -1783,8 +2361,15 @@ if (TABULE) {
 /* ============================================================
    Klávesy – platí vždy jen pro otevřený nástroj
    ============================================================ */
+/* Po kliknutí myší tlačítko nedrží zaostření: mezerník pak ovládá nástroj, ne naposled stisknuté „5 min“.
+   Kdo chodí klávesnicí (detail 0), tomu zaostření zůstává. */
+$('cast-nastroje').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b && e.detail > 0) b.blur();
+});
 document.addEventListener('keydown', e => {
-  if (cast !== 'nastroje') return;
+  if (cast !== 'nastroje' || TABULE || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (document.querySelector('dialog[open]')) return;
   // Na zaostřeném tlačítku má mezerník obsloužit tlačítko, ne nástroj.
   if (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(document.activeElement.tagName)) return;
   const mezera = e.key === ' ' || e.key === 'Enter';
@@ -1796,7 +2381,7 @@ document.addEventListener('keydown', e => {
   if (aktivni === 'casovac' && e.key === ' ') { e.preventDefault(); casBezi ? stopCas() : startCas(); }
   else if (aktivni === 'losovani' && mezera) { e.preventDefault(); $('losTahni').click(); }
   else if (aktivni === 'kostka' && mezera) { e.preventDefault(); hod(); }
-  else if (aktivni === 'mince' && mezera) { e.preventDefault(); hodMinci(false); }
+  else if (aktivni === 'mince' && mezera) { e.preventDefault(); hodMinci(); }
   else if (aktivni === 'semafor') {
     if (e.key === '1') semafor('cervena');
     else if (e.key === '2') semafor('oranzova');
@@ -1806,9 +2391,11 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- start ---------- */
-prepniCast(cast);
+prepniCast(ZADANY ? 'nastroje' : cast);
 prepni(aktivni);
 vykresliTridu();
+losNacti();
+skupNacti();
 vykresliJmena();
 vykresliTymy();
 </script>

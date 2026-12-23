@@ -124,7 +124,7 @@
   ({ch9_ph:ph,aj9_neprima_rec:speech,d6_prameny:history,inf6_tabulky:sheet})[root.dataset.pilot]();
   if (root.dataset.pilot === 'ch9_ph' && new URLSearchParams(location.search).get('tabule') === '1') {
     document.body.classList.add('pilot-tabule');
-    const back=document.createElement('a');back.href='priprava_hodiny.html';back.textContent='← Zpět k průběhu hodiny';root.prepend(back);
+    const back=document.createElement('a');back.href='priprava_hodiny.html?lekce=ch9_ph';back.textContent='← Zpět k průběhu hodiny';root.prepend(back);
   }
   document.querySelectorAll('a[data-lekce]').forEach(a=>a.addEventListener('click',e=>{
     if(window.parent===window || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button!==0)return;
