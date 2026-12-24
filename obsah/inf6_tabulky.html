@@ -12,6 +12,8 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
   <link rel="stylesheet" href="../pilot07.css">
   <script src="../pilot07.js" defer></script>
   <script src="../theme.js"></script>
@@ -50,6 +52,46 @@
       <li>45 minut: práce ve dvojicích, vlastní obměna příkladu a závěrečné vysvětlení bez nápovědy.</li>
     </ul></details>
   </section>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Buňka, adresa, vzorec</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Tabulka se skládá z <b>buněk</b>. Každá má <b>adresu</b>: písmeno sloupce a číslo řádku. Buňka B3 leží ve sloupci B a ve třetím řádku.</p>
+          <p>Do buňky zapíšeš text, číslo, nebo <b>vzorec</b>. Vzorec začíná znakem <b>=</b> a místo čísel používá adresy. Díky tomu se výsledek přepočítá pokaždé, když se vstupní buňka změní.</p>
+          <figure class="vyklad-siroky"><img src="img/inf/inf6-tabulky-siroky.webp" alt="Chlapec otevírá jednu ze skříněk seřazených do řádků a sloupců." width="1200" height="380" loading="lazy" decoding="async"><figcaption>Sloupec a řádek stačí. Podle adresy najdeš skříňku i buňku.</figcaption></figure>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Tabulka nákupu. V buňce D2 je vzorec B2 krát C2, výsledek 60. V buňce D4 je součet 90."><rect class="bez" x="18" y="26" width="30" height="26"/><rect class="bez" x="48" y="26" width="82" height="26"/><text class="tm" x="89" y="44">A</text><rect class="bez" x="130" y="26" width="60" height="26"/><text class="tm" x="160" y="44">B</text><rect class="bez" x="190" y="26" width="60" height="26"/><text class="tm" x="220" y="44">C</text><rect class="bez" x="250" y="26" width="92" height="26"/><text class="tm" x="296" y="44">D</text><rect class="bez" x="18" y="52" width="30" height="26"/><text class="tm" x="33" y="70">1</text><rect class="c" x="48" y="52" width="82" height="26"/><text x="89" y="70">zboží</text><rect class="c" x="130" y="52" width="60" height="26"/><text x="160" y="70">kusů</text><rect class="c" x="190" y="52" width="60" height="26"/><text x="220" y="70">cena</text><rect class="c" x="250" y="52" width="92" height="26"/><text x="296" y="70">celkem</text><rect class="bez" x="18" y="78" width="30" height="26"/><text class="tm" x="33" y="96">2</text><rect class="c" x="48" y="78" width="82" height="26"/><text x="89" y="96">sešit</text><rect class="b" x="130" y="78" width="60" height="26"/><text x="160" y="96">3</text><rect class="b" x="190" y="78" width="60" height="26"/><text x="220" y="96">20</text><rect class="a" x="250" y="78" width="92" height="26"/><text x="296" y="96">60</text><rect class="bez" x="18" y="104" width="30" height="26"/><text class="tm" x="33" y="122">3</text><rect class="c" x="48" y="104" width="82" height="26"/><text x="89" y="122">pero</text><rect class="c" x="130" y="104" width="60" height="26"/><text x="160" y="122">2</text><rect class="c" x="190" y="104" width="60" height="26"/><text x="220" y="122">15</text><rect class="c" x="250" y="104" width="92" height="26"/><text x="296" y="122">30</text><rect class="bez" x="18" y="130" width="30" height="26"/><text class="tm" x="33" y="148">4</text><rect class="c" x="48" y="130" width="82" height="26"/><rect class="c" x="130" y="130" width="60" height="26"/><rect class="c" x="190" y="130" width="60" height="26"/><rect class="c" x="250" y="130" width="92" height="26"/><text x="296" y="148">90</text><text class="ta" x="180" y="182">v buňce D2 je vzorec =B2*C2</text><text class="tm" x="180" y="204">v buňce D4 je vzorec =SUMA(D2:D3)</text></svg>
+          <figcaption>V buňce vidíš výsledek, uvnitř je vzorec. Když změníš počet kusů, cena se přepočítá sama.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Početní znaky</h3><p>Plus +, minus −, krát * (hvězdička), děleno / (lomítko). Násobení má přednost, pořadí změníš závorkou.</p></article>
+        <article class="vyklad-karta"><h3>Oblast</h3><p>Dvojtečka znamená „od do“: B2:B5 jsou buňky B2, B3, B4 a B5.</p></article>
+        <article class="vyklad-karta"><h3>Funkce</h3><p>SUMA sečte, PRŮMĚR spočítá průměr, MAX a MIN najdou krajní hodnoty. KDYŽ vybere výsledek podle podmínky.</p></article>
+        <article class="vyklad-karta"><h3>Kopírování</h3><p>Vzorec =B2*C2 zkopírovaný o řádek níž se změní na =B3*C3. Tabulka tak spočítá i tisíc řádků.</p></article>
+      </div>
+      <p>Když do vzorce napíšeš přímo číslo, například =3*20, výsledek vyjde, ale při změně ceny se nepřepočítá.</p>
+      <aside class="zapamatuj">Vzorec začíná rovnítkem a odkazuje na adresy buněk. Změníš vstup a výsledek se přepočítá sám.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: co spočítá vzorec</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">V buňkách B2, B3 a B4 jsou čísla 4, 7 a 10. Co se zobrazí v buňce s vzorcem =SUMA(B2:B4)/3?</p>
+      <ol class="kroky">
+        <li>Najdu oblast. B2:B4 znamená buňky <b>B2, B3 a B4</b>.</li>
+        <li>Funkce SUMA je sečte: 4 + 7 + 10 = <b>21</b>.</li>
+        <li>Součet se vydělí třemi: 21 / 3 = <b>7</b>.</li>
+        <li>Byl to součet dělený počtem, tedy průměr. Stejný výsledek dá =PRŮMĚR(B2:B4).</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ V buňce se zobrazí číslo 7.</p>
+    </div>
+  </details>
+
   <section id="vedena-aktivita" class="pilot" data-pilot="inf6_tabulky" aria-label="Vedená aktivita"></section>
   <h2 class="pilot-heading" id="procvicovani">Procvičování</h2>
 

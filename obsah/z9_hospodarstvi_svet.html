@@ -248,152 +248,264 @@ const mapa2 = () => mapaUloha(SADA2, 'Najdi na mapě');
 const KVIZ1 = [
   {
     "q": "Co patří do primárního sektoru?",
-    "a": "zemědělství, lesnictví, rybolov a těžba",
+    "a": "zemědělství a těžba",
     "b": [
-      "průmysl",
-      "obchod a školství",
-      "věda a výzkum"
-    ]
+      "obchod a doprava",
+      "hutě a strojírny",
+      "školství a zdravotnictví"
+    ],
+    "proc": "Patří sem i lesnictví a rybolov."
   },
   {
     "q": "Co patří do terciárního sektoru?",
-    "a": "služby – obchod, doprava, školství, zdravotnictví",
+    "a": "služby",
     "b": [
       "těžba uhlí",
       "výroba aut",
       "pěstování obilí"
-    ]
+    ],
+    "proc": "Obchod, doprava, školství, zdravotnictví."
   },
   {
     "q": "Jak vypadá struktura hospodářství vyspělé země?",
-    "a": "převažují služby, průmysl je menší, zemědělství nejmenší",
+    "a": "převažují služby",
     "b": [
       "převažuje zemědělství",
-      "jen průmysl",
-      "nic z toho"
-    ]
+      "převažuje těžba",
+      "všechny sektory jsou stejné"
+    ],
+    "proc": "Průmysl bývá menší a zemědělství zaměstnává jen pár procent lidí."
   },
   {
     "q": "Co je HDP?",
-    "a": "hodnota zboží a služeb vytvořených v zemi za rok",
+    "a": "hodnota toho, co země za rok vyrobí",
     "b": [
-      "počet obyvatel",
-      "množství vývozu",
-      "státní dluh"
-    ]
+      "součet peněz na účtech občanů",
+      "dluh státu vůči ostatním zemím",
+      "počet firem na tisíc obyvatel"
+    ],
+    "proc": "Zkratka znamená hrubý domácí produkt. Počítají se i služby."
   },
   {
     "q": "Proč se používá HDP na obyvatele?",
-    "a": "umožňuje porovnat životní úroveň zemí různé velikosti",
+    "a": "jde porovnat malou a velkou zemi",
     "b": [
-      "ukazuje počet firem",
-      "měří rozlohu",
-      "určuje počet měst"
+      "jde zjistit počet obyvatel",
+      "jde spočítat daně občanů",
+      "jde změřit rozlohu země"
     ]
   },
   {
     "q": "Co je kvartérní sektor?",
-    "a": "věda, výzkum a vývoj nových technologií",
+    "a": "věda a výzkum",
     "b": [
-      "těžba nerostů",
-      "stavebnictví",
-      "rybolov"
+      "těžba surovin",
+      "výroba aut",
+      "prodej v obchodech"
     ]
   },
   {
     "q": "Které odvětví je typické pro rozvojové země?",
-    "a": "zemědělství s velkým podílem pracujících",
+    "a": "zemědělství",
     "b": [
       "finanční služby",
-      "letecký průmysl",
-      "výzkum vesmíru"
-    ]
+      "vývoj softwaru",
+      "výroba letadel"
+    ],
+    "proc": "V nejchudších zemích pracuje na polích víc než polovina lidí."
   },
   {
     "q": "Co znamená, když země vyváží hlavně jednu surovinu?",
-    "a": "její hospodářství je zranitelné při poklesu ceny suroviny",
+    "a": "uškodí jí pokles ceny suroviny",
     "b": [
-      "je to výhoda bez rizika",
-      "nemá to vliv",
-      "znamená to vyspělost"
+      "nemusí se bát žádné krize",
+      "stane se hned nejbohatší",
+      "nepotřebuje nic dovážet"
     ]
+  },
+  {
+    "q": "Do kterého sektoru patří automobilka?",
+    "a": "do sekundárního",
+    "b": [
+      "do primárního",
+      "do terciárního",
+      "do kvartérního"
+    ],
+    "proc": "Sekundární sektor zpracovává suroviny na výrobky. Prodej auta už patří ke službám."
+  },
+  {
+    "q": "Truhlář vyrábí nábytek, kadeřnice stříhá, rybář loví. Kdo pracuje ve službách?",
+    "a": "kadeřnice",
+    "b": [
+      "truhlář",
+      "rybář",
+      "všichni tři"
+    ],
+    "proc": "Truhlář patří do sekundárního sektoru, rybář do primárního."
+  },
+  {
+    "q": "Země A má dvakrát větší HDP než země B, ale desetkrát víc obyvatel. Co platí?",
+    "a": "na osobu má víc země B",
+    "b": [
+      "na osobu má víc země A",
+      "na osobu mají stejně",
+      "země B nemá průmysl"
+    ],
+    "proc": "Dvakrát větší HDP se v zemi A dělí mezi desetkrát víc lidí."
+  },
+  {
+    "q": "Co se děje s podílem zemědělců, když země bohatne?",
+    "a": "klesá, práci převezmou stroje",
+    "b": [
+      "roste, lidé víc jedí",
+      "nemění se vůbec",
+      "klesne vždy až na nulu"
+    ],
+    "proc": "V Česku pracují v zemědělství asi tři lidé ze sta, a jídla se vyrobí dost."
+  },
+  {
+    "q": "Co sleduje index lidského rozvoje (HDI)?",
+    "a": "délku života, vzdělání a příjem",
+    "b": [
+      "velikost státního dluhu",
+      "počet továren a silnic",
+      "rozlohu a počet obyvatel"
+    ],
+    "proc": "Samotné HDP neukáže, jestli se lidé dožijí vysokého věku a chodí do školy."
   }
 ];
 const KVIZ2 = [
   {
     "q": "Co je globalizace?",
-    "a": "propojování světa v obchodu, dopravě, informacích a kultuře",
+    "a": "propojování celého světa",
     "b": [
+      "oteplování planety",
       "uzavírání hranic",
-      "rozdělení světa na bloky",
-      "zákaz obchodu"
-    ]
+      "sjednocení všech jazyků"
+    ],
+    "proc": "Propojuje se obchod, doprava, informace i kultura."
   },
   {
     "q": "Co je nadnárodní společnost?",
-    "a": "firma, která působí ve více státech",
+    "a": "firma působící ve více státech",
     "b": [
-      "státní podnik",
-      "místní obchod",
-      "nezisková organizace"
+      "firma, kterou vlastní stát",
+      "firma, která jen dováží",
+      "firma s jediným obchodem"
     ]
   },
   {
     "q": "Proč firmy přesouvají výrobu do jiných zemí?",
-    "a": "kvůli nižším nákladům a blízkosti surovin či trhů",
+    "a": "výroba je tam levnější",
     "b": [
-      "kvůli počasí",
-      "kvůli jazyku",
-      "kvůli cestování"
-    ]
+      "mají tam vždy lepší počasí",
+      "doma je výroba zakázaná",
+      "chtějí platit vyšší mzdy"
+    ],
+    "proc": "Jindy rozhoduje blízkost surovin nebo zákazníků."
   },
   {
     "q": "Co je dodavatelský řetězec?",
-    "a": "sled kroků od suroviny přes výrobu až k zákazníkovi",
+    "a": "cesta od suroviny k zákazníkovi",
     "b": [
-      "seznam obchodů",
-      "druh dopravy",
-      "jednotka objemu"
+      "řada obchodů v jedné ulici",
+      "seznam zaměstnanců firmy",
+      "kolona nákladních aut"
     ]
   },
   {
     "q": "Jaké riziko ukázala pandemie u globálních řetězců?",
-    "a": "výpadek jednoho článku ochromí výrobu na druhém konci světa",
+    "a": "výpadek jedné továrny zastaví další",
     "b": [
-      "nadbytek zboží",
-      "zdražení dopravy nebylo",
-      "žádné riziko"
-    ]
+      "lidé přestali všechno kupovat",
+      "lodě začaly jezdit rychleji",
+      "zboží se začalo vyrábět jen doma"
+    ],
+    "proc": "Kvůli chybějícím čipům z Asie stály i české automobilky."
   },
   {
     "q": "Co je fair trade?",
-    "a": "obchod se spravedlivějšími podmínkami pro pěstitele v rozvojových zemích",
+    "a": "obchod spravedlivý k pěstitelům",
     "b": [
-      "bezcelní obchod",
-      "internetový obchod",
-      "burza"
-    ]
+      "prodej zboží bez obalu",
+      "sleva pro věrné zákazníky",
+      "obchod jen mezi sousedy"
+    ],
+    "proc": "Pěstitelé dostanou zaručenou výkupní cenu, třeba za kávu nebo kakao."
   },
   {
     "q": "Jak globalizace ovlivňuje životní prostředí?",
-    "a": "zvyšuje dopravu a spotřebu, ale umožňuje i sdílet technologie",
+    "a": "zvyšuje dopravu a spotřebu",
     "b": [
-      "nemá vliv",
-      "jen zlepšuje",
-      "jen zhoršuje bez výjimky"
-    ]
+      "snižuje počet lodí na moři",
+      "nemá na něj žádný vliv",
+      "zastavila kácení lesů"
+    ],
+    "proc": "Zároveň ale pomáhá šířit čistší technologie."
   },
   {
     "q": "Co je outsourcing?",
-    "a": "přenechání části činností jiné firmě, často v zahraničí",
+    "a": "zadání práce jiné firmě",
     "b": [
-      "nákup surovin",
-      "vývoz zboží",
-      "reklama"
-    ]
+      "propuštění všech zaměstnanců",
+      "nákup v zahraničním e-shopu",
+      "prodej firmy státu"
+    ],
+    "proc": "Často jde o účetnictví, úklid nebo zákaznickou linku."
+  },
+  {
+    "q": "Proč se většina zboží mezi světadíly vozí loděmi?",
+    "a": "doprava jednoho kusu je levná",
+    "b": [
+      "lodě jsou rychlejší než letadla",
+      "letadla nesmějí vozit náklad",
+      "na lodích se neplatí daně"
+    ],
+    "proc": "Jedna velká loď uveze i přes dvacet tisíc kontejnerů."
+  },
+  {
+    "q": "Co způsobila roku 2021 loď, která uvízla v Suezském průplavu?",
+    "a": "zpozdila zboží po celém světě",
+    "b": [
+      "průplav se natrvalo zavřel",
+      "potopila se i s nákladem",
+      "Egypt zakázal obchod s Evropou"
+    ],
+    "proc": "Průplav byl ucpaný šest dní a čekaly u něj stovky lodí."
+  },
+  {
+    "q": "Co je clo?",
+    "a": "poplatek za dovoz zboží",
+    "b": [
+      "sleva pro cizí zákazníky",
+      "daň z platu zaměstnance",
+      "pokuta za pozdní dodání"
+    ],
+    "proc": "Dovezené zboží zdraží, a tím chrání domácí výrobce. Mezi státy EU se neplatí."
+  },
+  {
+    "q": "Firma přesune továrnu do levnější země. Kdo tím nejspíš ztratí?",
+    "a": "zaměstnanci původní továrny",
+    "b": [
+      "majitelé firmy",
+      "dělníci nové továrny",
+      "přístav, kudy zboží jede"
+    ],
+    "proc": "Pro region, kde stála jediná velká továrna, to může být vážná rána."
+  },
+  {
+    "q": "Tričko se šije v Bangladéši. Co drží cenu výroby nejníž?",
+    "a": "nízké mzdy švadlen",
+    "b": [
+      "krátká cesta do Evropy",
+      "drahá bavlna",
+      "přísné předpisy pro továrny"
+    ],
+    "proc": "Značky proto čelí otázce, v jakých podmínkách lidé jejich oblečení šijí."
   }
 ];
 
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function kviz(sada, napoveda) {
   const p = $('plocha');
   const u = Uloha.nahodne(sada);
@@ -403,7 +515,7 @@ function kviz(sada, napoveda) {
     kam: p, odezva,
     moznosti: Uloha.zamichej([u.a, ...u.b]).map(t => ({ klic: t, popis: t })),
     spravnyKlic: u.a,
-    zpravaOk: `✅ ${u.a}` + (u.proc ? ` – ${u.proc}` : ''),
+    zpravaOk: `✅ ${velke(u.a)}${/[.!?“]$/.test(u.a) ? "" : "."}` + (u.proc ? ` ${u.proc}` : ''),
     zpravaChyba: napoveda,
     poSpravne: skore.vyhodnot,
     dalsi: novaUloha,

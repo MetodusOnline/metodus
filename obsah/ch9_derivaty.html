@@ -101,12 +101,13 @@ const SADY = {
   "kviz1": [
     {
       "q": "Která funkční skupina je v alkoholech?",
-      "a": "−OH (hydroxylová)",
+      "a": "−OH",
       "b": [
         "−COOH",
         "−CHO",
         "−NH₂"
-      ]
+      ],
+      "proc": "Jmenuje se hydroxylová skupina."
     },
     {
       "q": "Která skupina je v karboxylových kyselinách?",
@@ -128,12 +129,13 @@ const SADY = {
     },
     {
       "q": "Jak vznikne derivát uhlovodíku?",
-      "a": "nahrazením vodíku jinou skupinou atomů",
+      "a": "jiné atomy nahradí vodík",
       "b": [
-        "přidáním uhlíku",
-        "zahřátím",
-        "rozpuštěním ve vodě"
-      ]
+        "uhlovodík se rozpustí ve vodě",
+        "z uhlovodíku se odpaří uhlík",
+        "uhlovodík se zahřeje bez vzduchu"
+      ],
+      "proc": "Třeba skupina −OH místo jednoho vodíku udělá z ethanu ethanol."
     },
     {
       "q": "Která skupina je v aminech?",
@@ -146,12 +148,13 @@ const SADY = {
     },
     {
       "q": "Co je halogenderivát?",
-      "a": "uhlovodík, kde je vodík nahrazen halogenem (Cl, F, Br, I)",
+      "a": "uhlovodík s Cl, F, Br nebo I",
       "b": [
-        "uhlovodík s kyslíkem",
-        "sůl kyseliny",
-        "druh alkoholu"
-      ]
+        "uhlovodík s atomem kyslíku",
+        "uhlovodík se skupinou −OH",
+        "sůl karboxylové kyseliny"
+      ],
+      "proc": "Halogen v něm nahradil jeden nebo více atomů vodíku."
     },
     {
       "q": "Jaký vzorec má ethanol?",
@@ -170,6 +173,46 @@ const SADY = {
         "HCOOH",
         "CH₃CHO"
       ]
+    },
+    {
+      "q": "Proč se ethanol mísí s vodou, ale ethan ne?",
+      "a": "skupina −OH přitahuje vodu",
+      "b": [
+        "ethanol je lehčí než voda",
+        "ethan má víc atomů uhlíku",
+        "ethan je pevná látka"
+      ],
+      "proc": "Molekuly s podobnou stavbou se dobře mísí a voda má také vazbu O−H."
+    },
+    {
+      "q": "Látka má vzorec CH₃OH. O co jde?",
+      "a": "o methanol",
+      "b": [
+        "o methan",
+        "o ethanol",
+        "o kyselinu mravenčí"
+      ],
+      "proc": "Jeden uhlík znamená kmen meth-, skupina −OH koncovku -ol."
+    },
+    {
+      "q": "Která z těchto látek je halogenderivát?",
+      "a": "chloroform CHCl₃",
+      "b": [
+        "ethanol C₂H₅OH",
+        "ethan C₂H₆",
+        "glukóza C₆H₁₂O₆"
+      ],
+      "proc": "Tři atomy vodíku v methanu nahradil chlor."
+    },
+    {
+      "q": "Která skupina je typická pro aldehydy?",
+      "a": "−CHO",
+      "b": [
+        "−OH",
+        "−NH₂",
+        "−COOH"
+      ],
+      "proc": "Nejjednodušší aldehyd je formaldehyd HCHO."
     }
   ],
   "kviz2": [
@@ -184,66 +227,112 @@ const SADY = {
     },
     {
       "q": "Proč je methanol nebezpečný?",
-      "a": "je prudce jedovatý, způsobuje slepotu i smrt",
+      "a": "může způsobit slepotu i smrt",
       "b": [
-        "je výbušný",
-        "je žíravý na kůži",
-        "není nebezpečný"
-      ]
+        "na vzduchu sám vybuchuje",
+        "leptá kůži jako kyselina",
+        "zbarví zuby i kůži dočerna"
+      ],
+      "proc": "Stačí i malé množství. Otrava se zpočátku podobá opilosti."
     },
     {
       "q": "K čemu se ethanol používá kromě nápojů?",
-      "a": "jako rozpouštědlo, dezinfekce a palivo",
+      "a": "k dezinfekci a jako rozpouštědlo",
       "b": [
-        "jako hnojivo",
-        "jako izolant",
-        "jako chladivo v ledničce"
-      ]
+        "jako hnojivo na pole a zahrady",
+        "jako náplň do hasicích přístrojů",
+        "k vytvrzování betonu a sádry"
+      ],
+      "proc": "Používá se i jako palivo, přidává se do benzinu."
     },
     {
       "q": "Co je glycerol?",
-      "a": "trojsytný alkohol, používá se v kosmetice a potravinách",
+      "a": "alkohol se třemi skupinami −OH",
       "b": [
-        "jednosytný alkohol v nápojích",
-        "kyselina",
-        "plyn"
-      ]
+        "alkohol s jednou skupinou −OH",
+        "kyselina obsažená v octě",
+        "plyn, který uniká při kvašení"
+      ],
+      "proc": "Používá se v kosmetice i v potravinách a je součástí tuků."
     },
     {
       "q": "Jak vzniká ethanol v přírodě?",
       "a": "kvašením cukrů pomocí kvasinek",
       "b": [
-        "destilací vody",
-        "hořením",
-        "z ropy vždy"
+        "hnitím bílkovin bez kyslíku",
+        "odpařováním vody z ovoce",
+        "okyselením mléka bakteriemi"
       ]
     },
     {
       "q": "Jak působí alkohol na organismus?",
-      "a": "tlumí nervovou soustavu a poškozuje játra",
+      "a": "tlumí nervovou soustavu",
       "b": [
-        "posiluje svaly",
-        "zlepšuje reakce",
-        "nemá vliv"
-      ]
+        "zrychluje reakce a zlepšuje postřeh",
+        "trvale zahřívá celé tělo",
+        "posiluje svaly a srdce"
+      ],
+      "proc": "Dlouhodobě poškozuje i játra. Pocit tepla klame, tělo ho ve skutečnosti ztrácí."
     },
     {
       "q": "Proč je alkohol pro mladistvé nebezpečnější?",
-      "a": "vyvíjející se organismus a mozek jsou citlivější",
+      "a": "mozek se ještě vyvíjí",
       "b": [
-        "mají menší chuť",
-        "rychleji vystřízliví",
-        "není nebezpečnější"
-      ]
+        "mají menší chuť k jídlu",
+        "vystřízliví mnohem rychleji",
+        "neumějí alkohol vydýchat"
+      ],
+      "proc": "Menší tělo navíc znamená vyšší koncentraci alkoholu v krvi."
     },
     {
       "q": "Co znamená denaturovaný líh?",
-      "a": "ethanol upravený tak, aby se nedal pít",
+      "a": "ethanol upravený, aby se nedal pít",
       "b": [
-        "čistý ethanol",
-        "methanol",
-        "zředěná kyselina"
-      ]
+        "ethanol bez jediné příměsi",
+        "ethanol zředěný vodou na pití",
+        "methanol zbavený jedovatosti"
+      ],
+      "proc": "Přidává se do něj látka odporné chuti, slouží třeba jako palivo nebo čistidlo."
+    },
+    {
+      "q": "Kolik skupin −OH má molekula glycerolu?",
+      "a": "tři",
+      "b": [
+        "jednu",
+        "dvě",
+        "šest"
+      ],
+      "proc": "Proto se mu říká trojsytný alkohol. Je součástí všech tuků."
+    },
+    {
+      "q": "Který plyn vzniká při kvašení moštu spolu s ethanolem?",
+      "a": "oxid uhličitý",
+      "b": [
+        "kyslík",
+        "vodík",
+        "methan"
+      ],
+      "proc": "Je těžší než vzduch a hromadí se u podlahy. Ve sklepě s kvasícím moštem se dá udusit."
+    },
+    {
+      "q": "Co udělat při podezření na otravu methanolem?",
+      "a": "hned volat 155",
+      "b": [
+        "počkat, až se člověk vyspí",
+        "uvařit mu silnou kávu",
+        "vyvést ho na vzduch a čekat"
+      ],
+      "proc": "Otrava zpočátku vypadá jako opilost. Poškození zraku přijde až za několik hodin."
+    },
+    {
+      "q": "K čemu se používá ethylenglykol?",
+      "a": "do nemrznoucích směsí",
+      "b": [
+        "do dětských sirupů",
+        "k pečení chleba",
+        "k výrobě skla"
+      ],
+      "proc": "Je jedovatý a chutná sladce, proto musí být z dosahu dětí a zvířat."
     }
   ],
   "kviz3": [
@@ -258,11 +347,11 @@ const SADY = {
     },
     {
       "q": "Kde najdeme kyselinu mravenčí?",
-      "a": "v žahavých kopřivách a u mravenců",
+      "a": "v kopřivách a u mravenců",
       "b": [
-        "v citronu",
-        "v octě",
-        "v mléce"
+        "v citronech a pomerančích",
+        "v kyselém mléce a jogurtu",
+        "v octě a kvašených okurkách"
       ]
     },
     {
@@ -276,48 +365,92 @@ const SADY = {
     },
     {
       "q": "Jak vzniká ester?",
-      "a": "reakcí karboxylové kyseliny s alkoholem",
+      "a": "kyselina zreaguje s alkoholem",
       "b": [
-        "spálením alkoholu",
-        "rozpuštěním soli",
-        "destilací ropy"
-      ]
+        "alkohol shoří na vzduchu",
+        "sůl se rozpustí v alkoholu",
+        "uhlovodík se zahřeje s vodou"
+      ],
+      "proc": "Zároveň vznikne voda."
     },
     {
       "q": "Čím jsou estery typické?",
-      "a": "příjemnou ovocnou vůní, používají se v potravinářství i kosmetice",
+      "a": "příjemnou ovocnou vůní",
       "b": [
-        "žíravostí",
-        "výbušností",
-        "bez zápachu vždy"
-      ]
+        "silnou žíravostí na kůži",
+        "tmavě modrou barvou",
+        "vysokou teplotou tání"
+      ],
+      "proc": "Proto se používají v potravinách i kosmetice."
     },
     {
       "q": "Co je aceton?",
       "a": "rozpouštědlo ze skupiny ketonů",
       "b": [
-        "alkohol",
-        "kyselina",
-        "ester"
-      ]
+        "alkohol z kvašeného ovoce",
+        "kyselina obsažená v octě",
+        "plyn k pohonu automobilů"
+      ],
+      "proc": "Najdeš ho v odlakovači na nehty."
     },
     {
       "q": "Proč se s organickými rozpouštědly pracuje v digestoři?",
-      "a": "jejich páry jsou hořlavé a zdraví škodlivé",
+      "a": "páry jsou hořlavé a škodí zdraví",
       "b": [
-        "jsou drahá",
-        "zapáchají jen mírně",
-        "jsou nehořlavá"
+        "páry by zamlžily okna laboratoře",
+        "na světle hned ztuhnou",
+        "potřebují vyšší tlak vzduchu"
       ]
     },
     {
       "q": "Co je kyselina mléčná?",
-      "a": "vzniká kvašením mléka a při námaze ve svalech",
+      "a": "kyselina z kvašeného mléka",
       "b": [
-        "kyselina v žaludku",
-        "kyselina v octě",
-        "kyselina v baterii"
-      ]
+        "kyselina ze žaludeční šťávy",
+        "kyselina z autobaterie",
+        "kyselina z citrusových plodů"
+      ],
+      "proc": "Vzniká i ve svalech při velké námaze."
+    },
+    {
+      "q": "Kyselina reaguje s alkoholem a vzniká ester. Co ještě?",
+      "a": "voda",
+      "b": [
+        "vodík",
+        "kyslík",
+        "oxid uhličitý"
+      ],
+      "proc": "Reakci se říká esterifikace. Opačným dějem je hydrolýza."
+    },
+    {
+      "q": "Co se stane s vínem, které zůstane dlouho otevřené?",
+      "a": "ethanol se změní na kyselinu octovou",
+      "b": [
+        "voda se změní na ethanol",
+        "cukr se změní na methanol",
+        "ethanol se změní na aceton"
+      ],
+      "proc": "Bakterie octového kvašení k tomu potřebují kyslík ze vzduchu."
+    },
+    {
+      "q": "Proč ocet odstraní vodní kámen?",
+      "a": "reaguje s uhličitanem vápenatým",
+      "b": [
+        "je teplejší než kámen",
+        "kámen se rozpouští v tucích",
+        "kámen jen obarví"
+      ],
+      "proc": "Uvolňuje se při tom oxid uhličitý, proto to bublá."
+    },
+    {
+      "q": "Která kyselina má v molekule jediný atom uhlíku?",
+      "a": "mravenčí",
+      "b": [
+        "octová",
+        "citronová",
+        "mléčná"
+      ],
+      "proc": "Její vzorec je HCOOH."
     }
   ],
   "kviz4": [
@@ -325,45 +458,47 @@ const SADY = {
       "q": "K čemu slouží formaldehyd?",
       "a": "k dezinfekci a konzervaci preparátů",
       "b": [
-        "ke slazení nápojů",
-        "jako palivo",
-        "jako hnojivo"
+        "ke slazení nápojů pro diabetiky",
+        "k pohonu závodních automobilů",
+        "ke hnojení pokojových rostlin"
       ]
     },
     {
       "q": "Co je freon a proč se omezuje?",
-      "a": "halogenderivát, který poškozoval ozonovou vrstvu",
+      "a": "halogenderivát, ničil ozonovou vrstvu",
       "b": [
-        "druh alkoholu",
-        "ester",
-        "kyselina"
-      ]
+        "alkohol, způsoboval otravy",
+        "ester, měl příliš silnou vůni",
+        "kyselina, ničila chladničky zevnitř"
+      ],
+      "proc": "Používal se v ledničkách a sprejích. Omezil ho Montrealský protokol z roku 1987."
     },
     {
       "q": "Co jsou tenzidy v mýdlech a saponátech?",
-      "a": "látky, které spojují tuk a vodu, a tím čistí",
+      "a": "látky, které spojí tuk s vodou",
       "b": [
-        "barviva",
-        "konzervanty",
-        "kyseliny na leptání"
+        "látky, které bělí prádlo sluncem",
+        "látky, které dodávají pěně vůni",
+        "látky, které změkčují jen vodu"
       ]
     },
     {
       "q": "Jak vzniká mýdlo?",
-      "a": "reakcí tuku s hydroxidem (zmýdelnění)",
+      "a": "tuk reaguje s hydroxidem",
       "b": [
-        "destilací ropy",
-        "kvašením cukru",
-        "elektrolýzou vody"
-      ]
+        "cukr kvasí s kvasinkami",
+        "ropa se destiluje při teple",
+        "tuk se smíchá s kyselinou"
+      ],
+      "proc": "Reakci se říká zmýdelnění."
     },
     {
       "q": "Proč se rozpouštědla nesmí vylévat do dřezu?",
-      "a": "ohrožují čistírnu odpadních vod i podzemní vodu",
+      "a": "ohrozí čistírnu i podzemní vodu",
       "b": [
-        "ucpou potrubí",
-        "zbarví vodu",
-        "nic se neděje"
+        "v potrubí ztuhnou na kámen",
+        "obarví vodu ve vodovodu",
+        "zvýší teplotu vody v řece"
       ]
     },
     {
@@ -377,21 +512,62 @@ const SADY = {
     },
     {
       "q": "Proč se v laboratoři nesmí ochutnávat žádná látka?",
-      "a": "mnohé deriváty jsou jedovaté i v malém množství",
+      "a": "i malé množství může být jedovaté",
       "b": [
-        "jsou nechutné",
-        "zkazily by se",
-        "je to zbytečné"
+        "zkazí se tím přesný výsledek",
+        "ochutnávat smí jen učitel",
+        "látky z laboratoře nemají chuť"
       ]
     },
     {
       "q": "Kam patří zbytky barev a ředidel z domácnosti?",
-      "a": "do sběrného dvora jako nebezpečný odpad",
+      "a": "do sběrného dvora",
       "b": [
-        "do směsného odpadu",
-        "do kompostu",
-        "do kanalizace"
-      ]
+        "do popelnice na směsný odpad",
+        "do kontejneru na plasty",
+        "do kanalizace s hodně vodou"
+      ],
+      "proc": "Je to nebezpečný odpad."
+    },
+    {
+      "q": "Proč se teflon hodí na pánve?",
+      "a": "jídlo se na něj nelepí",
+      "b": [
+        "vede teplo lépe než měď",
+        "rozpouští se v oleji",
+        "dodává jídlu vápník"
+      ],
+      "proc": "Je to polymer, ve kterém vodík nahradil fluor. Prázdnou pánev nepřehřívej, teflon se pak rozkládá."
+    },
+    {
+      "q": "Co udělá mýdlo s mastnotou?",
+      "a": "rozptýlí ji ve vodě na kapičky",
+      "b": [
+        "spálí ji na oxid uhličitý",
+        "promění ji na cukr",
+        "změní ji ve vodní kámen"
+      ],
+      "proc": "Jeden konec molekuly mýdla drží tuk, druhý vodu."
+    },
+    {
+      "q": "Co si na obalu ředidla přečteš jako první?",
+      "a": "výstražné symboly",
+      "b": [
+        "jméno výrobce",
+        "barvu etikety",
+        "cenu"
+      ],
+      "proc": "Řeknou ti, jestli je látka hořlavá, jedovatá nebo žíravá."
+    },
+    {
+      "q": "Proč se odlakovač nesmí používat u svíčky?",
+      "a": "jeho páry jsou hořlavé",
+      "b": [
+        "kouř obarví nehty",
+        "plamen lak vytvrdí",
+        "odlakovač svíčku zhasne"
+      ],
+      "proc": "Páry acetonu mohou vzplanout i na dálku od lahvičky."
     }
   ]
 };
@@ -402,6 +578,7 @@ const NAPOVEDY = {
   "kviz4": "Přemýšlej, kde se s látkou běžně setkáš."
 };
 
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function kviz(klic) {
   const p = $('plocha');
   const u = Uloha.nahodne(SADY[klic]);
@@ -412,7 +589,7 @@ function kviz(klic) {
     kam: p, odezva,
     moznosti: Uloha.zamichej([u.a, ...u.b]).map(t => ({ klic: t, popis: t })),
     spravnyKlic: u.a,
-    zpravaOk: `✅ ${u.a}` + (u.proc ? ` – ${u.proc}` : ''),
+    zpravaOk: `✅ ${velke(u.a)}${/[.!?“]$/.test(u.a) ? "" : "."}` + (u.proc ? ` ${u.proc}` : ''),
     zpravaChyba: NAPOVEDY[klic],
     poSpravne: skore.vyhodnot,
     dalsi: novaUloha,

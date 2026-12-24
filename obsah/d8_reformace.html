@@ -199,12 +199,13 @@ const UDALOSTI = [
 const KVIZ1 = [
   {
     "q": "Co Martin Luther nejvíc kritizoval?",
-    "a": "prodej odpustků a bohatství církve",
+    "a": "prodej odpustků",
     "b": [
-      "používání latiny při obchodu",
-      "zakládání univerzit",
-      "stavbu katedrál v gotice"
-    ]
+      "překlad bible do němčiny",
+      "stavbu gotických katedrál",
+      "zakládání univerzit"
+    ],
+    "proc": "Vadilo mu i bohatství církve."
   },
   {
     "q": "Jak se nazývají křesťané, kteří se oddělili od katolické církve?",
@@ -217,20 +218,20 @@ const KVIZ1 = [
   },
   {
     "q": "Co znamenala zásada „čí země, toho víra“?",
-    "a": "o náboženství poddaných rozhodoval panovník",
+    "a": "o víře poddaných rozhodl panovník",
     "b": [
-      "každý si volil víru sám",
-      "víru určoval papež",
-      "náboženství bylo zakázáno"
+      "každý si směl víru vybrat sám",
+      "o víře všech rozhodl papež",
+      "v každé zemi byly povolené dvě víry"
     ]
   },
   {
     "q": "Jaký byl cíl protireformace?",
     "a": "obnovit vliv katolické církve",
     "b": [
-      "zrušit církev",
-      "zavést islám",
-      "oddělit stát od církve"
+      "rozšířit Lutherovo učení",
+      "oddělit církev od státu",
+      "zrušit mnišské řády"
     ]
   },
   {
@@ -244,105 +245,215 @@ const KVIZ1 = [
   },
   {
     "q": "Co byl Rudolfův majestát z roku 1609?",
-    "a": "listina zaručující v Čechách náboženskou svobodu",
+    "a": "listina o náboženské svobodě",
     "b": [
-      "zákaz protestantů",
-      "daňový zákon",
-      "smlouva se Švédskem"
-    ]
+      "zákaz protestantských kostelů",
+      "smlouva o míru se Švédy",
+      "soupis královských sbírek"
+    ],
+    "proc": "Její porušování vedlo až k defenestraci roku 1618."
   },
   {
     "q": "Jak reformaci pomohl knihtisk?",
-    "a": "umožnil rychle šířit bible a spisy v národních jazycích",
+    "a": "rychle rozšířil bible a letáky",
     "b": [
-      "zlevnil odpustky",
-      "nahradil kázání",
-      "zrušil univerzity"
+      "zlevnil prodej odpustků",
+      "umožnil tisknout jen latinsky",
+      "nahradil v kostelech kázání"
     ]
   },
   {
     "q": "Které církve v Evropě vznikly reformací?",
-    "a": "luteránská, kalvínská a anglikánská",
+    "a": "luteránská a kalvínská",
     "b": [
+      "katolická a pravoslavná",
       "pravoslavná a koptská",
-      "jen anglikánská",
-      "katolická a pravoslavná"
-    ]
+      "husitská a katolická"
+    ],
+    "proc": "Patří k nim i anglikánská církev."
+  },
+  {
+    "q": "Kdy a kde zveřejnil Luther svých 95 tezí?",
+    "a": "1517 ve Wittenbergu",
+    "b": [
+      "1415 v Kostnici",
+      "1492 v Římě",
+      "1618 v Praze"
+    ],
+    "proc": "V Kostnici byl roku 1415 upálen Jan Hus, rokem 1618 začala třicetiletá válka."
+  },
+  {
+    "q": "Co byly odpustky?",
+    "a": "prominutí trestů za hříchy",
+    "b": [
+      "dávky, které platili sedláci šlechtě",
+      "knihy zakázané církví",
+      "svátky, kdy se nesmělo pracovat"
+    ],
+    "proc": "Prodávaly se i za peníze, a právě to Luther kritizoval."
+  },
+  {
+    "q": "Proč Luther přeložil bibli do němčiny?",
+    "a": "aby ji lidé mohli číst sami",
+    "b": [
+      "protože se latinský text ztratil",
+      "protože mu to nařídil papež",
+      "aby zakryl chyby v originálu"
+    ],
+    "proc": "Podle Luthera má být bible jediným základem víry, a tak jí má každý rozumět."
+  },
+  {
+    "q": "Která církev vznikla kvůli sporu krále s papežem o rozvod?",
+    "a": "anglikánská",
+    "b": [
+      "luteránská",
+      "kalvínská",
+      "pravoslavná"
+    ],
+    "proc": "Papež Jindřichu VIII. nevyhověl, a král se roku 1534 sám postavil do čela církve v Anglii."
+  },
+  {
+    "q": "Čím je významná Bible kralická?",
+    "a": "je přeložená do češtiny z původních jazyků",
+    "b": [
+      "byla první knihou vytištěnou na světě",
+      "je to nejstarší česky psaná kronika",
+      "jezuité z ní učili latinu"
+    ],
+    "proc": "Vydala ji jednota bratrská v letech 1579–1594. Její čeština byla dlouho vzorem."
   }
 ];
 
 const KVIZ2 = [
   {
     "q": "Jakou událostí začala třicetiletá válka?",
-    "a": "druhou pražskou defenestrací roku 1618",
+    "a": "pražskou defenestrací",
     "b": [
       "bitvou na Bílé hoře",
       "popravou 27 pánů",
       "příchodem Švédů"
-    ]
+    ],
+    "proc": "Stavové vyhodili 23. května 1618 z okna místodržící."
   },
   {
     "q": "Jak dopadla bitva na Bílé hoře pro české stavy?",
-    "a": "byli poraženi během asi dvou hodin",
+    "a": "byli rychle poraženi",
     "b": [
-      "zvítězili",
+      "zvítězili a zvolili krále",
       "bitva skončila nerozhodně",
-      "bitva se nekonala"
-    ]
+      "ubránili jen Prahu"
+    ],
+    "proc": "Bitva 8. listopadu 1620 trvala asi dvě hodiny."
   },
   {
     "q": "Co následovalo po porážce stavů?",
-    "a": "konfiskace majetku, poprava 27 pánů a nucená rekatolizace",
+    "a": "popravy a zabavování majetku",
     "b": [
-      "náboženská svoboda",
-      "zrušení šlechty",
-      "volba nového českého krále"
-    ]
+      "vyhlášení náboženské svobody",
+      "volba nového českého krále",
+      "odchod Habsburků z Čech"
+    ],
+    "proc": "Na Staroměstském náměstí zemřelo 27 pánů a země se musela vrátit ke katolictví."
   },
   {
     "q": "Proč odešel Jan Amos Komenský do exilu?",
-    "a": "jako nekatolík nemohl po roce 1627 zůstat v zemi",
+    "a": "nebyl katolík",
     "b": [
-      "hledal práci v cizině",
-      "byl vyhoštěn za dluhy",
-      "chtěl studovat v Anglii"
-    ]
+      "měl velké dluhy",
+      "prohrál spor s univerzitou",
+      "chtěl velet švédskému vojsku"
+    ],
+    "proc": "Po roce 1627 si nekatolíci museli vybrat mezi změnou víry a odchodem."
   },
   {
     "q": "Které státy zasáhly do války na straně protestantů?",
-    "a": "Dánsko, Švédsko a později Francie",
+    "a": "Dánsko, Švédsko a Francie",
     "b": [
-      "Španělsko a Polsko",
-      "Osmanská říše",
-      "Anglie a Rusko"
-    ]
+      "Španělsko, Polsko a Bavorsko",
+      "Rusko, Turecko a Benátky",
+      "Portugalsko, Uhry a Skotsko"
+    ],
+    "proc": "Francie byla katolická, ale chtěla oslabit Habsburky."
   },
   {
     "q": "Čím byla třicetiletá válka pro obyvatele střední Evropy?",
-    "a": "obrovskou pohromou – vylidněním, hladem a epidemiemi",
+    "a": "obrovskou pohromou",
     "b": [
       "obdobím rozkvětu",
       "krátkým konfliktem bez následků",
       "námořní válkou"
-    ]
+    ],
+    "proc": "Vylidněním, hladem a epidemiemi."
   },
   {
     "q": "Co potvrdil vestfálský mír roku 1648?",
-    "a": "náboženské rozdělení Evropy a oslabení císařovy moci",
+    "a": "náboženské rozdělení Evropy",
     "b": [
       "vítězství českých stavů",
-      "zákaz protestantismu",
+      "zákaz protestantství",
       "sjednocení Německa"
-    ]
+    ],
+    "proc": "Císařova moc v německých zemích zeslábla."
   },
   {
     "q": "Jak se říká období po Bílé hoře v českých zemích?",
-    "a": "doba pobělohorská, někdy „temno“",
+    "a": "doba pobělohorská",
     "b": [
-      "zlatý věk",
-      "doba husitská",
-      "národní obrození"
-    ]
+      "doba předhusitská",
+      "doba lucemburská",
+      "doba předbřeznová"
+    ],
+    "proc": "Někdy se jí říká „temno“, vznikly v ní ale i vrcholné barokní stavby."
+  },
+  {
+    "q": "Komu se říká zimní král?",
+    "a": "Fridrichu Falckému",
+    "b": [
+      "Ferdinandu II.",
+      "Matyáši Habsburskému",
+      "Albrechtu z Valdštejna"
+    ],
+    "proc": "Čeští stavové ho zvolili roku 1619. Po prohrané bitvě na Bílé hoře uprchl."
+  },
+  {
+    "q": "Čím se proslavil Albrecht z Valdštejna?",
+    "a": "velel císařskému vojsku",
+    "b": [
+      "vedl české stavy na Bílé hoře",
+      "napsal Labyrint světa",
+      "podepsal vestfálský mír"
+    ],
+    "proc": "Císař mu přestal věřit a roku 1634 byl v Chebu zavražděn."
+  },
+  {
+    "q": "Co se stalo v Praze roku 1648?",
+    "a": "Švédové obsadili Malou Stranu",
+    "b": [
+      "stavové vyhodili místodržící z okna",
+      "Rudolf II. vydal Majestát",
+      "bylo popraveno 27 českých pánů"
+    ],
+    "proc": "Staré Město se ubránilo. Švédové odvezli část uměleckých sbírek Rudolfa II."
+  },
+  {
+    "q": "Co přineslo Čechám Obnovené zřízení zemské z roku 1627?",
+    "a": "dědičnou vládu Habsburků",
+    "b": [
+      "volbu krále stavy",
+      "svobodu vyznání",
+      "zrušení roboty"
+    ],
+    "proc": "Jediným povoleným křesťanským vyznáním se stalo katolické."
+  },
+  {
+    "q": "Odkud brala vojska za třicetileté války zásoby?",
+    "a": "brala jídlo místním lidem",
+    "b": [
+      "vozila je z domova po železnici",
+      "kupovala je za pevné ceny",
+      "pěstovala obilí u táborů"
+    ],
+    "proc": "Proto vesnice trpěly, i když k nim přišla „vlastní“ armáda. Železnice vznikla až o dvě stě let později."
   }
 ];
 
@@ -396,6 +507,7 @@ function letopocty() {
   p.appendChild(odezva);
 }
 
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function kviz(sada, napoveda) {
   const p = $('plocha');
   const u = Uloha.nahodne(sada);
@@ -405,7 +517,7 @@ function kviz(sada, napoveda) {
     kam: p, odezva,
     moznosti: Uloha.zamichej([u.a, ...u.b]).map(t => ({ klic: t, popis: t })),
     spravnyKlic: u.a,
-    zpravaOk: `✅ ${u.a}` + (u.proc ? ` – ${u.proc}` : ''),
+    zpravaOk: `✅ ${velke(u.a)}${/[.!?“]$/.test(u.a) ? "" : "."}` + (u.proc ? ` ${u.proc}` : ''),
     zpravaChyba: napoveda,
     poSpravne: skore.vyhodnot,
     dalsi: novaUloha,

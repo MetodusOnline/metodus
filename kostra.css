@@ -435,7 +435,7 @@ html.v-projektoru .kostra .kostra-faze button { min-height: 36px; padding: 4px 1
   color: var(--text) !important; font-size: var(--pismo-l) !important; font-weight: 600;
 }
 .kostra-list-uloha img, .kostra-list-uloha svg { max-width: min(100%, 320px); height: auto; }
-.kostra-list-uloha .situace-obr { display: none; }   /* na papíře stačí místo v nadpisu, scéna by zabrala půl listu */
+.kostra-list-uloha :is(.situace-obr, .clanek-obr) { display: none; }   /* na papíře stačí místo v nadpisu, scéna by zabrala půl listu */
 .kostra-list-moznosti { list-style: lower-alpha; margin: 4px 0 0 1.4em; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 2px 28px; }
 .kostra-list-moznosti .ikona { margin-right: 4px; }
 .kostra-list-volba { display: inline-block; margin: 2px 8px 2px 0; padding: 1px 8px; border: 1px solid var(--border-strong); border-radius: 6px; }

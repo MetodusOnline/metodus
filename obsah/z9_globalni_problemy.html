@@ -269,152 +269,263 @@ const mapa2 = () => mapaUloha(SADA2, 'Najdi na mapě');
 const KVIZ1 = [
   {
     "q": "Co je hlavní příčinou dnešní klimatické změny?",
-    "a": "emise skleníkových plynů z lidské činnosti",
+    "a": "spalování uhlí, ropy a plynu",
     "b": [
-      "sluneční skvrny",
-      "sopky",
-      "změna oběžné dráhy"
-    ]
+      "silnější záření Slunce",
+      "díra v ozonové vrstvě",
+      "větší počet sopek"
+    ],
+    "proc": "Uvolňují se při něm skleníkové plyny."
   },
   {
     "q": "Který plyn přispívá k oteplování nejvíc?",
     "a": "oxid uhličitý",
     "b": [
-      "dusík",
       "kyslík",
+      "dusík",
       "argon"
     ]
   },
   {
     "q": "Co způsobuje stoupání hladiny oceánů?",
-    "a": "tání ledovců a tepelná roztažnost vody",
+    "a": "tání ledovců",
     "b": [
-      "déšť",
-      "příliv",
-      "lodní doprava"
-    ]
+      "častější déšť",
+      "stavba přehrad",
+      "silnější vítr"
+    ],
+    "proc": "Asi z jedné třetiny za něj může i to, že teplejší voda zvětšuje objem."
   },
   {
     "q": "Jak se projevuje klimatická změna v Evropě?",
-    "a": "častější vlny veder, sucha i přívalové srážky",
+    "a": "častější vlny veder",
     "b": [
-      "stabilní počasí",
-      "zamrzání moří",
-      "úbytek slunečního svitu"
-    ]
+      "delší a tužší zimy",
+      "méně přívalových dešťů",
+      "posun Evropy k severu"
+    ],
+    "proc": "Přibývá i such a prudkých srážek."
   },
   {
     "q": "Co je uhlíková neutralita?",
-    "a": "stav, kdy emise nepřevyšují množství pohlcené zpět",
+    "a": "co vypustíme, to se i pohltí",
     "b": [
-      "úplný zákaz uhlíku",
-      "život bez elektřiny",
-      "nulová spotřeba"
+      "nevypouštíme vůbec žádný plyn",
+      "uhlí se nahradí ropou",
+      "emise převezme jiný stát"
     ]
   },
   {
     "q": "Proč je důležitý permafrost?",
-    "a": "při rozmrzání uvolňuje methan a oxid uhličitý",
+    "a": "při tání uvolňuje methan",
     "b": [
-      "chladí oceán přímo",
-      "je zdrojem pitné vody pro Asii",
+      "ochlazuje oceány",
+      "vyrábí kyslík",
       "brání zemětřesení"
-    ]
+    ],
+    "proc": "Permafrost je trvale zmrzlá půda."
   },
   {
     "q": "Co je biodiverzita?",
-    "a": "rozmanitost druhů a ekosystémů",
+    "a": "rozmanitost živých druhů",
     "b": [
-      "počet lidí",
-      "množství biomasy",
-      "druh paliva"
+      "množství zvířat jednoho druhu",
+      "pěstování bez chemie",
+      "délka života organismů"
     ]
   },
   {
     "q": "Proč záleží na tropických deštných lesích?",
-    "a": "váží uhlík, ovlivňují srážky a hostí většinu druhů",
+    "a": "ukládají uhlík a hostí spoustu druhů",
     "b": [
-      "jsou zdrojem ropy",
-      "nemají velký význam",
-      "brání zemětřesení"
-    ]
+      "dodávají světu nejvíc obilí",
+      "ochlazují póly",
+      "chrání pevninu před zemětřesením"
+    ],
+    "proc": "Ovlivňují i srážky v širokém okolí."
+  },
+  {
+    "q": "Jaký je rozdíl mezi počasím a podnebím?",
+    "a": "podnebí je dlouhodobý průměr",
+    "b": [
+      "podnebí mají jen tropy",
+      "počasí se měří jen v létě",
+      "není mezi nimi žádný rozdíl"
+    ],
+    "proc": "Jeden studený týden proto oteplování nevyvrací."
+  },
+  {
+    "q": "Co je skleníkový efekt?",
+    "a": "plyny v atmosféře zadržují teplo",
+    "b": [
+      "ozonová díra pouští víc slunce",
+      "továrny ohřívají okolní vzduch",
+      "mraky odrážejí všechno světlo"
+    ],
+    "proc": "Bez něj by na Zemi bylo v průměru asi −18 °C. Potíž je v tom, že ho zesilujeme."
+  },
+  {
+    "q": "Odkud uniká do ovzduší hodně methanu?",
+    "a": "z chovu dobytka a skládek",
+    "b": [
+      "z větrných elektráren",
+      "z listnatých lesů",
+      "ze solných jezer"
+    ],
+    "proc": "Methan otepluje silněji než oxid uhličitý, ale v ovzduší vydrží kratší dobu."
+  },
+  {
+    "q": "Proč tání plovoucího mořského ledu hladinu skoro nezvedá?",
+    "a": "led už svůj objem vody vytlačuje",
+    "b": [
+      "voda z ledu se hned vypaří",
+      "led klesne ke dnu",
+      "voda odteče do řek"
+    ],
+    "proc": "Hladinu zvedá tání ledovců na pevnině, třeba v Grónsku."
+  },
+  {
+    "q": "O kolik se průměrná teplota Země zvýšila od konce 19. století?",
+    "a": "asi o 1 až 1,5 °C",
+    "b": [
+      "asi o 0,1 °C",
+      "asi o 5 °C",
+      "asi o 10 °C"
+    ],
+    "proc": "Vypadá to málo, ale mezi dobou ledovou a dneškem je rozdíl jen asi 5 °C."
   }
 ];
 const KVIZ2 = [
   {
     "q": "Co je udržitelný rozvoj?",
-    "a": "rozvoj, který nepoškozuje možnosti příštích generací",
+    "a": "neubírá budoucím generacím",
     "b": [
-      "co nejrychlejší růst",
-      "návrat do minulosti",
-      "zákaz obchodu"
+      "trvá co nejdéle bez přestávky",
+      "přináší co nejrychlejší zisk",
+      "zakazuje všechny nové stavby"
     ]
   },
   {
     "q": "Které opatření sníží emise nejvíc?",
-    "a": "přechod na obnovitelné zdroje a úspory energie",
+    "a": "úspory a obnovitelné zdroje",
     "b": [
-      "více nákupů",
-      "delší dojíždění autem",
-      "topení uhlím"
+      "výměna uhlí za ropu",
+      "stavba širších dálnic",
+      "zákaz používání papíru"
     ]
   },
   {
     "q": "Co je ekologická stopa?",
-    "a": "plocha potřebná k zajištění naší spotřeby a pohlcení odpadů",
+    "a": "plocha, kterou zabere naše spotřeba",
     "b": [
-      "stopa v lese",
-      "znečištění jedné továrny",
-      "jednotka energie"
-    ]
+      "otisk boty v lesní půdě",
+      "vzdálenost, kterou ujdeme za rok",
+      "množství odpadu v jednom koši"
+    ],
+    "proc": "Kdyby všichni žili jako průměrný Čech, potřebovali bychom přes tři Země."
   },
   {
     "q": "Jak může jednotlivec pomoci nejvíc?",
-    "a": "méně létat a jezdit autem, šetřit energií a omezit plýtvání jídlem",
+    "a": "méně létat a jezdit autem",
     "b": [
-      "třídit jen papír",
-      "kupovat víc zboží",
-      "nedělat nic"
-    ]
+      "vypínat nabíječku telefonu",
+      "kupovat jen věci v zelené barvě",
+      "tisknout oboustranně"
+    ],
+    "proc": "Hodně pomůže i úsporné topení a neplýtvat jídlem."
   },
   {
     "q": "Proč je plýtvání potravinami problém?",
-    "a": "vyhozené jídlo znamená zbytečnou spotřebu vody, půdy a energie",
+    "a": "zbytečně se spotřebuje voda a půda",
     "b": [
-      "jídlo je levné",
-      "nemá to vliv",
-      "zvyšuje to biodiverzitu"
-    ]
+      "jídlo na skládce ochladí půdu",
+      "odpadky ochlazují ovzduší",
+      "zvířata nemají co jíst"
+    ],
+    "proc": "Vyhodí se asi třetina všeho vyrobeného jídla."
   },
   {
     "q": "Co jsou cíle udržitelného rozvoje OSN?",
-    "a": "soubor 17 globálních cílů do roku 2030",
+    "a": "17 cílů do roku 2030",
     "b": [
-      "seznam států",
-      "obchodní dohoda",
-      "vojenský plán"
-    ]
+      "5 zákonů platných v EU",
+      "100 zakázaných výrobků",
+      "10 pravidel pro turisty"
+    ],
+    "proc": "Patří k nim konec chudoby, čistá voda i kvalitní vzdělání."
   },
   {
     "q": "Co znamená adaptace na změnu klimatu?",
-    "a": "přizpůsobení – zadržování vody v krajině, stínění měst, protipovodňová opatření",
+    "a": "přizpůsobení",
     "b": [
       "snižování emisí",
       "ukončení výzkumu",
       "stěhování na Mars"
-    ]
+    ],
+    "proc": "Zadržování vody v krajině, stínění měst, protipovodňová opatření."
   },
   {
     "q": "Proč se problémy označují jako globální?",
-    "a": "přesahují hranice států a řešit je lze jen společně",
+    "a": "nedají se vyřešit v jednom státě",
     "b": [
-      "týkají se jen chudých zemí",
-      "jsou jen v Evropě",
-      "nelze je řešit"
+      "týkají se jen velkých měst",
+      "vznikly teprve letos",
+      "zkoumají je jen vědci OSN"
     ]
+  },
+  {
+    "q": "K čemu se státy zavázaly v Pařížské dohodě z roku 2015?",
+    "a": "udržet oteplení výrazně pod 2 °C",
+    "b": [
+      "okamžitě přestat těžit ropu",
+      "zavřít jaderné elektrárny",
+      "zakázat létání nad Evropou"
+    ],
+    "proc": "Každý stát si sám určuje cíl a pravidelně ho zpřísňuje."
+  },
+  {
+    "q": "Proč nestačí vyrábět elektřinu jen ze slunce?",
+    "a": "výkon kolísá s počasím a denní dobou",
+    "b": [
+      "panely fungují jen za mrazu",
+      "panely víc spotřebují, než vyrobí",
+      "světlo na celý svět nestačí"
+    ],
+    "proc": "Pomáhají úložiště, vítr, voda a propojení sítí mezi státy."
+  },
+  {
+    "q": "Co je oběhové hospodářství?",
+    "a": "materiál se vrací do výroby",
+    "b": [
+      "zboží se vozí mezi státy",
+      "peníze zůstávají v jedné zemi",
+      "staré výrobky se spalují"
+    ],
+    "proc": "Věci se navrhují tak, aby šly opravit, znovu použít a nakonec rozebrat."
+  },
+  {
+    "q": "Země je plná vody. Proč jí lidem tolik chybí?",
+    "a": "sladké dostupné vody je zlomek",
+    "b": [
+      "voda ze Země mizí do vesmíru",
+      "moře je příliš hluboké",
+      "dešťová voda je jedovatá"
+    ],
+    "proc": "Asi 97 % vody je slaných a většina sladké je v ledovcích."
+  },
+  {
+    "q": "Co ochladí město při vlně veder?",
+    "a": "stromy, voda a světlé povrchy",
+    "b": [
+      "širší silnice a parkoviště",
+      "tmavé střechy a asfalt",
+      "zasklená náměstí bez zeleně"
+    ],
+    "proc": "Pod stromy může být povrch o desítky stupňů chladnější než rozpálený asfalt."
   }
 ];
 
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function kviz(sada, napoveda) {
   const p = $('plocha');
   const u = Uloha.nahodne(sada);
@@ -424,7 +535,7 @@ function kviz(sada, napoveda) {
     kam: p, odezva,
     moznosti: Uloha.zamichej([u.a, ...u.b]).map(t => ({ klic: t, popis: t })),
     spravnyKlic: u.a,
-    zpravaOk: `✅ ${u.a}` + (u.proc ? ` – ${u.proc}` : ''),
+    zpravaOk: `✅ ${velke(u.a)}${/[.!?“]$/.test(u.a) ? "" : "."}` + (u.proc ? ` ${u.proc}` : ''),
     zpravaChyba: napoveda,
     poSpravne: skore.vyhodnot,
     dalsi: novaUloha,

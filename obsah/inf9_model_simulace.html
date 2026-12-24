@@ -66,6 +66,20 @@
     </div>
   </details>
 
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: dva kroky simulace</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Na ostrově žije 200 zajíců a uživí se jich tam nejvýš 1 000. Každý rok přibude polovina stavu, zmenšená podle toho, jak je ostrov plný. Kolik jich model předpoví za dva roky?</p>
+      <ol class="kroky">
+        <li>Zapíšu pravidlo: přírůstek = 0,5 · počet · volná část ostrova.</li>
+        <li><b>1. rok:</b> obsazeno je 200 z 1 000, volných je 0,8. Přírůstek 0,5 · 200 · 0,8 = 80. Nový stav je <b>280</b>.</li>
+        <li><b>2. rok:</b> obsazeno je 280 z 1 000, volných je 0,72. Přírůstek 0,5 · 280 · 0,72 = 100,8, zaokrouhleně 101. Nový stav je <b>381</b>.</li>
+        <li>Výsledek jednoho kroku je vstupem dalšího. To je simulace: stejné pravidlo se opakuje pořád dokola.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Model předpoví asi 381 zajíců. Kolik jich bude doopravdy, ukáže až sčítání.</p>
+    </div>
+  </details>
+
   <div class="rezimy" id="rezimy">
     <button data-rezim="simulace" data-faze="vyuka" class="active">Zkoušej model</button>
     <button data-rezim="predpoved">Co udělá změna</button>

@@ -203,66 +203,73 @@ const UDALOSTI = [
 const KVIZ1 = [
   {
     "q": "Jaké státní zřízení mělo Československo?",
-    "a": "parlamentní demokracii v čele s prezidentem",
+    "a": "parlamentní demokracii",
     "b": [
-      "monarchii",
-      "vojenskou diktaturu",
-      "absolutistické císařství"
-    ]
+      "konstituční monarchii",
+      "vládu jedné strany",
+      "vojenskou diktaturu"
+    ],
+    "proc": "V čele stál prezident."
   },
   {
     "q": "Které národy žily v meziválečné ČSR?",
-    "a": "Češi, Slováci, Němci, Maďaři, Poláci a Rusíni",
+    "a": "Češi, Slováci, Němci i Maďaři",
     "b": [
-      "jen Češi a Slováci",
-      "jen Češi",
-      "Češi a Rakušané"
-    ]
+      "jenom Češi a Slováci",
+      "Češi, Rakušané a Chorvati",
+      "Slováci, Rumuni a Srbové"
+    ],
+    "proc": "Žili tu také Poláci, Rusíni a Židé. Němců bylo víc než Slováků."
   },
   {
     "q": "Která země byla v ČSR nejvíc průmyslová?",
-    "a": "české země – zdědily většinu průmyslu Rakouska-Uherska",
+    "a": "české země",
     "b": [
       "Podkarpatská Rus",
       "Slovensko",
       "všechny stejně"
-    ]
+    ],
+    "proc": "Zdědily většinu průmyslu Rakouska-Uherska."
   },
   {
     "q": "Co požadovala Sudetoněmecká strana ve třicátých letech?",
-    "a": "postupně autonomii a nakonec připojení pohraničí k Německu",
+    "a": "připojit pohraničí k Německu",
     "b": [
-      "zrušení armády",
-      "návrat Habsburků",
-      "sloučení se Slovenskem"
-    ]
+      "připojit Slovensko k Polsku",
+      "obnovit Rakousko-Uhersko",
+      "zrušit československou armádu"
+    ],
+    "proc": "Nejdřív mluvila o autonomii, své požadavky ale stupňovala podle Hitlerových pokynů."
   },
   {
     "q": "Kdo rozhodl o odstoupení pohraničí v roce 1938?",
-    "a": "Německo, Itálie, Británie a Francie – bez účasti Československa",
+    "a": "Německo, Itálie, Británie a Francie",
     "b": [
+      "Německo, SSSR, Polsko a Maďarsko",
       "československý parlament",
-      "Společnost národů",
-      "obyvatelé v referendu"
-    ]
+      "Společnost národů v Ženevě"
+    ],
+    "proc": "Zástupce Československa k jednání nepustili."
   },
   {
     "q": "Proč se mnichovské dohodě říká zrada?",
-    "a": "spojenecká Francie i Británie ustoupily Hitlerovi na úkor ČSR",
+    "a": "Francie nesplnila spojeneckou smlouvu",
     "b": [
-      "prezident odmítl jednat",
-      "armáda odmítla bojovat",
-      "Německo dohodu nepodepsalo"
-    ]
+      "Sovětský svaz přešel na stranu Německa",
+      "Slovensko odmítlo poslat vojáky",
+      "prezident tajně prodal pohraničí"
+    ],
+    "proc": "Francie i Británie ustoupily Hitlerovi a Československo postavily před hotovou věc."
   },
   {
     "q": "Co následovalo po 15. březnu 1939?",
-    "a": "vznik protektorátu Čechy a Morava a samostatného Slovenského štátu",
+    "a": "vznikl protektorát",
     "b": [
-      "obnovení první republiky",
-      "vstup do Společnosti národů",
-      "vyhlášení neutrality"
-    ]
+      "začala druhá republika",
+      "byl podepsán Mnichov",
+      "začala mobilizace"
+    ],
+    "proc": "Slovensko vyhlásilo o den dřív samostatný stát závislý na Německu."
   },
   {
     "q": "Jak se nazývalo období od října 1938 do března 1939?",
@@ -272,81 +279,188 @@ const KVIZ1 = [
       "první republika",
       "normalizace"
     ]
+  },
+  {
+    "q": "Od kterého roku mohly ženy volit do československého parlamentu?",
+    "a": "1920",
+    "b": [
+      "1875",
+      "1938",
+      "1946"
+    ],
+    "proc": "Zaručila jim to ústava z roku 1920. Ve Švýcarsku mohly ženy volit až od roku 1971."
+  },
+  {
+    "q": "Kdo byl druhým československým prezidentem?",
+    "a": "Edvard Beneš",
+    "b": [
+      "Emil Hácha",
+      "Klement Gottwald",
+      "Milan Rastislav Štefánik"
+    ],
+    "proc": "Masaryka vystřídal roku 1935. Hácha byl zvolen až po Mnichovu."
+  },
+  {
+    "q": "Proč se ve 30. letech stavělo pohraniční opevnění?",
+    "a": "hrozil útok Německa",
+    "b": [
+      "mělo zastavit pašeráky",
+      "chystal se útok na Rakousko",
+      "chyběly sklady na obilí"
+    ],
+    "proc": "Po Mnichovu zůstalo na odstoupeném území a k obraně se nepoužilo."
+  },
+  {
+    "q": "Co změnila pozemková reforma po roce 1918?",
+    "a": "půda velkostatků šla i rolníkům",
+    "b": [
+      "všechnu půdu převzal stát",
+      "sedláci museli půdu vrátit šlechtě",
+      "pole se musela zalesnit"
+    ],
+    "proc": "Velcí vlastníci dostali náhradu. Reforma měla rozdělit půdu spravedlivěji."
+  },
+  {
+    "q": "Čím se Československo ve 30. letech lišilo od většiny sousedů?",
+    "a": "udrželo si demokracii",
+    "b": [
+      "nemělo národnostní menšiny",
+      "nemělo vlastní armádu",
+      "vládl v něm král"
+    ],
+    "proc": "V Německu, Polsku, Maďarsku i Rakousku vládly autoritářské režimy nebo diktatura."
   }
 ];
 
 const KVIZ2 = [
   {
     "q": "Čím proslul Tomáš Baťa?",
-    "a": "výrobou obuvi ve Zlíně a moderní organizací práce",
+    "a": "výrobou obuvi ve Zlíně",
     "b": [
-      "výrobou automobilů",
-      "stavbou přehrad",
-      "bankovnictvím"
-    ]
+      "výrobou automobilů v Plzni",
+      "výrobou skla v Jablonci",
+      "výrobou piva v Praze"
+    ],
+    "proc": "Zavedl moderní organizaci práce a pro zaměstnance stavěl celé čtvrti."
   },
   {
     "q": "Co vyráběly Škodovy závody v Plzni?",
     "a": "stroje, lokomotivy a zbraně",
     "b": [
-      "jen boty",
-      "jen sklo",
-      "jen textil"
+      "boty, kabelky a pneumatiky",
+      "sklo, porcelán a bižuterii",
+      "látky, koberce a klobouky"
     ]
   },
   {
     "q": "Co znamenala velká hospodářská krize pro ČSR?",
-    "a": "vysokou nezaměstnanost, hlavně v pohraničí",
+    "a": "vysokou nezaměstnanost",
     "b": [
-      "období rozkvětu",
-      "zrušení průmyslu",
-      "zavedení eura"
-    ]
+      "nedostatek dělníků",
+      "rychlý růst mezd",
+      "rozkvět vývozu"
+    ],
+    "proc": "Roku 1933 bylo bez práce téměř milion lidí."
   },
   {
     "q": "Který spisovatel obohatil světové jazyky slovem robot?",
-    "a": "Karel Čapek (slovo navrhl jeho bratr Josef)",
+    "a": "Karel Čapek",
     "b": [
       "Jaroslav Hašek",
       "Vladislav Vančura",
       "Jiří Wolker"
-    ]
+    ],
+    "proc": "Slovo mu poradil bratr Josef, poprvé zaznělo ve hře R.U.R."
   },
   {
     "q": "Co bylo Osvobozené divadlo?",
-    "a": "avantgardní scéna Voskovce a Wericha",
+    "a": "scéna Voskovce a Wericha",
     "b": [
-      "operní scéna",
-      "vojenský spolek",
-      "rozhlasová stanice"
-    ]
+      "první česká operní scéna",
+      "divadlo pro vojáky legií",
+      "loutkové divadlo Josefa Skupy"
+    ],
+    "proc": "Hudbu k jejich hrám psal Jaroslav Ježek."
   },
   {
     "q": "Jaké technické novinky se v meziválečné ČSR rozšířily?",
-    "a": "rozhlasové vysílání, film a automobilová doprava",
+    "a": "rozhlas a zvukový film",
     "b": [
-      "televize a internet",
-      "železnice poprvé",
-      "telegraf poprvé"
-    ]
+      "barevná televize",
+      "parní lokomotiva",
+      "mobilní telefon"
+    ],
+    "proc": "Na silnicích také rychle přibývalo aut."
   },
   {
     "q": "Jak se stavěl stát ke vzdělání?",
-    "a": "rozšířil školství, vznikaly nové univerzity a knihovny",
+    "a": "zakládal školy a knihovny",
     "b": [
-      "omezil školy",
-      "zrušil univerzity",
-      "zavedl školné pro všechny"
-    ]
+      "školy zavíral kvůli úsporám",
+      "povolil jen české školy",
+      "nechal školy jen církvi"
+    ],
+    "proc": "Nové univerzity vznikly v Brně a v Bratislavě. Své školy měli i Němci a další menšiny."
   },
   {
     "q": "Co byla Podkarpatská Rus?",
-    "a": "nejvýchodnější a nejchudší část ČSR",
+    "a": "nejvýchodnější část státu",
     "b": [
-      "část Slovenska",
-      "německé pohraničí",
-      "území v Polsku"
-    ]
+      "pohraničí u Německa",
+      "území na jihu Slovenska",
+      "část Moravy u Polska"
+    ],
+    "proc": "Patřila k nejchudším oblastem. Dnes leží na Ukrajině."
+  },
+  {
+    "q": "Kdo navrhl vilu Tugendhat v Brně?",
+    "a": "Ludwig Mies van der Rohe",
+    "b": [
+      "Adolf Loos",
+      "Jan Kotěra",
+      "Josef Gočár"
+    ],
+    "proc": "Vila z roku 1930 má ocelovou konstrukci a skleněnou stěnu, která se dá spustit do podlahy."
+  },
+  {
+    "q": "Kdy začal v Československu pravidelně vysílat rozhlas?",
+    "a": "1923",
+    "b": [
+      "1900",
+      "1948",
+      "1968"
+    ],
+    "proc": "Vysílalo se ze stanu ve Kbelích u Prahy."
+  },
+  {
+    "q": "Proč zasáhla krize po roce 1929 nejvíc pohraničí?",
+    "a": "tamní továrny žily z vývozu",
+    "b": [
+      "nebyla tam ani jedna železnice",
+      "lidé tam žili jen ze zemědělství",
+      "zavřely se tam zlaté doly"
+    ],
+    "proc": "Sklo, textil ani hračky najednou v cizině nikdo nekupoval."
+  },
+  {
+    "q": "Kdo namaloval Slovanskou epopej?",
+    "a": "Alfons Mucha",
+    "b": [
+      "Josef Lada",
+      "Josef Čapek",
+      "Mikoláš Aleš"
+    ],
+    "proc": "Dvacet obřích pláten předal Mucha Praze roku 1928."
+  },
+  {
+    "q": "Které automobilky působily v Československu mezi válkami?",
+    "a": "Praga, Tatra a Škoda",
+    "b": [
+      "Trabant, Wartburg a Lada",
+      "Toyota, Honda a Mazda",
+      "Dacia, Zastava a Moskvič"
+    ],
+    "proc": "Aerodynamická Tatra 77 z roku 1934 patřila ke světové špičce."
   }
 ];
 
@@ -400,6 +514,7 @@ function letopocty() {
   p.appendChild(odezva);
 }
 
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function kviz(sada, napoveda) {
   const p = $('plocha');
   const u = Uloha.nahodne(sada);
@@ -409,7 +524,7 @@ function kviz(sada, napoveda) {
     kam: p, odezva,
     moznosti: Uloha.zamichej([u.a, ...u.b]).map(t => ({ klic: t, popis: t })),
     spravnyKlic: u.a,
-    zpravaOk: `✅ ${u.a}` + (u.proc ? ` – ${u.proc}` : ''),
+    zpravaOk: `✅ ${velke(u.a)}${/[.!?“]$/.test(u.a) ? "" : "."}` + (u.proc ? ` ${u.proc}` : ''),
     zpravaChyba: napoveda,
     poSpravne: skore.vyhodnot,
     dalsi: novaUloha,

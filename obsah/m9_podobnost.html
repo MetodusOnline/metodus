@@ -12,6 +12,8 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
   <link rel="stylesheet" href="../kresby.css">
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
@@ -141,6 +143,44 @@
 <body>
   <h1>Podobnost</h1>
   <p class="podtitul">Poměr podobnosti, stejnolehlost, věty o podobnosti, měřítko plánů a modelů.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Co znamená podobné</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>V běžné řeči jsou si podobní sourozenci. V geometrii je slovo přísnější: <b>podobné</b> útvary mají stejný tvar, mohou se lišit jen velikostí.</p>
+          <p>Mají <b>shodné úhly</b> a všechny strany ve stejném poměru. Tomu poměru se říká <b>poměr podobnosti k</b>. Pro k větší než 1 jde o zvětšení, pro k mezi 0 a 1 o zmenšení. Při k = 1 jsou útvary shodné.</p>
+          <figure class="vyklad-siroky"><img src="img/m/m9-podobnost-siroky.webp" alt="Chlapec drží model parní lokomotivy, za ním stojí skutečná." width="1200" height="376" loading="lazy" decoding="async"><figcaption>Model a skutečná lokomotiva: stejný tvar, jiná velikost.</figcaption></figure>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Dva pravoúhlé trojúhelníky se stranami 3, 4, 5 a 6, 8, 10. Všechny strany jsou dvakrát delší, úhly jsou stejné."><path class="a" d="M28 164H92V116Z"/><path class="c" d="M83 164v-9h9"/><path class="b" d="M152 164H280V68Z"/><path class="c" d="M271 164v-9h9"/><text x="60" y="182">4</text><text x="104" y="144">3</text><text x="48" y="132">5</text><text x="216" y="182">8</text><text x="294" y="120">6</text><text x="202" y="108">10</text><text class="tb" x="180" y="208">8 : 4 = 6 : 3 = 10 : 5 = 2</text></svg>
+          <figcaption>Úhly zůstaly, strany jsou dvakrát delší: poměr podobnosti k = 2. Obsah je ale 6 a 24, tedy čtyřikrát větší.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Věty pro trojúhelníky</h3><p><b>uu</b>: shodují se ve dvou úhlech. <b>sss</b>: všechny tři strany mají stejný poměr. <b>sus</b>: dvě strany mají stejný poměr a svírají stejný úhel.</p></article>
+        <article class="vyklad-karta"><h3>Dopočet strany</h3><p>Najdi dvojici stran, které k sobě patří a znáš je obě. Z nich vypočítej k a tím násob ostatní.</p></article>
+        <article class="vyklad-karta"><h3>Obsah a objem</h3><p>Strany se změní k-krát, obsah k²-krát a objem k³-krát. Dvojnásobná krychle pojme osmkrát víc.</p></article>
+        <article class="vyklad-karta"><h3>Měřítko</h3><p>Mapa 1 : 50 000: jeden centimetr na mapě je 50 000 cm, tedy 500 m ve skutečnosti.</p></article>
+      </div>
+      <aside class="zapamatuj">Podobné útvary mají shodné úhly a stejný poměr stran. Obsah roste s druhou mocninou poměru, objem s třetí.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: výška stromu podle stínu</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Tyč vysoká 2 m vrhá stín dlouhý 3 m. Strom vrhá ve stejnou chvíli stín 12 m. Jak je vysoký?</p>
+      <ol class="kroky">
+        <li>Tyč i strom stojí kolmo k zemi a sluneční paprsky dopadají pod stejným úhlem. Trojúhelníky se shodují ve dvou úhlech, jsou <b>podobné podle věty uu</b>.</li>
+        <li>K sobě patří stíny: 3 m a 12 m. Poměr podobnosti je k = 12 : 3 = <b>4</b>.</li>
+        <li>Stejným číslem vynásobím výšku tyče: 2 · 4 = <b>8 m</b>.</li>
+        <li>Kontrola: 2 : 3 a 8 : 12 je stejný poměr, obojí se dá zkrátit na 2 : 3.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Strom je vysoký 8 metrů.</p>
+    </div>
+  </details>
 
   <div class="rezimy" id="rezimy">
     <button data-rezim="stejnolehlost" data-faze="vyuka" class="active">Zvětšovadlo</button>

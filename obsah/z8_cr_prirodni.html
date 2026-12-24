@@ -274,12 +274,13 @@ const KVIZ1 = [
   },
   {
     "q": "Kam odvádí vodu řeka Morava?",
-    "a": "do Černého moře (přes Dunaj)",
+    "a": "do Černého moře",
     "b": [
       "do Baltského moře",
       "do Severního moře",
-      "nikam, končí v ČR"
-    ]
+      "do Jaderského moře"
+    ],
+    "proc": "Morava ústí do Dunaje."
   },
   {
     "q": "Která řeka je v Česku nejdelší?",
@@ -289,7 +290,7 @@ const KVIZ1 = [
       "Morava",
       "Odra"
     ],
-    "proc": "měří asi 430 km"
+    "proc": "Měří asi 430 km."
   },
   {
     "q": "Kde pramení Vltava?",
@@ -320,24 +321,76 @@ const KVIZ1 = [
   },
   {
     "q": "Proč je Česko označováno za střechu Evropy?",
-    "a": "voda z něj odtéká do tří moří a žádná velká řeka sem nepřitéká",
+    "a": "voda z něj odtéká do tří moří",
     "b": [
-      "leží nejvýše v Evropě",
-      "má nejvíc hor",
-      "nemá žádné řeky"
-    ]
+      "leží nejvýš ze všech zemí",
+      "má nejvíc hor v Evropě",
+      "prší tu nejvíc v Evropě"
+    ],
+    "proc": "Labe teče do Severního moře, Odra do Baltského a Morava přes Dunaj do Černého."
+  },
+  {
+    "q": "Kde se Vltava vlévá do Labe?",
+    "a": "v Mělníku",
+    "b": [
+      "v Praze",
+      "v Děčíně",
+      "v Kolíně"
+    ],
+    "proc": "V místě soutoku má Vltava víc vody než Labe."
+  },
+  {
+    "q": "Voda z Dyje skončí v Černém moři. Kudy tam doteče?",
+    "a": "Moravou a Dunajem",
+    "b": [
+      "Vltavou a Labem",
+      "Odrou přes Polsko",
+      "Vislou přes Gdaňsk"
+    ],
+    "proc": "Soutok Dyje s Moravou leží u Lanžhota na jižní Moravě."
+  },
+  {
+    "q": "Jak vzniklo Černé jezero na Šumavě?",
+    "a": "vyhloubil ho ledovec",
+    "b": [
+      "propadl se tu důl",
+      "lidé tu postavili přehradu",
+      "zaplnilo kráter sopky"
+    ],
+    "proc": "Je to největší přirozené jezero v Česku."
+  },
+  {
+    "q": "Proč se v jižních Čechách zakládaly rybníky?",
+    "a": "kvůli chovu ryb",
+    "b": [
+      "kvůli výrobě elektřiny",
+      "kvůli lodní dopravě",
+      "kvůli pitné vodě pro Prahu"
+    ],
+    "proc": "Nejvíc jich přibylo v 15. a 16. století. Zároveň odvodnily močály."
+  },
+  {
+    "q": "Kdy bývá v českých řekách obvykle nejvíc vody?",
+    "a": "na jaře, když taje sníh",
+    "b": [
+      "v srpnu za největších veder",
+      "v říjnu, když padá listí",
+      "v lednu za silných mrazů"
+    ],
+    "proc": "Povodně ale mohou přijít i v létě po vydatných deštích."
   }
 ];
 
 const KVIZ2 = [
   {
     "q": "Která hora je nejvyšší v ČR?",
-    "a": "Sněžka (1 603 m)",
+    "a": "Sněžka",
     "b": [
       "Praděd",
       "Lysá hora",
-      "Klínovec"
-    ]
+      "Plechý"
+    ],
+    "proc": "Měří 1 603 metrů a leží v Krkonoších."
   },
   {
     "q": "Jak se nazývá nížina na jihu Moravy?",
@@ -350,12 +403,13 @@ const KVIZ2 = [
   },
   {
     "q": "Které podnebné pásmo má Česká republika?",
-    "a": "mírné pásmo s přechodným podnebím",
+    "a": "mírné",
     "b": [
       "subtropické",
-      "polární",
+      "subpolární",
       "tropické"
-    ]
+    ],
+    "proc": "Střídá se u nás vliv oceánu a pevniny."
   },
   {
     "q": "Kde v Česku bývá nejtepleji a nejsušeji?",
@@ -368,42 +422,97 @@ const KVIZ2 = [
   },
   {
     "q": "Jak se mění teplota s nadmořskou výškou?",
-    "a": "klesá zhruba o 0,6 °C na každých 100 m",
+    "a": "klesá o 0,6 °C na 100 m",
     "b": [
-      "roste",
-      "nemění se",
-      "kolísá náhodně"
-    ]
+      "stoupá o 0,6 °C na 100 m",
+      "klesá o 6 °C na 100 m",
+      "nemění se"
+    ],
+    "proc": "Na Sněžce je proto asi o 8 °C chladněji než v Praze."
   },
   {
     "q": "Co je inverze?",
-    "a": "situace, kdy je v kotlině studený vzduch a nad ním teplejší",
+    "a": "dole je chladněji než nahoře",
     "b": [
-      "prudký déšť",
-      "silný vítr v horách",
-      "zvýšení hladiny řeky"
-    ]
+      "nahoře je chladněji než dole",
+      "všude je stejná teplota",
+      "v noci je tepleji než ve dne"
+    ],
+    "proc": "V kotlině se drží mlha a smog, na horách svítí slunce."
   },
   {
     "q": "Který typ krajiny převažuje ve středu Čech?",
-    "a": "pahorkatiny a nížiny podél Labe",
+    "a": "nížiny a pahorkatiny",
     "b": [
       "vysoké hory",
-      "pouště",
-      "jezerní plošiny"
-    ]
+      "ledovcová údolí",
+      "sopečné plošiny"
+    ],
+    "proc": "Nížiny se táhnou hlavně podél Labe."
   },
   {
     "q": "Odkud k nám nejčastěji proudí vzduch?",
-    "a": "od západu, od Atlantského oceánu",
+    "a": "od západu",
     "b": [
-      "od jihu ze Sahary",
-      "od severu z Arktidy",
-      "od východu ze Sibiře"
-    ]
+      "od východu",
+      "od severu",
+      "od jihu"
+    ],
+    "proc": "Vzduch od Atlantiku je vlhký a zmírňuje zimu i léto."
+  },
+  {
+    "q": "Které pohoří leží na hranici s Polskem?",
+    "a": "Krkonoše",
+    "b": [
+      "Šumava",
+      "Krušné hory",
+      "Bílé Karpaty"
+    ],
+    "proc": "Šumava a Krušné hory sousedí s Německem, Bílé Karpaty se Slovenskem."
+  },
+  {
+    "q": "Jak vznikly kopce Českého středohoří?",
+    "a": "sopečnou činností",
+    "b": [
+      "nahrnutím ledovcem",
+      "usazováním v moři",
+      "pádem meteoritu"
+    ],
+    "proc": "Sopky tu soptily ve třetihorách. Dnes z nich zbyly kuželovité vrchy jako Milešovka."
+  },
+  {
+    "q": "Kde najdeš propast Macocha a rozsáhlé jeskyně?",
+    "a": "v Moravském krasu",
+    "b": [
+      "v Krkonoších",
+      "na Šumavě",
+      "v Krušných horách"
+    ],
+    "proc": "Vápenec se ve vodě pomalu rozpouští, a tak vznikají jeskyně i propasti."
+  },
+  {
+    "q": "Která půda je v Česku nejúrodnější?",
+    "a": "černozem",
+    "b": [
+      "podzol",
+      "rašelinná půda",
+      "písčitá půda"
+    ],
+    "proc": "Najdeš ji hlavně v Polabí a v nížinách jižní a střední Moravy."
+  },
+  {
+    "q": "Proč na návětrné straně hor víc prší?",
+    "a": "stoupající vzduch se ochladí",
+    "b": [
+      "hory přitahují mraky hmotností",
+      "na hřebeni je víc jezer",
+      "vítr tam fouká jen za deště"
+    ],
+    "proc": "Chladný vzduch udrží méně páry, ta zkapalní a prší. Za horami bývá sušeji."
   }
 ];
 
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function kviz(sada, napoveda) {
   const p = $('plocha');
   const u = Uloha.nahodne(sada);
@@ -413,7 +522,7 @@ function kviz(sada, napoveda) {
     kam: p, odezva,
     moznosti: Uloha.zamichej([u.a, ...u.b]).map(t => ({ klic: t, popis: t })),
     spravnyKlic: u.a,
-    zpravaOk: `✅ ${u.a}` + (u.proc ? ` – ${u.proc}` : ''),
+    zpravaOk: `✅ ${velke(u.a)}${/[.!?“]$/.test(u.a) ? "" : "."}` + (u.proc ? ` ${u.proc}` : ''),
     zpravaChyba: napoveda,
     poSpravne: skore.vyhodnot,
     dalsi: novaUloha,

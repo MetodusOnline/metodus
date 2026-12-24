@@ -70,6 +70,8 @@
 .vyklad-karta p { margin: 0; font-size: var(--pismo-s); }
 .vyklad p { margin: 6px 0; }
 .vyklad ul { margin: 6px 0 6px 1.2em; }
+/* cizí slova uprostřed české věty */
+:is(.vyklad, .ukazka-kroky) .obsah :is(p, li) span[lang] { font-style: italic; }
 .vyklad .priklad { font-family: inherit; background: var(--bg-input, var(--bg-elevated)); border-radius: 6px; padding: 2px 6px; }
 .vyklad .obsah svg:not(.ik) { max-width: 100%; height: auto; display: block; margin: 8px auto; }
 .zapamatuj {

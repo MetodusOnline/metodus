@@ -12,6 +12,8 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
@@ -115,6 +117,46 @@
     <ol id="labSteps" class="steps" hidden></ol>
   </section>
   <h2>3. Vyzkoušej se nebo prozkoumej přehled</h2>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak se čte a tvoří název</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Název anorganické sloučeniny má dvě slova. <b>Podstatné jméno</b> říká, o jaký druh látky jde: oxid, chlorid, hydroxid, kyselina. <b>Přídavné jméno</b> pojmenuje prvek a jeho koncovka prozradí <b>oxidační číslo</b>.</p>
+          <p>V celém vzorci musí být součet oxidačních čísel <b>nula</b>. Z toho dopočítáš, kolik kterých atomů ve vzorci je.</p>
+          <figure class="vyklad-siroky"><img src="img/ch/chem-nazvoslovi-siroky.webp" alt="Dítě staví na pláži hrad z písku, za ním je moře." width="1200" height="365" loading="lazy" decoding="async"><figcaption>V písku je hlavně oxid křemičitý, v moři chlorid sodný.</figcaption></figure>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Tabulka osmi koncovek: I ný, II natý, III itý, IV ičitý, V ičný nebo ečný, VI ový, VII istý, VIII ičelý."><text class="tm" x="180" y="24">oxidační číslo a koncovka</text><rect class="a" x="14" y="38" width="80" height="62" rx="8"/><text x="54" y="63">I</text><text class="tm" x="54" y="85">-ný</text><rect class="a" x="98" y="38" width="80" height="62" rx="8"/><text x="138" y="63">II</text><text class="tm" x="138" y="85">-natý</text><rect class="b" x="182" y="38" width="80" height="62" rx="8"/><text x="222" y="63">III</text><text class="tm" x="222" y="85">-itý</text><rect class="a" x="266" y="38" width="80" height="62" rx="8"/><text x="306" y="63">IV</text><text class="tm" x="306" y="85">-ičitý</text><rect class="a" x="14" y="110" width="80" height="62" rx="8"/><text x="54" y="135">V</text><text class="tm" x="54" y="157">-ičný, -ečný</text><rect class="a" x="98" y="110" width="80" height="62" rx="8"/><text x="138" y="135">VI</text><text class="tm" x="138" y="157">-ový</text><rect class="a" x="182" y="110" width="80" height="62" rx="8"/><text x="222" y="135">VII</text><text class="tm" x="222" y="157">-istý</text><rect class="a" x="266" y="110" width="80" height="62" rx="8"/><text x="306" y="135">VIII</text><text class="tm" x="306" y="157">-ičelý</text><text x="180" y="204">želez<tspan class="tb">itý</tspan> = Fe s oxidačním číslem III</text></svg>
+          <figcaption>Koncovka přídavného jména prozradí oxidační číslo. Těchto osm koncovek je základ celého názvosloví.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Oxidy</h3><p>Kyslík má oxidační číslo −II. V SO₂ jsou dva kyslíky, dohromady −IV. Síra má tedy IV: oxid siř<b>ičitý</b>.</p></article>
+        <article class="vyklad-karta"><h3>Halogenidy a sulfidy</h3><p>Fluor, chlor, brom a jod mají −I, síra v sulfidech −II. FeCl₃ je chlorid želez<b>itý</b>.</p></article>
+        <article class="vyklad-karta"><h3>Hydroxidy</h3><p>Skupina OH má náboj −I. Když je víc než jedna, patří do závorky: Ca(OH)₂ je hydroxid vápen<b>atý</b>.</p></article>
+        <article class="vyklad-karta"><h3>Kyslíkaté kyseliny</h3><p>Vodík má I, kyslík −II. V H₂SO₄ je 2 · I + S + 4 · (−II) = 0, síra má VI: kyselina sír<b>ová</b>.</p></article>
+      </div>
+      <aside class="zapamatuj">Koncovka určuje oxidační číslo a součet oxidačních čísel ve vzorci je nula. Kyslík má v oxidech −II.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: vzorec oxidu železitého</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Sestav vzorec oxidu železitého.</p>
+      <ol class="kroky">
+        <li><b>Oxid</b> je sloučenina s kyslíkem. Zapíšu značky: Fe O.</li>
+        <li>Koncovka <b>-itý</b> znamená oxidační číslo III. Kyslík má v oxidech −II.</li>
+        <li>Hledám nejmenší společný násobek čísel 3 a 2. Je to <b>6</b>.</li>
+        <li>Železa potřebuji 6 : 3 = <b>2</b> atomy, kyslíku 6 : 2 = <b>3</b> atomy.</li>
+        <li>Kontrola: 2 · 3 + 3 · (−2) = 0. Součet je nula.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Oxid železitý má vzorec Fe₂O₃.</p>
+    </div>
+  </details>
+
   <div class="rezimy" id="rezimy">
     <button data-rezim="uceni" data-faze="vyuka">Přehled (učení)</button>
     <button data-rezim="vzorec" class="active">Vzorec → název</button>

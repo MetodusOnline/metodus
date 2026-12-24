@@ -181,12 +181,13 @@ const SADY = {
     },
     {
       "q": "Jak vysvětluje teorie deskové tektoniky tvar kontinentů?",
-      "a": "dnešní pevniny vznikly rozpadem prakontinentu Pangea",
+      "a": "rozpadl se jeden prakontinent",
       "b": [
-        "kontinenty se nikdy nepohnuly z místa",
-        "pevniny vznikly dopadem velkého meteoritu",
-        "tvar pevnin je od vzniku Země stále stejný"
-      ]
+        "moře vymlelo pevninu do zálivů",
+        "tvar určily pády meteoritů",
+        "pevniny vznikly ze sopek"
+      ],
+      "proc": "Jmenoval se Pangea. Afrika a Jižní Amerika do sebe dodnes zapadají."
     },
     {
       "q": "Kde leží ohnivý kruh se sopkami a zemětřeseními?",
@@ -214,6 +215,46 @@ const SADY = {
         "druh minerálu s lesklými plochami",
         "kráter na vrcholu vyhaslé sopky"
       ]
+    },
+    {
+      "q": "Jak rychle se zhruba posouvají litosférické desky?",
+      "a": "několik centimetrů za rok",
+      "b": [
+        "několik metrů za den",
+        "několik kilometrů za rok",
+        "jeden milimetr za století"
+      ],
+      "proc": "Asi tak rychle, jak rostou nehty."
+    },
+    {
+      "q": "Jak vznikly Himálaje?",
+      "a": "srážkou dvou pevninských desek",
+      "b": [
+        "výlevy lávy na dně oceánu",
+        "navátím písku z pouště",
+        "tlakem ledovců z doby ledové"
+      ],
+      "proc": "Indie se zasouvá do Asie dodnes, a hory proto pořád rostou."
+    },
+    {
+      "q": "Který ostrov leží na hřbetu, kde se desky rozestupují?",
+      "a": "Island",
+      "b": [
+        "Madagaskar",
+        "Sicílie",
+        "Srí Lanka"
+      ],
+      "proc": "Trhlina mezi deskami je tam vidět na souši."
+    },
+    {
+      "q": "Co tvoří litosféru?",
+      "a": "zemská kůra a svrchní plášť",
+      "b": [
+        "tekuté vnější jádro",
+        "vzduch nad povrchem",
+        "všechna voda na Zemi"
+      ],
+      "proc": "Je rozlámaná na desky, které se pohybují po měkčí vrstvě pláště."
     }
   ],
   "kviz2": [
@@ -288,25 +329,66 @@ const SADY = {
         "zalitím kráteru velkým množstvím vody",
         "nijak, sopky se předpovídat nedají"
       ]
+    },
+    {
+      "q": "Čím se liší láva od magmatu?",
+      "a": "láva už vytekla na povrch",
+      "b": [
+        "láva je vždycky studená",
+        "láva je jen pod oceánem",
+        "láva neobsahuje horniny"
+      ],
+      "proc": "Pod povrchem magma, nad povrchem láva."
+    },
+    {
+      "q": "Která česká hora je zbytkem sopky?",
+      "a": "Říp",
+      "b": [
+        "Sněžka",
+        "Praděd",
+        "Lysá hora"
+      ],
+      "proc": "Sopečného původu jsou i Milešovka, Bezděz a Komorní hůrka."
+    },
+    {
+      "q": "Co zničilo roku 79 Pompeje?",
+      "a": "výbuch Vesuvu",
+      "b": [
+        "vlna tsunami",
+        "velký požár Říma",
+        "erupce Etny"
+      ],
+      "proc": "Popel město zasypal tak rychle, že se dochovaly i bochníky chleba v peci."
+    },
+    {
+      "q": "Proč vadí sopečný popel letadlům?",
+      "a": "může zastavit motory",
+      "b": [
+        "zapaluje jejich palivo",
+        "přitahuje je k zemi",
+        "ruší signál pilotů"
+      ],
+      "proc": "V motoru se roztaví a znovu ztuhne. Roku 2010 kvůli popelu z Islandu stála letadla v celé Evropě."
     }
   ],
   "kviz3": [
     {
       "q": "Jak vzniká zemětřesení?",
-      "a": "náhlým uvolněním napětí v horninách podél zlomu",
+      "a": "horniny se náhle posunou",
       "b": [
-        "prudkým deštěm, který podmáčí svahy",
-        "pohybem mraků a náhlou změnou tlaku",
-        "pomalým zvětráváním hornin na povrchu"
-      ]
+        "zemské jádro vybuchne",
+        "Měsíc přitáhne pevninu",
+        "země se zahřeje sluncem"
+      ],
+      "proc": "V horninách se podél zlomu dlouho hromadí napětí a pak se naráz uvolní."
     },
     {
       "q": "Co je epicentrum?",
-      "a": "místo na povrchu přímo nad ohniskem otřesu",
+      "a": "místo na povrchu nad ohniskem",
       "b": [
-        "střed Země přímo pod místem otřesu",
-        "nejhlubší bod zlomu uvnitř kůry",
-        "okraj desky, kde se otřes zastaví"
+        "místo v hloubce, kde otřes vznikl",
+        "místo s nejvyšší budovou",
+        "okraj zasaženého území"
       ]
     },
     {
@@ -320,30 +402,32 @@ const SADY = {
     },
     {
       "q": "Co je tsunami?",
-      "a": "vlna vyvolaná podmořským zemětřesením nebo sesuvem",
+      "a": "vlna po podmořském otřesu",
       "b": [
-        "silný vítr nad otevřeným mořem při bouři",
-        "teplý mořský proud podél pobřeží",
-        "pravidelný příliv způsobený Měsícem"
-      ]
+        "vlna způsobená silným větrem",
+        "pravidelný příliv při úplňku",
+        "proud teplé vody v oceánu"
+      ],
+      "proc": "Může ji vyvolat i sesuv do moře nebo výbuch sopky."
     },
     {
       "q": "Jak se stavějí domy v seizmických oblastech?",
-      "a": "pružně a s tlumiči, aby vydržely otřesy",
+      "a": "pružné, aby otřes vydržely",
       "b": [
-        "co nejtěžší, z masivního kamene",
-        "bez základů, přímo na povrchu",
-        "jen ze skla, aby byly lehké"
+        "co nejtěžší, z plných cihel",
+        "co nejvyšší, bez základů",
+        "zapuštěné celé pod zem"
       ]
     },
     {
       "q": "Co dělat při zemětřesení uvnitř budovy?",
-      "a": "schovat se pod pevný nábytek dál od oken",
+      "a": "schovat se pod pevný stůl",
       "b": [
-        "běžet k oknu a podívat se ven",
-        "rychle sjet výtahem do přízemí",
-        "vyběhnout na balkon pod širé nebe"
-      ]
+        "rychle seběhnout po schodech",
+        "postavit se k oknu",
+        "sjet výtahem do přízemí"
+      ],
+      "proc": "Drž se dál od oken a skříní. Ven jdi, až otřesy skončí."
     },
     {
       "q": "Proč jsou v Česku zemětřesení slabá?",
@@ -362,17 +446,58 @@ const SADY = {
         "zvuková vlna šířící se vzduchem",
         "světelný záblesk při bouřce"
       ]
+    },
+    {
+      "q": "O kolik víc energie uvolní zemětřesení o síle 7 než o síle 6?",
+      "a": "asi třicetkrát víc",
+      "b": [
+        "dvakrát víc",
+        "o šestinu víc",
+        "tisíckrát víc"
+      ],
+      "proc": "Stupnice magnituda není rovnoměrná, každý stupeň znamená asi 32krát víc energie."
+    },
+    {
+      "q": "Co je hypocentrum?",
+      "a": "místo v hloubce, kde otřes vznikl",
+      "b": [
+        "místo s největšími škodami",
+        "přístroj, který otřesy zapisuje",
+        "poslední slabý otřes"
+      ],
+      "proc": "Epicentrum leží přímo nad ním na povrchu."
+    },
+    {
+      "q": "Proč má někdy slabší zemětřesení víc obětí než silné?",
+      "a": "záleží na stavbách a osídlení",
+      "b": [
+        "slabé otřesy trvají celé dny",
+        "silné otřesy nikdo necítí",
+        "silná bývají jen v noci"
+      ],
+      "proc": "Nezabíjí samotný otřes, ale hlavně padající domy."
+    },
+    {
+      "q": "Stojíš na pláži a moře náhle ustoupí daleko od břehu. Co uděláš?",
+      "a": "běžím na vyvýšené místo",
+      "b": [
+        "sbírám mušle na dně",
+        "počkám u vody, až se vrátí",
+        "schovám se do sklepa"
+      ],
+      "proc": "Je to varování před tsunami, vlna může přijít za pár minut."
     }
   ],
   "kviz4": [
     {
       "q": "Co je zvětrávání?",
-      "a": "rozrušování hornin teplotou, vodou, ledem a organismy",
+      "a": "rozpad hornin na místě",
       "b": [
-        "tuhnutí magmatu hluboko pod povrchem Země",
-        "pohyb litosférických desek po astenosféře",
-        "vznik zemětřesení na okrajích desek"
-      ]
+        "odnášení písku větrem",
+        "tuhnutí lávy na povrchu",
+        "usazování bahna v jezeře"
+      ],
+      "proc": "Způsobuje ho střídání teplot, voda, led i kořeny rostlin."
     },
     {
       "q": "Jak působí mráz na horniny?",
@@ -385,12 +510,13 @@ const SADY = {
     },
     {
       "q": "Co je eroze?",
-      "a": "odnos zvětralého materiálu vodou, větrem nebo ledovcem",
+      "a": "odnášení materiálu",
       "b": [
-        "usazování jemného materiálu na dně jezer",
-        "tuhnutí lávy na povrchu po výbuchu sopky",
-        "vrásnění vrstev hornin bočním tlakem"
-      ]
+        "rozpad skály na místě",
+        "tuhnutí magmatu",
+        "stlačování vrstev"
+      ],
+      "proc": "Unáší ho voda, vítr nebo ledovec."
     },
     {
       "q": "Co vytvořilo skalní města v Českém ráji?",
@@ -412,30 +538,73 @@ const SADY = {
     },
     {
       "q": "Co je půda?",
-      "a": "svrchní vrstva vzniklá zvětráváním hornin a činností organismů",
+      "a": "úrodná vrstva z hornin a zbytků",
       "b": [
-        "jen rozdrcená hornina bez živých organismů v ní",
-        "usazenina, která vzniká jen na dně moří a jezer",
-        "druh minerálu, který se těží v hlubokých dolech"
-      ]
+        "každá pevná hornina na povrchu",
+        "ztuhlá láva promíchaná s vodou",
+        "písek nanesený větrem"
+      ],
+      "proc": "Vzniká zvětráváním a činností živých organismů, trvá to stovky let."
     },
     {
       "q": "Proč je vodní eroze na polích problém?",
-      "a": "odnáší úrodnou ornici, která vzniká stovky let",
+      "a": "odnáší úrodnou ornici",
       "b": [
-        "zvyšuje výnosy, protože přináší vodu",
-        "zpevňuje půdu a brání jejímu odnosu",
-        "na úrodu nemá žádný vliv"
-      ]
+        "přináší příliš mnoho živin",
+        "ochlazuje celé pole",
+        "pole pak zaroste lesem"
+      ],
+      "proc": "Vrstva ornice, kterou odnese jeden liják, vzniká desítky až stovky let."
     },
     {
       "q": "Co pomáhá proti erozi půdy?",
-      "a": "meze, remízky, vhodné plodiny a orba po vrstevnici",
+      "a": "meze a remízky",
       "b": [
-        "větší pole bez mezí, remízků a stromů",
-        "orba po spádnici, tedy dolů ze svahu",
-        "vykácení stromů a keřů na okrajích polí"
-      ]
+        "větší a rovnější pole",
+        "orba shora dolů po svahu",
+        "holá půda přes zimu"
+      ],
+      "proc": "Pomáhá i orba po vrstevnici a půda pokrytá rostlinami."
+    },
+    {
+      "q": "Jak rostou krápníky?",
+      "a": "z vody se vysráží vápenec",
+      "b": [
+        "voda v jeskyni zkamení mrazem",
+        "ztuhne v nich láva",
+        "vyrostou z kořenů stromů"
+      ],
+      "proc": "Přirostou zhruba o desetiny milimetru za rok, proto se jich nedotýkej."
+    },
+    {
+      "q": "Jak vznikají meandry řeky?",
+      "a": "voda podemílá jeden břeh",
+      "b": [
+        "lidé vykopali oblouky",
+        "řeku ohnul Měsíc",
+        "ohnul je ledovec"
+      ],
+      "proc": "Na vnějším břehu teče voda rychleji a odnáší ho, na vnitřním ukládá písek."
+    },
+    {
+      "q": "Co je říční delta?",
+      "a": "usazeniny v ústí řeky",
+      "b": [
+        "pramen řeky v horách",
+        "trhlina v ledovci",
+        "přesyp v poušti"
+      ],
+      "proc": "Řeka se u moře zpomalí a materiál klesne ke dnu. Známá je delta Nilu."
+    },
+    {
+      "q": "Který z těchto dějů je vnitřní geologický děj?",
+      "a": "vrásnění pohoří",
+      "b": [
+        "zvětrávání mrazem",
+        "odnos půdy větrem",
+        "ukládání písku řekou"
+      ],
+      "proc": "Vnitřní děje pohání teplo z nitra Země, vnější hlavně Slunce a voda."
     }
   ]
 };
@@ -446,6 +615,7 @@ const NAPOVEDY = {
   "kviz4": "Vnější děje pohání voda, vítr, led a teplotní změny."
 };
 
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function kviz(klic) {
   const p = $('plocha');
   const u = Uloha.nahodne(SADY[klic]);
@@ -456,7 +626,7 @@ function kviz(klic) {
     kam: p, odezva,
     moznosti: Uloha.zamichej([u.a, ...u.b]).map(t => ({ klic: t, popis: t })),
     spravnyKlic: u.a,
-    zpravaOk: `✅ ${u.a}` + (u.proc ? ` – ${u.proc}` : ''),
+    zpravaOk: `✅ ${velke(u.a)}${/[.!?“]$/.test(u.a) ? "" : "."}` + (u.proc ? ` ${u.proc}` : ''),
     zpravaChyba: NAPOVEDY[klic],
     poSpravne: skore.vyhodnot,
     dalsi: novaUloha,

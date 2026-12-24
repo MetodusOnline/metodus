@@ -138,8 +138,8 @@ const SADY = {
       "q": "Co značí koncovka -yn?",
       "a": "trojnou vazbu mezi uhlíky",
       "b": [
-        "jednoduchou vazbu",
-        "dvojnou vazbu",
+        "dvojnou vazbu mezi uhlíky",
+        "jen jednoduché vazby",
         "přítomnost kyslíku"
       ]
     },
@@ -154,12 +154,13 @@ const SADY = {
     },
     {
       "q": "Jak se jmenuje nejjednodušší alkyn?",
-      "a": "ethyn (acetylen)",
+      "a": "ethyn",
       "b": [
         "ethen",
         "ethan",
-        "methan"
-      ]
+        "propan"
+      ],
+      "proc": "Běžně se mu říká acetylen."
     },
     {
       "q": "Který uhlovodík je aromatický?",
@@ -169,7 +170,47 @@ const SADY = {
         "ethen",
         "butan"
       ],
-      "proc": "má šestičlenný kruh, v němž jsou elektrony dvojných vazeb rozprostřené (delokalizované) po celém kruhu – všechny vazby jsou stejné; střídání jednoduchých a dvojných vazeb ve vzorci je jen zjednodušený zápis"
+      "proc": "Má šestičlenný kruh, v němž jsou elektrony dvojných vazeb rozprostřené (delokalizované) po celém kruhu – všechny vazby jsou stejné; střídání jednoduchých a dvojných vazeb ve vzorci je jen zjednodušený zápis."
+    },
+    {
+      "q": "Jaký vzorec má propan?",
+      "a": "C₃H₈",
+      "b": [
+        "C₃H₆",
+        "C₂H₆",
+        "C₄H₁₀"
+      ],
+      "proc": "Alkany mají vzorec CₙH₂ₙ₊₂, pro n = 3 vyjde osm vodíků."
+    },
+    {
+      "q": "Alkan má v molekule 5 atomů uhlíku. Kolik má atomů vodíku?",
+      "a": "12",
+      "b": [
+        "10",
+        "8",
+        "5"
+      ],
+      "proc": "2 · 5 + 2 = 12. Je to pentan."
+    },
+    {
+      "q": "Co značí koncovka -en?",
+      "a": "dvojnou vazbu mezi uhlíky",
+      "b": [
+        "trojnou vazbu mezi uhlíky",
+        "jen jednoduché vazby",
+        "skupinu −OH"
+      ],
+      "proc": "Ethen má dvojnou vazbu, ethyn trojnou, ethan jednoduchou."
+    },
+    {
+      "q": "Jak se jmenuje alkan s osmi atomy uhlíku?",
+      "a": "oktan",
+      "b": [
+        "heptan",
+        "nonan",
+        "hexan"
+      ],
+      "proc": "Z jeho jména vzniklo i oktanové číslo benzinu."
     }
   ],
   "kviz2": [
@@ -184,39 +225,42 @@ const SADY = {
     },
     {
       "q": "Co znamená „nasycený uhlovodík“?",
-      "a": "obsahuje jen jednoduché vazby, další atomy vodíku už nepřijme",
+      "a": "má jen jednoduché vazby",
       "b": [
+        "má aspoň jednu dvojnou vazbu",
         "je rozpuštěný ve vodě",
-        "obsahuje kyslík",
-        "je v kapalném stavu"
-      ]
+        "obsahuje navíc kyslík"
+      ],
+      "proc": "Další atomy vodíku už nepřijme."
     },
     {
       "q": "Která skupina uhlovodíků snadno reaguje adicí?",
-      "a": "alkeny a alkyny – mají násobnou vazbu",
+      "a": "alkeny a alkyny",
       "b": [
         "alkany",
         "aromáty vždy",
         "žádná"
-      ]
+      ],
+      "proc": "Mají násobnou vazbu."
     },
     {
       "q": "Jaký je rozdíl mezi ethanem a ethenem?",
-      "a": "ethen má mezi uhlíky dvojnou vazbu",
+      "a": "ethen má dvojnou vazbu",
       "b": [
-        "ethen má více uhlíků",
+        "ethen má o uhlík víc",
         "ethan obsahuje kyslík",
-        "jsou to stejné látky"
+        "ethan má trojnou vazbu"
       ]
     },
     {
       "q": "Proč se alkany označují jako málo reaktivní?",
-      "a": "mají pevné jednoduché vazby a nemají volná místa pro adici",
+      "a": "nemají násobné vazby",
       "b": [
-        "jsou těžké",
-        "jsou kapalné",
-        "nehoří"
-      ]
+        "mají příliš těžké molekuly",
+        "nedokážou hořet",
+        "obsahují hodně vody"
+      ],
+      "proc": "Jednoduché vazby jsou pevné a adice na nich neproběhne."
     },
     {
       "q": "Co vzniká dokonalým spalováním uhlovodíku?",
@@ -229,49 +273,91 @@ const SADY = {
     },
     {
       "q": "Co vzniká při nedokonalém spalování?",
-      "a": "oxid uhelnatý a saze – proto je nutné větrat",
+      "a": "oxid uhelnatý a saze",
       "b": [
-        "jen voda",
-        "kyslík",
-        "dusík"
-      ]
+        "jen čistá vodní pára",
+        "čistý kyslík",
+        "dusík a vodík"
+      ],
+      "proc": "Oxid uhelnatý je jedovatý, proto je nutné větrat."
     },
     {
       "q": "Co je polymerace?",
-      "a": "spojení mnoha molekul s dvojnou vazbou do dlouhého řetězce",
+      "a": "spojení malých molekul do řetězce",
       "b": [
-        "rozklad plastů",
-        "destilace ropy",
-        "hoření"
-      ]
+        "rozklad řetězce na malé molekuly",
+        "dělení ropy podle teploty varu",
+        "slučování látky s kyslíkem"
+      ],
+      "proc": "Molekuly se spojují díky dvojné vazbě."
+    },
+    {
+      "q": "Jak pokusem poznáš ethen od ethanu?",
+      "a": "ethen odbarví bromovou vodu",
+      "b": [
+        "ethan odbarví bromovou vodu",
+        "ethen na vzduchu zčervená",
+        "ethan se ve vodě vysráží"
+      ],
+      "proc": "Brom se naváže na dvojnou vazbu, a tu ethan nemá."
+    },
+    {
+      "q": "Kolik vazeb tvoří atom uhlíku v uhlovodících?",
+      "a": "čtyři",
+      "b": [
+        "dvě",
+        "tři",
+        "šest"
+      ],
+      "proc": "Dvojná vazba se počítá za dvě, trojná za tři."
+    },
+    {
+      "q": "Z čeho se vyrábí polyethylen?",
+      "a": "z ethenu",
+      "b": [
+        "z methanu",
+        "z ethanolu",
+        "z benzenu"
+      ],
+      "proc": "Tisíce molekul ethenu se spojí do řetězce, dvojná vazba přitom zanikne."
+    },
+    {
+      "q": "Co jsou izomery?",
+      "a": "látky se stejným vzorcem a jinou stavbou",
+      "b": [
+        "směsi dvou různých plynů",
+        "atomy s různým počtem neutronů",
+        "uhlovodíky s lichým počtem uhlíků"
+      ],
+      "proc": "Butan i 2-methylpropan mají vzorec C₄H₁₀."
     }
   ],
   "kviz3": [
     {
       "q": "Jak se ropa zpracovává na jednotlivé frakce?",
-      "a": "frakční destilací podle teploty varu",
+      "a": "destilací podle teploty varu",
       "b": [
-        "filtrací",
-        "krystalizací",
-        "magnetickou separací"
+        "filtrací přes jemný písek",
+        "usazováním ve velkých nádržích",
+        "elektrolýzou při vysokém napětí"
       ]
     },
     {
       "q": "Která frakce má nejnižší teplotu varu?",
       "a": "plyny a benzin",
       "b": [
-        "asfalt",
-        "mazut",
-        "oleje"
+        "motorová nafta",
+        "mazací oleje",
+        "mazut a asfalt"
       ]
     },
     {
       "q": "K čemu slouží nafta?",
-      "a": "jako palivo pro vznětové motory",
+      "a": "jako palivo vznětových motorů",
       "b": [
-        "k výrobě skla",
-        "k výrobě papíru",
-        "k barvení textilu"
+        "jako palivo zážehových motorů",
+        "jako náplň do zapalovačů",
+        "jako surovina na výrobu skla"
       ]
     },
     {
@@ -285,30 +371,32 @@ const SADY = {
     },
     {
       "q": "Proč se do propan-butanových lahví přidává zapáchající látka?",
-      "a": "aby byl únik plynu poznat čichem",
+      "a": "aby se únik poznal čichem",
       "b": [
-        "aby plyn lépe hořel",
-        "kvůli barvě plamene",
-        "aby se plyn stlačil"
+        "aby plyn hořel vyšší teplotou",
+        "aby plyn v lahvi nezmrzl",
+        "aby měl plamen modrou barvu"
       ]
     },
     {
       "q": "Co je krakování?",
-      "a": "štěpení dlouhých uhlovodíků na kratší a hodnotnější",
+      "a": "štěpení dlouhých molekul na kratší",
       "b": [
-        "spojování molekul",
-        "destilace vody",
-        "chlazení ropy"
-      ]
+        "spojování krátkých molekul v dlouhé",
+        "čištění ropy od písku a vody",
+        "přeprava ropy potrubím"
+      ],
+      "proc": "Získá se tak víc benzinu."
     },
     {
       "q": "Proč jsou ropa a uhlí neobnovitelné zdroje?",
-      "a": "vznikaly miliony let a spotřebováváme je mnohem rychleji",
+      "a": "spotřebujeme je rychleji, než vznikají",
       "b": [
-        "jsou drahé",
-        "nedají se těžit",
-        "obnovují se každý rok"
-      ]
+        "dají se těžit jen na jediném místě",
+        "po spálení se už nedají skladovat",
+        "příroda je vytvoří za sto let"
+      ],
+      "proc": "Vznikaly miliony let."
     },
     {
       "q": "Co je ekologickým rizikem přepravy ropy?",
@@ -318,17 +406,58 @@ const SADY = {
         "zvýšení salinity",
         "ochlazení vody"
       ]
+    },
+    {
+      "q": "Co udává oktanové číslo benzinu?",
+      "a": "odolnost proti samozápalu",
+      "b": [
+        "počet uhlíků v molekule",
+        "energii v jednom litru",
+        "teplotu tuhnutí"
+      ],
+      "proc": "Benzin se v motoru nesmí vznítit dřív, než přeskočí jiskra."
+    },
+    {
+      "q": "Proč se hořící benzin nesmí hasit vodou?",
+      "a": "plave na vodě a oheň se rozšíří",
+      "b": [
+        "voda se od něj hned vypaří",
+        "voda ho změní na zemní plyn",
+        "voda s benzinem ztuhne"
+      ],
+      "proc": "Použij pěnový nebo práškový hasicí přístroj."
+    },
+    {
+      "q": "Co zůstane při destilaci ropy dole v koloně?",
+      "a": "mazut",
+      "b": [
+        "benzin",
+        "petrolej",
+        "propan a butan"
+      ],
+      "proc": "Z mazutu se dál získávají oleje a asfalt."
+    },
+    {
+      "q": "Na jaké palivo létají dopravní letadla?",
+      "a": "na petrolej",
+      "b": [
+        "na motorovou naftu",
+        "na zemní plyn",
+        "na lehký topný olej"
+      ],
+      "proc": "Letecký petrolej tuhne až hluboko pod nulou, ve výšce bývá i −55 °C."
     }
   ],
   "kviz4": [
     {
       "q": "Z čeho se vyrábějí běžné plasty?",
-      "a": "z uhlovodíků získaných z ropy",
+      "a": "z ropy",
       "b": [
         "z písku",
-        "ze dřeva vždy",
-        "z kovů"
-      ]
+        "z vápence",
+        "z železné rudy"
+      ],
+      "proc": "Ropa dodá uhlovodíky, ze kterých se skládají řetězce plastů."
     },
     {
       "q": "Který uhlovodík se používá jako palivo v zapalovačích?",
@@ -341,57 +470,102 @@ const SADY = {
     },
     {
       "q": "Kde se používá acetylen (ethyn)?",
-      "a": "při svařování a řezání kovů",
+      "a": "při svařování kovů",
       "b": [
-        "v chladničkách",
-        "jako hnojivo",
-        "k barvení skla"
-      ]
+        "při chlazení potravin",
+        "při hnojení polí",
+        "při barvení skla"
+      ],
+      "proc": "Plamen acetylenu s kyslíkem má přes 3 000 °C."
     },
     {
       "q": "Proč je oxid uhelnatý nebezpečný?",
-      "a": "je bez zápachu a blokuje přenos kyslíku v krvi",
+      "a": "brání krvi přenášet kyslík",
       "b": [
-        "je výbušný",
-        "leptá kůži",
-        "je radioaktivní"
-      ]
+        "leptá kůži i oči",
+        "je silně radioaktivní",
+        "zapáchá a dráždí ke kašli"
+      ],
+      "proc": "Není cítit ani vidět, proto ho odhalí jen detektor."
     },
     {
       "q": "Co je bioplyn?",
-      "a": "směs vznikající rozkladem organických zbytků, obsahuje methan",
+      "a": "plyn z rozkládajících se zbytků",
       "b": [
-        "zkapalněná ropa",
-        "druh benzinu",
-        "vodní pára"
-      ]
+        "plyn vyrobený z černého uhlí",
+        "benzin s přídavkem rostlin",
+        "vodní pára z teplé půdy"
+      ],
+      "proc": "Obsahuje hlavně methan."
     },
     {
       "q": "Jak methan působí v atmosféře?",
-      "a": "je silným skleníkovým plynem",
+      "a": "silně zesiluje skleníkový efekt",
       "b": [
-        "ochlazuje planetu",
-        "nemá žádný vliv",
-        "ničí ozon jako jediný"
+        "ochlazuje celou planetu",
+        "rozkládá vodní páru",
+        "nemá na teplotu žádný vliv"
       ]
     },
     {
       "q": "Proč se doporučuje omezit jednorázové plasty?",
-      "a": "vyrábějí se z ropy a v přírodě se rozkládají velmi dlouho",
+      "a": "v přírodě vydrží velmi dlouho",
       "b": [
-        "jsou drahé na výrobu",
-        "jsou těžké",
-        "nedají se recyklovat vůbec"
-      ]
+        "rozpustí se už v dešti",
+        "jsou těžší než sklo",
+        "nedají se vůbec recyklovat"
+      ],
+      "proc": "A vyrábějí se z ropy, která se neobnovuje."
     },
     {
       "q": "Co je PET?",
-      "a": "plast používaný na lahve, dobře recyklovatelný",
+      "a": "plast na nápojové lahve",
       "b": [
-        "druh paliva",
-        "kyselina",
-        "kov"
-      ]
+        "plast na vodovodní trubky",
+        "hliníková slitina na plechovky",
+        "palivo do zapalovačů"
+      ],
+      "proc": "Dá se dobře recyklovat."
+    },
+    {
+      "q": "Cítíš doma plyn. Co uděláš?",
+      "a": "nezapnu světlo, otevřu okno a odejdu",
+      "b": [
+        "rozsvítím a hledám, odkud uniká",
+        "zapnu nad sporákem odsavač par",
+        "zkusím únik najít zapalovačem"
+      ],
+      "proc": "Vypínač může zajiskřit. Až zvenku volej pohotovost 1239."
+    },
+    {
+      "q": "Proč se propan-butanová lahev nesmí skladovat ve sklepě?",
+      "a": "uniklý plyn se drží dole",
+      "b": [
+        "ve sklepě by zmrzla",
+        "ve tmě plyn zkapalní",
+        "plyn by stoupal do bytů"
+      ],
+      "proc": "Propan i butan jsou těžší než vzduch, takže se u podlahy nahromadí výbušná směs."
+    },
+    {
+      "q": "Z čeho je běžná svíčka?",
+      "a": "z parafínu",
+      "b": [
+        "ze škrobu",
+        "z mýdla",
+        "z asfaltu"
+      ],
+      "proc": "Parafín je směs pevných alkanů z ropy. Dřív se svíčky dělaly z loje a včelího vosku."
+    },
+    {
+      "q": "Jak dlouho se PET lahev v přírodě zhruba rozpadá?",
+      "a": "stovky let",
+      "b": [
+        "několik týdnů",
+        "asi jeden rok",
+        "asi deset let"
+      ],
+      "proc": "Navíc nezmizí úplně, rozpadne se na mikroplasty."
     }
   ]
 };
@@ -402,6 +576,7 @@ const NAPOVEDY = {
   "kviz4": "Přemýšlej, kde se s uhlovodíky setkáváš doma i venku."
 };
 
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function kviz(klic) {
   const p = $('plocha');
   const u = Uloha.nahodne(SADY[klic]);
@@ -412,7 +587,7 @@ function kviz(klic) {
     kam: p, odezva,
     moznosti: Uloha.zamichej([u.a, ...u.b]).map(t => ({ klic: t, popis: t })),
     spravnyKlic: u.a,
-    zpravaOk: `✅ ${u.a}` + (u.proc ? ` – ${u.proc}` : ''),
+    zpravaOk: `✅ ${velke(u.a)}${/[.!?“]$/.test(u.a) ? "" : "."}` + (u.proc ? ` ${u.proc}` : ''),
     zpravaChyba: NAPOVEDY[klic],
     poSpravne: skore.vyhodnot,
     dalsi: novaUloha,

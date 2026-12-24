@@ -23,6 +23,8 @@
     .druh { display: block; font-size: var(--pismo-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
     .situace { font-size: var(--pismo-l); font-weight: 600; line-height: 1.45; max-width: 640px; overflow-wrap: anywhere; }
     .situace.kratka { font-size: var(--pismo-xl); }
+    /* na mobilu celý čtverec: výřez by schoval to hlavní (petardu, ohniště) dole v obrázku */
+    @media (max-width: 620px) { .situace-s-obrazem .situace-obr { width: 210px; height: auto; justify-self: center; } }
     .moznosti button { max-width: 100%; white-space: normal; }
     .moznosti.dlouhe { flex-direction: column; align-items: stretch; width: min(640px, 100%); }
     .moznosti.dlouhe button { max-width: none; }
@@ -336,6 +338,7 @@ const BANKY = {
  "pozar": [
   {
    "t": "Na pánvi začal hořet olej. Co se smí udělat?",
+   "obr": ["pozar-olej", "Z pánve na sporáku šlehají plameny, chlapec stojí ve dveřích."],
    "s": "přikrýt pánev pokličkou",
    "p": "Bez vzduchu oheň zhasne. Ty hned zavolej dospělého.",
    "ch": [
@@ -351,6 +354,7 @@ const BANKY = {
   },
   {
    "t": "V místnosti je hustý kouř. Jak se dostaneš ven?",
+   "obr": ["pozar-kour", "Chodba bytu plná šedého kouře, na konci jsou otevřené dveře."],
    "s": "po čtyřech, nízko u země",
    "p": "U podlahy je nejčistší vzduch. Kouř stoupá nahoru.",
    "ch": [
@@ -366,6 +370,7 @@ const BANKY = {
   },
   {
    "t": "Ve škole zní požární poplach. Co uděláš s taškou?",
+   "obr": ["pozar-skola", "Děti vstávají z lavic, paní učitelka je volá ke dveřím."],
    "s": "nechám ji ve třídě",
    "p": "Věci se dají nahradit, zdržení může být nebezpečné.",
    "ch": [
@@ -441,6 +446,7 @@ const BANKY = {
   },
   {
    "t": "Na zemi leží petarda, která nevybuchla. Co s ní?",
+   "obr": ["pozar-petarda", "Na zasněženém chodníku leží červená petarda."],
    "s": "nesahám na ni a řeknu to dospělému",
    "p": "Může vybuchnout i později.",
    "ch": [
@@ -456,6 +462,7 @@ const BANKY = {
   },
   {
    "t": "Odcházíte od táboráku. Kdy je opravdu uhašený?",
+   "obr": ["pozar-ohniste", "Táta s dětmi balí batohy, v ohništi ještě žhnou uhlíky."],
    "s": "když je zalitý, rozhrabaný a studený",
    "p": "Pod popelem může žhnout ještě dlouho.",
    "ch": [
@@ -1099,7 +1106,7 @@ function komu() {
 const zBanky = (jmeno, druh) => () => {
   const q = lizni(jmeno, BANKY[jmeno]);
   return {
-    druh, text: q.t, trida: 'dlouhe',
+    druh, text: q.t, obr: q.obr, trida: 'dlouhe',
     moznosti: Uloha.zamichej([{ klic: 's', popis: q.s }, ...q.ch.map((c, i) => ({ klic: 'c' + i, popis: c[0] }))]),
     spravny: 's', ok: `✅ ${velke(q.s)}. ${q.p}`,
     chyby: Object.fromEntries(q.ch.map((c, i) => ['c' + i, c[1]])),
@@ -1115,8 +1122,11 @@ const GENERATORY = { komu, hovor, pozar, udalosti, cizi };
 /* ---- zobrazení ------------------------------------------------------------------ */
 function poloz(q) {
   const p = $('plocha');
+  const text = `<div class="situace${q.kratka ? ' kratka' : ''}">${pevne(q.text)}</div>`;
+  // obrázek jen ukazuje situaci, správnou odpověď v něm být nesmí
+  const situace = q.obr ? `<div class="situace-s-obrazem"><img class="situace-obr" src="img/prv/${q.obr[0]}.webp" alt="${q.obr[1]}" width="570" height="570" decoding="async">${text}</div>` : text;
   p.innerHTML = `<div class="karta"><span class="druh">${q.druh}</span>
-    <div class="situace${q.kratka ? ' kratka' : ''}">${pevne(q.text)}</div>${q.extra || ''}</div>`;
+    ${situace}${q.extra || ''}</div>`;
   const odezva = document.createElement('div');
   odezva.className = 'odezva';
   Uloha.vyber({

@@ -12,6 +12,8 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
   <link rel="stylesheet" href="../kresby.css">
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
@@ -137,6 +139,31 @@
 <body>
   <h1>Jaderná energie</h1>
   <p class="podtitul">Štěpení jader, poločas rozpadu, jaderná elektrárna a bezpečnost.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Odkud se bere jaderná energie</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Jádro atomu drží pohromadě obrovské síly. Když se těžké jádro <b>uranu 235</b> po zásahu neutronem rozštěpí, část jeho energie se uvolní. Rozštěpením jednoho gramu uranu 235 se získá zhruba tolik energie jako spálením tří tun černého uhlí.</p>
+          <p>Při štěpení navíc vyletí dva až tři další neutrony. Ty mohou rozštěpit další jádra a ta zase další. Tomu se říká <b>řetězová reakce</b>.</p>
+          <figure class="vyklad-siroky"><img src="img/f/f9-jaderna-siroky.webp" alt="Jaderná elektrárna s chladicími věžemi, před ní pole a rybník." width="1200" height="371" loading="lazy" decoding="async"><figcaption>Z chladicích věží nejde kouř. Je to pára a drobné kapky vody.</figcaption></figure>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Neutron narazí do jádra uranu 235, jádro se rozštěpí na dvě menší jádra a uvolní další neutrony a energii."><circle class="p" cx="28" cy="100" r="7"/><text class="tm" x="28" y="126">neutron</text><path class="c" d="M42 100H66M59 95L66 100L59 105"/><circle class="b" cx="108" cy="100" r="34"/><text x="108" y="105">U-235</text><path class="c" d="M150 100H176M169 95L176 100L169 105"/><circle class="a" cx="222" cy="58" r="23"/><circle class="a" cx="222" cy="146" r="25"/><text x="222" y="63">jádro</text><text x="222" y="151">jádro</text><path class="c ten" d="M196 100L275 74"/><circle class="p" cx="284" cy="74" r="7"/><path class="c ten" d="M196 100L289 102"/><circle class="p" cx="298" cy="102" r="7"/><path class="c ten" d="M196 100L275 130"/><circle class="p" cx="284" cy="130" r="7"/><text class="tm" x="300" y="58">nové</text><text class="tm" x="312" y="160">neutrony</text><text class="tb" x="180" y="204">a k tomu velké množství energie</text></svg>
+          <figcaption>Uvolní se dva až tři nové neutrony. Každý z nich může rozštěpit další jádro.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Řízená reakce</h3><p>V reaktoru má z každého štěpení vyvolat další štěpení v průměru jeden neutron. Přebytečné pohlcují <b>regulační tyče</b>.</p></article>
+        <article class="vyklad-karta"><h3>Moderátor</h3><p>Rychlé neutrony se musí zpomalit, jinak uran 235 štěpí špatně. V našich elektrárnách je zpomaluje voda.</p></article>
+        <article class="vyklad-karta"><h3>Od reaktoru k zásuvce</h3><p>Teplo z reaktoru vyrobí páru, pára roztočí <b>turbínu</b> a ta <b>generátor</b>. Druhá část je stejná jako v uhelné elektrárně.</p></article>
+        <article class="vyklad-karta"><h3>Poločas přeměny</h3><p>Doba, za kterou se přemění polovina jader. Po dvou poločasech zbývá čtvrtina, po třech osmina.</p></article>
+      </div>
+      <p>Elektrárna při provozu nevypouští kouř ani oxid uhličitý, z chladicích věží stoupá vodní pára. Zůstává po ní ale <b>vyhořelé palivo</b>, které se musí bezpečně uložit na velmi dlouhou dobu.</p>
+      <aside class="zapamatuj">Štěpením těžkých jader se uvolňuje energie a nové neutrony. Reaktor udržuje řetězovou reakci pod kontrolou regulačními tyčemi.</aside>
+    </div>
+  </details>
 
   <div class="rezimy" id="rezimy" role="group" aria-label="Výukové režimy">
     <button data-rezim="dej" data-faze="ukazka" class="active">Štěpení krok za krokem</button>

@@ -11,6 +11,8 @@
   <meta property="og:description" content="Punnettův čtverec: Křížení jednoho znaku (monohybridismus). Zadej genotypy rodičů – jedna dominantní (velké písmeno) a jedna recesivní alela (malé). Např. Aa × Aa. Interaktivní lekce – Přírodopis, 9. ročník.">
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
@@ -70,6 +72,45 @@
 <body>
   <h1>Punnettův čtverec</h1>
   <p class="podtitul">Křížení jednoho znaku (monohybridismus). Zadej genotypy rodičů – jedna dominantní (velké písmeno) a jedna recesivní alela (malé). Např. <b>Aa × Aa</b>.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Jak se dědí jeden znak</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Vlohu pro znak nese <b>gen</b>. Každý člověk, morče i hrách má od každého genu dvě kopie, jednu od každého rodiče. Kopie se mohou lišit a jejich podobám se říká <b>alely</b>.</p>
+          <p>Do pohlavní buňky přejde z dvojice jen <b>jedna</b> alela a je věcí náhody která. Punnettův čtverec je tabulka, ve které vidíš všechny možnosti, jak se alely rodičů mohou sejít.</p>
+          <figure class="vyklad-siroky"><img src="img/pr/punnett-siroky.webp" alt="Řeholník v brýlích zkoumá v klášterní zahradě kvetoucí hrách." width="1200" height="370" loading="lazy" decoding="async"><figcaption>Gregor Mendel objevil pravidla dědičnosti na hrachu v Brně.</figcaption></figure>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Punnettův čtverec pro křížení Aa a Aa. V polích jsou genotypy AA, Aa, Aa a aa."><text class="ta" x="127" y="40">A</text><text class="tb" x="80" y="88">A</text><text class="ta" x="189" y="40">a</text><text class="tb" x="80" y="150">a</text><rect class="a" x="96" y="52" width="62" height="62"/><text x="127" y="88">AA</text><rect class="a" x="158" y="52" width="62" height="62"/><text x="189" y="88">Aa</text><rect class="a" x="96" y="114" width="62" height="62"/><text x="127" y="150">Aa</text><rect class="bez" x="158" y="114" width="62" height="62"/><text x="189" y="150">aa</text><text class="tm" x="158" y="20">rodič Aa</text><text class="tm" x="44" y="118">rodič</text><text class="tm" x="44" y="134">Aa</text><text class="l" x="238" y="82">1 AA, 2 Aa, 1 aa</text><text class="l ta" x="238" y="112">znak A: 3 ze 4</text><text class="l" x="238" y="136">znak a: 1 ze 4</text><text class="tm" x="180" y="204">každý rodič předá jednu alelu</text></svg>
+          <figcaption>V každém poli se spojí alela ze sloupce s alelou z řádku. Vybarvená pole mají dominantní znak.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Dominantní a recesivní</h3><p>Dominantní alela A se projeví vždy. Recesivní a jen tehdy, když jsou obě alely stejné: aa.</p></article>
+        <article class="vyklad-karta"><h3>Genotyp a fenotyp</h3><p><b>Genotyp</b> je dvojice alel (Aa). <b>Fenotyp</b> je to, co je vidět, třeba žlutá barva semen.</p></article>
+        <article class="vyklad-karta"><h3>Homozygot, heterozygot</h3><p>Homozygot má alely stejné (AA nebo aa), heterozygot různé (Aa).</p></article>
+        <article class="vyklad-karta"><h3>Poměry, které se opakují</h3><p>Aa × Aa dává 3 : 1. Aa × aa dává 1 : 1. AA × aa má všechny potomky Aa.</p></article>
+      </div>
+      <p>Poměr je <b>pravděpodobnost</b>, ne záruka. Ze čtyř potomků mohou mít recesivní znak dva nebo žádný. Čím víc potomků, tím blíž k poměru se dostaneš.</p>
+      <aside class="zapamatuj">Každý rodič předá jednu alelu z dvojice. Recesivní znak se projeví jen u potomka aa.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: křížení Aa × aa</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Černé morče má genotyp Bb, hnědé bb. Alela B pro černou srst je dominantní. Jaké barvy mohou mít mláďata?</p>
+      <ol class="kroky">
+        <li>Zapíšu alely, které mohou rodiče předat: černé morče <b>B nebo b</b>, hnědé vždycky <b>b</b>.</li>
+        <li>Vyplním čtverec: B s b dá <b>Bb</b>, b s b dá <b>bb</b>. Každá možnost je v tabulce dvakrát.</li>
+        <li>Určím vzhled: Bb je černé, protože B je dominantní. bb je hnědé.</li>
+        <li>Dvě pole ze čtyř jsou Bb a dvě bb. Poměr je <b>1 : 1</b>.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Každé mládě má poloviční šanci být černé a poloviční být hnědé.</p>
+    </div>
+  </details>
 
   <section class="panel fenotypy" aria-labelledby="fenotypNadpis">
     <h2 id="fenotypNadpis">Vyber sledovaný znak</h2>

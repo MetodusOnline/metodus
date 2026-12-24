@@ -266,10 +266,11 @@ const KVIZ1 = [
     "q": "Ve které oblasti žije nejvíc lidí?",
     "a": "v jižní a východní Asii",
     "b": [
-      "v Africe",
+      "v severní Africe",
       "v Jižní Americe",
-      "v Austrálii"
-    ]
+      "v západní Evropě"
+    ],
+    "proc": "Jen v Indii a Číně žije víc než třetina lidstva."
   },
   {
     "q": "Co je hustota zalidnění?",
@@ -282,39 +283,41 @@ const KVIZ1 = [
   },
   {
     "q": "Co ukazuje věková pyramida rozvojové země?",
-    "a": "široký základ – hodně dětí a mladých lidí",
+    "a": "široký základ",
     "b": [
       "úzký základ a širokou špičku",
       "stejné zastoupení všech skupin",
       "převahu seniorů"
-    ]
+    ],
+    "proc": "Hodně dětí a mladých lidí."
   },
   {
     "q": "Co je přirozený přírůstek?",
-    "a": "rozdíl mezi počtem narozených a zemřelých",
+    "a": "narození minus zemřelí",
     "b": [
-      "počet přistěhovalců",
-      "počet obyvatel měst",
-      "rozdíl mezi muži a ženami"
+      "přistěhovalí minus vystěhovalí",
+      "narození plus přistěhovalí",
+      "muži minus ženy"
     ]
   },
   {
     "q": "Proč obyvatelstvo Evropy stárne?",
-    "a": "rodí se méně dětí a lidé se dožívají vyššího věku",
+    "a": "rodí se málo dětí a žijeme déle",
     "b": [
-      "lidé se stěhují do Asie",
-      "roste úmrtnost dětí",
-      "zvyšuje se porodnost"
+      "mladí lidé umírají na nemoci",
+      "staří lidé se sem stěhují",
+      "děti se počítají až od 18 let"
     ]
   },
   {
     "q": "Které oblasti jsou téměř neosídlené?",
-    "a": "pouště, polární oblasti a vysokohorské oblasti",
+    "a": "pouště a polární oblasti",
     "b": [
-      "nížiny u řek",
-      "pobřeží moří",
-      "mírné pásmo"
-    ]
+      "říční nížiny",
+      "mořská pobřeží",
+      "okolí velkých měst"
+    ],
+    "proc": "Málo lidí žije i vysoko v horách."
   },
   {
     "q": "Co je gramotnost?",
@@ -324,61 +327,113 @@ const KVIZ1 = [
       "podíl obyvatel ve městech",
       "délka života"
     ]
+  },
+  {
+    "q": "Která země má dnes nejvíc obyvatel?",
+    "a": "Indie",
+    "b": [
+      "Čína",
+      "Rusko",
+      "Spojené státy"
+    ],
+    "proc": "Čínu předstihla roku 2023, obě mají přes 1,4 miliardy lidí."
+  },
+  {
+    "q": "V zemi se za rok narodí 100 tisíc lidí a zemře 110 tisíc. Jaký je přirozený přírůstek?",
+    "a": "−10 tisíc",
+    "b": [
+      "+10 tisíc",
+      "+210 tisíc",
+      "−110 tisíc"
+    ],
+    "proc": "100 − 110 = −10. Záporný přírůstek znamená úbytek."
+  },
+  {
+    "q": "Proč se ve vyspělých zemích rodí méně dětí?",
+    "a": "lidé mají děti později a méně",
+    "b": [
+      "zákony počet dětí omezují",
+      "chybí tam porodnice",
+      "děti se nezapisují do statistik"
+    ],
+    "proc": "Studují déle, řeší bydlení a práci a vědí, že děti s velkou jistotou přežijí."
+  },
+  {
+    "q": "Ve které zemi žije na kilometru čtverečním nejméně lidí?",
+    "a": "v Mongolsku",
+    "b": [
+      "v Bangladéši",
+      "v Nizozemsku",
+      "v Japonsku"
+    ],
+    "proc": "V Mongolsku připadají na km² asi dva lidé, v Bangladéši přes tisíc."
+  },
+  {
+    "q": "Který jazyk má nejvíc rodilých mluvčích?",
+    "a": "mandarínská čínština",
+    "b": [
+      "angličtina",
+      "španělština",
+      "arabština"
+    ],
+    "proc": "Angličtinou mluví dohromady víc lidí, ale pro většinu z nich není mateřská."
   }
 ];
 const KVIZ2 = [
   {
     "q": "Co je urbanizace?",
-    "a": "růst měst a podílu obyvatel, kteří v nich žijí",
+    "a": "růst měst a počtu lidí v nich",
     "b": [
-      "stěhování na venkov",
-      "pokles počtu obyvatel",
-      "výstavba silnic"
+      "stěhování lidí na venkov",
+      "stavba silnic mezi vesnicemi",
+      "zánik starých měst"
     ]
   },
   {
     "q": "Co je aglomerace?",
-    "a": "velké město i s propojenými sídly v okolí",
+    "a": "město srostlé s okolím",
     "b": [
-      "jedna ulice",
-      "vesnice v horách",
-      "skupina států"
-    ]
+      "každé hlavní město",
+      "vesnice bez obchodu",
+      "historické centrum města"
+    ],
+    "proc": "Příkladem je Praha nebo Ostrava s okolními obcemi."
   },
   {
     "q": "Co bývá hlavní příčinou pracovní migrace?",
-    "a": "hledání lepší práce a životních podmínek",
+    "a": "lepší práce a výdělek",
     "b": [
-      "zvědavost",
-      "změna počasí",
-      "sportovní akce"
+      "touha po teplejším moři",
+      "zájem o cizí památky",
+      "povinná vojenská služba"
     ]
   },
   {
     "q": "Kdo je uprchlík?",
-    "a": "člověk, který opustil zemi kvůli válce nebo pronásledování",
+    "a": "uteče před válkou nebo pronásledováním",
     "b": [
-      "turista",
-      "student na výměně",
-      "sezónní dělník"
+      "odjede do ciziny na studium",
+      "odstěhuje se za vyšším platem",
+      "cestuje delší dobu po světě"
     ]
   },
   {
     "q": "Co jsou slumy?",
-    "a": "chudinské čtvrti na okrajích velkoměst",
+    "a": "chudinské čtvrti velkoměst",
     "b": [
-      "centrum obchodu",
-      "průmyslová zóna",
-      "rekreační oblast"
-    ]
+      "čtvrti vil na předměstí",
+      "opuštěné vesnice v horách",
+      "historická centra měst"
+    ],
+    "proc": "Často v nich chybí čistá voda, kanalizace i elektřina."
   },
   {
     "q": "Jaký problém přináší rychlý růst měst?",
-    "a": "nedostatek bydlení, dopravy a hygienického zázemí",
+    "a": "chybí byty, doprava a kanalizace",
     "b": [
-      "nedostatek lidí",
-      "pokles cen půdy",
-      "zánik obchodu"
+      "chybí lidé do továren",
+      "je v nich příliš mnoho zeleně",
+      "klesají ceny bytů"
     ]
   },
   {
@@ -394,10 +449,61 @@ const KVIZ2 = [
     "q": "Které oblasti světa dnes rostou populačně nejrychleji?",
     "a": "subsaharská Afrika",
     "b": [
-      "Evropa",
-      "Japonsko",
-      "Kanada"
-    ]
+      "východní Evropa",
+      "Severní Amerika",
+      "východní Asie"
+    ],
+    "proc": "V některých zemích připadá na ženu v průměru víc než pět dětí."
+  },
+  {
+    "q": "Co znamená imigrace?",
+    "a": "přistěhování do země",
+    "b": [
+      "vystěhování ze země",
+      "stěhování uvnitř města",
+      "výlet do ciziny"
+    ],
+    "proc": "Emigrant odchází, imigrant přichází. Je to tentýž člověk z pohledu dvou zemí."
+  },
+  {
+    "q": "Proč lidé v chudších zemích odcházejí z venkova do měst?",
+    "a": "hledají práci, školu a lékaře",
+    "b": [
+      "ve městech je levnější bydlení",
+      "na venkově se nesmí bydlet",
+      "ve městech je čistší vzduch"
+    ],
+    "proc": "Často ale skončí ve slumu, protože bytů je málo."
+  },
+  {
+    "q": "Které město patří k největším na světě?",
+    "a": "Tokio",
+    "b": [
+      "Vídeň",
+      "Oslo",
+      "Canberra"
+    ],
+    "proc": "Ve městě a okolí žije přes 35 milionů lidí, víc než třikrát tolik co v celém Česku."
+  },
+  {
+    "q": "Co je megalopole?",
+    "a": "pás měst, která srostla",
+    "b": [
+      "každé město nad milion lidí",
+      "hlavní město s parlamentem",
+      "opuštěné starověké město"
+    ],
+    "proc": "Známá je mezi Bostonem a Washingtonem, žije v ní asi 50 milionů lidí."
+  },
+  {
+    "q": "Rodina odchází, protože jejich ostrov zaplavuje moře. O jakou migraci jde?",
+    "a": "o klimatickou",
+    "b": [
+      "o pracovní",
+      "o sezónní",
+      "o náboženskou"
+    ],
+    "proc": "Hrozí hlavně nízkým ostrovům v Tichomoří a deltám velkých řek."
   }
 ];
 
@@ -430,6 +536,7 @@ function foto() {
   p.appendChild(odezva);
 }
 
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function kviz(sada, napoveda) {
   const p = $('plocha');
   const u = Uloha.nahodne(sada);
@@ -439,7 +546,7 @@ function kviz(sada, napoveda) {
     kam: p, odezva,
     moznosti: Uloha.zamichej([u.a, ...u.b]).map(t => ({ klic: t, popis: t })),
     spravnyKlic: u.a,
-    zpravaOk: `✅ ${u.a}` + (u.proc ? ` – ${u.proc}` : ''),
+    zpravaOk: `✅ ${velke(u.a)}${/[.!?“]$/.test(u.a) ? "" : "."}` + (u.proc ? ` ${u.proc}` : ''),
     zpravaChyba: napoveda,
     poSpravne: skore.vyhodnot,
     dalsi: novaUloha,

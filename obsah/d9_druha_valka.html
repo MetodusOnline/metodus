@@ -213,30 +213,32 @@ const UDALOSTI = [
 const KVIZ1 = [
   {
     "q": "Čím válka začala?",
-    "a": "německým útokem na Polsko 1. září 1939",
+    "a": "útokem na Polsko",
     "b": [
-      "útokem na SSSR",
-      "bitvou u Stalingradu",
-      "atentátem v Sarajevu"
-    ]
+      "útokem na Sovětský svaz",
+      "obsazením Rakouska",
+      "bombardováním Londýna"
+    ],
+    "proc": "Německo zaútočilo 1. září 1939."
   },
   {
     "q": "Co byla blesková válka (blitzkrieg)?",
-    "a": "rychlý útok s využitím tanků a letectva",
+    "a": "rychlý útok tanků a letadel",
     "b": [
-      "dlouhá zákopová válka",
-      "námořní blokáda",
-      "partyzánský boj"
+      "dlouhá válka v zákopech",
+      "válka vedená jen ponorkami",
+      "noční útoky malých skupin"
     ]
   },
   {
     "q": "Co znamenal rok 1941 pro rozsah války?",
-    "a": "válka se stala skutečně světovou – zapojily se SSSR i USA",
+    "a": "zapojily se SSSR i USA",
     "b": [
-      "válka skončila",
-      "bojovalo se jen v Africe",
-      "USA zůstaly neutrální"
-    ]
+      "bojovat přestala Británie",
+      "kapitulovala Itálie",
+      "spojenci obsadili Berlín"
+    ],
+    "proc": "Z evropské války se stala skutečně světová."
   },
   {
     "q": "Která bitva bývá označována za obrat na východní frontě?",
@@ -249,21 +251,23 @@ const KVIZ1 = [
   },
   {
     "q": "Co se stalo 6. června 1944?",
-    "a": "spojenci se vylodili v Normandii",
+    "a": "vylodění v Normandii",
     "b": [
-      "kapitulovalo Německo",
-      "začalo Pražské povstání",
-      "byla svržena atomová bomba"
-    ]
+      "kapitulace Německa",
+      "útok na Pearl Harbor",
+      "osvobození Prahy"
+    ],
+    "proc": "Otevřela se tím západní fronta. Říká se tomu den D."
   },
   {
     "q": "Jak skončila válka v Tichomoří?",
-    "a": "kapitulací Japonska po svržení atomových bomb v srpnu 1945",
+    "a": "po svržení atomových bomb",
     "b": [
-      "dohodou bez bojů",
-      "porážkou USA",
-      "už v květnu 1945"
-    ]
+      "po vylodění v Tokiu",
+      "po dohodě s Čínou",
+      "po pádu Berlína"
+    ],
+    "proc": "Bomby dopadly na Hirošimu a Nagasaki v srpnu 1945. Japonsko pak kapitulovalo."
   },
   {
     "q": "Kdo tvořil protihitlerovskou koalici?",
@@ -282,6 +286,56 @@ const KVIZ1 = [
       "28. října 1945",
       "11. listopadu 1918"
     ]
+  },
+  {
+    "q": "Čím si Hitler před útokem na Polsko pojistil východ?",
+    "a": "smlouvou se Stalinem",
+    "b": [
+      "spojenectvím s Francií",
+      "obsazením Moskvy",
+      "dohodou se Spojenými státy"
+    ],
+    "proc": "Pakt Ribbentrop–Molotov měl i tajný dodatek o rozdělení Polska."
+  },
+  {
+    "q": "Co byla bitva o Británii?",
+    "a": "letecké střetnutí v roce 1940",
+    "b": [
+      "vylodění Němců u Londýna",
+      "ponorková válka u Ameriky",
+      "tanková bitva v Africe"
+    ],
+    "proc": "Bojovali v ní i českoslovenští letci v řadách britského letectva RAF."
+  },
+  {
+    "q": "Co přivedlo Spojené státy do války?",
+    "a": "japonský útok na Pearl Harbor",
+    "b": [
+      "německé vylodění na Floridě",
+      "potopení lodi Titanic",
+      "atentát na prezidenta Roosevelta"
+    ],
+    "proc": "Japonci přepadli havajskou základnu 7. prosince 1941."
+  },
+  {
+    "q": "O čem jednali spojenci v únoru 1945 v Jaltě?",
+    "a": "o poválečném uspořádání Evropy",
+    "b": [
+      "o zahájení války proti Itálii",
+      "o vzniku Evropské unie",
+      "o míru s Hitlerem"
+    ],
+    "proc": "Sešli se tam Churchill, Roosevelt a Stalin."
+  },
+  {
+    "q": "Která armáda osvobodila v květnu 1945 Plzeň?",
+    "a": "americká",
+    "b": [
+      "sovětská",
+      "britská",
+      "francouzská"
+    ],
+    "proc": "Většinu území včetně Prahy osvobodila Rudá armáda."
   }
 ];
 
@@ -297,58 +351,123 @@ const KVIZ2 = [
   },
   {
     "q": "Co se stalo v Lidicích roku 1942?",
-    "a": "nacisté obec vypálili a povraždili či deportovali obyvatele jako odvetu za atentát",
+    "a": "nacisté obec vyhladili",
     "b": [
-      "proběhla zde bitva",
-      "bylo zde postaveno letiště",
-      "obec byla přejmenována"
-    ]
+      "parašutisté tam zaútočili na Heydricha",
+      "začalo tam povstání",
+      "vznikl tam první tábor"
+    ],
+    "proc": "Muže zastřelili, ženy odvlekli do tábora a většinu dětí zavraždili. Byla to pomsta za atentát."
   },
   {
     "q": "Co je holokaust?",
-    "a": "systematické vyvražďování Židů nacistickým režimem",
+    "a": "vyvražďování Židů nacisty",
     "b": [
-      "název bitvy",
-      "druh zbraně",
-      "poválečná smlouva"
-    ]
+      "bombardování německých měst",
+      "odsun Němců po válce",
+      "hladomor v obleženém Leningradu"
+    ],
+    "proc": "Nacisté vraždili i Romy a další skupiny lidí."
   },
   {
     "q": "Jaké byly odhadované oběti holokaustu?",
-    "a": "asi šest milionů židovských obětí",
+    "a": "asi šest milionů Židů",
     "b": [
-      "několik set",
-      "asi deset tisíc",
-      "asi sto tisíc"
-    ]
+      "asi šedesát tisíc Židů",
+      "asi šest set tisíc Židů",
+      "asi šedesát milionů Židů"
+    ],
+    "proc": "Z českých zemí jich zahynulo asi 80 tisíc."
   },
   {
     "q": "Co byl Terezín?",
-    "a": "ghetto a sběrný tábor, odkud vedly transporty do vyhlazovacích táborů",
+    "a": "ghetto a sběrný tábor",
     "b": [
-      "výcvikový tábor odboje",
-      "letecká základna",
-      "univerzitní město"
-    ]
+      "pevnost, kterou bránili partyzáni",
+      "letiště pro německé stíhačky",
+      "nemocnice pro raněné vojáky"
+    ],
+    "proc": "Odtud odjížděly transporty do vyhlazovacích táborů, hlavně do Osvětimi."
   },
   {
     "q": "Jak probíhal domácí odboj v protektorátu?",
-    "a": "sabotážemi, zpravodajstvím a ilegálním tiskem",
+    "a": "sabotážemi a ilegálním tiskem",
     "b": [
-      "otevřenými bitvami s armádou",
-      "jen v zahraničí",
-      "nijak, odboj neexistoval"
-    ]
+      "tankovými bitvami v pohraničí",
+      "nálety na německá města",
+      "útoky ponorek na Labi"
+    ],
+    "proc": "Odbojáři také posílali zprávy do Londýna."
   },
   {
     "q": "Co bylo Slovenské národní povstání?",
-    "a": "ozbrojené vystoupení proti nacistickému vlivu v roce 1944",
+    "a": "ozbrojený boj proti nacistům",
     "b": [
-      "povstání v Praze",
-      "německá operace",
-      "protest studentů"
+      "volby do slovenského parlamentu",
+      "vyhlášení Slovenského štátu",
+      "stávka dělníků v Bratislavě"
     ],
-    "proc": "bylo potlačeno, ale mělo velký symbolický význam"
+    "proc": "Začalo 29. srpna 1944 v Banské Bystrici."
+  },
+  {
+    "q": "Kdo provedl atentát na Heydricha?",
+    "a": "Jozef Gabčík a Jan Kubiš",
+    "b": [
+      "Jan Opletal a Jan Palach",
+      "Otakar Jaroš a Ludvík Svoboda",
+      "Josef Mašín a Václav Morávek"
+    ],
+    "proc": "Parašutisty vyslala z Británie československá exilová vláda. Zaútočili 27. května 1942."
+  },
+  {
+    "q": "Proč nacisté 17. listopadu 1939 zavřeli české vysoké školy?",
+    "a": "trestali studenty za protesty",
+    "b": [
+      "chyběli učitelé a uhlí",
+      "studenti odešli do armády",
+      "budovy zničily bomby"
+    ],
+    "proc": "Devět lidí ze studentských spolků popravili. Dnes je to Mezinárodní den studentstva."
+  },
+  {
+    "q": "Co začalo v Praze 5. května 1945?",
+    "a": "povstání proti okupantům",
+    "b": [
+      "vylodění Američanů",
+      "stahování Rudé armády",
+      "soud s vedením protektorátu"
+    ],
+    "proc": "Bojovalo se u rozhlasu i na barikádách, zahynuly stovky lidí."
+  },
+  {
+    "q": "K čemu sloužily za války potravinové lístky?",
+    "a": "k nákupu přiděleného množství jídla",
+    "b": [
+      "k placení daní obilím",
+      "k jídlu zdarma v restauracích",
+      "k objednávání zboží z ciziny"
+    ],
+    "proc": "Bez lístku se maso ani máslo legálně koupit nedalo."
+  },
+  {
+    "q": "Kdo byl Nicholas Winton?",
+    "a": "Brit, který zachraňoval děti",
+    "b": [
+      "velitel letců nad Prahou",
+      "autor plánu vylodění",
+      "novinář píšící o Lidicích"
+    ],
+    "proc": "Roku 1939 pomohl dostat vlaky do Británie 669 převážně židovských dětí."
+  },
+  {
+    "q": "Co znamenala žlutá hvězda na oblečení?",
+    "a": "povinné označení Židů",
+    "b": [
+      "vyznamenání za statečnost",
+      "odznak odbojové skupiny",
+      "znak německé policie"
+    ],
+    "proc": "Lidé s hvězdou nesměli do parků, kin ani do většiny obchodů."
   }
 ];
 /* Reflexní otázka nemá jednu „správnou“ odpověď k bodování – ukazuje se pod
@@ -408,6 +527,7 @@ function letopocty() {
   p.appendChild(odezva);
 }
 
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function kviz(sada, napoveda) {
   const p = $('plocha');
   const u = Uloha.nahodne(sada);
@@ -417,7 +537,7 @@ function kviz(sada, napoveda) {
     kam: p, odezva,
     moznosti: Uloha.zamichej([u.a, ...u.b]).map(t => ({ klic: t, popis: t })),
     spravnyKlic: u.a,
-    zpravaOk: `✅ ${u.a}` + (u.proc ? ` – ${u.proc}` : ''),
+    zpravaOk: `✅ ${velke(u.a)}${/[.!?“]$/.test(u.a) ? "" : "."}` + (u.proc ? ` ${u.proc}` : ''),
     zpravaChyba: napoveda,
     poSpravne: skore.vyhodnot,
     dalsi: novaUloha,

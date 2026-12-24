@@ -114,21 +114,22 @@ const SADY = {
     },
     {
       "q": "Co znamená strojové učení?",
-      "a": "program se zlepšuje na základě dat, ne podle pevných pravidel",
+      "a": "program se učí z příkladů",
       "b": [
-        "počítač se učí sám bez dat",
-        "jde o výuku informatiky",
-        "jde o opravu chyb programátorem"
+        "programátor sepíše všechna pravidla",
+        "počítač se sám opraví",
+        "žák se učí programovat"
       ]
     },
     {
       "q": "Rozumí jazykový model tomu, co píše?",
-      "a": "ne jako člověk – odhaduje pravděpodobná pokračování textu",
+      "a": "ne, odhaduje další slova",
       "b": [
-        "ano, plně",
-        "ano, má vlastní vědomí",
-        "nepracuje s textem"
-      ]
+        "ano, úplně stejně jako člověk",
+        "ano, ale jen v angličtině",
+        "ne, jen kopíruje hotové stránky"
+      ],
+      "proc": "Výsledek může působit chytře, i když model význam slov neprožívá."
     },
     {
       "q": "Co je trénovací datová sada?",
@@ -141,225 +142,359 @@ const SADY = {
     },
     {
       "q": "Proč potřebuje trénování AI hodně energie?",
-      "a": "výpočty na obrovském množství dat trvají dlouho a běží na výkonných počítačích",
+      "a": "počítá s obrovským množstvím dat",
       "b": [
-        "modely svítí",
-        "kvůli internetu",
-        "není to pravda, energii nepotřebují"
-      ]
+        "musí svítit na trénovací obrázky",
+        "posílá výsledky do celého světa",
+        "tiskne všechny texty na papír"
+      ],
+      "proc": "Výkonné počítače běží týdny i měsíce a musí se chladit."
     },
     {
       "q": "K čemu se AI dnes běžně používá?",
-      "a": "k překladu, rozpoznávání obrazu, doporučování obsahu a psaní textů",
+      "a": "k překladu a rozpoznávání obrazu",
       "b": [
-        "jen k hraní šachů",
-        "jen ve vesmíru",
-        "jen v bankách"
-      ]
+        "k měření teploty vzduchu",
+        "k nabíjení telefonů",
+        "k přepínání televizních kanálů"
+      ],
+      "proc": "Také doporučuje videa a pomáhá psát texty."
     },
     {
       "q": "Co je rozpoznávání obrazu?",
-      "a": "úloha, kdy model určí, co je na fotografii",
+      "a": "určení, co je na fotografii",
       "b": [
-        "úprava jasu",
-        "komprese souboru",
-        "tisk obrázku"
+        "zvětšení fotografie bez ztráty",
+        "oříznutí fotografie na čtverec",
+        "převod fotografie na papír"
       ]
     },
     {
       "q": "Může AI vytvořit něco úplně nového bez dat?",
-      "a": "ne, vždy staví na tom, co se naučila z dat",
+      "a": "ne, vychází z trénovacích dat",
       "b": [
-        "ano, tvoří z ničeho",
-        "ano, má fantazii jako člověk",
-        "ano, když je připojená k internetu"
-      ]
+        "ano, data k ničemu nepotřebuje",
+        "ano, když má rychlý internet",
+        "ne, umí jen opisovat celé věty"
+      ],
+      "proc": "Umí ale známé vzory spojit způsobem, který tu ještě nebyl."
+    },
+    {
+      "q": "Model má rozeznat psy od koček. Co potřebuje k učení?",
+      "a": "tisíce označených fotek",
+      "b": [
+        "přesnou definici kočky",
+        "jednu velmi ostrou fotku",
+        "živého psa před kamerou"
+      ],
+      "proc": "Každá fotka má štítek „pes“ nebo „kočka“ a model hledá, čím se skupiny liší."
+    },
+    {
+      "q": "Proč model na stejnou otázku odpoví pokaždé trochu jinak?",
+      "a": "vybírá z více pravděpodobných slov",
+      "b": [
+        "odpovídá pokaždé jiný člověk",
+        "mezitím zapomněl, co uměl",
+        "hledá náhodné webové stránky"
+      ],
+      "proc": "Do výběru dalšího slova vstupuje náhoda. Dá se nastavit, jak velká."
+    },
+    {
+      "q": "Co je neuronová síť?",
+      "a": "model z propojených jednoduchých uzlů",
+      "b": [
+        "kabely mezi počítači ve škole",
+        "mozkové buňky v počítači",
+        "seznam pravidel od programátora"
+      ],
+      "proc": "Mozek ji jen inspiroval. Ve skutečnosti jde o násobení a sčítání mnoha čísel."
+    },
+    {
+      "q": "Co znamená, že se model „přeučil“?",
+      "a": "nové příklady neumí, zná jen trénovací",
+      "b": [
+        "trénoval tak dlouho, že se zničil počítač",
+        "umí víc jazyků, než je potřeba",
+        "odmítá odpovídat na další otázky"
+      ],
+      "proc": "Je to jako žák, který se naučil výsledky příkladů nazpaměť."
     }
   ],
   "kviz2": [
     {
       "q": "Co je halucinace jazykového modelu?",
-      "a": "vymyšlená informace, kterou model podá jako fakt",
+      "a": "smyšlená informace podaná jako fakt",
       "b": [
-        "výpadek programu",
-        "zpomalení odpovědi",
-        "chyba klávesnice"
+        "odpověď, kterou model odmítne dát",
+        "odpověď v jiném jazyce",
+        "chyba, při které se model vypne"
       ]
     },
     {
       "q": "Proč může být model zaujatý (biased)?",
-      "a": "naučil se z dat, která obsahují lidské předsudky",
+      "a": "předsudky byly v jeho datech",
       "b": [
-        "má vlastní názor",
-        "špatně se nainstaloval",
-        "nemá dost paměti"
+        "sám si vytvořil vlastní názor",
+        "má málo místa na disku",
+        "byl spuštěný moc krátce"
       ]
     },
     {
       "q": "Co se stane, když model dostane otázku mimo svá data?",
-      "a": "často odpoví přesvědčivě, ale nepřesně",
+      "a": "odpoví přesvědčivě, ale špatně",
       "b": [
-        "vždy odmítne odpovědět",
-        "vypne se",
-        "ohlásí přesnou chybu"
+        "vždycky řekne, že neví",
+        "sám zavolá odborníkovi",
+        "přestane na chvíli fungovat"
       ]
     },
     {
       "q": "Jak poznáš, že si AI odpověď vymyslela?",
-      "a": "ověřením ve spolehlivém zdroji",
+      "a": "ověřím ji ve spolehlivém zdroji",
       "b": [
-        "podle délky odpovědi",
-        "podle rychlosti",
-        "nedá se to poznat nikdy"
-      ]
+        "zeptám se jí, jestli nelže",
+        "podle počtu slov v odpovědi",
+        "podle toho, jak sebejistě zní"
+      ],
+      "proc": "Vymyšlená odpověď zní stejně jistě jako správná."
     },
     {
       "q": "Proč AI chybuje v matematice?",
-      "a": "odhaduje text, nepočítá vždy skutečný výpočet",
+      "a": "odhaduje text místo počítání",
       "b": [
-        "nemá kalkulačku vůbec",
-        "čísla neumí přečíst",
-        "je to zakázané"
-      ]
+        "nezná číslice nad deset",
+        "má pomalý procesor",
+        "matematika je pro ni zakázaná"
+      ],
+      "proc": "Některé nástroje proto na výpočet zavolají kalkulačku."
     },
     {
       "q": "Co je deepfake?",
-      "a": "falešné video nebo zvuk vytvořené AI",
+      "a": "falešné video nebo hlas",
       "b": [
-        "hluboká analýza dat",
-        "druh šifrování",
-        "chyba v datech"
-      ]
+        "hluboké hledání na webu",
+        "silné heslo k účtu",
+        "záloha fotek v cloudu"
+      ],
+      "proc": "Vytváří ho AI, často z veřejných nahrávek skutečného člověka."
     },
     {
       "q": "Jak se bránit dezinformacím vytvořeným AI?",
-      "a": "ověřovat zdroj, hledat potvrzení jinde a být kritický",
+      "a": "ověřím, kdo to tvrdí a odkud",
       "b": [
-        "věřit prvnímu výsledku",
-        "sdílet dřív, než to zmizí",
-        "nedívat se na zprávy vůbec"
+        "sdílím to, ať to posoudí jiní",
+        "věřím tomu, co má víc lajků",
+        "nebudu číst vůbec žádné zprávy"
       ]
     },
     {
       "q": "Kdo nese odpovědnost za chybu, kterou AI udělá?",
-      "a": "člověk nebo organizace, která nástroj použila či nasadila",
+      "a": "ten, kdo nástroj použil",
       "b": [
-        "samotný model",
-        "nikdo",
-        "autor učebnice"
-      ]
+        "samotný program",
+        "nikdo, je to jen stroj",
+        "ten, kdo vynalezl počítač"
+      ],
+      "proc": "Může to být člověk i organizace, která nástroj nasadila."
+    },
+    {
+      "q": "Chatbot uvedl autora, název knihy i rok. Co s tím?",
+      "a": "ověřit, že kniha existuje",
+      "b": [
+        "opsat to do seznamu literatury",
+        "věřit mu, uvedl přece i rok",
+        "rok smazat, aby nebyl nápadný"
+      ],
+      "proc": "Modely si zdroje někdy vymyslí, i s věrohodným jménem a rokem."
+    },
+    {
+      "q": "Model viděl psy vždycky na trávě. Jakou chybu nejspíš udělá?",
+      "a": "kočku na trávě označí za psa",
+      "b": [
+        "psa na trávě označí za kočku",
+        "trávu začne přebarvovat",
+        "přestane fungovat úplně"
+      ],
+      "proc": "Naučil se pozadí místo zvířete. Pomohou pestřejší fotky."
+    },
+    {
+      "q": "Proč jazykový model sám od sebe nezná včerejší zprávy?",
+      "a": "učil se z dat do určitého dne",
+      "b": [
+        "zprávy jsou na webu tajné",
+        "čte je až druhý den ráno",
+        "umí číst jen knihy"
+      ],
+      "proc": "Některé nástroje mu proto dovolí vyhledávat na internetu."
+    },
+    {
+      "q": "Přišlo ti podezřelé video s politikem. Co je nejlepší první krok?",
+      "a": "najít původní zdroj",
+      "b": [
+        "poslat ho kamarádům",
+        "spočítat zhlédnutí",
+        "věřit mu, je přece ostré"
+      ],
+      "proc": "Pokud o tak velké věci nepíše žádné ověřené médium, je to varování."
     }
   ],
   "kviz3": [
     {
       "q": "Je v pořádku, aby AI rozhodovala sama o přijetí do školy?",
-      "a": "ne bez lidské kontroly – rozhodnutí se dotýká života člověka",
+      "a": "ne, musí to zkontrolovat člověk",
       "b": [
-        "ano, je rychlejší",
-        "ano, je vždy spravedlivá",
-        "ano, pokud je levná"
-      ]
+        "ano, stroj je vždy spravedlivý",
+        "ano, ušetří to papír",
+        "ne, AI neumí číst přihlášky"
+      ],
+      "proc": "Takové rozhodnutí se dotýká života člověka a ten má právo se odvolat."
     },
     {
       "q": "Co je problém při použití AI k rozpoznávání obličejů na veřejnosti?",
-      "a": "zasahuje do soukromí a může se mýlit u některých skupin lidí",
+      "a": "zasahuje do soukromí lidí",
       "b": [
-        "je to pomalé",
-        "stojí to hodně místa na disku",
-        "není to možné technicky"
-      ]
+        "kamery spotřebují moc proudu",
+        "funguje jen v létě",
+        "lidé se na ně musí usmívat"
+      ],
+      "proc": "A plete se u některých skupin lidí víc než u jiných."
     },
     {
       "q": "Smí AI nahradit lékaře při určení diagnózy?",
-      "a": "může pomoci, ale rozhodnutí a odpovědnost zůstávají lékaři",
+      "a": "může pomoci, rozhoduje lékař",
       "b": [
-        "ano, plně",
-        "ne, nesmí se používat vůbec",
-        "ano, pokud pacient souhlasí"
-      ]
+        "ano, lékaři už nejsou potřeba",
+        "ne, v nemocnici je zakázaná",
+        "ano, když pacient spěchá"
+      ],
+      "proc": "Na snímcích dokáže najít i drobnosti, které člověk přehlédne."
     },
     {
       "q": "Co bys měl udělat, než AI dáš osobní údaje?",
-      "a": "rozmyslet si, komu je předáváš a zda je to nutné",
+      "a": "rozmyslet si, zda je to nutné",
       "b": [
-        "poslat co nejvíc údajů",
-        "nic řešit nemusíš",
-        "zveřejnit je i na síti"
-      ]
+        "napsat je velkými písmeny",
+        "přidat i údaje kamarádů",
+        "poslat je raději dvakrát"
+      ],
+      "proc": "Nikdy neposílej hesla, adresu ani zdravotní údaje."
     },
     {
       "q": "Proč je důležité vědět, že mluvím s AI, a ne s člověkem?",
-      "a": "mění to, jak informacím důvěřuji a jak s nimi nakládám",
+      "a": "jinak pak informacím důvěřuji",
       "b": [
-        "není to důležité",
-        "kvůli rychlosti odpovědi",
-        "kvůli ceně"
+        "musím psát bez háčků",
+        "AI odpovídá jen na pozdrav",
+        "za rozhovor s AI se platí"
       ]
     },
     {
       "q": "Co znamená právo na vysvětlení rozhodnutí?",
-      "a": "člověk má vědět, proč o něm systém rozhodl daným způsobem",
+      "a": "dozvím se, proč systém tak rozhodl",
       "b": [
-        "právo na zdarma přístup",
-        "právo na rychlou odpověď",
-        "právo mlčet"
+        "mohu si rozhodnutí sám přepsat",
+        "systém mi musí vždy vyhovět",
+        "dozvím se, kolik systém stál"
       ]
     },
     {
       "q": "Jak AI ovlivňuje práci lidí?",
-      "a": "některé činnosti automatizuje a jiné mění – vznikají i nové profese",
+      "a": "některé činnosti převezme, jiné změní",
       "b": [
-        "nahradí všechny lidi",
-        "nemá žádný vliv",
-        "týká se jen programátorů"
-      ]
+        "do roka zruší všechna povolání",
+        "nijak, používá se jen ve hrách",
+        "zkrátí všem pracovní dobu na polovinu"
+      ],
+      "proc": "Vznikají také nové profese."
     },
     {
       "q": "Co je „lidský dohled“ u AI systémů?",
-      "a": "člověk kontroluje výstupy a může je zvrátit",
+      "a": "člověk může výstup zastavit",
       "b": [
-        "AI hlídá člověka",
-        "systém běží bez lidí",
-        "zákaz používání AI"
+        "člověk sedí vedle počítače",
+        "AI hlídá zaměstnance kamerou",
+        "lidé AI jen občas pochválí"
       ]
+    },
+    {
+      "q": "Firma vybírá uchazeče pomocí AI naučené na starých datech. Co hrozí?",
+      "a": "zopakuje staré předsudky",
+      "b": [
+        "vybere vždy nejmladšího",
+        "přijme všechny najednou",
+        "životopisy bude číst pomalu"
+      ],
+      "proc": "Kdyby firma dřív brala hlavně muže, model by je mohl upřednostnit znovu."
+    },
+    {
+      "q": "Samořiditelné auto způsobí nehodu. Kdo za ni odpovídá?",
+      "a": "určí to zákon a vyšetřování",
+      "b": [
+        "vždy ten, kdo sedí vzadu",
+        "auto ze svého účtu",
+        "nikdo, stroj nemá vinu"
+      ],
+      "proc": "Může jít o výrobce, provozovatele i řidiče. Stroj odpovědnost nést nemůže."
+    },
+    {
+      "q": "Je v pořádku vytvořit pomocí AI posměšný obrázek spolužáka?",
+      "a": "ne, může to být kyberšikana",
+      "b": [
+        "ano, když je povedený",
+        "ano, vytvořil ho počítač",
+        "ano, když ho uvidí jen třída"
+      ],
+      "proc": "Odpovídá ten, kdo obrázek vytvořil a šířil, ne nástroj."
+    },
+    {
+      "q": "Umělci se zlobí, že se AI učila z jejich děl bez svolení. O jaké právo jde?",
+      "a": "o autorské právo",
+      "b": [
+        "o volební právo",
+        "o právo na vzdělání",
+        "o právo shromažďovací"
+      ],
+      "proc": "Soudy v různých zemích teprve hledají, kde leží hranice."
     }
   ],
   "kviz4": [
     {
       "q": "Můžeš odevzdat text napsaný AI jako vlastní práci?",
-      "a": "ne, je to podvod – pokud AI použiješ, uveď to podle pravidel školy",
+      "a": "ne, je to podvod",
       "b": [
-        "ano, je to běžné",
-        "ano, když text upravíš o jedno slovo",
-        "ano, učitel to nepozná"
-      ]
+        "ano, když ho předtím přečtu",
+        "ano, když změním pár slov",
+        "ano, AI autorem být nemůže"
+      ],
+      "proc": "Pokud ti učitel AI dovolí, napiš, k čemu jsi ji použil(a)."
     },
     {
       "q": "Jak AI rozumně využít při učení?",
-      "a": "k vysvětlení látky, tvorbě otázek a zpětné vazbě, kterou si ověříš",
+      "a": "nechám si vysvětlit látku a ověřím ji",
       "b": [
-        "k opsání celé práce",
-        "k psaní testů místo tebe",
-        "k obcházení zadání"
+        "nechám ji napsat úkol a opíšu ho",
+        "budu se ptát jen během testu",
+        "naučím se její odpovědi nazpaměť"
       ]
     },
     {
       "q": "Proč si výstup AI vždy ověřit?",
-      "a": "může obsahovat chyby a vymyšlené údaje",
+      "a": "může obsahovat vymyšlené údaje",
       "b": [
-        "je vždy správný",
-        "ověřování je zbytečné",
-        "ověří ho učitel"
+        "bývá vždycky moc krátký",
+        "odpovídá jen na polovinu otázek",
+        "je vždycky psaný anglicky"
       ]
     },
     {
       "q": "Co udělat, když AI napíše něco, co odporuje učebnici?",
-      "a": "ověřit v učebnici a dalších zdrojích, případně se zeptat učitele",
+      "a": "ověřím to v dalším zdroji",
       "b": [
-        "věřit AI",
-        "věřit tomu, co je delší",
-        "ignorovat obojí"
-      ]
+        "věřím AI, je novější",
+        "učebnici opravím propiskou",
+        "napíšu obě možnosti"
+      ],
+      "proc": "Pomůže i zeptat se učitele."
     },
     {
       "q": "Je vhodné dávat AI osobní údaje spolužáků?",
@@ -372,30 +507,71 @@ const SADY = {
     },
     {
       "q": "Jaká dovednost je při práci s AI klíčová?",
-      "a": "umět formulovat otázku a kriticky posoudit odpověď",
+      "a": "posoudit, jestli je odpověď správná",
       "b": [
-        "umět psát rychle",
-        "znát programovací jazyk",
-        "mít nejnovější mobil"
-      ]
+        "psát otázky co nejrychleji",
+        "znát všechny názvy modelů",
+        "umět odpověď hned zkopírovat"
+      ],
+      "proc": "A také se umět přesně zeptat."
     },
     {
       "q": "Proč se učit látku, když ji AI umí vysvětlit?",
-      "a": "bez vlastních znalostí nedokážeš odpověď posoudit ani použít",
+      "a": "jinak nepoznám, že se plete",
       "b": [
-        "není důvod",
-        "kvůli známkám",
-        "AI se může porouchat"
+        "AI bude brzy zakázaná",
+        "kvůli známce, k ničemu jinému",
+        "AI starší látku nezná"
       ]
     },
     {
       "q": "Co je dobrým zvykem při použití AI ve školní práci?",
-      "a": "napsat, k čemu jsi ji použil, a uvést i ostatní zdroje",
+      "a": "uvést, k čemu jsem ji použil(a)",
       "b": [
-        "nikomu to neříkat",
-        "uvést jen AI a nic jiného",
-        "změnit názvy zdrojů"
+        "zmínit ji, jen když se někdo zeptá",
+        "podepsat práci jejím jménem",
+        "vložit do práce celý rozhovor"
       ]
+    },
+    {
+      "q": "Která prosba AI nejspíš pomůže nejvíc?",
+      "a": "„Vysvětli fotosyntézu pro 6. třídu.“",
+      "b": [
+        "„Napiš něco o kytkách, je to jedno.“",
+        "„Udělej za mě celý úkol, prosím.“",
+        "„Fotosyntéza, rychle, honem!“"
+      ],
+      "proc": "Řekni téma, pro koho to je a co s tím chceš dělat."
+    },
+    {
+      "q": "AI ti opravila sloh. Jak se z toho něco naučíš?",
+      "a": "projdu opravy a zjistím proč",
+      "b": [
+        "rovnou ho odevzdám",
+        "smažu původní verzi",
+        "nechám si napsat delší"
+      ],
+      "proc": "Porovnej obě verze a příště tu samou chybu najdeš."
+    },
+    {
+      "q": "Učitel použití AI u úkolu zakázal, ale půlka třídy ji používá. Co platí?",
+      "a": "pravidlo učitele",
+      "b": [
+        "co dělá většina třídy",
+        "doma žádný zákaz neplatí",
+        "stačí to neříct nahlas"
+      ],
+      "proc": "Úkol má ukázat, co umíš ty. Když pravidlu nerozumíš, zeptej se."
+    },
+    {
+      "q": "S čím ti AI dobře pomůže při učení slovíček?",
+      "a": "vymyslí věty a vyzkouší mě",
+      "b": [
+        "naučí se je za mě",
+        "dosvědčí učiteli, že umím",
+        "změní mi známku"
+      ],
+      "proc": "Zkoušení je účinnější než opakované čtení."
     }
   ]
 };
@@ -453,6 +629,7 @@ function miniModel() {
   novyVzorek();
 }
 
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function kviz(klic) {
   const p = $('plocha');
   const u = Uloha.nahodne(SADY[klic]);
@@ -463,7 +640,7 @@ function kviz(klic) {
     kam: p, odezva,
     moznosti: Uloha.zamichej([u.a, ...u.b]).map(t => ({ klic: t, popis: t })),
     spravnyKlic: u.a,
-    zpravaOk: `✅ ${u.a}` + (u.proc ? ` – ${u.proc}` : ''),
+    zpravaOk: `✅ ${velke(u.a)}${/[.!?“]$/.test(u.a) ? "" : "."}` + (u.proc ? ` ${u.proc}` : ''),
     zpravaChyba: NAPOVEDY[klic],
     poSpravne: skore.vyhodnot,
     dalsi: novaUloha,

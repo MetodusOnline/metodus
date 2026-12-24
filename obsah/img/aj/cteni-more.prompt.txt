@@ -1,0 +1,5 @@
+A small white stone cottage near the sea on a green Welsh coast with low hills, a path leading down to an empty sandy beach, partly cloudy sky. No people, no castle, no birds. No writing anywhere, screens, signs, books and papers are blank.
+
+Painting style (must match the reference image(s) in this folder exactly): natural-history watercolor and gouache with fine dark ink outlines, warm ivory paper, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from the upper left, contemporary Czech educational picture book. Central European setting. No text, no letters, no numerals, no labels, no arrows, no speech bubbles, no frame, no watermark, no logos. People are ordinary anonymous children and adults in plain everyday clothes, natural proportions, correct hands.
+
+Generator: Codex CLI (vestavěný ImageGen), 2026-12-24

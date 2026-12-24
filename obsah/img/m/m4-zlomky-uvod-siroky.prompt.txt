@@ -1,0 +1,5 @@
+A round pizza on a wooden board seen from above at an angle, cut by exactly two perpendicular cuts into EXACTLY FOUR equal quarter slices; a child pulls exactly one quarter slice a little away, three quarters stay together.
+
+Painting style (must match the reference image(s) in this folder exactly): natural-history watercolor and gouache with fine dark ink outlines, warm ivory paper, muted sage / jade / ochre / brick / slate-blue palette, soft daylight from the upper left, contemporary Czech educational picture book. Central European setting. No text, no letters, no numerals, no labels, no arrows, no speech bubbles, no frame, no watermark, no logos. People are ordinary anonymous children and adults in plain everyday clothes, natural proportions, correct hands.
+
+Generator: Codex CLI (vestavěný ImageGen), 2026-12-24

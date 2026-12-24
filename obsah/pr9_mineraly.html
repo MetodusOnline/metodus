@@ -12,6 +12,8 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
   <style>
     .stul-vzorku { width: 100%; overflow-x: auto; }
     .stul-vzorku table { border-collapse: collapse; width: 100%; font-size: 0.86rem; text-align: left; }
@@ -52,6 +54,44 @@
 <body>
   <h1>Minerály a horniny</h1>
   <p class="podtitul">Vlastnosti minerálů, tvrdost a dělení hornin podle vzniku.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Minerál, nebo hornina?</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p><b>Minerál</b> (nerost) je stejnorodá přírodní látka s určitým chemickým složením, třeba křemen. <b>Hornina</b> je směs minerálů. Žula se skládá z křemene, živce a slídy a zrnka rozeznáš pouhým okem.</p>
+          <p>Minerál se neurčuje jen podle barvy, ta bývá u stejného minerálu různá. Spolehlivější je zkusit několik vlastností: <b>tvrdost, vryp, lesk a štěpnost</b>.</p>
+          <figure class="vyklad-siroky"><img src="img/pr/pr9-mineraly-siroky.webp" alt="Dívka si v lomu prohlíží lupou kus žuly." width="1200" height="371" loading="lazy" decoding="async"><figcaption>V žule rozeznáš křemen, živec i slídu. S lupou ještě líp.</figcaption></figure>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Mohsova stupnice tvrdosti od mastku s číslem 1 po diamant s číslem 10. Sklo a ocelový nůž mají tvrdost asi 5,5."><rect class="a" x="22" y="138" width="28" height="12"/><text x="36" y="132">1</text><text class="tm" transform="translate(40 158) rotate(-90)" style="text-anchor:end">mastek</text><rect class="a" x="54" y="127" width="28" height="23"/><text x="68" y="121">2</text><text class="tm" transform="translate(72 158) rotate(-90)" style="text-anchor:end">sůl</text><rect class="a" x="86" y="116" width="28" height="34"/><text x="100" y="110">3</text><text class="tm" transform="translate(104 158) rotate(-90)" style="text-anchor:end">kalcit</text><rect class="a" x="118" y="105" width="28" height="45"/><text x="132" y="99">4</text><text class="tm" transform="translate(136 158) rotate(-90)" style="text-anchor:end">fluorit</text><rect class="a" x="150" y="94" width="28" height="56"/><text x="164" y="88">5</text><text class="tm" transform="translate(168 158) rotate(-90)" style="text-anchor:end">apatit</text><rect class="a" x="182" y="83" width="28" height="67"/><text x="196" y="77">6</text><text class="tm" transform="translate(200 158) rotate(-90)" style="text-anchor:end">živec</text><rect class="b" x="214" y="72" width="28" height="78"/><text x="228" y="66">7</text><text class="tm" transform="translate(232 158) rotate(-90)" style="text-anchor:end">křemen</text><rect class="a" x="246" y="61" width="28" height="89"/><text x="260" y="55">8</text><text class="tm" transform="translate(264 158) rotate(-90)" style="text-anchor:end">topaz</text><rect class="a" x="278" y="50" width="28" height="100"/><text x="292" y="44">9</text><text class="tm" transform="translate(296 158) rotate(-90)" style="text-anchor:end">korund</text><rect class="a" x="310" y="39" width="28" height="111"/><text x="324" y="33">10</text><text class="tm" transform="translate(328 158) rotate(-90)" style="text-anchor:end">diamant</text><path class="lb d" d="M180 30V150"/><text class="tb" x="166" y="24">sklo a nůž asi 5,5</text></svg>
+          <figcaption>Tvrdší minerál rýpe do měkčího. Čísla udávají pořadí: diamant není desetkrát tvrdší než mastek.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Vyvřelé horniny</h3><p>Vznikly ztuhnutím magmatu. V hloubce chladne pomalu a krystaly vyrostou (žula), na povrchu rychle a jsou drobné (čedič).</p></article>
+        <article class="vyklad-karta"><h3>Usazené horniny</h3><p>Vznikly usazením úlomků, schránek nebo vysrážením: pískovec, vápenec, jílovitá břidlice. Jen v nich běžně najdeš zkameněliny.</p></article>
+        <article class="vyklad-karta"><h3>Přeměněné horniny</h3><p>Jiná hornina se dostala do velkého tlaku a tepla, aniž se roztavila. Z vápence je mramor, ze žuly může být rula.</p></article>
+        <article class="vyklad-karta"><h3>Horninový cyklus</h3><p>Horniny se stále mění jedna v druhou: zvětrají, usadí se, přemění se nebo roztaví a znovu vystoupí.</p></article>
+      </div>
+      <aside class="zapamatuj">Minerál je jedna látka, hornina směs minerálů. Horniny dělíme na vyvřelé, usazené a přeměněné.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: křemen, nebo kalcit?</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Máš dva čiré bezbarvé krystaly. Jeden je křemen, druhý kalcit. Jak je bezpečně rozlišíš?</p>
+      <ol class="kroky">
+        <li>Barva nepomůže, oba krystaly jsou bezbarvé. Zkusím <b>tvrdost</b>.</li>
+        <li>Ve stupnici najdu: kalcit má <b>3</b>, křemen <b>7</b>. Sklo má asi 5,5 a leží mezi nimi.</li>
+        <li>Každým krystalem zkusím rýpnout do kousku skla. <b>Křemen sklo poškrábe</b>, kalcit ne.</li>
+        <li>Ověřím to druhou zkouškou: po kápnutí zředěné kyseliny chlorovodíkové kalcit <b>šumí</b>, křemen ne. Tuhle zkoušku dělá učitel.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ Krystal, který poškrábe sklo, je křemen.</p>
+    </div>
+  </details>
 
   <div class="rezimy" id="rezimy">
     <button data-rezim="vzorky" data-faze="vyuka">Stůl vzorků</button>
@@ -169,12 +209,53 @@ const SADY = {
     },
     {
       "q": "Co je vryp minerálu?",
-      "a": "barva prášku, který zůstane po otření o porcelánovou destičku",
+      "a": "barva jeho prášku",
       "b": [
-        "barva povrchu minerálu, když ho otočíme ke světlu",
-        "tvar krystalu, který vznikne po rozlomení minerálu",
-        "rýha, kterou minerál udělá do skla nebo do oceli"
-      ]
+        "barva jeho povrchu",
+        "rýha vyrytá nehtem",
+        "odlesk na slunci"
+      ],
+      "proc": "Zjistíš ji, když minerálem přejedeš po neglazovaném porcelánu."
+    },
+    {
+      "q": "Který minerál připomíná zlato, ale má tmavý vryp?",
+      "a": "pyrit",
+      "b": [
+        "malachit",
+        "síra",
+        "halit"
+      ],
+      "proc": "Říká se mu kočičí zlato. Pravé zlato má vryp žlutý."
+    },
+    {
+      "q": "Který minerál je zelený, protože obsahuje měď?",
+      "a": "malachit",
+      "b": [
+        "halit",
+        "sádrovec",
+        "grafit"
+      ],
+      "proc": "Sytě zelený je i jeho vryp. Dělají se z něj ozdoby."
+    },
+    {
+      "q": "Z kterého minerálu je tuha v tužce?",
+      "a": "z grafitu",
+      "b": [
+        "z galenitu",
+        "z magnetitu",
+        "z mastku"
+      ],
+      "proc": "Mísí se s jílem. Čím víc jílu, tím tvrdší tužka."
+    },
+    {
+      "q": "Který český drahokam je tmavě červený?",
+      "a": "granát",
+      "b": [
+        "vltavín",
+        "křišťál",
+        "malachit"
+      ],
+      "proc": "Český granát se jmenuje pyrop a nachází se hlavně v Českém středohoří."
     }
   ],
   "kviz2": [
@@ -216,21 +297,23 @@ const SADY = {
     },
     {
       "q": "Podle čeho poznáme minerál nejspolehlivěji?",
-      "a": "podle více vlastností najednou – tvrdosti, vrypu, štěpnosti, hustoty",
+      "a": "podle více vlastností najednou",
       "b": [
         "jen podle barvy, protože ta je u každého minerálu stejná",
         "jen podle velikosti a tvaru úlomku, který najdeme",
         "podle místa nálezu, protože každý minerál je jen na jednom"
-      ]
+      ],
+      "proc": "Tvrdosti, vrypu, štěpnosti, hustoty."
     },
     {
       "q": "Proč není barva spolehlivým znakem?",
-      "a": "stejný minerál může mít různá zbarvení podle příměsí",
+      "a": "příměsi ji mění",
       "b": [
-        "barva se u minerálů vůbec nedá určit",
-        "všechny minerály jsou ve skutečnosti bílé",
-        "barva minerálu se každý den mění"
-      ]
+        "v noci barvu nevidíme",
+        "všechny minerály jsou šedé",
+        "barva záleží na velikosti"
+      ],
+      "proc": "Křemen může být čirý, růžový, fialový i skoro černý."
     },
     {
       "q": "Co je hustota minerálu?",
@@ -243,23 +326,65 @@ const SADY = {
     },
     {
       "q": "Který nástroj se hodí k orientačnímu určení tvrdosti v terénu?",
-      "a": "nehet, měděná mince a ocelový nůž",
+      "a": "nehet a ocelový nůž",
       "b": [
-        "lupa, pinzeta a lékárnička",
-        "svinovací metr a pravítko",
-        "kompas a turistická mapa"
-      ]
+        "teploměr a váha",
+        "lupa a pravítko",
+        "magnet a kompas"
+      ],
+      "proc": "Nehet má tvrdost asi 2,5, nůž asi 5,5."
+    },
+    {
+      "q": "Minerál rýpe do kalcitu, ale ne do skla. Jakou má tvrdost?",
+      "a": "asi 4 až 5",
+      "b": [
+        "asi 1 až 2",
+        "asi 7 až 8",
+        "přesně 10"
+      ],
+      "proc": "Kalcit má tvrdost 3, běžné sklo asi 5,5."
+    },
+    {
+      "q": "Diamant i grafit jsou z uhlíku. Proč se tolik liší?",
+      "a": "mají jinak uspořádané atomy",
+      "b": [
+        "diamant obsahuje i křemík",
+        "grafit je špinavý diamant",
+        "mají jiný počet protonů"
+      ],
+      "proc": "V diamantu drží atomy pevně ve všech směrech, v grafitu tvoří vrstvy, které po sobě kloužou."
+    },
+    {
+      "q": "Jaký lesk má pyrit nebo galenit?",
+      "a": "kovový",
+      "b": [
+        "skelný",
+        "perleťový",
+        "mastný"
+      ],
+      "proc": "Skelný lesk má třeba křemen, perleťový slída, mastný mastek."
+    },
+    {
+      "q": "Vzorek má objem 2 cm³ a hmotnost 10 g. Jaká je jeho hustota?",
+      "a": "5 g/cm³",
+      "b": [
+        "20 g/cm³",
+        "0,2 g/cm³",
+        "12 g/cm³"
+      ],
+      "proc": "10 g : 2 cm³ = 5 g/cm³. Takovou hustotu má třeba pyrit."
     }
   ],
   "kviz3": [
     {
       "q": "Jak vznikají vyvřelé (magmatické) horniny?",
-      "a": "tuhnutím magmatu nebo lávy",
+      "a": "tuhnutím magmatu",
       "b": [
-        "usazováním nánosů",
-        "přeměnou tlakem",
-        "vysrážením ze vzduchu"
-      ]
+        "usazováním písku",
+        "stlačením rostlin",
+        "tlakem na starší horniny"
+      ],
+      "proc": "Pod povrchem vznikají hlubinné, z lávy na povrchu výlevné."
     },
     {
       "q": "Která hornina je typická vyvřelá hlubinná?",
@@ -308,12 +433,13 @@ const SADY = {
     },
     {
       "q": "Co je čedič?",
-      "a": "vyvřelá výlevná hornina, tvoří i sloupcové útvary",
+      "a": "výlevná vyvřelina",
       "b": [
-        "usazená hornina vzniklá stmelením písku",
-        "přeměněná hornina vzniklá z vápence",
-        "druh minerálu, ze kterého se získává sůl"
-      ]
+        "hlubinná vyvřelina",
+        "usazená hornina",
+        "přeměněná hornina"
+      ],
+      "proc": "Při tuhnutí se rozpraská na sloupy, u nás třeba na Panské skále."
     },
     {
       "q": "Jak vzniklo černé uhlí?",
@@ -323,6 +449,46 @@ const SADY = {
         "z mořské soli, která se odpařila v lagunách",
         "z písku, který stmelil vápnitý tmel"
       ]
+    },
+    {
+      "q": "Proč má žula velká zrna a čedič drobná?",
+      "a": "žula tuhla pomalu v hloubce",
+      "b": [
+        "čedič tuhl pomalu v hloubce",
+        "žula se usadila z písku",
+        "čedič má jediný minerál"
+      ],
+      "proc": "Čedič vytekl na povrch, rychle vychladl a krystaly nestihly vyrůst."
+    },
+    {
+      "q": "Jak se liší hornina od minerálu?",
+      "a": "bývá to směs minerálů",
+      "b": [
+        "je vždycky tvrdší",
+        "je vždycky průhledná",
+        "vzniká jenom v moři"
+      ],
+      "proc": "Žula obsahuje křemen, živec a slídu."
+    },
+    {
+      "q": "Ve kterých horninách najdeš zkameněliny?",
+      "a": "v usazených",
+      "b": [
+        "v hlubinných vyvřelých",
+        "ve výlevných vyvřelých",
+        "v rulách"
+      ],
+      "proc": "Horké magma by pozůstatky zničilo."
+    },
+    {
+      "q": "Která hornina vzniká přeměnou jílovité břidlice?",
+      "a": "fylit",
+      "b": [
+        "čedič",
+        "pískovec",
+        "žula"
+      ],
+      "proc": "Při ještě vyšším tlaku a teplotě by vznikl svor."
     }
   ],
   "kviz4": [
@@ -373,21 +539,23 @@ const SADY = {
     },
     {
       "q": "Co se dělá s vytěženými lomy po ukončení těžby?",
-      "a": "rekultivují se – zalesní, zatopí nebo ponechají přírodě",
+      "a": "rekultivují se",
       "b": [
         "vždy se nechají ležet ladem bez jakékoli péče",
         "zasypou se komunálním odpadem a zabetonují",
         "rozšíří se a těží se v nich dál jiná surovina"
-      ]
+      ],
+      "proc": "Zalesní, zatopí nebo ponechají přírodě."
     },
     {
       "q": "Které nerostné suroviny se v ČR těží nejvíc?",
-      "a": "stavební kámen, štěrkopísky, vápenec a hnědé uhlí",
+      "a": "stavební kámen a štěrkopísky",
       "b": [
-        "ropa, zemní plyn a černé uhlí ve velkém",
-        "zlato, stříbro a další drahé kovy",
-        "uran, diamanty a jiné vzácné nerosty"
-      ]
+        "zlato a stříbro",
+        "ropa a zemní plyn",
+        "železná a měděná ruda"
+      ],
+      "proc": "Hodně se těží i vápenec, kaolin a hnědé uhlí."
     },
     {
       "q": "Proč se recyklace kovů vyplatí i geologicky?",
@@ -397,6 +565,46 @@ const SADY = {
         "ruda se v dolech těží úplně zdarma",
         "recyklace je vždy dražší než těžba"
       ]
+    },
+    {
+      "q": "Z čeho se vyrábí porcelán?",
+      "a": "z kaolinu",
+      "b": [
+        "z vápence",
+        "z magnetitu",
+        "ze sádrovce"
+      ],
+      "proc": "Přidává se živec a křemen. Kaolin se u nás těží na Karlovarsku a Plzeňsku."
+    },
+    {
+      "q": "Z kterých rud se získává železo?",
+      "a": "z magnetitu a hematitu",
+      "b": [
+        "z galenitu a sfaleritu",
+        "z bauxitu a kaolinu",
+        "z malachitu a síry"
+      ],
+      "proc": "Z galenitu je olovo, ze sfaleritu zinek a z bauxitu hliník."
+    },
+    {
+      "q": "Na co se používá sádrovec?",
+      "a": "na sádru a sádrokarton",
+      "b": [
+        "na sklo a zrcadla",
+        "na broušení drahokamů",
+        "na elektrické vodiče"
+      ],
+      "proc": "Vypálením ztratí část vody. Když sádru rozmícháš s vodou, zase ztuhne."
+    },
+    {
+      "q": "Z čeho se vyrábí hliník?",
+      "a": "z bauxitu",
+      "b": [
+        "z kaolinu",
+        "ze žuly",
+        "z pyritu"
+      ],
+      "proc": "Výroba spotřebuje hodně elektřiny, proto se vyplatí hliník recyklovat."
     }
   ]
 };
@@ -407,6 +615,7 @@ const NAPOVEDY = {
   "kviz4": "Přemýšlej, k čemu se surovina používá v běžném životě."
 };
 
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function kviz(klic) {
   const p = $('plocha');
   const u = Uloha.nahodne(SADY[klic]);
@@ -417,7 +626,7 @@ function kviz(klic) {
     kam: p, odezva,
     moznosti: Uloha.zamichej([u.a, ...u.b]).map(t => ({ klic: t, popis: t })),
     spravnyKlic: u.a,
-    zpravaOk: `✅ ${u.a}` + (u.proc ? ` – ${u.proc}` : ''),
+    zpravaOk: `✅ ${velke(u.a)}${/[.!?“]$/.test(u.a) ? "" : "."}` + (u.proc ? ` ${u.proc}` : ''),
     zpravaChyba: NAPOVEDY[klic],
     poSpravne: skore.vyhodnot,
     dalsi: novaUloha,

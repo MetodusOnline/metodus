@@ -12,6 +12,8 @@
   <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
   <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../vyuka.css">
+  <link rel="stylesheet" href="../vyklad.css">
+  <script src="../vyklad.js" defer></script>
   <script src="../theme.js"></script>
   <script src="../podpis.js" defer></script>
   <script src="../kostra.js" defer></script>
@@ -58,6 +60,44 @@
 <body>
   <h1>Obvody, obsahy, objemy</h1>
   <p class="podtitul">Přehled vzorců a počítání příkladů (6.–9. ročník ZŠ). Zaokrouhluj na 2 desetinná místa, π ≈ 3,14.</p>
+
+  <details class="vyklad" data-faze="vyuka">
+    <summary><span data-ik="vyuka"></span>Výklad: Obvod, obsah, povrch, objem</summary>
+    <div class="obsah">
+      <div class="vyklad-dvoj">
+        <div>
+          <p>Vzorec se dobře pamatuje, když víš, co počítá. <b>Obvod</b> je délka čáry kolem útvaru. <b>Obsah</b> je velikost plochy uvnitř. <b>Objem</b> je prostor, který těleso zabere.</p>
+          <p>Než začneš dosazovat, zeptej se: měřím délku, plochu, nebo prostor? A mají všechny rozměry <b>stejnou jednotku</b>?</p>
+          <figure class="vyklad-siroky"><img src="img/m/geometrie-vzorce-siroky.webp" alt="Zahrada s plotem dokola, trávníkem a sudem s vodou." width="1200" height="376" loading="lazy" decoding="async"><figcaption>Plot vede po obvodu, trávník má obsah a voda v sudu objem.</figcaption></figure>
+        </div>
+        <figure>
+          <svg class="schema" viewBox="0 0 360 220" role="img" aria-label="Tři obrázky: čára kolem obdélníku je obvod, vyplněná plocha je obsah, prostor kvádru je objem."><rect class="c" x="24" y="60" width="84" height="60"/><rect class="lb" x="24" y="60" width="84" height="60"/><rect class="a" x="138" y="60" width="84" height="60"/><path class="c ten" d="M159 60V120M180 60V120M201 60V120M138 80H222M138 100H222"/><path class="b" d="M252 74H312V120H252ZM252 74L272 56H332L312 74ZM312 74L332 56V102L312 120Z"/><text x="66" y="146">obvod</text><text x="180" y="146">obsah</text><text x="292" y="146">objem</text><text class="tm" x="66" y="166">cm</text><text class="tm" x="180" y="166">cm²</text><text class="tm" x="292" y="166">cm³</text><text class="tm" x="66" y="186">plot, lišta</text><text class="tm" x="180" y="186">barva, koberec</text><text class="tm" x="292" y="186">voda, písek</text></svg>
+          <figcaption>Jednotka napoví: centimetry pro délku, čtvereční pro plochu, krychlové pro prostor.</figcaption>
+        </figure>
+      </div>
+      <div class="vyklad-karty">
+        <article class="vyklad-karta"><h3>Obdélník jako základ</h3><p>Obsah S = a · b. Rovnoběžník rozřízneš a složíš do obdélníku: S = a · v. Trojúhelník je jeho polovina: S = a · v : 2.</p></article>
+        <article class="vyklad-karta"><h3>Kruh</h3><p>Obvod o = 2πr, obsah S = πr². Poloměr r je polovina průměru. Pozor, co je zadané.</p></article>
+        <article class="vyklad-karta"><h3>Hranol a válec</h3><p>Objem = obsah podstavy krát výška. Povrch = dvě podstavy a plášť.</p></article>
+        <article class="vyklad-karta"><h3>Jednotky</h3><p>1 m = 100 cm, ale 1 m² = 10 000 cm² a 1 m³ = 1 000 000 cm³. Jeden litr je 1 dm³.</p></article>
+      </div>
+      <aside class="zapamatuj">Délka má cm, plocha cm², prostor cm³. Před dosazením převeď rozměry na stejnou jednotku.</aside>
+    </div>
+  </details>
+
+  <details class="ukazka-kroky" data-faze="ukazka">
+    <summary><span data-ik="ukazka"></span>Ukázka: kolik litrů je v bazénu</summary>
+    <div class="obsah">
+      <p class="zadani-ukazky">Bazén ve tvaru kvádru je 5 m dlouhý, 3 m široký a voda v něm sahá do výšky 120 cm. Kolik litrů vody v něm je?</p>
+      <ol class="kroky">
+        <li>Hledám prostor, tedy <b>objem</b> kvádru: V = a · b · c.</li>
+        <li>Rozměry nemají stejnou jednotku. Převedu 120 cm = <b>1,2 m</b>.</li>
+        <li>Dosadím: V = 5 · 3 · 1,2 = <b>18 m³</b>.</li>
+        <li>Převedu na litry: 1 m³ = 1 000 dm³ = 1 000 l, takže 18 m³ = <b>18 000 l</b>.</li>
+      </ol>
+      <p class="vysledek-ukazky">✅ V bazénu je 18 000 litrů vody.</p>
+    </div>
+  </details>
 
   <div class="rezimy" id="rezimy">
     <button data-rezim="prehled" data-faze="vyuka" class="active">Přehled vzorců</button>

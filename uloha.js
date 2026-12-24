@@ -231,7 +231,23 @@ const Uloha = (function () {
     }
     return p;
   }
-  const nahodne = pole => pole[Math.floor(Math.random() * pole.length)];
+  /* Losování, které se brzy neopakuje: vynechá zhruba dvě třetiny naposledy vylosovaných položek, takže
+     se nejdřív vystřídá celá banka. Pamatuje si samy položky, funguje proto i pro pole vzniklé filtrem.
+     Čísla a krátká pole zůstávají čistě náhodná (jinak by třeba nikdy nevyšlo 7 · 7). */
+  const losovano = new WeakMap(); let losu = 0;
+  function nahodne(pole) {
+    const n = pole.length, prvni = pole[0];
+    const objekty = typeof prvni === 'object' && prvni !== null;
+    if (!(objekty && n >= 4) && !(typeof prvni === 'string' && n >= 6)) return pole[Math.floor(Math.random() * n)];
+    let texty = null;   // texty nejsou klíčem WeakMap, drží se u svého pole
+    if (!objekty) { texty = losovano.get(pole); if (!texty) losovano.set(pole, texty = new Map()); }
+    const kdy = x => (texty ? texty.get(x) : typeof x === 'object' && x ? losovano.get(x) : 0) || 0;
+    const nejstarsi = [...pole].sort((a, b) => kdy(a) - kdy(b));
+    const nova = nejstarsi.filter(x => !kdy(x)).length;
+    const x = nejstarsi[Math.floor(Math.random() * (nova || Math.ceil(n / 3)))];
+    if (texty) texty.set(x, ++losu); else if (typeof x === 'object' && x) losovano.set(x, ++losu);
+    return x;
+  }
   const nahodneCislo = (od, do_) => od + Math.floor(Math.random() * (do_ - od + 1));
 
   /* Řešení právě položené úlohy pro pracovní list (kostra.js). Stránka, která si možnosti nebo pole

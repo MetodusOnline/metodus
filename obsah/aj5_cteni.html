@@ -35,6 +35,8 @@
     .clanek { text-align: left; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-karta); padding: var(--m4) var(--m5); line-height: 1.65; }
     .clanek h2 { font-size: var(--pismo-l); margin: 0 0 var(--m2); color: var(--text); }
     .clanek p { margin: 0 0 var(--m2); }
+    .clanek-obr { float: right; width: min(38%, 190px); height: auto; margin: 4px 0 var(--m2) var(--m4); border-radius: var(--radius); }
+    .clanek > div::after { content: ''; display: block; clear: both; }
     .clanek .tab { overflow-x: auto; }
     .clanek table { border-collapse: collapse; width: 100%; margin: var(--m2) 0 var(--m3); font-size: var(--pismo-s); }
     .clanek th, .clanek td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
@@ -389,10 +391,19 @@ const UROVNE = { a1: 'pro 5. ročník', a2: 'pro 6.–7. ročník', b1: 'pro 8.�
 const DRUHY = { i: 'Najdi informaci', p: 'Pravda, nepravda, nebo není v textu?', s: 'Slovo z kontextu', h: 'Hlavní myšlenka' };
 const pole = x => x == null ? [] : Array.isArray(x) ? x : [x];
 const jeRozhovor = o => /^[A-Z][a-z]+: /.test(o);
+const OBRAZKY = {
+  'E-mail od Daniela': 'email', 'Rozvrh 5. B': 'rozvrh', 'Školní jídelníček': 'jidelna', 'Ztracená kočka': 'kocka',
+  'Příběh: Zvuk pod postelí': 'noc', 'Chat o kině': 'chat', 'Recept na lívanečky': 'livance', 'Článek: Školní zahrada': 'zahrada',
+  'Inzerát: Letní tábor': 'tabor', 'E-mail z prázdnin': 'more', 'Článek: Týden bez telefonu': 'telefony', 'Povídka: Poslední autobus': 'autobus',
+  'Návod: Bezpečný účet': 'ucet', 'E-mail: Reklamace': 'balik', 'Rozhovor: V útulku': 'utulek',
+};
 function clanekHtml(t) {
   const rozhovor = typeof t.obsah[0] === 'string' && jeRozhovor(t.obsah[0]);
+  const odstavec = o => `<p>${rozhovor && jeRozhovor(o) ? o.replace(/^([A-Z][a-z]+:)/, '<b>$1</b>') : o}</p>`;
+  // obrázek jen navozuje situaci, odpověď na otázky v něm být nesmí; u tabulky stojí až pod ní
+  let obr = OBRAZKY[t.nazev] ? `<img class="clanek-obr" src="img/aj/cteni-${OBRAZKY[t.nazev]}.webp" alt="" width="570" height="570" decoding="async">` : '';
   const casti = t.obsah.map(o => {
-    if (typeof o === 'string') return `<p>${rozhovor && jeRozhovor(o) ? o.replace(/^([A-Z][a-z]+:)/, '<b>$1</b>') : o}</p>`;
+    if (typeof o === 'string') { const i = obr; obr = ''; return i + odstavec(o); }
     const [hlava, ...radky] = o.tab;
     return `<div class="tab"><table><thead><tr>${hlava.map(b => `<th scope="col">${b}</th>`).join('')}</tr></thead><tbody>${radky.map(r =>
       `<tr data-radek="${r.join(' | ')}">${r.map((b, i) => i ? `<td>${b}</td>` : `<th scope="row">${b}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;

@@ -264,12 +264,13 @@ const mapa2 = () => mapaUloha(SADA2, 'Najdi na mapě');
 const KVIZ1 = [
   {
     "q": "Do kterého regionu patří Švédsko, Norsko a Finsko?",
-    "a": "severní Evropa (Skandinávie a Pobaltí)",
+    "a": "do severní",
     "b": [
-      "jižní Evropa",
-      "západní Evropa",
-      "východní Evropa"
-    ]
+      "do západní",
+      "do východní",
+      "do střední"
+    ],
+    "proc": "Finsko, Švédsko a Norsko sousedí na dalekém severu."
   },
   {
     "q": "Do kterého regionu řadíme Česko, Polsko a Slovensko?",
@@ -291,21 +292,23 @@ const KVIZ1 = [
   },
   {
     "q": "Co je typické pro středomořské podnebí?",
-    "a": "horká suchá léta a mírné deštivé zimy",
+    "a": "suchá léta a deštivé zimy",
     "b": [
-      "celoroční mráz",
-      "monzunové deště v létě",
-      "stálé sucho po celý rok"
-    ]
+      "deštivá léta a suché zimy",
+      "sníh po celý rok",
+      "stejné počasí každý měsíc"
+    ],
+    "proc": "Proto se tam daří olivám a vinné révě."
   },
   {
     "q": "Jak vznikly norské fjordy?",
-    "a": "ledovcovou činností a zatopením údolí mořem",
+    "a": "ledovec vyhloubil údolí",
     "b": [
-      "sopečnými výbuchy",
-      "zemětřesením",
-      "naplavením řekami"
-    ]
+      "řeka usadila písek",
+      "lidé vykopali průplavy",
+      "propadly se jeskyně"
+    ],
+    "proc": "Po roztátí ledovců údolí zatopilo moře."
   },
   {
     "q": "Které pohoří odděluje Evropu od Asie?",
@@ -327,12 +330,63 @@ const KVIZ1 = [
   },
   {
     "q": "Proč má západní Evropa mírnější zimy než střední?",
-    "a": "ohřívá ji Atlantský oceán a Golfský proud",
+    "a": "ohřívá ji oceán",
     "b": [
-      "leží jižněji",
-      "je hornatější",
-      "je tam méně srážek"
-    ]
+      "leží blíž k rovníku",
+      "leží výš nad mořem",
+      "chrání ji Alpy"
+    ],
+    "proc": "Teplou vodu k Evropě přináší Golfský proud a na něj navazující Severoatlantský proud."
+  },
+  {
+    "q": "Který stát leží v Evropě i v Asii?",
+    "a": "Turecko",
+    "b": [
+      "Bulharsko",
+      "Rumunsko",
+      "Ukrajina"
+    ],
+    "proc": "Evropu a Asii odděluje v Istanbulu průliv Bospor."
+  },
+  {
+    "q": "Které moře omývá Itálii na východě?",
+    "a": "Jaderské",
+    "b": [
+      "Baltské",
+      "Severní",
+      "Černé"
+    ],
+    "proc": "Na druhém břehu leží Chorvatsko."
+  },
+  {
+    "q": "Proč na severu Norska v létě slunce nezapadá?",
+    "a": "leží za polárním kruhem",
+    "b": [
+      "leží blízko rovníku",
+      "ohřívá ho Golfský proud",
+      "leží vysoko v horách"
+    ],
+    "proc": "Zemská osa je skloněná. V zimě tam naopak slunce několik týdnů nevyjde."
+  },
+  {
+    "q": "Které pohoří odděluje Španělsko od Francie?",
+    "a": "Pyreneje",
+    "b": [
+      "Alpy",
+      "Karpaty",
+      "Apeniny"
+    ],
+    "proc": "Přímo v Pyrenejích leží malý stát Andorra."
+  },
+  {
+    "q": "Které státy se nazývají pobaltské?",
+    "a": "Estonsko, Lotyšsko a Litva",
+    "b": [
+      "Dánsko, Nizozemsko a Belgie",
+      "Chorvatsko, Slovinsko a Srbsko",
+      "Moldavsko, Ukrajina a Bělorusko"
+    ],
+    "proc": "Do roku 1991 byly součástí Sovětského svazu, dnes patří do EU i NATO."
   }
 ];
 
@@ -357,61 +411,115 @@ const KVIZ2 = [
   },
   {
     "q": "Co umožňuje schengenský prostor?",
-    "a": "cestování mezi státy bez hraničních kontrol",
+    "a": "cestování bez hraničních kontrol",
     "b": [
-      "společnou armádu",
-      "jednotné školy",
-      "stejné daně"
+      "placení jednou měnou",
+      "studium bez přijímaček",
+      "volání zdarma do ciziny"
     ]
   },
   {
     "q": "Čím je hospodářsky známé Německo?",
-    "a": "automobilovým a strojírenským průmyslem",
+    "a": "výrobou aut a strojů",
     "b": [
-      "pěstováním kávy",
-      "těžbou diamantů",
-      "chovem lam"
+      "pěstováním oliv",
+      "chovem sobů",
+      "těžbou diamantů"
     ]
   },
   {
     "q": "Které odvětví je klíčové pro Norsko?",
-    "a": "těžba ropy a zemního plynu v Severním moři",
+    "a": "těžba ropy a plynu",
     "b": [
-      "pěstování rýže",
-      "těžba uhlí v Alpách",
-      "výroba hedvábí"
-    ]
+      "pěstování obilí",
+      "výroba automobilů",
+      "těžba uhlí"
+    ],
+    "proc": "Naleziště leží pod dnem Severního moře."
   },
   {
     "q": "Čím se živí velká část obyvatel Řecka a Španělska?",
-    "a": "cestovním ruchem a zemědělstvím Středomoří",
+    "a": "cestovním ruchem",
     "b": [
-      "těžbou uranu",
-      "lesnictvím v tajze",
-      "chovem sobů"
-    ]
+      "těžbou ropy",
+      "rybolovem v Arktidě",
+      "výrobou letadel"
+    ],
+    "proc": "Hodně lidí pracuje i v zemědělství, pěstují olivy, citrusy a víno."
   },
   {
     "q": "Co je Evropský parlament?",
-    "a": "sbor poslanců volený občany států EU",
+    "a": "poslanci zvolení občany EU",
     "b": [
-      "soud pro obchodní spory",
-      "armádní velení",
-      "banka pro státy"
-    ]
+      "prezidenti všech států EU",
+      "soudci Evropského soudu",
+      "úředníci Evropské komise"
+    ],
+    "proc": "Volí se každých pět let."
   },
   {
     "q": "Který stát vystoupil z Evropské unie?",
     "a": "Velká Británie",
     "b": [
-      "Irsko",
-      "Dánsko",
-      "Rakousko"
+      "Švýcarsko",
+      "Norsko",
+      "Turecko"
     ],
-    "proc": "vystoupení dokončeno v roce 2020, hovoří se o něm jako o brexitu"
+    "proc": "Odešla roku 2020. Ostatní tři země členy nikdy nebyly."
+  },
+  {
+    "q": "Kdy vstoupila Česká republika do Evropské unie?",
+    "a": "2004",
+    "b": [
+      "1993",
+      "1999",
+      "2009"
+    ],
+    "proc": "Rok 1993 je rokem vzniku republiky, roku 1999 jsme vstoupili do NATO."
+  },
+  {
+    "q": "Ve kterém městě sídlí Evropská komise?",
+    "a": "v Bruselu",
+    "b": [
+      "v Ženevě",
+      "v Londýně",
+      "ve Vídni"
+    ],
+    "proc": "V Bruselu zasedá i Rada EU a většinu času Evropský parlament."
+  },
+  {
+    "q": "Který z těchto států není členem Evropské unie?",
+    "a": "Švýcarsko",
+    "b": [
+      "Rakousko",
+      "Finsko",
+      "Slovinsko"
+    ],
+    "proc": "Do schengenského prostoru ale Švýcarsko patří."
+  },
+  {
+    "q": "Čím je známé zemědělství Nizozemska?",
+    "a": "květinami a zeleninou ze skleníků",
+    "b": [
+      "olivami a pomeranči",
+      "rýží a čajem",
+      "chovem sobů"
+    ],
+    "proc": "Malá země patří k největším vývozcům potravin na světě."
+  },
+  {
+    "q": "Který evropský přístav přeloží nejvíc zboží?",
+    "a": "Rotterdam",
+    "b": [
+      "Hamburk",
+      "Marseille",
+      "Gdaňsk"
+    ],
+    "proc": "Leží v ústí Rýna, takže zboží pokračuje říčními loděmi do vnitrozemí."
   }
 ];
 
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function kviz(sada, napoveda) {
   const p = $('plocha');
   const u = Uloha.nahodne(sada);
@@ -421,7 +529,7 @@ function kviz(sada, napoveda) {
     kam: p, odezva,
     moznosti: Uloha.zamichej([u.a, ...u.b]).map(t => ({ klic: t, popis: t })),
     spravnyKlic: u.a,
-    zpravaOk: `✅ ${u.a}` + (u.proc ? ` – ${u.proc}` : ''),
+    zpravaOk: `✅ ${velke(u.a)}${/[.!?“]$/.test(u.a) ? "" : "."}` + (u.proc ? ` ${u.proc}` : ''),
     zpravaChyba: napoveda,
     poSpravne: skore.vyhodnot,
     dalsi: novaUloha,

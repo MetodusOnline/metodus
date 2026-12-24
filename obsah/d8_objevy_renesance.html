@@ -202,12 +202,13 @@ const UDALOSTI = [
 const KVIZ1 = [
   {
     "q": "Proč Evropané hledali námořní cestu do Indie?",
-    "a": "po pádu Konstantinopole byla pozemní cesta pro obchod uzavřená",
+    "a": "cestu po souši ovládli Osmané",
     "b": [
       "chtěli objevit Ameriku",
-      "hledali nové ryby",
-      "chtěli obeplout Antarktidu"
-    ]
+      "v Evropě došlo zlato i sůl",
+      "papež zakázal cestovat po souši"
+    ],
+    "proc": "Roku 1453 dobyli Osmané Konstantinopol a obchod s kořením zdražil."
   },
   {
     "q": "Který vynález umožnil určovat směr na moři?",
@@ -229,21 +230,23 @@ const KVIZ1 = [
   },
   {
     "q": "Co přivezli mořeplavci do Evropy z Ameriky?",
-    "a": "brambory, kukuřici, rajčata, kakao a tabák",
+    "a": "brambory, kukuřici a kakao",
     "b": [
-      "pšenici a žito",
-      "ovce a krávy",
-      "hedvábí a čaj"
-    ]
+      "pšenici, žito a ječmen",
+      "hedvábí, čaj a porcelán",
+      "pepř, skořici a hřebíček"
+    ],
+    "proc": "Z Ameriky pocházejí i rajčata a tabák."
   },
   {
     "q": "Jaký byl důsledek objevů pro původní obyvatele Ameriky?",
-    "a": "zánik říší Aztéků a Inků, epidemie a podrobení",
+    "a": "zánik říší Aztéků a Inků",
     "b": [
-      "rozkvět jejich států",
-      "sjednocení s Evropany jako rovní",
-      "žádná změna"
-    ]
+      "rozkvět jejich měst a obchodu",
+      "rovnoprávné spojení s Evropou",
+      "ovládnutí španělského trůnu"
+    ],
+    "proc": "Miliony lidí zabily zavlečené nemoci, hlavně neštovice."
   },
   {
     "q": "Jak se nazýval systém závislých území ovládaných evropskými státy?",
@@ -259,18 +262,70 @@ const KVIZ1 = [
     "a": "Španělsko a Portugalsko",
     "b": [
       "Anglie a Francie",
-      "Nizozemí a Rusko",
-      "Itálie a Německo"
-    ]
+      "Nizozemsko a Dánsko",
+      "Janov a Benátky"
+    ],
+    "proc": "Dohodu podepsali v Tordesillas. Proto se v Brazílii mluví portugalsky."
   },
   {
     "q": "Co znamenal příliv drahých kovů z Ameriky pro Evropu?",
-    "a": "růst cen – takzvanou cenovou revoluci",
+    "a": "růst cen",
     "b": [
       "zlevnění všeho zboží",
       "zákaz obchodu",
       "konec peněz"
-    ]
+    ],
+    "proc": "Takzvanou cenovou revoluci."
+  },
+  {
+    "q": "Proč se původním obyvatelům Ameriky začalo říkat Indiáni?",
+    "a": "Kolumbus věřil, že doplul do Indie",
+    "b": [
+      "pojmenovali se tak sami podle boha",
+      "připluli do Ameriky z dnešní Indie",
+      "obchodovali s indickým kořením"
+    ],
+    "proc": "Kolumbus až do smrti tvrdil, že našel cestu do Asie."
+  },
+  {
+    "q": "Co dokázala Magalhãesova výprava z let 1519–1522?",
+    "a": "že se Země dá obeplout",
+    "b": [
+      "že Amerika souvisí s Asií",
+      "že Afrika je velký ostrov",
+      "že do Indie vede cesta přes Rusko"
+    ],
+    "proc": "Magalhães zemřel na Filipínách, plavbu dokončila loď, kterou vedl Elcano."
+  },
+  {
+    "q": "Kudy doplul do Indie Vasco da Gama?",
+    "a": "kolem jižního cípu Afriky",
+    "b": [
+      "přes Atlantik a kolem Ameriky",
+      "Suezským průplavem",
+      "kolem severních břehů Asie"
+    ],
+    "proc": "Doplul tam roku 1498. Suezský průplav vznikl až roku 1869."
+  },
+  {
+    "q": "Proč Evropané začali do Ameriky vozit zotročené Afričany?",
+    "a": "na plantážích chyběli pracovníci",
+    "b": [
+      "hledali zkušené námořníky",
+      "Afričané tam sami chtěli pracovat",
+      "v Africe už nebylo místo"
+    ],
+    "proc": "Původní obyvatelé umírali na nemoci a vyčerpání. Obchod s lidmi pak trval přes tři sta let."
+  },
+  {
+    "q": "Po kom je pojmenovaná Amerika?",
+    "a": "po mořeplavci Amerigovi Vespuccim",
+    "b": [
+      "po španělské královně Americe",
+      "po řece, u které přistál Kolumbus",
+      "po jednom indiánském kmeni"
+    ],
+    "proc": "Vespucci rozpoznal, že nejde o Asii, ale o světadíl, který Evropané neznali."
   }
 ];
 
@@ -286,12 +341,13 @@ const KVIZ2 = [
   },
   {
     "q": "Co je humanismus?",
-    "a": "myšlenkový směr stavějící do středu zájmu člověka a jeho vzdělání",
+    "a": "učení, které staví do středu člověka",
     "b": [
-      "náboženský řád",
-      "sloh gotických katedrál",
-      "způsob mořeplavby"
-    ]
+      "učení, že svět řídí jen hvězdy",
+      "hnutí za návrat k životu v klášteře",
+      "sloh vysokých katedrál"
+    ],
+    "proc": "Humanisté se učili z antických textů a věřili ve vzdělání."
   },
   {
     "q": "Čím se renesanční umění inspirovalo?",
@@ -304,39 +360,41 @@ const KVIZ2 = [
   },
   {
     "q": "Co je typické pro renesanční stavby?",
-    "a": "vodorovné členění, sloupy, arkády a sgrafito",
+    "a": "sloupy, arkády a sgrafita",
     "b": [
-      "lomený oblouk a opěrný systém",
-      "zdobné vlnovky rokoka",
-      "skleněné výškové budovy"
-    ]
+      "lomené oblouky a vysoká okna",
+      "silné zdi a malá okénka",
+      "zvlněné zdi a hodně zlata"
+    ],
+    "proc": "Lomené oblouky má gotika, silné zdi románský sloh, zvlněné zdi baroko."
   },
   {
     "q": "Jak knihtisk změnil Evropu?",
-    "a": "knihy zlevnily a vzdělání se rychle šířilo",
+    "a": "knihy zlevnily a rozšířily se",
     "b": [
-      "zdražil papír a zabránil čtení",
-      "nahradil školy",
-      "ukončil malířství"
+      "knihy zdražily a ubylo jich",
+      "knihy se přestaly psát latinsky",
+      "číst se začali učit jen kněží"
     ]
   },
   {
     "q": "Který renesanční umělec studoval i lidskou anatomii a technické stroje?",
     "a": "Leonardo da Vinci",
     "b": [
-      "Michelangelo",
-      "Rafael",
-      "Donatello"
+      "Michelangelo Buonarroti",
+      "Raffael Santi",
+      "Sandro Botticelli"
     ]
   },
   {
     "q": "Co tvrdil Mikuláš Koperník?",
-    "a": "Země i planety obíhají kolem Slunce",
+    "a": "planety obíhají kolem Slunce",
     "b": [
-      "Země je plochá",
       "Slunce obíhá kolem Země",
-      "hvězdy jsou blízko Zemi"
-    ]
+      "hvězdy obíhají kolem Měsíce",
+      "Země je plochá deska"
+    ],
+    "proc": "Spis vyšel roku 1543, v roce jeho smrti."
   },
   {
     "q": "Který panovník podporoval renesanci v Praze a sbíral umění?",
@@ -346,6 +404,56 @@ const KVIZ2 = [
       "Václav IV.",
       "Přemysl Otakar II."
     ]
+  },
+  {
+    "q": "Která z těchto staveb je renesanční?",
+    "a": "zámek v Litomyšli",
+    "b": [
+      "chrám svaté Barbory v Kutné Hoře",
+      "rotunda svatého Jiří na Řípu",
+      "kostel svatého Mikuláše na Malé Straně"
+    ],
+    "proc": "Litomyšl má arkády a sgrafita. Svatá Barbora je gotická, Říp románský a svatý Mikuláš barokní."
+  },
+  {
+    "q": "Co je sgrafito?",
+    "a": "výzdoba vyškrábaná do omítky",
+    "b": [
+      "obraz z barevných kamínků",
+      "malba olejem na plátně",
+      "socha odlitá z bronzu"
+    ],
+    "proc": "Horní vrstva omítky se proškrábne a ukáže se spodní, která má jinou barvu."
+  },
+  {
+    "q": "Kdo vytvořil sochu Davida a vymaloval strop Sixtinské kaple?",
+    "a": "Michelangelo",
+    "b": [
+      "Leonardo da Vinci",
+      "Raffael",
+      "Albrecht Dürer"
+    ],
+    "proc": "Na stropě Sixtinské kaple pracoval čtyři roky."
+  },
+  {
+    "q": "Proč měl Galileo Galilei potíže s církví?",
+    "a": "hájil názor, že Země obíhá Slunce",
+    "b": [
+      "tvrdil, že Země je placatá",
+      "tiskl bible bez svolení papeže",
+      "odmítal používat dalekohled"
+    ],
+    "proc": "Musel své učení veřejně odvolat a zbytek života strávil v domácím vězení."
+  },
+  {
+    "q": "Kteří hvězdáři pracovali u dvora Rudolfa II. v Praze?",
+    "a": "Tycho Brahe a Johannes Kepler",
+    "b": [
+      "Galileo Galilei a Isaac Newton",
+      "Mikuláš Koperník a Ptolemaios",
+      "Edmond Halley a William Herschel"
+    ],
+    "proc": "Kepler v Praze formuloval první dva zákony pohybu planet."
   }
 ];
 
@@ -399,6 +507,7 @@ function letopocty() {
   p.appendChild(odezva);
 }
 
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function kviz(sada, napoveda) {
   const p = $('plocha');
   const u = Uloha.nahodne(sada);
@@ -408,7 +517,7 @@ function kviz(sada, napoveda) {
     kam: p, odezva,
     moznosti: Uloha.zamichej([u.a, ...u.b]).map(t => ({ klic: t, popis: t })),
     spravnyKlic: u.a,
-    zpravaOk: `✅ ${u.a}` + (u.proc ? ` – ${u.proc}` : ''),
+    zpravaOk: `✅ ${velke(u.a)}${/[.!?“]$/.test(u.a) ? "" : "."}` + (u.proc ? ` ${u.proc}` : ''),
     zpravaChyba: napoveda,
     poSpravne: skore.vyhodnot,
     dalsi: novaUloha,
